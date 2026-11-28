@@ -1,0 +1,69 @@
+/* Badges and dots */
+
+.wp-badge {
+  display: inline-block;
+  padding: var(--wp-space-3xs) var(--wp-space-xs);
+  font-size: var(--wp-font-size-sm);
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  color: var(--wp-text);
+  background: var(--wp-hover-bg);
+  border: 1px solid transparent;
+  border-radius: var(--wp-radius-full);
+}
+
+.wp-badge-info {
+  color: var(--wp-link-hover);
+  background: var(--wp-link-soft);
+}
+.wp-badge-success {
+  color: var(--wp-success);
+  background: var(--wp-success-soft);
+}
+.wp-badge-warning {
+  color: var(--wp-warning);
+  background: var(--wp-warning-soft);
+}
+.wp-badge-error {
+  color: var(--wp-danger);
+  background: var(--wp-danger-soft);
+}
+
+.wp-dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-inline-end: var(--wp-space-2xs);
+  vertical-align: middle;
+  background: var(--wp-success);
+  border: 2px solid var(--wp-success);
+  border-radius: var(--wp-radius-full);
+}
+
+.wp-dot-pending {
+  background: transparent;
+  border-color: var(--wp-warning);
+}
+
+.wp-dot-error {
+  background: var(--wp-danger);
+  border-color: var(--wp-danger);
+}
+
+.wp-dot-off {
+  background: var(--wp-border-strong);
+  border-color: var(--wp-border-strong);
+}
+
+@media (forced-colors: active) {
+  .wp-dot {
+    forced-color-adjust: none;
+    background: CanvasText;
+    border-color: CanvasText;
+  }
+
+  .wp-dot-pending {
+    background: Canvas;
+  }
+}

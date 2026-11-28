@@ -1,0 +1,101 @@
+/* Photos */
+
+.wp-photos {
+  --wp-photo-min: 10rem;
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(50% - var(--wp-space-sm) / 2, var(--wp-photo-min)), 1fr)
+  );
+  gap: var(--wp-space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wp-photos > li {
+  position: relative;
+}
+
+.wp-photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  color: var(--wp-on-media);
+  background: var(--wp-sunken-bg);
+  border-radius: var(--wp-radius);
+}
+
+/* Crop toward the top, where faces usually are */
+.wp-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wp-photo img {
+    transition: transform 0.25s;
+  }
+
+  .wp-photo:hover img {
+    transform: scale(1.04);
+  }
+}
+
+/* Draw the inset focus ring on ::after, above the image */
+.wp-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.wp-photo:focus-visible {
+  outline: 3px solid var(--wp-on-media);
+  outline-offset: -3px;
+  box-shadow: none;
+}
+
+.wp-photo:focus-visible::after {
+  box-shadow:
+    inset 0 0 0 3px var(--wp-on-media),
+    inset 0 0 0 5px var(--wp-overlay);
+}
+
+@media (forced-colors: active) {
+  .wp-photo:focus-visible {
+    outline-offset: 2px;
+  }
+}
+
+.wp-photo-caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: var(--wp-space-xl) var(--wp-space-xs) var(--wp-space-xs);
+  font-size: var(--wp-font-size-sm);
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  background: linear-gradient(
+    to top,
+    var(--wp-overlay) calc(100% - var(--wp-space-xl)),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity var(--wp-duration);
+}
+
+.wp-photo:is(:hover, :focus-visible) .wp-photo-caption,
+.wp-photo-caption-always {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .wp-photo-caption {
+    opacity: 1;
+  }
+}

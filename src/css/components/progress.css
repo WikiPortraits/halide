@@ -1,0 +1,40 @@
+/* Progress */
+
+:where(progress) {
+  width: 100%;
+  height: var(--wp-space-xs);
+  appearance: none;
+  overflow: hidden;
+  background: var(--wp-border);
+  border: 0;
+  border-radius: var(--wp-radius-full);
+}
+
+:where(progress)::-webkit-progress-bar {
+  background: var(--wp-border);
+}
+
+:where(progress)::-webkit-progress-value {
+  background: var(--wp-link);
+}
+
+:where(progress)::-moz-progress-bar {
+  background: var(--wp-link);
+}
+
+/* Separate rules: an unknown pseudo-element drops the whole list */
+@media (forced-colors: active) {
+  :where(progress) {
+    border: 1px solid CanvasText;
+  }
+
+  :where(progress)::-webkit-progress-value {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+
+  :where(progress)::-moz-progress-bar {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+}

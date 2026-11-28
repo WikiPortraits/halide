@@ -1,0 +1,36 @@
+/* Photo toggles */
+
+.wp-photo-toggle {
+  top: var(--wp-space-xs);
+  inset-inline-start: var(--wp-space-xs);
+  width: 2rem;
+  height: 2rem;
+}
+
+.wp-lightbox-toggle:disabled,
+.wp-photo-toggle:disabled {
+  background: var(--wp-overlay);
+  cursor: not-allowed;
+}
+
+.wp-lightbox-toggle[aria-pressed="true"],
+.wp-photo-toggle[aria-pressed="true"] {
+  color: var(--wp-media-bg);
+  background: var(--wp-photo-pressed);
+}
+
+@media (forced-colors: active) {
+  .wp-lightbox-toggle[aria-pressed="true"],
+  .wp-photo-toggle[aria-pressed="true"] {
+    forced-color-adjust: none;
+    color: Canvas;
+    background: CanvasText;
+  }
+}
+
+@media (pointer: coarse) {
+  .wp-photo-toggle {
+    width: var(--wp-tap-size);
+    height: var(--wp-tap-size);
+  }
+}

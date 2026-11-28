@@ -1,0 +1,51 @@
+/* Round × buttons
+   Each component sets the size */
+
+.wp-tag-remove,
+.wp-dialog-close,
+.wp-toast-close,
+.wp-notice-close {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 0;
+  color: var(--wp-text-subtle);
+  border-radius: var(--wp-radius-full);
+}
+
+/* Draw × ‹ › as masked icons to center them */
+.wp-tag-remove::before,
+.wp-dialog-close::before,
+.wp-toast-close::before,
+.wp-notice-close::before,
+.wp-lightbox-button::before {
+  --wp-button-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.2 3.2l9.6 9.6m0-9.6-9.6 9.6' stroke='%23000' stroke-width='1.7'/%3E%3C/svg%3E");
+  content: "";
+  width: 0.7em;
+  height: 0.7em;
+  font-size: var(--wp-font-size-xl);
+  background: currentColor;
+  -webkit-mask: var(--wp-button-icon) center / contain no-repeat;
+  mask: var(--wp-button-icon) center / contain no-repeat;
+}
+
+@media (forced-colors: active) {
+  .wp-tag-remove::before,
+  .wp-dialog-close::before,
+  .wp-toast-close::before,
+  .wp-notice-close::before,
+  .wp-lightbox-button::before {
+    forced-color-adjust: none;
+    background: ButtonText;
+  }
+}
+
+.wp-tag-remove:hover,
+.wp-dialog-close:hover,
+.wp-toast-close:hover,
+.wp-notice-close:hover {
+  color: var(--wp-text);
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}

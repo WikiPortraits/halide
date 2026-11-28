@@ -1,0 +1,36 @@
+/* Media rows */
+
+.wp-media {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--wp-space-sm);
+}
+
+.wp-media > :first-child:not(.wp-media-body) {
+  flex: none;
+}
+
+.wp-media-body {
+  flex: 1 1 12rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.wp-media-body > :where(h2, h3, h4, p) {
+  margin: 0;
+}
+
+.wp-media-actions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: var(--wp-space-xs);
+}
+
+/* Same breakpoint as header-footer.css */
+@media (max-width: 760px) {
+  .wp-media-actions {
+    flex-basis: 100%;
+  }
+}

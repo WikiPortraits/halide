@@ -1,0 +1,1336 @@
+(function () {
+  if (window.wpUiLoaded) return; // Prevent second copy
+  window.wpUiLoaded = true;
+
+  // For browsers without the scripting media query
+  document.documentElement.classList.add("wp-js");
+
+  function make(tag, attrs, ...children) {
+    const el = document.createElement(tag);
+    for (const name in attrs) {
+      const value = attrs[name];
+      if (value === null || value === undefined || value === false) continue;
+      el.setAttribute(name, value === true ? "" : value);
+    }
+    for (const child of children) {
+      if (child !== null && child !== undefined && child !== false)
+        el.append(child);
+    }
+    return el;
+  }
+
+  function arrowStep(key, el) {
+    let step;
+    if (key === "ArrowRight") step = 1;
+    else if (key === "ArrowLeft") step = -1;
+    else return 0;
+    return getComputedStyle(el).direction === "rtl" ? -step : step;
+  }
+
+  // Menu button
+  function menuFor(button) {
+    const id = button.getAttribute("aria-controls");
+    const named = id && document.getElementById(id);
+    return named || button.parentElement.querySelector(".wp-menu");
+  }
+
+  function setMenuOpen(button, open, returnFocus) {
+    const menu = menuFor(button);
+    if (!menu) return;
+    menu.classList.toggle("wp-open", open);
+    button.setAttribute("aria-expanded", String(open));
+    if (!open && returnFocus) button.focus();
+  }
+
+  function openMenuButton() {
+    return document.querySelector('.wp-menu-button[aria-expanded="true"]');
+  }
+
+  document.addEventListener("click", function (e) {
+    const button = e.target.closest(".wp-menu-button");
+    if (button) {
+      setMenuOpen(button, button.getAttribute("aria-expanded") !== "true");
+      return;
+    }
+    const open = openMenuButton();
+    if (!open) return;
+    // Close on a tap outside or on a link
+    const menu = menuFor(open);
+    if (!menu || !menu.contains(e.target) || e.target.closest("a"))
+      setMenuOpen(open, false);
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    const open = openMenuButton();
+    if (!open || e.target.closest("dialog")) return;
+    const menu = menuFor(open);
+    setMenuOpen(open, false, menu?.contains(document.activeElement));
+  });
+
+  // Marks this page's link in each menu unless the server did
+  // Runs at load; call again after adding a header
+  window.wpMarkCurrentPage = function () {
+    const trimSlashes = function (p) {
+      return p.replace(/\/+$/, "");
+    };
+    const pagePath = trimSlashes(location.pathname);
+    const brand = document.querySelector(".wp-brand[href]");
+    const homePath =
+      brand?.origin === location.origin ? trimSlashes(brand.pathname) : "";
+    document.querySelectorAll(".wp-menu").forEach(function (menu) {
+      if (menu.querySelector("[aria-current]")) return;
+      let current = null;
+      let currentDepth = -1;
+      menu.querySelectorAll("a[href]:not(.wp-button)").forEach(function (a) {
+        if (
+          a.origin !== location.origin ||
+          a.getAttribute("href").startsWith("#")
+        )
+          return;
+        if (a.search && a.search !== location.search) return;
+        const linkPath = trimSlashes(a.pathname);
+        // Match subpaths, except for the home link and links above it
+        const containsHome = (homePath + "/").startsWith(linkPath + "/");
+        const here =
+          pagePath === linkPath ||
+          (!containsHome && pagePath.startsWith(linkPath + "/"));
+        const depth = linkPath.length + a.search.length;
+        if (here && depth > currentDepth) {
+          current = a;
+          currentDepth = depth;
+        }
+      });
+      if (current) current.setAttribute("aria-current", "page");
+    });
+
+    document.querySelectorAll(".wp-header").forEach(function (header) {
+      const current = header.querySelector('.wp-menu [aria-current="page"]');
+      if (current && header.scrollHeight > header.clientHeight)
+        header.scrollTop = current.offsetTop - header.clientHeight / 2;
+    });
+  };
+
+  // Dialogs
+  // * data-wp-dialog="id" opens that dialog
+  // * data-wp-dialog-close or a backdrop click closes it
+  // * data-wp-dialog-static on the dialog ignores backdrop clicks and Escape
+
+  // Keep the dialog open after a drag out of a field
+  let pressedOn = null;
+  document.addEventListener("pointerdown", function (e) {
+    pressedOn = e.target;
+  });
+  document.addEventListener("click", function (e) {
+    const opener = e.target.closest("[data-wp-dialog]");
+    if (opener) {
+      const dialog = document.getElementById(opener.dataset.wpDialog);
+      if (dialog instanceof HTMLDialogElement && !dialog.open) {
+        dialog.showModal();
+        wpClamp(dialog);
+      }
+      return;
+    }
+    const closer = e.target.closest("[data-wp-dialog-close]");
+    if (closer) {
+      const dialog = closer.closest("dialog");
+      if (dialog) dialog.close();
+      return;
+    }
+    // Close on a click outside the dialog's box
+    const dialog = e.target;
+    if (
+      dialog instanceof HTMLDialogElement &&
+      dialog.classList.contains("wp-dialog") &&
+      !dialog.hasAttribute("data-wp-dialog-static") &&
+      pressedOn === dialog
+    ) {
+      const box = dialog.getBoundingClientRect();
+      const insideX = e.clientX >= box.left && e.clientX <= box.right;
+      const insideY = e.clientY >= box.top && e.clientY <= box.bottom;
+      if (!insideX || !insideY) dialog.close();
+    }
+  });
+
+  // Cancel Escape on static dialogs
+  document.addEventListener(
+    "cancel",
+    function (e) {
+      if (
+        e.target instanceof HTMLDialogElement &&
+        e.target.hasAttribute("data-wp-dialog-static")
+      )
+        e.preventDefault();
+    },
+    true,
+  );
+
+  // Toasts
+  // wpToast(message, kind, options):
+  // * kind: 'error', 'warning', 'info', or omitted
+  // * options.link: { href, text }
+
+  // Remember last focus outside the toasts
+  let focusBeforeToasts = null;
+  document.addEventListener("focusin", function (e) {
+    if (!e.target.closest(".wp-toasts")) focusBeforeToasts = e.target;
+  });
+
+  document.addEventListener(
+    "close",
+    function (e) {
+      if (!(e.target instanceof HTMLDialogElement)) return;
+      const holder = e.target.querySelector(".wp-toasts");
+      if (holder) holder.replaceChildren();
+    },
+    true,
+  );
+
+  window.wpToast = function (message, kind, options) {
+    // Use the focused modal's holder
+    const modal =
+      document.activeElement.closest("dialog:modal") ||
+      document.querySelector("dialog:modal");
+    let holder = modal?.querySelector(".wp-toasts");
+    if (!holder)
+      holder = document.querySelector(".wp-toasts:not(dialog .wp-toasts)");
+    if (!holder) return;
+    const link = options?.link;
+    const closeButton = make(
+      "button",
+      { class: "wp-toast-close", type: "button", "aria-label": "Dismiss" },
+      "×",
+    );
+    const toast = make(
+      "div",
+      { class: "wp-toast" + (kind ? " wp-toast-" + kind : "") },
+      make(
+        "span",
+        {},
+        message,
+        link && " ",
+        link && make("a", { href: link.href }, link.text),
+      ),
+      closeButton,
+    );
+    closeButton.addEventListener("click", function () {
+      const next = toast.nextElementSibling || toast.previousElementSibling;
+      const hadFocus = toast.contains(document.activeElement);
+      toast.remove();
+      if (!hadFocus) return;
+      if (next) next.querySelector(".wp-toast-close").focus();
+      else if (focusBeforeToasts) focusBeforeToasts.focus();
+    });
+    holder.append(toast);
+
+    if (kind === "error" || link) return;
+    let timer;
+    let hovered = false;
+    let focused = false;
+    const restart = function () {
+      clearTimeout(timer);
+      if (hovered || focused) return;
+      timer = setTimeout(function () {
+        toast.remove();
+      }, 4000);
+    };
+    restart();
+    toast.addEventListener("mouseenter", function () {
+      hovered = true;
+      restart();
+    });
+    toast.addEventListener("mouseleave", function () {
+      hovered = false;
+      restart();
+    });
+    toast.addEventListener("focusin", function () {
+      focused = true;
+      restart();
+    });
+    toast.addEventListener("focusout", function (e) {
+      focused = toast.contains(e.relatedTarget);
+      restart();
+    });
+  };
+
+  // Confirm dialog
+  // wpConfirm({ title, body, confirmLabel, cancelLabel, danger, buttonClass })
+  // resolves true on confirm
+  // Queues behind any open question
+  let confirmParts = null;
+  let confirmQueue = Promise.resolve();
+
+  function confirmDialogParts() {
+    // Rebuild if a page swap detached the old dialog
+    if (confirmParts && confirmParts.dialog.isConnected) return confirmParts;
+    const title = make("h2", { id: "wp-confirm-title" });
+    const bodyText = make("p", { id: "wp-confirm-body" });
+    const body = make("div", { class: "wp-dialog-body" }, bodyText);
+    const cancel = make("button", {
+      class: "wp-button",
+      type: "submit",
+      value: "cancel",
+    });
+    const confirm = make("button", { type: "submit", value: "confirm" });
+    // Escape and a click outside answer no
+    const dialog = make(
+      "dialog",
+      {
+        class: "wp-dialog wp-dialog-confirm",
+        role: "alertdialog",
+        "aria-labelledby": "wp-confirm-title",
+        "aria-describedby": "wp-confirm-body",
+      },
+      make(
+        "form",
+        { method: "dialog" },
+        make("div", { class: "wp-dialog-head" }, title),
+        body,
+        make("div", { class: "wp-dialog-foot" }, cancel, confirm),
+      ),
+    );
+    document.body.append(dialog);
+    confirmParts = { dialog, title, body, bodyText, cancel, confirm };
+    return confirmParts;
+  }
+
+  function askConfirm(options) {
+    const { dialog, title, body, bodyText, cancel, confirm } =
+      confirmDialogParts();
+    title.textContent = options.title;
+    bodyText.textContent = options.body || "";
+    body.hidden = !options.body;
+    cancel.textContent = options.cancelLabel || "Cancel";
+    confirm.textContent = options.confirmLabel || "OK";
+    let variant = options.buttonClass || "wp-button-brand";
+    if (options.danger) variant = "wp-button-danger";
+    confirm.className = "wp-button " + variant;
+    dialog.returnValue = "";
+    dialog.showModal();
+    return new Promise(function (resolve) {
+      dialog.addEventListener(
+        "close",
+        function () {
+          resolve(dialog.returnValue === "confirm");
+        },
+        { once: true },
+      );
+    });
+  }
+
+  window.wpConfirm = function (options) {
+    const answer = confirmQueue.then(function () {
+      return askConfirm(options);
+    });
+    // Keep the queue going after a question fails to open
+    confirmQueue = answer.catch(function () {});
+    return answer;
+  };
+
+  // data-wp-confirm="Question?" on a button or link asks first
+  // Run in capture phase, before the element's own handlers
+  document.addEventListener(
+    "click",
+    function (e) {
+      const el = e.target.closest("[data-wp-confirm]");
+      if (!el || "wpConfirmed" in el.dataset) return;
+      // Let modified link clicks open a new tab
+      if (el.matches("a") && (e.metaKey || e.ctrlKey || e.shiftKey)) return;
+      if (
+        el.form &&
+        el.type === "submit" &&
+        !el.formNoValidate &&
+        !el.form.noValidate &&
+        !el.form.checkValidity()
+      )
+        return;
+      e.preventDefault();
+      e.stopPropagation();
+      wpConfirm({
+        title: el.dataset.wpConfirm,
+        body: el.dataset.wpConfirmBody,
+        confirmLabel: el.dataset.wpConfirmLabel,
+        cancelLabel: el.dataset.wpConfirmCancel,
+        danger: el.hasAttribute("data-wp-confirm-danger"),
+        buttonClass: el.dataset.wpConfirmClass,
+      }).then(function (confirmed) {
+        if (!confirmed) return;
+        el.dataset.wpConfirmed = "";
+        el.click();
+        delete el.dataset.wpConfirmed;
+      });
+    },
+    true,
+  );
+
+  // Dismissible notice
+  document.addEventListener("click", function (e) {
+    const button = e.target.closest(".wp-notice-close");
+    if (!button) return;
+    const notice = button.closest(".wp-notice");
+    const hadFocus = notice.contains(document.activeElement);
+    const following = [
+      ...document.querySelectorAll(
+        'a[href], button, input, select, summary, textarea, [tabindex]:not([tabindex="-1"])',
+      ),
+    ].filter(function (el) {
+      return (
+        !notice.contains(el) &&
+        notice.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING
+      );
+    });
+    notice.remove();
+    if (!hadFocus) return;
+    // Try each following control until one takes focus
+    for (const el of following) {
+      el.focus();
+      if (document.activeElement === el) break;
+    }
+  });
+
+  // Busy button
+  // wpBusy(button, task) shows a spinner until task's promise settles
+  // Ignores repeat calls
+  // Errors show as toasts
+  window.wpBusy = function (button, task) {
+    if (button.getAttribute("aria-busy") === "true") return Promise.resolve();
+    button.setAttribute("aria-busy", "true");
+    button.setAttribute("aria-disabled", "true");
+    const spinner = make("span", {
+      class: "wp-spinner",
+      "aria-hidden": "true",
+    });
+    button.prepend(spinner);
+    return Promise.resolve()
+      .then(task)
+      .catch(function (err) {
+        wpToast(err?.message || "Couldn't finish. Try again.", "error");
+      })
+      .finally(function () {
+        spinner.remove();
+        button.removeAttribute("aria-busy");
+        button.removeAttribute("aria-disabled");
+      });
+  };
+
+  // Copy button
+  // data-wp-copy="#id" copies that element's text or field value
+  document.addEventListener("click", function (e) {
+    const button = e.target.closest("[data-wp-copy]");
+    if (!button) return;
+    const target = document.getElementById(
+      button.dataset.wpCopy.replace(/^#/, ""),
+    );
+    if (!target) return;
+    const isField =
+      target instanceof HTMLInputElement ||
+      target instanceof HTMLTextAreaElement;
+    const text = isField ? target.value : target.textContent;
+    const clipboard = navigator.clipboard
+      ? navigator.clipboard.writeText(text)
+      : Promise.reject();
+    clipboard.then(
+      function () {
+        wpToast("Copied.");
+      },
+      function () {
+        if (isField) {
+          target.select();
+        } else {
+          const range = document.createRange();
+          range.selectNodeContents(target);
+          const selection = getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+        }
+        if (document.execCommand("copy")) {
+          if (isField) button.focus(); // take focus back from the field
+          wpToast("Copied.");
+          return;
+        }
+        wpToast(
+          "Couldn't copy. The text is selected, so copy it yourself.",
+          "error",
+        );
+      },
+    );
+  });
+
+  // Disclosure button
+  // data-wp-toggle="id" shows or hides that element
+  document.addEventListener("click", function (e) {
+    const button = e.target.closest("[data-wp-toggle]");
+    if (!button) return;
+    const target = document.getElementById(button.dataset.wpToggle);
+    if (!target) return;
+    // Count hidden="until-found" as hidden
+    const open = Boolean(target.hidden);
+    target.hidden = !open;
+    button.setAttribute("aria-expanded", String(open));
+    if (open) wpClamp(target);
+  });
+
+  // Clamped text
+  // .wp-clamp[data-wp-clamp] gets a Read more button when its text is cut
+  // wpClamp(root) checks text added later
+  const clampButtons = new WeakMap();
+
+  // Measure every clamp first so layout runs once
+  function checkClamps(clamps) {
+    // Skip open clamps and ones with a focused link
+    const checked = clamps.filter(function (el) {
+      return (
+        !el.classList.contains("wp-open") && !el.querySelector(":focus-visible")
+      );
+    });
+    const fits = checked.map(function (el) {
+      return el.scrollHeight <= el.clientHeight + 2;
+    });
+    checked.forEach(function (el, i) {
+      clampButtons.get(el).hidden = fits[i];
+    });
+  }
+
+  const clampObserver = new ResizeObserver(function (entries) {
+    checkClamps(
+      entries.map(function (entry) {
+        return entry.target;
+      }),
+    );
+  });
+
+  window.wpClamp = function (root) {
+    const scope = root || document;
+    const clamps = [...scope.querySelectorAll(".wp-clamp[data-wp-clamp]")];
+    if (root && root.matches(".wp-clamp[data-wp-clamp]")) clamps.push(root);
+    const shown = clamps.filter(function (el) {
+      return el.getClientRects().length;
+    });
+    shown.forEach(function (el) {
+      delete el.dataset.wpClamp;
+      const button = make(
+        "button",
+        { class: "wp-link-button", type: "button", "aria-expanded": "false" },
+        "Read more",
+      );
+      button.addEventListener("click", function () {
+        const open = el.classList.toggle("wp-open");
+        button.textContent = open ? "Show less" : "Read more";
+        button.setAttribute("aria-expanded", String(open));
+      });
+      el.after(button);
+      clampButtons.set(el, button);
+    });
+    checkClamps(shown);
+    shown.forEach(function (el) {
+      clampObserver.observe(el);
+    });
+  };
+
+  // Avatars
+  // <img data-wp-initials="ML"> in .wp-avatar falls back to initials
+  function showInitials(img) {
+    const attrs = img.alt
+      ? { role: "img", "aria-label": img.alt }
+      : { "aria-hidden": "true" };
+    img.replaceWith(make("span", attrs, img.dataset.wpInitials));
+  }
+  document.addEventListener(
+    "error",
+    function (e) {
+      if (e.target instanceof HTMLImageElement && e.target.dataset.wpInitials)
+        showInitials(e.target);
+    },
+    true,
+  );
+
+  // Tabs
+  // wpTabs(list) returns { select }, the same object on repeat calls
+  // list is a role="tablist" of role="tab" buttons with aria-controls
+  // data-wp-tabs="hash" keeps the chosen panel's id in the URL hash
+  const tabsByList = new WeakMap();
+  window.wpTabs = function (list) {
+    if (tabsByList.has(list)) return tabsByList.get(list);
+    const panelOf = function (tab) {
+      return document.getElementById(tab.getAttribute("aria-controls"));
+    };
+    const tabs = [...list.querySelectorAll('[role="tab"]')].filter(panelOf);
+    if (!tabs.length) return null;
+    tabs.forEach(function (tab) {
+      const panel = panelOf(tab);
+      if (!tab.id) tab.id = panel.id + "-tab";
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", tab.id);
+    });
+    const useHash = list.dataset.wpTabs === "hash";
+    const defaultTab =
+      tabs.find(function (tab) {
+        return tab.getAttribute("aria-selected") === "true";
+      }) || tabs[0];
+
+    function select(chosen, focus) {
+      tabs.forEach(function (tab) {
+        const on = tab === chosen;
+        tab.setAttribute("aria-selected", String(on));
+        tab.tabIndex = on ? 0 : -1;
+        panelOf(tab).hidden = !on;
+      });
+      const panel = panelOf(chosen);
+      wpClamp(panel);
+      if (focus) {
+        chosen.focus();
+      } else {
+        // Scroll only the tab row
+        const row = list.getBoundingClientRect();
+        const box = chosen.getBoundingClientRect();
+        if (box.left < row.left) list.scrollLeft -= row.left - box.left;
+        else if (box.right > row.right)
+          list.scrollLeft += box.right - row.right;
+      }
+      list.dispatchEvent(
+        new CustomEvent("wp-tab", {
+          bubbles: true,
+          detail: { tab: chosen, panel },
+        }),
+      );
+    }
+
+    function setHash(tab) {
+      if (!useHash) return;
+      const url = new URL(location.href);
+      url.hash = tab === defaultTab ? "" : panelOf(tab).id;
+      history.replaceState(history.state, "", url);
+    }
+
+    // Open the panel that holds the hash target
+    function openFromHash(focus) {
+      let id = location.hash.slice(1);
+      try {
+        id = decodeURIComponent(id);
+      } catch {
+        return false;
+      }
+      const target = document.getElementById(id);
+      if (!target) return false;
+      const tab = tabs.find(function (t) {
+        return panelOf(t).contains(target);
+      });
+      if (!tab) return false;
+      const namesPanel = target === panelOf(tab);
+      select(tab, focus && namesPanel);
+      if (!namesPanel) target.scrollIntoView();
+      return true;
+    }
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () {
+        select(tab);
+        setHash(tab);
+      });
+      tab.addEventListener("keydown", function (e) {
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        const step = arrowStep(e.key, list);
+        let next;
+        if (step) next = tabs[(i + step + tabs.length) % tabs.length];
+        else if (e.key === "Home") next = tabs[0];
+        else if (e.key === "End") next = tabs[tabs.length - 1];
+        else return;
+        e.preventDefault();
+        select(next, true);
+        setHash(next);
+      });
+    });
+
+    if (useHash) {
+      addEventListener("hashchange", function () {
+        if (openFromHash(true)) return;
+        if (!location.hash) select(defaultTab);
+      });
+    }
+
+    const openedFromHash = useHash && openFromHash(false);
+    if (!openedFromHash) select(defaultTab);
+
+    const api = {
+      select: function (panelId) {
+        const tab = tabs.find(function (t) {
+          return t.getAttribute("aria-controls") === panelId;
+        });
+        if (!tab) return;
+        select(tab);
+        setHash(tab);
+      },
+    };
+    tabsByList.set(list, api);
+    return api;
+  };
+
+  // Sortable tables
+  // wpSortable(table) adds a sort button to each th[data-wp-sort]
+  // data-wp-sort="number" compares numbers, otherwise text
+  // A cell's data-wp-value stands in for its text
+  // A second call leaves the table as it is
+  window.wpSortable = function (table) {
+    const headRow = table.tHead?.rows[0];
+    if (!headRow) return;
+    const collator = new Intl.Collator(undefined, {
+      numeric: true,
+      sensitivity: "base",
+    });
+    let column = 0;
+    [...headRow.cells].forEach(function (th) {
+      const index = column;
+      column += th.colSpan;
+      if (!th.hasAttribute("data-wp-sort") || th.querySelector(".wp-sort"))
+        return;
+      const asNumber = th.dataset.wpSort === "number";
+      const button = make("button", { class: "wp-sort", type: "button" });
+      while (th.firstChild) button.append(th.firstChild);
+      th.append(button);
+
+      const valueOf = function (row) {
+        let end = 0;
+        const cell = [...row.cells].find(function (c) {
+          end += c.colSpan;
+          return end > index;
+        });
+        if (!cell) return "";
+        const raw =
+          cell.dataset.wpValue !== undefined
+            ? cell.dataset.wpValue
+            : cell.textContent.trim();
+        if (!asNumber) return raw;
+        const plain = raw.replace(/,/g, "").replace("\u2212", "-");
+        return parseFloat(plain.replace(/^[^\d.-]+/, "")) || 0;
+      };
+
+      button.addEventListener("click", function () {
+        const ascending = th.getAttribute("aria-sort") !== "ascending";
+        [...headRow.cells].forEach(function (cell) {
+          cell.removeAttribute("aria-sort");
+        });
+        th.setAttribute("aria-sort", ascending ? "ascending" : "descending");
+        for (const body of table.tBodies) {
+          const keyed = [...body.rows].map(function (row) {
+            return { row, key: valueOf(row) };
+          });
+          keyed.sort(function (a, b) {
+            const order = asNumber
+              ? a.key - b.key
+              : collator.compare(a.key, b.key);
+            return ascending ? order : -order;
+          });
+          body.append(
+            ...keyed.map(function (entry) {
+              return entry.row;
+            }),
+          );
+        }
+      });
+    });
+  };
+
+  // Lightbox
+  // a[data-wp-lightbox="group"] opens a dialog that steps through the group
+  // Link attributes:
+  // * href: fallback without the script
+  // * data-wp-large: image to show, href by default
+  // * data-wp-caption: caption, the link's .wp-photo-caption by default
+  // A tile's .wp-photo-toggle gets a copy that clicks the original
+  let lightbox = null;
+  let lightboxLinks = [];
+  let lightboxIndex = -1;
+  let tileToggle = null;
+
+  function copyTileToggle(toggle) {
+    toggle.replaceChildren(...tileToggle.cloneNode(true).childNodes);
+    const copied = [
+      "aria-label",
+      "aria-pressed",
+      "disabled",
+      "hidden",
+      "title",
+    ];
+    for (const name of copied) {
+      if (tileToggle.hasAttribute(name)) {
+        toggle.setAttribute(name, tileToggle.getAttribute(name));
+      } else {
+        toggle.removeAttribute(name);
+      }
+    }
+    // Copy any site color from the tile's button
+    const mark =
+      getComputedStyle(tileToggle).getPropertyValue("--wp-photo-pressed");
+    toggle.style.setProperty("--wp-photo-pressed", mark);
+  }
+
+  function lightboxParts() {
+    // Rebuild if a page swap detached the old dialog
+    if (lightbox && lightbox.dialog.isConnected) return lightbox;
+    const img = make("img", { alt: "" });
+    const prev = make(
+      "button",
+      {
+        class: "wp-lightbox-button wp-lightbox-prev",
+        type: "button",
+        "aria-label": "Previous photo",
+      },
+      "‹",
+    );
+    const next = make(
+      "button",
+      {
+        class: "wp-lightbox-button wp-lightbox-next",
+        type: "button",
+        "aria-label": "Next photo",
+      },
+      "›",
+    );
+    const close = make(
+      "button",
+      {
+        class: "wp-lightbox-button wp-lightbox-close",
+        type: "button",
+        "aria-label": "Close",
+        "data-wp-dialog-close": true,
+        autofocus: true,
+      },
+      "×",
+    );
+    const toggle = make("button", {
+      class: "wp-lightbox-toggle",
+      type: "button",
+    });
+    // Tab order: top corners, then previous and next
+    const stage = make(
+      "div",
+      { class: "wp-lightbox-stage" },
+      img,
+      close,
+      toggle,
+      prev,
+      next,
+    );
+    const caption = make("p", { "aria-live": "polite" });
+    const dialog = make(
+      "dialog",
+      { class: "wp-dialog wp-dialog-lightbox", "aria-label": "Photo" },
+      make("div", {}, stage, make("div", { class: "wp-dialog-body" }, caption)),
+      make("div", { class: "wp-toasts", role: "status" }),
+    );
+    document.body.append(dialog);
+
+    const loaded = function () {
+      stage.removeAttribute("aria-busy");
+    };
+    img.addEventListener("load", loaded);
+    img.addEventListener("error", loaded);
+    prev.addEventListener("click", function () {
+      showLightbox(lightboxIndex - 1);
+    });
+    next.addEventListener("click", function () {
+      showLightbox(lightboxIndex + 1);
+    });
+    toggle.addEventListener("click", function () {
+      tileToggle.click();
+    });
+    // Recopy when the tile's button changes
+    const toggleWatcher = new MutationObserver(function () {
+      copyTileToggle(toggle);
+    });
+    dialog.addEventListener("close", function () {
+      toggleWatcher.disconnect();
+      img.removeAttribute("src");
+      lightboxLinks[lightboxIndex].focus();
+    });
+    lightbox = {
+      dialog,
+      stage,
+      img,
+      close,
+      toggle,
+      toggleWatcher,
+      prev,
+      next,
+      caption,
+    };
+    return lightbox;
+  }
+
+  function showLightbox(index) {
+    const {
+      dialog,
+      stage,
+      img,
+      close,
+      toggle,
+      toggleWatcher,
+      prev,
+      next,
+      caption,
+    } = lightboxParts();
+    lightboxIndex = (index + lightboxLinks.length) % lightboxLinks.length;
+    const link = lightboxLinks[lightboxIndex];
+    const thumb = link.querySelector("img");
+    stage.setAttribute("aria-busy", "true");
+    img.alt = thumb ? thumb.alt : "";
+    img.src = link.dataset.wpLarge || link.href;
+
+    const captionText =
+      link.dataset.wpCaption ||
+      link.querySelector(".wp-photo-caption")?.textContent ||
+      "";
+    caption.replaceChildren(captionText);
+    if (link.dataset.wpLarge) {
+      if (captionText) caption.append(" · ");
+      caption.append(
+        make(
+          "a",
+          {
+            href: link.href,
+            target: "_blank",
+            rel: "noopener",
+            class: "wp-new-tab",
+          },
+          "View on " + link.hostname,
+        ),
+      );
+    }
+    caption.parentElement.hidden = caption.textContent === "";
+
+    const tile = link.closest(".wp-photos > li");
+    tileToggle = tile?.querySelector(".wp-photo-toggle");
+    toggleWatcher.disconnect();
+    if (tileToggle) {
+      copyTileToggle(toggle);
+      toggleWatcher.observe(tileToggle, {
+        attributes: true,
+        childList: true,
+        characterData: true,
+        subtree: true,
+      });
+    } else {
+      if (document.activeElement === toggle) close.focus();
+      toggle.hidden = true;
+    }
+
+    const several = lightboxLinks.length > 1;
+    prev.hidden = !several;
+    next.hidden = !several;
+    if (!dialog.open) dialog.showModal();
+  }
+
+  document.addEventListener("click", function (e) {
+    const link = e.target.closest("a[data-wp-lightbox]");
+    if (!link) return;
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
+      return;
+    e.preventDefault();
+    const group = CSS.escape(link.dataset.wpLightbox);
+    lightboxLinks = [
+      ...document.querySelectorAll('a[data-wp-lightbox="' + group + '"]'),
+    ];
+    showLightbox(lightboxLinks.indexOf(link));
+  });
+
+  // Listen on the document in case focus falls to the body
+  document.addEventListener("keydown", function (e) {
+    if (!lightbox || !lightbox.dialog.open) return;
+    // Skip keys for a confirmation opened over the lightbox
+    const inDialog = e.target.closest("dialog");
+    if (inDialog && inDialog !== lightbox.dialog) return;
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (lightboxLinks.length < 2) return;
+    const step = arrowStep(e.key, lightbox.dialog);
+    if (step) showLightbox(lightboxIndex + step);
+  });
+
+  // Combobox
+  // wpCombobox(input, options) adds a suggestion list to an input in .wp-combo
+  // Returns { close, destroy }, the same object on repeat calls
+  // options:
+  // - sources: functions (text, signal) returning a promise of items
+  //   { label, meta, description, group, action }
+  //   action marks a command row, such as "Create ..."
+  //   signal aborts when the search goes stale
+  // - onPick(item): chosen row
+  // - onEnter(text): Enter on typed text with no row highlighted
+  // - emptyText(text): message for no matches, "No matches" by default
+  // - showOnFocus: search the empty field on focus
+  // - preselectFirst: highlight the first result
+  const combos = new WeakMap();
+  let comboCount = 0;
+  window.wpCombobox = function (input, options) {
+    if (combos.has(input)) return combos.get(input);
+    comboCount += 1;
+    const list = make("ul", {
+      class: "wp-combo-list",
+      role: "listbox",
+      id: "wp-combo-" + comboCount,
+      tabindex: "-1",
+      hidden: true,
+    });
+    // Announce messages and counts outside the listbox
+    const status = make("div", { class: "wp-visually-hidden", role: "status" });
+    input.after(list, status);
+    const label = input.labels[0];
+    if (label) {
+      if (!label.id) label.id = list.id + "-label";
+      list.setAttribute("aria-labelledby", label.id);
+    } else if (input.hasAttribute("aria-labelledby")) {
+      list.setAttribute(
+        "aria-labelledby",
+        input.getAttribute("aria-labelledby"),
+      );
+    } else {
+      list.setAttribute(
+        "aria-label",
+        input.getAttribute("aria-label") || input.placeholder,
+      );
+    }
+    input.setAttribute("role", "combobox");
+    input.setAttribute("aria-autocomplete", "list");
+    input.setAttribute("aria-expanded", "false");
+    input.setAttribute("aria-controls", list.id);
+    const autocomplete = input.getAttribute("autocomplete");
+    input.setAttribute("autocomplete", "off");
+
+    let items = [];
+    let active = -1;
+    let searchId = 0;
+    let timer = null;
+    let controller = null;
+    let shownResults = false;
+    let failed = false;
+    // Rows on screen are for text that has since changed
+    let stale = false;
+    // Arrow that opened the list: 1 for the first result, -1 for the last row
+    let openStep = 0;
+
+    function close() {
+      clearTimeout(timer);
+      // Make any running search stale
+      searchId += 1;
+      if (controller) controller.abort();
+      list.hidden = true;
+      openStep = 0;
+      status.textContent = "";
+      input.setAttribute("aria-expanded", "false");
+      setActive(-1);
+    }
+
+    // Scroll only the list
+    function scrollToOption(option) {
+      const top = option.offsetTop;
+      const bottom = top + option.offsetHeight;
+      if (top < list.scrollTop) list.scrollTop = top;
+      else if (bottom > list.scrollTop + list.clientHeight)
+        list.scrollTop = bottom - list.clientHeight;
+    }
+
+    function setActive(index) {
+      const previous = list.querySelector('[aria-selected="true"]');
+      if (previous) previous.setAttribute("aria-selected", "false");
+      active = index;
+      const option = list.querySelector('[data-index="' + index + '"]');
+      if (!option) {
+        input.removeAttribute("aria-activedescendant");
+        return;
+      }
+      option.setAttribute("aria-selected", "true");
+      scrollToOption(option);
+      input.setAttribute("aria-activedescendant", option.id);
+    }
+
+    function optionRow(item, index) {
+      return make(
+        "li",
+        {
+          class: "wp-combo-option" + (item.action ? " wp-combo-action" : ""),
+          role: "option",
+          id: list.id + "-" + index,
+          "data-index": index,
+          "aria-selected": "false",
+        },
+        make("span", { class: "wp-combo-label" }, item.label),
+        item.meta && make("span", { class: "wp-combo-meta" }, item.meta),
+        item.description &&
+          make("span", { class: "wp-combo-description" }, item.description),
+      );
+    }
+
+    // outstanding: sources yet to answer
+    // slow: search has run for 200 ms
+    function render(results, query, outstanding, slow) {
+      stale = false;
+      // Keep the same row active as sources answer
+      const activeItem = items[active];
+      items = results.flat();
+      active = activeItem ? items.indexOf(activeItem) : -1;
+      list.replaceChildren();
+
+      let group = null;
+      let groupList = null;
+      items.forEach(function (item, index) {
+        if (item.group !== group) {
+          group = item.group;
+          groupList = null;
+          if (group) {
+            const headingId = list.id + "-group-" + index;
+            groupList = make(
+              "ul",
+              { role: "group", "aria-labelledby": headingId },
+              make(
+                "li",
+                {
+                  class: "wp-combo-group",
+                  role: "presentation",
+                  id: headingId,
+                },
+                group,
+              ),
+            );
+            list.append(make("li", { role: "presentation" }, groupList));
+          }
+        }
+        const row = optionRow(item, index);
+        if (groupList) groupList.append(row);
+        else list.append(row);
+      });
+
+      const found = items.filter(function (item) {
+        return !item.action;
+      }).length;
+      let message = null;
+      if (outstanding && slow) message = "Searching...";
+      else if (failed) message = "Couldn't search.";
+      else if (!outstanding && !found)
+        message = options.emptyText ? options.emptyText(query) : "No matches";
+      if (message) {
+        list.append(
+          make(
+            "li",
+            { class: "wp-combo-status", role: "presentation" },
+            outstanding &&
+              make("span", { class: "wp-spinner", "aria-hidden": "true" }),
+            message,
+          ),
+        );
+      }
+      if (outstanding) status.textContent = "";
+      else if (message) status.textContent = message;
+      else status.textContent = found === 1 ? "1 result" : found + " results";
+
+      const wasHidden = list.hidden;
+      list.hidden = list.childElementCount === 0;
+      input.setAttribute("aria-expanded", String(!list.hidden));
+      // Show the list, but keep the input visible if both don't fit
+      if (wasHidden && !list.hidden) {
+        list.scrollIntoView({ block: "nearest" });
+        input.scrollIntoView({ block: "nearest" });
+      }
+
+      const firstResult = items.findIndex(function (item) {
+        return !item.action;
+      });
+      if (firstResult >= 0) {
+        if (options.preselectFirst && !shownResults && active < 0)
+          active = firstResult;
+        shownResults = true;
+      }
+      const settled = !outstanding && items.length > 0;
+      if (openStep > 0 && active < 0 && (firstResult >= 0 || settled)) {
+        active = Math.max(firstResult, 0);
+        openStep = 0;
+      } else if (openStep < 0 && active < 0 && settled) {
+        active = items.length - 1;
+        openStep = 0;
+      }
+      setActive(active);
+    }
+
+    function search() {
+      clearTimeout(timer);
+      const query = input.value.trim();
+      if (!query && !options.showOnFocus) {
+        close();
+        return;
+      }
+      searchId += 1;
+      const id = searchId;
+      if (controller) controller.abort();
+      controller = new AbortController();
+      const signal = controller.signal;
+      const results = options.sources.map(function () {
+        return [];
+      });
+      let outstanding = options.sources.length;
+      let slow = false;
+      setActive(-1);
+      shownResults = false;
+      failed = false;
+      status.textContent = "";
+
+      setTimeout(function () {
+        slow = true;
+        if (id === searchId && outstanding > 0)
+          render(results, query, true, true);
+      }, 200);
+
+      options.sources.forEach(function (source, index) {
+        Promise.resolve()
+          .then(function () {
+            return source(query, signal);
+          })
+          .then(
+            function (result) {
+              if (id === searchId) results[index] = result || [];
+            },
+            function () {
+              if (id === searchId) failed = true;
+            },
+          )
+          .then(function () {
+            outstanding -= 1;
+            if (id === searchId) render(results, query, outstanding > 0, slow);
+          });
+      });
+    }
+
+    function pick(item) {
+      close();
+      options.onPick(item);
+    }
+
+    function moveActive(step) {
+      const last = items.length - 1;
+      let next = active + step;
+      if (next > last) next = 0;
+      if (next < 0) next = last;
+      setActive(next);
+    }
+
+    function searchSoon() {
+      clearTimeout(timer);
+      timer = setTimeout(search, 150);
+    }
+
+    // Delay the search so tabbing past the field cancels it
+    function onFocus() {
+      if (options.showOnFocus && !input.value.trim()) searchSoon();
+    }
+
+    function onInput(e) {
+      stale = true;
+      openStep = 0;
+      setActive(-1);
+      if (!e.isComposing) searchSoon();
+    }
+
+    function onKeydown(e) {
+      // Skip composition keys, such as Safari's final Enter with keyCode 229
+      if (e.isComposing || e.keyCode === 229) return;
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        const step = e.key === "ArrowDown" ? 1 : -1;
+        if (list.hidden) {
+          openStep = e.altKey ? 0 : step;
+          search();
+        } else if (stale) {
+          openStep = e.altKey ? 0 : step;
+        } else if (items.length) {
+          moveActive(step);
+        }
+      } else if (e.key === "Enter") {
+        const typed = input.value.trim();
+        if (active >= 0) {
+          e.preventDefault();
+          pick(items[active]);
+        } else if (options.onEnter && typed) {
+          e.preventDefault();
+          close();
+          options.onEnter(typed);
+        }
+      } else if (e.key === "Escape" && !list.hidden) {
+        e.preventDefault();
+        e.stopPropagation();
+        close();
+      } else if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) {
+        setActive(-1);
+      }
+    }
+
+    // Keep focus in the input
+    function onListMousedown(e) {
+      e.preventDefault();
+    }
+    function onListMousemove(e) {
+      const option = e.target.closest("[data-index]");
+      if (!option) return;
+      const index = Number(option.dataset.index);
+      if (index !== active) setActive(index);
+    }
+    function onListClick(e) {
+      const option = e.target.closest("[data-index]");
+      if (option) pick(items[Number(option.dataset.index)]);
+    }
+
+    function destroy() {
+      close();
+      input.removeEventListener("input", onInput);
+      input.removeEventListener("compositionend", searchSoon);
+      input.removeEventListener("focus", onFocus);
+      input.removeEventListener("blur", close);
+      input.removeEventListener("keydown", onKeydown);
+      list.remove();
+      status.remove();
+      for (const name of [
+        "role",
+        "aria-autocomplete",
+        "aria-expanded",
+        "aria-controls",
+      ])
+        input.removeAttribute(name);
+      if (autocomplete === null) input.removeAttribute("autocomplete");
+      else input.setAttribute("autocomplete", autocomplete);
+      combos.delete(input);
+    }
+
+    input.addEventListener("input", onInput);
+    input.addEventListener("compositionend", searchSoon);
+    input.addEventListener("focus", onFocus);
+    input.addEventListener("blur", close);
+    input.addEventListener("keydown", onKeydown);
+    list.addEventListener("mousedown", onListMousedown);
+    list.addEventListener("mousemove", onListMousemove);
+    list.addEventListener("click", onListClick);
+
+    const combo = { close, destroy };
+    combos.set(input, combo);
+    // Catch a focus event that fired before setup
+    if (document.activeElement === input) onFocus();
+    return combo;
+  };
+
+  // Set up the markup already on the page
+  function init() {
+    wpMarkCurrentPage();
+    wpClamp();
+    document.querySelectorAll("img[data-wp-initials]").forEach(function (img) {
+      if (img.complete && img.naturalWidth === 0) showInitials(img);
+    });
+    document.querySelectorAll("[data-wp-tabs]").forEach(function (list) {
+      wpTabs(list);
+    });
+    const sortable = new Set();
+    document.querySelectorAll("th[data-wp-sort]").forEach(function (th) {
+      sortable.add(th.closest("table"));
+    });
+    sortable.forEach(function (table) {
+      wpSortable(table);
+    });
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();

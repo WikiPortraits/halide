@@ -1,0 +1,55 @@
+/* Code */
+
+:where(:not(pre) > code) {
+  padding: 0.1em 0.35em;
+  overflow-wrap: anywhere;
+  background: color-mix(in srgb, var(--wp-text) 12%, transparent);
+  border-radius: calc(var(--wp-radius) / 2);
+}
+
+.wp-code {
+  margin: 0 0 var(--wp-space-md);
+  padding: var(--wp-space-sm) var(--wp-space-md);
+  overflow: auto;
+  font-size: var(--wp-font-size-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--wp-sunken-bg);
+  border: 1px solid var(--wp-border);
+  border-radius: var(--wp-radius);
+}
+
+.wp-code-wrap {
+  position: relative;
+  margin-bottom: var(--wp-space-md);
+}
+
+.wp-code-wrap > .wp-code {
+  margin: 0;
+}
+
+.wp-code-wrap > .wp-button {
+  position: absolute;
+  top: var(--wp-space-xs);
+  inset-inline-end: var(--wp-space-xs);
+}
+
+/* Let the disabled button style win over this hover */
+:where(.wp-code-wrap) > .wp-button:hover {
+  background: var(--wp-border);
+}
+
+@media print {
+  .wp-code-wrap > .wp-button {
+    display: none;
+  }
+}
+
+/* Make room for the button beside the first lines */
+.wp-code-wrap > .wp-code::before {
+  content: "";
+  float: right; /* for Chrome < 118 */
+  float: inline-end;
+  width: 4.5rem;
+  height: var(--wp-control-height);
+}

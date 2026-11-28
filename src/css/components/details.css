@@ -1,0 +1,46 @@
+/* Details */
+
+.wp-details {
+  border: 1px solid var(--wp-border);
+  border-radius: var(--wp-radius);
+  background: var(--wp-card-bg);
+}
+
+.wp-details + .wp-details {
+  margin-top: var(--wp-space-xs);
+}
+
+.wp-details > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--wp-space-xs);
+  padding: var(--wp-space-sm) var(--wp-space-md);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  list-style: none;
+  cursor: pointer;
+  border-radius: calc(var(--wp-radius) - 1px);
+}
+
+/* Hide Safari's summary marker */
+.wp-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.wp-details > summary:hover {
+  background: var(--wp-hover-bg);
+}
+
+/* Draw the marker with the .wp-chevron rules */
+.wp-details > summary::before {
+  content: "";
+}
+
+.wp-details[open] > summary {
+  border-bottom: 1px solid var(--wp-border);
+  border-radius: calc(var(--wp-radius) - 1px) calc(var(--wp-radius) - 1px) 0 0;
+}
+
+.wp-details-body {
+  padding: var(--wp-space-md);
+}

@@ -1,0 +1,35 @@
+/* Empty states */
+
+.wp-empty {
+  padding: var(--wp-space-3xl) var(--wp-space-lg);
+  text-align: center;
+  color: var(--wp-text-subtle);
+  border: 1px dashed var(--wp-border-strong);
+  border-radius: var(--wp-radius);
+}
+
+.wp-empty > strong:first-child {
+  display: block;
+  padding-bottom: var(--wp-space-2xs);
+  font-weight: 600;
+  color: var(--wp-text);
+}
+
+.wp-message-page {
+  max-width: 28rem;
+  margin: 10vh auto 0;
+  text-align: center;
+}
+
+.wp-empty .wp-actions,
+.wp-message-page .wp-actions {
+  justify-content: center;
+}
+
+.wp-error-code {
+  margin: 0;
+  font-size: var(--wp-font-size-4xl);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--wp-text-subtle);
+}

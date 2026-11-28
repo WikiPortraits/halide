@@ -1,0 +1,76 @@
+/* Tags */
+
+.wp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wp-space-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wp-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wp-space-xs);
+  padding: var(--wp-space-3xs) var(--wp-space-xs);
+  font: inherit;
+  font-size: var(--wp-font-size-sm);
+  line-height: 1.5;
+  color: var(--wp-text);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  background: var(--wp-card-bg);
+  border: 1px solid var(--wp-border);
+  border-radius: var(--wp-radius-full);
+}
+
+a.wp-tag,
+button.wp-tag {
+  border-color: var(--wp-border-strong);
+}
+
+/* Separate rule, so browsers without :has() keep the one above */
+.wp-tag:has(.wp-tag-remove) {
+  border-color: var(--wp-border-strong);
+}
+
+a.wp-tag {
+  color: var(--wp-link);
+}
+
+button.wp-tag {
+  cursor: pointer;
+}
+
+:is(a, button).wp-tag:hover {
+  color: var(--wp-link-hover);
+  border-color: var(--wp-link);
+}
+
+button.wp-tag:disabled {
+  color: var(--wp-text-subtle);
+  background: var(--wp-bg);
+  border-color: var(--wp-border);
+  cursor: not-allowed;
+}
+
+.wp-tag-remove {
+  width: calc(1.25 * var(--wp-font-size-sm));
+  height: calc(1.25 * var(--wp-font-size-sm));
+  margin-inline-end: calc(-1 * var(--wp-space-2xs));
+}
+
+.wp-tag-remove::before {
+  font-size: var(--wp-font-size-sm);
+}
+
+@media (pointer: coarse) {
+  .wp-tag-remove::after {
+    inset: calc((1.25 * var(--wp-font-size-sm) - var(--wp-tap-size)) / 2);
+  }
+
+  .wp-tags {
+    gap: var(--wp-space-xs);
+  }
+}

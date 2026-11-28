@@ -1,0 +1,121 @@
+/* Page */
+
+.wp-page {
+  width: 100%;
+  max-width: var(--wp-page-width);
+  margin: 0 auto;
+  padding: var(--wp-space-2xl) var(--wp-gutter);
+}
+
+.wp-page-narrow {
+  max-width: 48rem;
+}
+
+.wp-page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--wp-space-sm) var(--wp-space-xl);
+  margin-bottom: var(--wp-space-xl);
+}
+
+.wp-page-head > :first-child {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+
+.wp-page-head h1 {
+  margin-bottom: var(--wp-space-2xs);
+}
+
+.wp-page-head p {
+  max-width: var(--wp-line-length);
+  margin: 0;
+  color: var(--wp-text-subtle);
+}
+
+.wp-page-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wp-space-xs);
+}
+
+.wp-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--wp-space-xs) var(--wp-space-sm);
+  margin-bottom: var(--wp-space-sm);
+}
+
+/* Let a site's own spacing win */
+:where(* + .wp-section-head) {
+  margin-top: var(--wp-space-2xl);
+}
+
+.wp-section-head > :is(h2, h3) {
+  margin: 0;
+}
+
+.wp-section-head > :last-child:not(:first-child, .wp-count) {
+  margin-inline-start: auto;
+}
+
+.wp-count {
+  font-size: var(--wp-font-size-sm);
+  color: var(--wp-text-subtle);
+}
+
+/* Full-width sections whose content lines up with .wp-page */
+.wp-container {
+  width: 100%;
+  max-width: var(--wp-page-width);
+  margin: 0 auto;
+  padding: 0 var(--wp-gutter);
+}
+
+.wp-section {
+  padding-block: var(--wp-space-4xl);
+}
+
+.wp-section-alt {
+  background: var(--wp-card-bg);
+  border-block: 1px solid var(--wp-border);
+}
+
+.wp-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wp-space-2xs);
+  margin-bottom: var(--wp-space-sm);
+  font-size: var(--wp-font-size-base);
+  overflow-wrap: anywhere;
+}
+
+@media (pointer: coarse) {
+  .wp-back {
+    position: relative;
+  }
+
+  .wp-back::after {
+    content: "";
+    position: absolute;
+    inset: calc((1.5em - var(--wp-tap-size)) / 2) calc(-1 * var(--wp-space-xs));
+  }
+}
+
+.wp-back::before {
+  --wp-back-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 2 2 8l6 6 1.4-1.4L5.8 9H14V7H5.8l3.6-3.6z'/%3E%3C/svg%3E");
+  content: "";
+  flex: none;
+  width: 1em;
+  height: 1em;
+  background: currentColor;
+  -webkit-mask: var(--wp-back-icon) center / contain no-repeat;
+  mask: var(--wp-back-icon) center / contain no-repeat;
+}
+
+.wp-back:dir(rtl)::before {
+  scale: -1 1;
+}

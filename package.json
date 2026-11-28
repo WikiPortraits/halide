@@ -1,0 +1,28 @@
+{
+  "name": "@wikiportraits/halide",
+  "version": "1.0.0",
+  "description": "Halide UI styling from WikiPortraits",
+  "homepage": "https://halide.wikiportraits.org/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.wikimedia.org/repos/wikiportraits/halide.git"
+  },
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    "./css/*": "./dist/css/*",
+    "./js/*": "./dist/js/*",
+    "./img/*": "./dist/img/*",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node build.js",
+    "serve": "node build.js --serve",
+    "prepare": "npm run build"
+  }
+}

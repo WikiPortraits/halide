@@ -1,0 +1,324 @@
+/* Form fields
+   Native field rules need no class */
+
+:where(
+  input:not(
+    [type="checkbox"],
+    [type="radio"],
+    [type="file"],
+    [type="range"],
+    [type="color"],
+    [type="submit"],
+    [type="reset"],
+    [type="button"],
+    [type="image"]
+  ),
+  select,
+  textarea
+) {
+  min-height: var(--wp-control-height);
+  padding: var(--wp-space-2xs) var(--wp-space-sm);
+  font: inherit;
+  color: var(--wp-text);
+  background: var(--wp-card-bg);
+  border: 1px solid var(--wp-border-strong);
+  border-radius: var(--wp-radius);
+  transition:
+    border-color var(--wp-duration),
+    box-shadow var(--wp-duration);
+}
+
+:where(textarea) {
+  min-height: calc(2 * var(--wp-control-height));
+  padding-block: var(--wp-space-xs);
+  resize: vertical;
+}
+
+/* Drop Safari's rounded search box */
+:where(input[type="search"]) {
+  appearance: none;
+}
+
+:where(input[type="file"]) {
+  font: inherit;
+}
+
+:where(input[type="file"])::file-selector-button {
+  min-height: var(--wp-control-height);
+  margin-inline-end: var(--wp-space-xs);
+  padding: var(--wp-space-2xs) var(--wp-space-md);
+  font: inherit;
+  font-size: var(--wp-font-size-base);
+  font-weight: 600;
+  color: var(--wp-text);
+  background: var(--wp-card-bg);
+  border: 1px solid var(--wp-border-strong);
+  border-radius: var(--wp-radius);
+  cursor: pointer;
+}
+
+:where(input[type="file"]):not(:disabled)::file-selector-button:hover {
+  background: var(--wp-hover-bg);
+}
+
+/* Keep fields at 16px or more to stop iOS Safari zooming on focus */
+@media (pointer: coarse) {
+  :where(
+    input:not(
+      [type="checkbox"],
+      [type="radio"],
+      [type="file"],
+      [type="range"],
+      [type="color"],
+      [type="submit"],
+      [type="reset"],
+      [type="button"],
+      [type="image"]
+    ),
+    select,
+    textarea
+  ) {
+    font-size: max(1rem, 1em);
+  }
+}
+
+:where(input, select, textarea):focus-visible {
+  border-color: var(--wp-link);
+  outline-offset: 0;
+  box-shadow: 0 0 0 1px var(--wp-link);
+}
+
+:where(input, select, textarea):disabled {
+  color: var(--wp-text-subtle);
+  background: var(--wp-bg);
+  border-color: var(--wp-border);
+  cursor: not-allowed;
+}
+
+:where(input[type="file"]):disabled {
+  background: none;
+}
+
+:where(input[type="file"]):disabled::file-selector-button {
+  color: var(--wp-text-subtle);
+  background: var(--wp-bg);
+  border-color: var(--wp-border);
+  cursor: not-allowed;
+}
+
+:where(input, textarea)::placeholder {
+  color: var(--wp-text-subtle);
+  opacity: 0.85;
+}
+
+:where(input, select, textarea)[aria-invalid="true"] {
+  border-color: var(--wp-danger);
+}
+
+:where(input, select, textarea)[aria-invalid="true"]:focus-visible {
+  outline-offset: 2px;
+  box-shadow: var(--wp-focus-ring);
+}
+
+@media (forced-colors: active) {
+  :where(input, select, textarea)[aria-invalid="true"]:not(:focus-visible) {
+    outline: 1px solid CanvasText;
+  }
+}
+
+:where(
+  input:is(
+    [type="checkbox"],
+    [type="radio"],
+    [type="file"],
+    [type="range"],
+    [type="color"],
+    [type="submit"],
+    [type="reset"],
+    [type="button"],
+    [type="image"]
+  )
+):focus-visible {
+  outline-offset: 2px;
+  box-shadow: var(--wp-focus-ring);
+}
+
+:where(
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="range"],
+  progress
+) {
+  accent-color: var(--wp-link);
+}
+
+.wp-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--wp-space-2xs);
+}
+
+.wp-field > :is(input, select, textarea),
+.wp-field > .wp-combo > input {
+  width: 100%;
+}
+
+:is(.wp-field, .wp-field-row, .wp-field-row-fit)
+  + :is(.wp-field, .wp-field-row, .wp-field-row-fit) {
+  margin-top: var(--wp-space-md);
+}
+
+/* --wp-field-min sets the smallest column width */
+.wp-field-row {
+  --wp-field-min: 10rem;
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, var(--wp-field-min)), 1fr)
+  );
+  gap: var(--wp-space-md);
+}
+
+.wp-field-row-fit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--wp-space-xs);
+}
+
+.wp-field-row-fit > :first-child {
+  flex: 1 1 12rem;
+}
+
+/* Put a hint or error after the row */
+.wp-field-row-fit + :is(.wp-hint, .wp-field-error) {
+  display: block;
+  margin-top: var(--wp-space-2xs);
+}
+
+.wp-field-row-fit
+  + :is(.wp-hint, .wp-field-error)
+  + :is(.wp-field, .wp-field-row, .wp-field-row-fit) {
+  margin-top: var(--wp-space-md);
+}
+
+:is(.wp-field-row, .wp-field-row-fit, .wp-filters) > .wp-field {
+  margin-top: 0;
+}
+
+.wp-field > label:not(.wp-check),
+fieldset.wp-field > legend,
+.wp-label {
+  font-weight: 600;
+}
+
+fieldset.wp-field {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+fieldset.wp-field > legend {
+  margin-bottom: var(--wp-space-2xs);
+  padding: 0;
+}
+
+.wp-hint,
+.wp-optional {
+  font-size: var(--wp-font-size-sm);
+  font-weight: 400;
+  color: var(--wp-text-subtle);
+}
+
+.wp-field-error {
+  font-size: var(--wp-font-size-sm);
+  color: var(--wp-danger);
+}
+
+/* Checkbox or radio with its label: bare, or in a tile */
+.wp-check,
+.wp-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--wp-space-xs);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.wp-check {
+  min-height: var(--wp-control-height-sm);
+}
+
+:is(.wp-check, .wp-choice):has(input:disabled) {
+  color: var(--wp-text-subtle);
+  cursor: not-allowed;
+}
+
+:is(.wp-check, .wp-choice) input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0.2em 0 0;
+}
+
+:is(.wp-check, .wp-choice) .wp-hint {
+  display: block;
+}
+
+.wp-checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  gap: var(--wp-space-2xs) var(--wp-space-md);
+}
+
+.wp-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  gap: var(--wp-space-xs);
+}
+
+.wp-choice {
+  padding: var(--wp-space-sm) var(--wp-space-md);
+  font-weight: 600;
+  background: var(--wp-card-bg);
+  border: 1px solid var(--wp-border-strong);
+  border-radius: var(--wp-radius);
+}
+
+.wp-choice:hover {
+  background: var(--wp-hover-bg);
+}
+
+.wp-choice:has(input:checked) {
+  background: var(--wp-link-soft);
+  border-color: var(--wp-link);
+  box-shadow: inset 0 0 0 1px var(--wp-link);
+}
+
+.wp-choice:has(input:disabled) {
+  background: var(--wp-bg);
+  border-color: var(--wp-border);
+  box-shadow: none;
+}
+
+.wp-choice:has(input:focus-visible) {
+  box-shadow: var(--wp-focus-ring);
+}
+
+.wp-choice:has(input:checked):has(input:focus-visible) {
+  box-shadow:
+    inset 0 0 0 1px var(--wp-link),
+    var(--wp-focus-ring);
+}
+
+.wp-choice:has(input:focus-visible) > input:focus-visible {
+  box-shadow: none;
+}
+
+@media (pointer: coarse) {
+  .wp-check {
+    min-height: var(--wp-tap-size);
+  }
+}

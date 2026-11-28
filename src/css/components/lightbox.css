@@ -1,0 +1,115 @@
+/* Lightbox */
+
+.wp-lightbox-stage {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 12rem;
+  min-height: min(12rem, 40dvh);
+  background: var(--wp-media-bg);
+}
+
+.wp-lightbox-stage img {
+  max-width: 100%;
+  max-height: 70vh;
+  max-height: 70dvh;
+  object-fit: contain;
+  transition: opacity var(--wp-duration);
+}
+
+.wp-lightbox-stage[aria-busy="true"] img {
+  opacity: 0.3;
+}
+
+.wp-lightbox-stage[aria-busy="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  font-size: var(--wp-font-size-2xl);
+  color: var(--wp-on-media);
+}
+
+.wp-lightbox-button,
+.wp-lightbox-toggle,
+.wp-photo-toggle {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font: inherit;
+  color: var(--wp-on-media);
+  background: var(--wp-overlay);
+  border: 1px solid transparent; /* outline for forced colors */
+  border-radius: var(--wp-radius-full);
+  cursor: pointer;
+}
+
+@supports (color: color-mix(in srgb, red, red)) {
+  .wp-lightbox-button:hover,
+  .wp-lightbox-toggle:hover,
+  .wp-photo-toggle:hover {
+    background: color-mix(in srgb, var(--wp-on-media) 20%, var(--wp-media-bg));
+  }
+}
+
+.wp-lightbox-button:focus-visible,
+.wp-lightbox-toggle:focus-visible,
+.wp-photo-toggle:focus-visible {
+  outline: 2px solid var(--wp-on-media);
+  outline-offset: 0;
+  box-shadow: 0 0 0 4px var(--wp-media-bg);
+}
+
+.wp-lightbox-button,
+.wp-lightbox-toggle {
+  z-index: 1;
+  width: var(--wp-tap-size);
+  height: var(--wp-tap-size);
+}
+
+.wp-lightbox-button {
+  font-size: 0;
+}
+
+.wp-lightbox-close {
+  top: var(--wp-space-xs);
+  inset-inline-end: var(--wp-space-xs);
+}
+
+.wp-lightbox-toggle {
+  top: var(--wp-space-xs);
+  inset-inline-start: var(--wp-space-xs);
+  font-size: var(--wp-font-size-xl);
+}
+
+.wp-lightbox-prev,
+.wp-lightbox-next {
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.wp-lightbox-prev::before,
+.wp-lightbox-next::before {
+  --wp-button-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M11.4 1.8 5.2 8l6.2 6.2' fill='none' stroke='%23000' stroke-width='1.7'/%3E%3C/svg%3E");
+}
+
+.wp-lightbox-next::before {
+  scale: -1 1;
+}
+
+.wp-lightbox-prev {
+  inset-inline-start: var(--wp-space-xs);
+}
+
+.wp-lightbox-next {
+  inset-inline-end: var(--wp-space-xs);
+}
+
+.wp-lightbox-prev:dir(rtl),
+.wp-lightbox-next:dir(rtl) {
+  scale: -1 1;
+}

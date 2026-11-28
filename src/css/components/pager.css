@@ -1,0 +1,37 @@
+/* Pager */
+
+.wp-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--wp-space-2xs);
+  margin: var(--wp-space-xl) 0;
+}
+
+.wp-pager .wp-button {
+  min-width: var(--wp-control-height-sm);
+  padding-inline: var(--wp-space-xs);
+}
+
+.wp-pager-gap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--wp-control-height-sm);
+  color: var(--wp-text-subtle);
+}
+
+.wp-pager-info {
+  margin-inline: var(--wp-space-xs);
+  font-size: var(--wp-font-size-sm);
+  color: var(--wp-text-subtle);
+}
+
+@media (max-width: 480px) {
+  .wp-pager-info {
+    flex-basis: 100%;
+    order: -1;
+    text-align: center;
+  }
+}

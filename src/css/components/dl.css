@@ -1,0 +1,43 @@
+/* Description lists */
+
+.wp-dl {
+  display: grid;
+  grid-template-columns: minmax(min(8rem, 35%), max-content) minmax(50%, 1fr);
+  gap: var(--wp-space-xs) var(--wp-space-lg);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.wp-dl dt {
+  max-width: 16rem;
+  color: var(--wp-text-subtle);
+}
+
+.wp-dl dd {
+  margin: 0;
+}
+
+.wp-dl > div {
+  display: contents;
+}
+
+.wp-dl-stacked {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.wp-dl-stacked :is(dd + dt, div + div > dt:first-child) {
+  margin-top: var(--wp-space-xs);
+}
+
+/* Same breakpoint as header-footer.css */
+@media (max-width: 760px) {
+  .wp-dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .wp-dl :is(dd + dt, div + div > dt:first-child) {
+    margin-top: var(--wp-space-xs);
+  }
+}

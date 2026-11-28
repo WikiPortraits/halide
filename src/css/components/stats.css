@@ -1,0 +1,31 @@
+/* Stats */
+
+.wp-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  margin: 0 0 var(--wp-space-xl);
+  overflow: hidden;
+  background: var(--wp-border);
+  border: 1px solid var(--wp-border);
+  border-radius: var(--wp-radius);
+}
+
+.wp-stats > div {
+  flex: 1 1 8rem;
+  padding: var(--wp-space-xs) var(--wp-space-sm);
+  background: var(--wp-card-bg);
+  outline: 1px solid transparent;
+}
+
+.wp-stats dt {
+  font-size: var(--wp-font-size-sm);
+  color: var(--wp-text-subtle);
+}
+
+.wp-stats dd {
+  margin: 0;
+  font-size: var(--wp-font-size-xl);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}

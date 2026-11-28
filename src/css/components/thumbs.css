@@ -1,0 +1,23 @@
+/* Thumbnails */
+
+.wp-thumb {
+  width: var(--wp-thumb-size);
+  height: var(--wp-thumb-size);
+  font-size: var(--wp-font-size-sm);
+  text-align: center;
+  color: var(--wp-text-subtle);
+  background: var(--wp-sunken-bg);
+  border-radius: var(--wp-radius);
+}
+
+.wp-thumb-contain img {
+  object-fit: contain;
+}
+
+.wp-thumb-sm {
+  --wp-thumb-size: 2.5rem;
+}
+
+.wp-thumb-lg {
+  --wp-thumb-size: 6rem;
+}

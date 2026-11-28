@@ -1,0 +1,112 @@
+/* Dialogs */
+
+.wp-dialog {
+  width: 35rem;
+  max-width: calc(100vw - 2 * var(--wp-space-md));
+  max-height: calc(
+    100vh - 2 * var(--wp-space-md)
+  ); /* fallback for browsers without dvh */
+  max-height: calc(100dvh - 2 * var(--wp-space-md));
+  padding: 0;
+  color: var(--wp-text);
+  background: var(--wp-card-bg);
+  border: 1px solid var(--wp-border);
+  border-radius: var(--wp-radius-lg);
+}
+
+.wp-dialog-wide {
+  width: 48rem;
+}
+
+.wp-dialog::backdrop {
+  background: var(--wp-overlay, rgb(0 0 0 / 0.6));
+}
+
+:root:has(dialog:modal) {
+  overflow: hidden;
+}
+
+/* Flex open dialogs only, so closed ones stay hidden */
+.wp-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Optional form or div around head, body, and foot */
+.wp-dialog
+  > :is(form, div):not(
+    .wp-toasts,
+    .wp-dialog-head,
+    .wp-dialog-body,
+    .wp-dialog-foot
+  ) {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.wp-dialog-head,
+.wp-dialog-foot {
+  display: flex;
+  padding: var(--wp-space-md) var(--wp-space-lg);
+}
+
+.wp-dialog-head {
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--wp-space-sm);
+  border-bottom: 1px solid var(--wp-border);
+}
+
+.wp-dialog-head :is(h1, h2, h3) {
+  margin: 0;
+}
+
+.wp-dialog-foot {
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--wp-space-xs);
+  border-top: 1px solid var(--wp-border);
+}
+
+.wp-dialog-body[hidden] + .wp-dialog-foot {
+  border-top: 0;
+}
+
+.wp-dialog-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: var(--wp-space-md) var(--wp-space-lg);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Built by wpConfirm() */
+.wp-dialog-confirm {
+  width: 26rem;
+}
+
+.wp-dialog-confirm .wp-dialog-head {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.wp-dialog-confirm .wp-dialog-foot {
+  padding-top: var(--wp-space-xs);
+  border-top: 0;
+}
+
+.wp-dialog-confirm .wp-dialog-body[hidden] + .wp-dialog-foot {
+  padding-top: var(--wp-space-md);
+}
+
+.wp-dialog-lightbox {
+  width: 70rem;
+}
+
+.wp-dialog-close {
+  width: var(--wp-control-height);
+  height: var(--wp-control-height);
+  margin-inline-end: calc(-1 * var(--wp-space-xs));
+}

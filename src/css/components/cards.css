@@ -1,0 +1,95 @@
+/* Cards */
+
+.wp-card {
+  padding: var(--wp-space-lg);
+  background: var(--wp-card-bg);
+  border: 1px solid var(--wp-border);
+  border-radius: var(--wp-radius);
+}
+
+a.wp-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+a.wp-card:hover {
+  border-color: var(--wp-link);
+}
+
+/* After the .wp-prose and .wp-clamp rules */
+:is(
+    .wp-page,
+    .wp-container,
+    .wp-card,
+    .wp-empty,
+    .wp-details-body,
+    .wp-dialog-body,
+    .wp-notice
+  )
+  > :last-child {
+  margin-bottom: 0;
+}
+
+/* Child before a hidden last one */
+:is(
+    .wp-page,
+    .wp-container,
+    .wp-card,
+    .wp-empty,
+    .wp-details-body,
+    .wp-dialog-body,
+    .wp-notice
+  )
+  > :nth-last-child(2):has(+ [hidden]) {
+  margin-bottom: 0;
+}
+
+/* Set on the grid:
+   * --wp-grid-min: smallest column width
+   * --wp-grid-columns: most columns
+   * --wp-grid-gap: use instead of gap */
+.wp-grid {
+  --wp-grid-min: 18rem;
+  --wp-grid-columns: 12;
+  --wp-grid-gap: var(--wp-space-md);
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(
+      min(
+        100%,
+        max(
+          var(--wp-grid-min),
+          (100% - (var(--wp-grid-columns) - 1) * var(--wp-grid-gap)) /
+            var(--wp-grid-columns)
+        )
+      ),
+      1fr
+    )
+  );
+  gap: var(--wp-grid-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wp-grid > .wp-card,
+.wp-grid > li > a.wp-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.wp-grid > li > a.wp-card {
+  height: 100%;
+}
+
+.wp-grid > .wp-card > :is(.wp-button, .wp-badge, .wp-tag, img),
+.wp-grid > li > a.wp-card > :is(.wp-button, .wp-badge, .wp-tag, img) {
+  align-self: flex-start;
+}
+
+.wp-card-foot {
+  margin-top: auto;
+  padding-top: var(--wp-space-md);
+}

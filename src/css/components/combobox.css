@@ -1,0 +1,89 @@
+/* Combobox */
+
+.wp-combo {
+  position: relative;
+}
+
+.wp-combo-list {
+  position: absolute;
+  top: calc(100% + var(--wp-space-2xs));
+  inset-inline: 0;
+  z-index: 20;
+  max-height: 18rem;
+  max-height: min(18rem, 50dvh);
+  margin: 0;
+  padding: var(--wp-space-2xs);
+  overflow-y: auto;
+  list-style: none;
+  background: var(--wp-card-bg);
+  border: 1px solid var(--wp-border-strong);
+  border-radius: var(--wp-radius);
+  box-shadow: var(--wp-shadow);
+}
+
+.wp-combo-list ul {
+  padding: 0;
+  list-style: none;
+}
+
+.wp-combo-list li {
+  margin: 0;
+}
+
+.wp-combo-group {
+  padding: var(--wp-space-xs) var(--wp-space-xs) var(--wp-space-3xs);
+  font-size: var(--wp-font-size-sm);
+  font-weight: 600;
+  color: var(--wp-text-subtle);
+}
+
+.wp-combo-option {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0 var(--wp-space-sm);
+  padding: var(--wp-space-xs);
+  border-radius: calc(var(--wp-radius) - var(--wp-space-2xs));
+  cursor: pointer;
+}
+
+@media (pointer: coarse) {
+  .wp-combo-option {
+    padding-block: var(--wp-space-sm);
+  }
+}
+
+/* Transparent outline for forced colors */
+.wp-combo-option[aria-selected="true"] {
+  background: var(--wp-link-soft);
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+}
+
+.wp-combo-label {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.wp-combo-action .wp-combo-label {
+  color: var(--wp-link);
+}
+
+.wp-combo-meta,
+.wp-combo-description {
+  font-size: var(--wp-font-size-sm);
+  color: var(--wp-text-subtle);
+}
+
+.wp-combo-description {
+  grid-column: 1 / -1;
+}
+
+.wp-combo-status {
+  display: flex;
+  align-items: center;
+  gap: var(--wp-space-xs);
+  padding: var(--wp-space-xs);
+  font-size: var(--wp-font-size-sm);
+  color: var(--wp-text-subtle);
+}

@@ -1,0 +1,124 @@
+/* Tables */
+
+.wp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--wp-font-size-base);
+}
+
+.wp-table th,
+.wp-table td {
+  padding: var(--wp-space-xs) var(--wp-space-sm);
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid var(--wp-border);
+}
+
+.wp-table tr:has(> td > :is(.wp-thumb, .wp-avatar)) > * {
+  vertical-align: middle;
+}
+
+.wp-table thead th {
+  font-size: var(--wp-font-size-sm);
+  font-weight: 600;
+  color: var(--wp-text-subtle);
+  border-bottom-color: var(--wp-border-strong);
+}
+
+.wp-table img {
+  max-width: none;
+}
+
+.wp-table .wp-num {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.wp-table .wp-table-empty {
+  padding: var(--wp-space-xl);
+  text-align: center;
+  color: var(--wp-text-subtle);
+}
+
+/* wpSortable() adds this button to th[data-wp-sort]
+   Server-sorted tables use a link */
+.wp-sort {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wp-space-2xs);
+  color: inherit;
+  text-align: inherit;
+  text-decoration: none;
+}
+
+.wp-sort:hover {
+  color: var(--wp-text);
+}
+
+.wp-num .wp-sort {
+  flex-direction: row-reverse;
+}
+
+.wp-sort::after {
+  content: "↕";
+  content: "↕" / "";
+  color: var(--wp-border-strong);
+}
+
+th[aria-sort] .wp-sort::after {
+  color: var(--wp-link);
+}
+
+th[aria-sort="ascending"] .wp-sort::after {
+  content: "↑";
+  content: "↑" / "";
+}
+
+th[aria-sort="descending"] .wp-sort::after {
+  content: "↓";
+  content: "↓" / "";
+}
+
+/* .wp-table-scroll needs tabindex="0", role="region", and a label
+   Shade overflowing sides, covered at the ends by the first two layers */
+.wp-table-scroll,
+.wp-tabs {
+  --wp-scroll-bg: var(--wp-bg);
+  overflow-x: auto;
+  background:
+    linear-gradient(to right, var(--wp-scroll-bg) 50%, transparent) left /
+      2.5rem 100%,
+    linear-gradient(to left, var(--wp-scroll-bg) 50%, transparent) right /
+      2.5rem 100%,
+    radial-gradient(
+        farthest-side at 0 50%,
+        color-mix(in srgb, var(--wp-text) 18%, transparent),
+        transparent
+      )
+      left / 0.75rem 100%,
+    radial-gradient(
+        farthest-side at 100% 50%,
+        color-mix(in srgb, var(--wp-text) 18%, transparent),
+        transparent
+      )
+      right / 0.75rem 100%;
+  background-repeat: no-repeat;
+  background-attachment: local, local, scroll, scroll;
+}
+
+:is(.wp-card, .wp-dialog, .wp-details, .wp-section-alt)
+  :is(.wp-table-scroll, .wp-tabs) {
+  --wp-scroll-bg: var(--wp-card-bg);
+}
+
+.wp-table-scroll:focus-visible,
+.wp-tabs [role="tab"]:focus-visible {
+  outline: 2px solid var(--wp-focus-color);
+  outline-offset: -2px;
+  box-shadow: none;
+}
+
+.wp-table-wide {
+  min-width: 44rem;
+}

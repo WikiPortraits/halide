@@ -1,0 +1,101 @@
+/* Steps */
+
+.wp-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wp-space-xs) var(--wp-space-lg);
+  margin: 0 0 var(--wp-space-xl);
+  padding: 0;
+  list-style: none;
+  counter-reset: wp-step;
+}
+
+.wp-steps > li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--wp-space-xs);
+  font-size: var(--wp-font-size-base);
+  overflow-wrap: anywhere;
+  color: var(--wp-text-subtle);
+  counter-increment: wp-step;
+}
+
+.wp-steps > li::before {
+  content: counter(wp-step);
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  font-size: var(--wp-font-size-sm);
+  font-weight: 600;
+  color: var(--wp-text);
+  border: 2px solid var(--wp-border-strong);
+  border-radius: var(--wp-radius-full);
+}
+
+.wp-steps > li.wp-step-done::before {
+  content: "✓"; /* for browsers without alt text */
+  content: "✓" / "";
+  color: var(--wp-success);
+  border-color: var(--wp-success);
+}
+
+.wp-steps > li:is([aria-current="step"], :has([aria-current="step"])) {
+  font-weight: 600;
+  color: var(--wp-text);
+}
+
+.wp-steps > li:is([aria-current="step"], :has([aria-current="step"]))::before {
+  color: var(--wp-on-link);
+  background: var(--wp-link);
+  border-color: var(--wp-link);
+}
+
+.wp-steps :is(a, button) {
+  color: inherit;
+  text-decoration: none;
+}
+
+.wp-steps :is(a, button)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.wp-steps > .wp-step-done :is(a, button) {
+  text-decoration: underline;
+  text-decoration-color: var(--wp-border-strong);
+  text-underline-offset: 3px;
+}
+
+.wp-steps :is(a, button):hover {
+  text-decoration: underline;
+}
+
+@media (forced-colors: active) {
+  .wp-steps
+    > li:is([aria-current="step"], :has([aria-current="step"]))::before {
+    border-width: 4px;
+  }
+}
+
+@media (max-width: 760px) {
+  .wp-steps {
+    gap: var(--wp-space-md);
+  }
+
+  .wp-steps
+    > li:not([aria-current="step"], :has([aria-current="step"]))
+    > :not(:focus-visible) {
+    position: absolute;
+    inset: calc((1.75rem - var(--wp-tap-size)) / 2);
+    overflow: hidden;
+    color: transparent;
+    text-decoration: none;
+    white-space: nowrap;
+    forced-color-adjust: none;
+  }
+}

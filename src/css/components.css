@@ -1,0 +1,48 @@
+/* Layout */
+@import "components/page.css" layer(wp);
+
+/* Controls */
+@import "components/buttons.css" layer(wp);
+@import "components/close-buttons.css" layer(wp);
+@import "components/forms.css" layer(wp);
+@import "components/combobox.css" layer(wp);
+
+/* Content */
+@import "components/text.css" layer(wp);
+@import "components/cards.css" layer(wp);
+@import "components/empty.css" layer(wp);
+@import "components/details.css" layer(wp);
+@import "components/code.css" layer(wp);
+
+/* Status */
+@import "components/badges.css" layer(wp);
+@import "components/notices.css" layer(wp);
+@import "components/progress.css" layer(wp);
+@import "components/loading.css" layer(wp);
+
+/* Pictures */
+@import "components/avatars.css" layer(wp);
+@import "components/thumbs.css" layer(wp);
+@import "components/photos.css" layer(wp);
+@import "components/lightbox.css" layer(wp);
+@import "components/toggles.css" layer(wp);
+
+/* Lists */
+@import "components/tags.css" layer(wp);
+@import "components/dl.css" layer(wp);
+@import "components/media.css" layer(wp);
+@import "components/rows.css" layer(wp);
+@import "components/stats.css" layer(wp);
+
+/* Tables */
+@import "components/tables.css" layer(wp);
+@import "components/filters.css" layer(wp);
+@import "components/pager.css" layer(wp);
+
+/* Navigation */
+@import "components/tabs.css" layer(wp);
+@import "components/steps.css" layer(wp);
+
+/* Overlays */
+@import "components/dialogs.css" layer(wp);
+@import "components/toasts.css" layer(wp);

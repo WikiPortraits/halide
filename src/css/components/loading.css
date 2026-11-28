@@ -1,0 +1,86 @@
+/* Loading */
+
+.wp-spinner,
+.wp-lightbox-stage[aria-busy="true"]::after {
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  vertical-align: middle;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: wp-spin 0.7s linear infinite;
+}
+
+@media (forced-colors: active) {
+  .wp-spinner,
+  .wp-lightbox-stage[aria-busy="true"]::after {
+    border-right-color: Canvas;
+  }
+}
+
+@keyframes wp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.wp-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--wp-space-xs);
+  padding: var(--wp-space-3xl) var(--wp-space-lg);
+  overflow-wrap: anywhere;
+  color: var(--wp-text-subtle);
+}
+
+.wp-loading-list {
+  min-height: 24rem;
+}
+
+.wp-loading-page {
+  min-height: calc(100vh - 12rem);
+  min-height: calc(100dvh - 12rem);
+}
+
+/* Set aria-busy while it reloads */
+.wp-busy-region {
+  position: relative;
+  transition: opacity var(--wp-duration);
+}
+
+.wp-busy-region[aria-busy="true"] {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+.wp-busy-region[aria-busy="true"]:has(> .wp-loading-overlay) {
+  opacity: 1;
+}
+
+.wp-busy-region:not([aria-busy="true"]) > .wp-loading-overlay {
+  display: none;
+}
+
+.wp-loading-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: color-mix(in srgb, var(--wp-bg) 72%, transparent);
+  border-radius: inherit;
+}
+
+.wp-loading-overlay > .wp-loading {
+  position: sticky;
+  top: 38vh;
+  width: fit-content;
+  margin: var(--wp-space-2xl) auto;
+  padding: var(--wp-space-sm) var(--wp-space-md);
+  color: var(--wp-text);
+  background: var(--wp-card-bg);
+  border: 1px solid var(--wp-border);
+  border-radius: var(--wp-radius);
+  box-shadow: var(--wp-shadow);
+}

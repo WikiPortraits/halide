@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1d1d1d" />
+    <title>Setup - Halide UI</title>
+    <meta
+      name="description"
+      content="Setup for the WikiPortraits Halide UI library."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="dist/img/wikiportraits-logo.svg"
+    />
+    <link rel="stylesheet" href="dist/css/tokens.css" />
+    <link rel="stylesheet" href="dist/css/base.css" />
+    <link rel="stylesheet" href="dist/css/components.css" />
+    <link rel="stylesheet" href="dist/css/header-footer.css" />
+    <script src="dist/js/ui.js" defer></script>
+    <link rel="stylesheet" href="docs.css" />
+    <script src="docs.js" defer></script>
+  </head>
+  <body>
+    <a class="wp-skip-link" href="#main">Skip to main content</a>
+    <header class="wp-header">
+      <div class="wp-header-inner">
+        <a class="wp-brand" href="./">
+          <span class="wp-brand-logo"
+            ><img
+              src="dist/img/wikiportraits-logo.svg"
+              alt=""
+              width="40"
+              height="40"
+          /></span>
+          <span class="wp-brand-name">Halide UI</span>
+        </a>
+        <button
+          class="wp-menu-button"
+          type="button"
+          aria-expanded="false"
+          aria-controls="wp-menu"
+        >
+          <span></span><span></span><span></span>
+          <span class="wp-visually-hidden">Menu</span>
+        </button>
+        <nav class="wp-menu" id="wp-menu" aria-label="Main">
+          <div class="wp-menu-group">
+            <a href="setup.html" aria-current="page">Setup</a>
+            <a href="components.html">Components</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="wp-page">
+      <div class="wp-page-head">
+        <div>
+          <h1>Setup</h1>
+        </div>
+        <div class="wp-page-head-actions" role="group" aria-label="Theme">
+          <button
+            class="wp-button wp-button-sm"
+            type="button"
+            data-set-theme=""
+            aria-pressed="true"
+          >
+            System
+          </button>
+          <button
+            class="wp-button wp-button-sm"
+            type="button"
+            data-set-theme="light"
+            aria-pressed="false"
+          >
+            Light
+          </button>
+          <button
+            class="wp-button wp-button-sm"
+            type="button"
+            data-set-theme="dark"
+            aria-pressed="false"
+          >
+            Dark
+          </button>
+        </div>
+      </div>
+
+      <div class="docs">
+        <nav class="contents" aria-label="Contents">
+          <h2>Contents</h2>
+          <div id="contents"></div>
+        </nav>
+
+        <div>
+          <section id="files">
+            <h2>Files</h2>
+            <p>The package's <code>dist</code> folder holds:</p>
+            <ul>
+              <li>
+                <code>css/tokens.css</code>: colors, type, spacing, and sizes
+              </li>
+              <li>
+                <code>css/base.css</code>: reset, element defaults, and helper
+                classes
+              </li>
+              <li><code>css/components.css</code>: element components</li>
+              <li>
+                <code>css/header-footer.css</code>: the header, sidebar layout,
+                and footer
+              </li>
+              <li>
+                <code>js/ui.js</code>: component behavior; see the
+                <a href="components.html#script">script reference</a>
+              </li>
+              <li>
+                <code>img/wikiportraits-logo.svg</code>: WikiPortraits logo
+              </li>
+            </ul>
+            <p>
+              Classes start with <code>wp-</code> and custom properties with
+              <code>--wp-</code>.
+            </p>
+          </section>
+
+          <section id="install">
+            <h2>Install</h2>
+            <pre
+              class="wp-code"
+            ><code>npm install --save-exact @wikiportraits/halide</code></pre>
+            <p>
+              To install without npm: clone the repository, run
+              <code>node build.js</code>, and copy the contents of
+              <code>dist</code> into your site's public
+              <code>halide</code> folder.
+            </p>
+          </section>
+
+          <section id="serve">
+            <h2>Serving</h2>
+            <p>In an Express app:</p>
+            <pre class="wp-code"><code>const express = require('express');
+const path = require('node:path');
+const app = express();
+
+app.use('/halide', express.static(path.join(__dirname, 'node_modules/@wikiportraits/halide/dist')));
+app.listen(3000);</code></pre>
+            <p>In a Node.js build script:</p>
+            <pre class="wp-code"><code>import { cp } from 'node:fs/promises';
+
+await cp('node_modules/@wikiportraits/halide/dist', 'dist/halide', { recursive: true });</code></pre>
+          </section>
+
+          <section id="head">
+            <h2>Page head</h2>
+            Link the four stylesheets in the order below, followed by your
+            site's own stylesheet.
+            <pre class="wp-code"><code>&lt;meta ...&gt;
+&lt;link rel="stylesheet" href="/halide/css/tokens.css"&gt;
+&lt;link rel="stylesheet" href="/halide/css/base.css"&gt;
+&lt;link rel="stylesheet" href="/halide/css/components.css"&gt;
+&lt;link rel="stylesheet" href="/halide/css/header-footer.css"&gt;
+&lt;link rel="stylesheet" href="/css/site.css"&gt;
+&lt;script src="/halide/js/ui.js" defer&gt;&lt;/script&gt;
+...</code></pre>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="wp-footer">
+      <div class="wp-footer-inner">
+        <ul class="wp-footer-links">
+          <li><a href="https://wikiportraits.org/">WikiPortraits</a></li>
+          <li>
+            <a href="https://photos.wikiportraits.org/">Photo collection</a>
+          </li>
+          <li>
+            <a href="https://hub.wikiportraits.org/">Event Coverage Hub</a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+/* Avatars */
+
+.wp-avatar,
+.wp-thumb {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  vertical-align: middle;
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+}
+
+:is(.wp-avatar, .wp-thumb):focus-visible {
+  outline-width: 2px;
+  outline-offset: 2px;
+}
+
+.wp-avatar {
+  width: var(--wp-avatar-size);
+  height: var(--wp-avatar-size);
+  font-size: calc(var(--wp-avatar-size) * 0.4);
+  font-weight: 600;
+  color: var(--wp-link-hover);
+  background: var(--wp-link-soft);
+  border-radius: var(--wp-radius-full);
+}
+
+.wp-avatar img,
+.wp-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wp-avatar-sm {
+  --wp-avatar-size: 2rem;
+}
+.wp-avatar-lg {
+  --wp-avatar-size: 4rem;
+}

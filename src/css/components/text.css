@@ -1,0 +1,165 @@
+/* Text and helpers */
+
+.wp-title-xl {
+  font-size: clamp(
+    var(--wp-font-size-2xl),
+    1.25rem + 2.5vw,
+    var(--wp-font-size-4xl)
+  );
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.wp-lead {
+  max-width: var(--wp-line-length);
+  font-size: var(--wp-font-size-lg);
+  color: var(--wp-text-subtle);
+}
+
+.wp-prose {
+  max-width: var(--wp-line-length);
+}
+
+.wp-prose :where(h2, h3) {
+  margin-top: var(--wp-space-xl);
+}
+
+/* Lists without a class */
+.wp-prose :where(ul:not([class]), ol:not([class])) {
+  margin-top: 0;
+  padding-inline-start: var(--wp-space-xl);
+}
+
+.wp-prose :where(:not([class]) > li + li) {
+  margin-top: var(--wp-space-2xs);
+}
+
+.wp-prose :where(h4) {
+  margin-top: var(--wp-space-lg);
+  font-size: var(--wp-font-size-base);
+}
+
+.wp-prose :where(ol ol) {
+  list-style: lower-alpha;
+}
+
+.wp-prose :where(ol ol ol) {
+  list-style: lower-roman;
+}
+
+.wp-prose :where(figure) {
+  margin: var(--wp-space-xl) 0;
+}
+
+.wp-prose :where(figure img) {
+  display: block;
+  border: 1px solid var(--wp-border);
+  border-radius: var(--wp-radius);
+}
+
+.wp-prose :where(figcaption) {
+  margin-top: var(--wp-space-xs);
+  font-size: var(--wp-font-size-sm);
+  color: var(--wp-text-subtle);
+}
+
+.wp-prose :where(blockquote) {
+  margin: 0 0 1em;
+  padding-inline-start: var(--wp-space-md);
+  color: var(--wp-text-subtle);
+  border-inline-start: 3px solid var(--wp-border-strong);
+}
+
+.wp-prose :where(hr) {
+  margin: var(--wp-space-xl) 0;
+  border: 0;
+  border-top: 1px solid var(--wp-border);
+}
+
+.wp-prose :where(dl:not([class]) dt) {
+  font-weight: 600;
+}
+
+.wp-prose :where(dl:not([class]) dd) {
+  margin: 0 0 var(--wp-space-xs);
+}
+
+.wp-prose :is(.wp-notice, .wp-code, .wp-code-wrap) {
+  margin-block: var(--wp-space-lg);
+}
+
+.wp-prose > :first-child {
+  margin-top: 0;
+}
+
+.wp-user-text {
+  max-width: var(--wp-line-length);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.wp-clamp {
+  --wp-clamp-lines: 3;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--wp-clamp-lines);
+  line-clamp: var(--wp-clamp-lines);
+  overflow: hidden;
+}
+
+.wp-clamp.wp-open {
+  -webkit-line-clamp: none;
+  line-clamp: none;
+}
+
+/* Separate rule, so browsers without :has() keep the one above */
+.wp-clamp:has(:focus-visible) {
+  -webkit-line-clamp: none;
+  line-clamp: none;
+  overflow: visible;
+}
+
+.wp-clamp:has(+ .wp-link-button:not([hidden])) {
+  margin-bottom: var(--wp-space-2xs);
+}
+
+.wp-clamp + .wp-link-button {
+  display: block;
+  margin-bottom: 1em;
+}
+
+@media print {
+  .wp-clamp {
+    -webkit-line-clamp: none;
+    line-clamp: none;
+  }
+
+  .wp-clamp + .wp-link-button {
+    display: none;
+  }
+}
+
+/* Mask over a no-break space to wrap the icon with the last word */
+.wp-new-tab::after {
+  --wp-new-tab-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M9 1h6v6h-2V4.4L7.4 10 6 8.6 11.6 3H9zM7 3H1v12h12V9h-2v4H3V5h4z'/%3E%3C/svg%3E");
+  content: "\00a0"; /* for browsers without alt text */
+  content: "\00a0" / " (opens in a new tab)";
+  padding-inline-end: 0.7em;
+  background: currentColor;
+  -webkit-mask: var(--wp-new-tab-icon) right center / 0.7em 0.7em no-repeat;
+  mask: var(--wp-new-tab-icon) right center / 0.7em 0.7em no-repeat;
+}
+
+.wp-new-tab:dir(rtl)::after {
+  --wp-new-tab-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7 1H1v6h2V4.4L8.6 10 10 8.6 4.4 3H7zM9 3h6v12H3V9h2v4h8V5H9z'/%3E%3C/svg%3E");
+  mask-position: left center;
+}
+
+@media (forced-colors: active) {
+  .wp-back::before,
+  .wp-new-tab::after {
+    forced-color-adjust: none;
+    background: LinkText;
+  }
+}

@@ -1,0 +1,303 @@
+/* Buttons */
+
+.wp-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--wp-space-xs);
+  min-height: var(--wp-control-height);
+  padding: var(--wp-space-2xs) var(--wp-space-md);
+  font: inherit;
+  font-size: var(--wp-font-size-base);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--wp-text);
+  text-align: center;
+  text-decoration: none;
+  vertical-align: middle;
+  background: var(--wp-card-bg);
+  border: 1px solid var(--wp-border-strong);
+  border-radius: var(--wp-radius);
+  cursor: pointer;
+  transition:
+    background-color var(--wp-duration),
+    border-color var(--wp-duration),
+    color var(--wp-duration);
+}
+
+.wp-button:hover {
+  background: var(--wp-hover-bg);
+}
+
+.wp-button-brand {
+  color: var(--wp-on-brand);
+  background: var(--wp-brand);
+  border-color: var(--wp-brand);
+}
+
+.wp-button-brand:hover {
+  background: var(--wp-brand-hover);
+  border-color: var(--wp-brand-hover);
+}
+
+.wp-button-black {
+  color: var(--wp-on-black);
+  background: var(--wp-black);
+  border-color: var(--wp-black);
+}
+
+.wp-button-black:hover {
+  background: var(--wp-black-hover);
+  border-color: var(--wp-black-hover);
+}
+
+.wp-button-danger {
+  color: var(--wp-danger);
+  border-color: currentColor;
+}
+
+.wp-button-danger:hover {
+  background: var(--wp-danger-soft);
+}
+
+/* Row actions and toolbars */
+.wp-button-quiet {
+  padding-inline: var(--wp-space-xs);
+  background: none;
+  border-color: transparent;
+}
+
+.wp-button-quiet:hover {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.wp-button-sm {
+  min-height: var(--wp-control-height-sm);
+  padding: var(--wp-space-2xs) var(--wp-space-sm);
+  font-size: var(--wp-font-size-sm);
+}
+
+.wp-button-quiet.wp-button-sm {
+  padding-inline: var(--wp-space-xs);
+}
+
+.wp-button-full {
+  width: 100%;
+}
+
+/* Calls to action */
+.wp-button-lg {
+  min-height: var(--wp-tap-size);
+  padding: var(--wp-space-2xs) var(--wp-space-lg);
+}
+
+.wp-button:is([aria-pressed="true"], [aria-current="page"]),
+.wp-tag[aria-pressed="true"] {
+  color: var(--wp-link-hover);
+  background: var(--wp-link-soft);
+  border-color: var(--wp-link);
+  box-shadow: inset 0 0 0 1px var(--wp-link);
+}
+
+.wp-button:is([aria-pressed="true"], [aria-current="page"]):focus-visible,
+.wp-tag[aria-pressed="true"]:focus-visible {
+  box-shadow:
+    inset 0 0 0 1px var(--wp-link),
+    var(--wp-focus-ring);
+}
+
+/* Outline for forced colors */
+@media (forced-colors: active) {
+  .wp-button:is([aria-pressed="true"], [aria-current="page"]),
+  .wp-tag[aria-pressed="true"] {
+    outline: 2px solid ButtonText;
+    outline-offset: -4px;
+  }
+
+  .wp-button:is([aria-pressed="true"], [aria-current="page"]):focus-visible,
+  .wp-tag[aria-pressed="true"]:focus-visible {
+    outline-offset: 2px;
+  }
+}
+
+.wp-button:is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) {
+  color: var(--wp-text-subtle);
+  background: var(--wp-bg);
+  border-color: var(--wp-border);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.wp-button-quiet:is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) {
+  background: none;
+  border-color: transparent;
+}
+
+.wp-button[aria-disabled="true"]:not([aria-busy="true"]):focus-visible {
+  box-shadow: var(--wp-focus-ring);
+}
+
+/* Gray aria-disabled like :disabled in forced colors */
+@media (forced-colors: active) {
+  .wp-button[aria-disabled="true"]:not([aria-busy="true"]) {
+    color: GrayText;
+    border-color: GrayText;
+  }
+}
+
+.wp-button[aria-busy="true"] {
+  position: relative;
+  color: transparent;
+  cursor: progress;
+}
+
+.wp-button[aria-busy="true"] > .wp-spinner {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  color: var(--wp-text-subtle);
+}
+
+.wp-button-brand[aria-busy="true"] > .wp-spinner {
+  color: var(--wp-on-brand);
+}
+
+.wp-button-black[aria-busy="true"] > .wp-spinner {
+  color: var(--wp-on-black);
+}
+
+.wp-button-danger[aria-busy="true"] > .wp-spinner {
+  color: var(--wp-danger);
+}
+
+@media (forced-colors: active) {
+  .wp-button[aria-busy="true"] > .wp-spinner {
+    position: static;
+    margin: 0;
+  }
+}
+
+/* Buttons with no box */
+.wp-link-button,
+.wp-sort,
+.wp-steps :is(a, button),
+.wp-tag-remove,
+.wp-dialog-close,
+.wp-toast-close,
+.wp-notice-close {
+  padding: 0;
+  font: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.wp-link-button {
+  color: var(--wp-link);
+  text-align: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.wp-link-button:hover {
+  color: var(--wp-link-hover);
+}
+
+.wp-link-button-danger,
+.wp-link-button-danger:hover {
+  color: var(--wp-danger);
+}
+
+.wp-link-button-danger:hover {
+  text-decoration-thickness: 2px;
+}
+
+.wp-link-button:is(:disabled, [aria-disabled="true"]) {
+  color: var(--wp-text-subtle);
+  text-decoration: none;
+  cursor: not-allowed;
+}
+
+@media (forced-colors: active) {
+  .wp-link-button[aria-disabled="true"] {
+    color: GrayText;
+  }
+}
+
+/* Extend taps 8px around text-sized buttons */
+.wp-tag-remove::after,
+.wp-sort::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--wp-space-xs));
+}
+
+/* Row of buttons under a form */
+.wp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--wp-space-xs);
+  margin-top: var(--wp-space-lg);
+}
+
+.wp-push-start {
+  margin-inline-end: auto;
+}
+
+.wp-actions-sticky {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  padding-block: var(--wp-space-sm);
+  background: var(--wp-bg);
+  border-top: 1px solid var(--wp-border);
+}
+
+:is(.wp-card, .wp-dialog, .wp-details, .wp-section-alt) .wp-actions-sticky {
+  background: var(--wp-card-bg);
+}
+
+/* Keep focused fields clear of the sticky row */
+:root:has(.wp-actions-sticky) {
+  scroll-padding-bottom: calc(
+    var(--wp-control-height) + 2 * var(--wp-space-sm) + 1px
+  );
+}
+
+/* Same breakpoint as header-footer.css */
+@media (max-width: 760px) {
+  .wp-actions-stacked > .wp-button {
+    flex: 1 1 100%;
+  }
+
+  .wp-actions-sticky.wp-actions-stacked > .wp-button {
+    flex: 1 1 0;
+  }
+}
+
+/* Chevron, also the .wp-details marker */
+.wp-chevron,
+.wp-details > summary::before {
+  display: inline-block;
+  flex: none;
+  align-self: center;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+  transition: transform var(--wp-duration);
+}
+
+.wp-chevron:dir(rtl),
+.wp-details:dir(rtl):not([open]) > summary::before {
+  transform: rotate(135deg);
+}
+
+details[open] > summary .wp-chevron,
+[aria-expanded="true"] > .wp-chevron,
+.wp-details[open] > summary::before {
+  transform: translateY(-25%) rotate(45deg);
+}
