@@ -1151,6 +1151,23 @@
                   </ul>
                 </td>
               </tr>
+              <tr>
+                <th scope="row"><code>.wp-band</code></th>
+                <td>
+                  <p>
+                    A band across the window with a card background, such as a
+                    toolbar under the header. Its content lines up with
+                    <code>.wp-page</code>. Put it in a <code>main</code> without
+                    <code>.wp-page</code>, and the page's content after it in a
+                    <code>div.wp-page</code>.
+                  </p>
+                  <p>
+                    It also works as a class on <code>.wp-filters</code>,
+                    <code>.wp-notice</code>, or <code>.wp-card</code>, which
+                    keep their own colors.
+                  </p>
+                </td>
+              </tr>
             </table>
             <h3>Title rows</h3>
             <div class="demo specimens">
@@ -1377,9 +1394,7 @@
               </tr>
               <tr>
                 <th scope="row"><code>.wp-title-lg</code></th>
-                <td>
-                  Larger title for a section (28px instead of 20px).
-                </td>
+                <td>Larger title for a section (28px instead of 20px).</td>
               </tr>
               <tr>
                 <th scope="row"><code>.wp-lead</code></th>
@@ -3655,6 +3670,10 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               give a field a row of its own, add <code>.wp-field-full</code> to
               it. On narrow screens, the fields sit two to a row, and the
               <code>.wp-actions</code> buttons get a row of their own.
+            </p>
+            <p>
+              For a bar across the window, add
+              <a href="#page"><code>.wp-band</code></a> to the form.
             </p>
             <div class="demo">
               <form

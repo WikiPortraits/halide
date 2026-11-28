@@ -25,7 +25,8 @@ a.wp-card:hover {
     .wp-empty,
     .wp-details-body,
     .wp-dialog-body,
-    .wp-notice
+    .wp-notice,
+    .wp-band
   )
   > :last-child {
   margin-bottom: 0;
@@ -39,7 +40,8 @@ a.wp-card:hover {
     .wp-empty,
     .wp-details-body,
     .wp-dialog-body,
-    .wp-notice
+    .wp-notice,
+    .wp-band
   )
   > :nth-last-child(2):has(+ [hidden]) {
   margin-bottom: 0;

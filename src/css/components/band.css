@@ -1,0 +1,17 @@
+/* Band across the window, with content in line with .wp-page */
+
+:where(.wp-band) {
+  padding-block: var(--wp-space-sm);
+  background: var(--wp-card-bg);
+  border: solid var(--wp-border);
+}
+
+.wp-band {
+  margin: 0;
+  padding-inline: max(
+    var(--wp-gutter),
+    (100% - var(--wp-page-width)) / 2 + var(--wp-gutter)
+  );
+  border-width: 0 0 1px;
+  border-radius: 0;
+}

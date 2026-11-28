@@ -112,7 +112,7 @@ th[aria-sort="descending"] .wp-sort::after {
   background-attachment: local, local, scroll, scroll;
 }
 
-:is(.wp-card, .wp-dialog, .wp-details, .wp-section-alt)
+:is(.wp-card, .wp-dialog, .wp-details, .wp-section-alt, .wp-band)
   :is(.wp-table-scroll, .wp-tabs) {
   --wp-scroll-bg: var(--wp-card-bg);
 }

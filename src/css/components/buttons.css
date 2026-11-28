@@ -256,7 +256,8 @@
   border-top: 1px solid var(--wp-border);
 }
 
-:is(.wp-card, .wp-dialog, .wp-details, .wp-section-alt) .wp-actions-sticky {
+:is(.wp-card, .wp-dialog, .wp-details, .wp-section-alt, .wp-band)
+  .wp-actions-sticky {
   background: var(--wp-card-bg);
 }
 

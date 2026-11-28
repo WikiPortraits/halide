@@ -46,3 +46,6 @@
 /* Overlays */
 @import "components/dialogs.css" layer(wp);
 @import "components/toasts.css" layer(wp);
+
+/* After the components it modifies */
+@import "components/band.css" layer(wp);
