@@ -1,7 +1,7 @@
 /* Details */
 
 .wp-details {
-  margin-bottom: var(--wp-space-md);
+  --wp-surface-bg: var(--wp-card-bg);
   border: 1px solid var(--wp-border);
   border-radius: var(--wp-radius);
   background: var(--wp-card-bg);

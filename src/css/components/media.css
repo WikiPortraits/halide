@@ -7,10 +7,6 @@
   gap: var(--wp-space-sm);
 }
 
-.wp-media > :first-child:not(.wp-media-body) {
-  flex: none;
-}
-
 .wp-media-body {
   flex: 1 1 12rem;
   min-width: 0;
@@ -21,16 +17,13 @@
   margin: 0;
 }
 
-.wp-media-actions {
-  display: flex;
+.wp-media > .wp-actions {
   flex: none;
-  flex-wrap: wrap;
-  gap: var(--wp-space-xs);
 }
 
 /* Same breakpoint as header-footer.css */
 @media (max-width: 760px) {
-  .wp-media-actions {
+  .wp-media > .wp-actions {
     flex-basis: 100%;
   }
 }

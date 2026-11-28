@@ -57,7 +57,7 @@
         <div>
           <h1>Components</h1>
         </div>
-        <div class="wp-page-head-actions" role="group" aria-label="Theme">
+        <div class="wp-actions" role="group" aria-label="Theme">
           <button
             class="wp-button wp-button-sm"
             type="button"
@@ -112,7 +112,7 @@
               role="region"
               aria-label="Tokens"
             >
-              <table class="wp-table wp-table-wide">
+              <table class="wp-table wp-table-wide wp-table-middle">
                 <thead>
                   <tr>
                     <th scope="col">Token</th>
@@ -441,8 +441,7 @@
                     <td><code>1.0625rem</code> (17px)</td>
                     <td></td>
                     <td>
-                      <code>h3</code>, intro paragraphs (<code>.wp-lead</code>),
-                      and the site name
+                      <code>h3</code>, intro paragraphs, and the site name
                     </td>
                   </tr>
                   <tr>
@@ -1030,9 +1029,7 @@
                     <li><a href="#privacy">Privacy</a></li>
                     <li><a href="#terms">Terms of use</a></li>
                   </ul>
-                  <p class="wp-footer-meta">
-                    Photos licensed under CC BY-SA 4.0.
-                  </p>
+                  <p>Photos licensed under CC BY-SA 4.0.</p>
                 </div>
               </footer>
             </div>
@@ -1052,10 +1049,7 @@
                 <th scope="row"><code>.wp-footer-links</code></th>
                 <td>A wrapping row of links</td>
               </tr>
-              <tr>
-                <th scope="row"><code>.wp-footer-meta</code></th>
-                <td>A line of small print (e.g. license note)</td>
-              </tr>
+
               <tr>
                 <th scope="row">
                   <code>.wp-footer-columns</code>
@@ -1093,7 +1087,7 @@
                       </ul>
                     </div>
                   </div>
-                  <p class="wp-footer-meta wp-footer-divider">
+                  <p class="wp-footer-divider">
                     Photos licensed under CC BY-SA 4.0.
                   </p>
                 </div>
@@ -1126,6 +1120,15 @@
                 </td>
               </tr>
             </table>
+            <h3>Spacing</h3>
+            <p>
+              Most block components have a bottom margin of 16px. Page heads,
+              tabs, steps, stats, filters, and pagers have a 24px bottom margin.
+              The margin is removed from the last item in a page, card, dialog,
+              or table cell, as well as items in Halide rows and grids. If
+              you're using your own flex or grid layout, set
+              <code>margin: 0</code> on its items.
+            </p>
             <h3>Full-width sections</h3>
             <table class="wp-table spec">
               <tr>
@@ -1187,23 +1190,24 @@
                     <h3>Events</h3>
                     <p>Upcoming events with a photographer.</p>
                   </div>
-                  <div class="wp-page-head-actions">
+                  <div class="wp-actions">
                     <button class="wp-button wp-button-brand" type="button">
                       New event
                     </button>
                   </div>
                 </div>
                 <figcaption>
-                  <code>.wp-page-head</code> <code>.wp-page-head-actions</code>
+                  <code>.wp-page-head</code> <code>.wp-actions</code>
                 </figcaption>
               </figure>
               <figure class="specimen specimen-block">
                 <div class="wp-section-head" data-markup="h2">
                   <h3>Photographers</h3>
-                  <span class="wp-count">12</span><a href="#page">See all</a>
+                  <span class="wp-text-sm wp-subtle">12</span>
+                  <a class="wp-push-end" href="#page">See all</a>
                 </div>
                 <figcaption>
-                  <code>.wp-section-head</code> <code>.wp-count</code>
+                  <code>.wp-section-head</code> <code>.wp-push-end</code>
                 </figcaption>
               </figure>
             </div>
@@ -1216,24 +1220,20 @@
                 </td>
               </tr>
               <tr>
-                <th scope="row">
-                  <code>.wp-page-head</code> <code>.wp-page-head-actions</code>
-                </th>
+                <th scope="row"><code>.wp-page-head</code></th>
                 <td>
                   Page title and its intro line, with the page's buttons beside
-                  them in <code>.wp-page-head-actions</code>. Use an
-                  <code>h1</code> for the title, and wrap it and the intro line
-                  in one <code>div</code>.
+                  them in <code>.wp-actions</code>. Use an <code>h1</code> for
+                  the title, and wrap it and the intro line in one
+                  <code>div</code>.
                 </td>
               </tr>
               <tr>
-                <th scope="row">
-                  <code>.wp-section-head</code> <code>.wp-count</code>
-                </th>
+                <th scope="row"><code>.wp-section-head</code></th>
                 <td>
-                  Heading for a section within a page, with an optional count
-                  after it. A link or button at the end of the row sits on the
-                  far side.
+                  Heading row for a section of a page. Other items sit beside
+                  the heading. To move one to the far side, apply
+                  <code>.wp-push-end</code>.
                 </td>
               </tr>
             </table>
@@ -1340,7 +1340,8 @@
               </figure>
               <figure class="specimen specimen-block">
                 <div class="wp-empty" data-markup>
-                  <strong>No events yet</strong>You may add an event.
+                  <strong class="wp-empty-title">No events yet</strong>You may
+                  add an event.
                 </div>
                 <figcaption><code>.wp-empty</code></figcaption>
               </figure>
@@ -1359,7 +1360,7 @@
                 <th scope="row"><code>.wp-empty</code></th>
                 <td>
                   Dashed box in place of an empty list. To give it a title,
-                  start it with a <code>&lt;strong&gt;</code>.
+                  start it with a <code>.wp-empty-title</code>.
                 </td>
               </tr>
             </table>
@@ -1384,10 +1385,13 @@
                 <figcaption><code>.wp-title-lg</code></figcaption>
               </figure>
               <figure class="specimen specimen-block">
-                <p class="wp-lead" data-markup>
+                <p class="wp-prose wp-text-lg wp-subtle" data-markup>
                   An intro paragraph under a page title, in larger gray text.
                 </p>
-                <figcaption><code>.wp-lead</code></figcaption>
+                <figcaption>
+                  <code>.wp-prose</code> <code>.wp-text-lg</code>
+                  <code>.wp-subtle</code>
+                </figcaption>
               </figure>
             </div>
             <table class="wp-table spec">
@@ -1402,12 +1406,7 @@
                 <th scope="row"><code>.wp-title-lg</code></th>
                 <td>Larger title for a section (28px instead of 20px).</td>
               </tr>
-              <tr>
-                <th scope="row"><code>.wp-lead</code></th>
-                <td>
-                  An intro paragraph under a page title, in larger gray text
-                </td>
-              </tr>
+
               <tr>
                 <th scope="row"><code>.wp-prose</code></th>
                 <td>
@@ -1480,8 +1479,24 @@
                 <figcaption><code>.wp-subtle</code></figcaption>
               </figure>
               <figure class="specimen">
-                <span class="wp-caps" data-markup>Depicted</span>
+                <span class="wp-caps" data-markup>Uppercase text</span>
                 <figcaption><code>.wp-caps</code></figcaption>
+              </figure>
+              <figure class="specimen">
+                <span class="wp-text-sm" data-markup>Small text</span>
+                <figcaption><code>.wp-text-sm</code></figcaption>
+              </figure>
+              <figure class="specimen">
+                <span class="wp-text-xs" data-markup>Extra-small text</span>
+                <figcaption><code>.wp-text-xs</code></figcaption>
+              </figure>
+              <figure class="specimen">
+                <span
+                  class="wp-caps wp-semibold wp-subtle wp-text-xs"
+                  data-markup
+                  >Depicted</span
+                >
+                <figcaption>A small label</figcaption>
               </figure>
               <figure class="specimen">
                 <span class="wp-truncate" style="max-width: 16rem" data-markup
@@ -1505,16 +1520,38 @@
               <tr>
                 <th scope="row"><code>.wp-subtle</code></th>
                 <td>
-                  Gray text. For small gray notes, use
-                  <a href="#forms"><code>.wp-hint</code></a
-                  >.
+                  Gray text. Add <code>.wp-text-sm</code> for a small note.
                 </td>
               </tr>
               <tr>
                 <th scope="row"><code>.wp-caps</code></th>
                 <td>
-                  Small uppercase label, such as a <code>dt</code> or a heading
-                  above a list of tags
+                  Uppercase text. For a small label, add
+                  <code>.wp-semibold</code>, <code>.wp-subtle</code>, and
+                  <code>.wp-text-xs</code>.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-semibold</code></th>
+                <td>Weight 600, as in headings and labels</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <code>.wp-text-lg</code> <code>.wp-text-sm</code>
+                  <code>.wp-text-xs</code>
+                </th>
+                <td>
+                  17px, 13px, and 12px text. Components with their own size
+                  (such as badges) keep it.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <code>.wp-push-start</code> <code>.wp-push-end</code>
+                </th>
+                <td>
+                  Keeps an item at the start or end of a row and pushes the rest
+                  away
                 </td>
               </tr>
               <tr>
@@ -2009,9 +2046,9 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   <code>.wp-actions</code> <code>.wp-push-start</code>
                 </th>
                 <td>
-                  A row of buttons. To keep one button at the start and push the
-                  rest to the end, add <code>.wp-push-start</code> to that
-                  button.
+                  A row of buttons, with a top margin when it follows something.
+                  To keep one button at the start and push the rest to the end,
+                  add <code>.wp-push-start</code> to that button.
                 </td>
               </tr>
               <tr>
@@ -2261,13 +2298,6 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
             <h3>Labels and messages</h3>
             <table class="wp-table spec">
               <tr>
-                <th scope="row"><code>.wp-label</code></th>
-                <td>
-                  Bold style for a label outside a <code>.wp-field</code>.
-                  Labels and legends inside one are already bold.
-                </td>
-              </tr>
-              <tr>
                 <th scope="row"><code>.wp-optional</code></th>
                 <td>Marks a field you may leave empty</td>
               </tr>
@@ -2275,8 +2305,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <th scope="row"><code>.wp-hint</code></th>
                 <td>
                   Help text under a field. To tie it to the field, use
-                  <code>aria-describedby</code>. Also use it for small gray
-                  notes elsewhere on the page.
+                  <code>aria-describedby</code>.
                 </td>
               </tr>
               <tr>
@@ -2644,7 +2673,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <div class="wp-notice wp-notice-warning" data-markup>
                   <strong class="wp-notice-title">Email not confirmed</strong>
                   <p>Confirm it to receive updates.</p>
-                  <div class="wp-notice-actions">
+                  <div class="wp-actions">
                     <a class="wp-button wp-button-sm" href="#notices"
                       >Resend email</a
                     >
@@ -2653,7 +2682,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <figcaption>
                   <code>.wp-notice-warning</code>
                   <code>.wp-notice-title</code>
-                  <code>.wp-notice-actions</code>
+                  <code>.wp-actions</code>
                 </figcaption>
               </figure>
               <figure class="specimen specimen-block">
@@ -2676,8 +2705,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               </tr>
               <tr>
                 <th scope="row">
-                  <code>.wp-notice-title</code>
-                  <code>.wp-notice-actions</code>
+                  <code>.wp-notice-title</code> <code>.wp-actions</code>
                 </th>
                 <td>A bold heading, and a row of buttons under the text</td>
               </tr>
@@ -2767,7 +2795,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               <figure class="specimen specimen-block">
                 <div class="wp-notice wp-notice-error" role="alert" data-markup>
                   <p>Couldn't load the events.</p>
-                  <div class="wp-notice-actions">
+                  <div class="wp-actions">
                     <button class="wp-button wp-button-sm" type="button">
                       Retry
                     </button>
@@ -3311,7 +3339,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   <h3>Girl with a Pearl Earring.jpg</h3>
                   <p class="wp-subtle">Uploaded 2 November · 4.1 MB</p>
                 </div>
-                <div class="wp-media-actions">
+                <div class="wp-actions">
                   <button class="wp-button wp-button-sm" type="button">
                     Edit
                   </button>
@@ -3328,13 +3356,12 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               <tr>
                 <th scope="row">
                   <code>.wp-media</code> <code>.wp-media-body</code>
-                  <code>.wp-media-actions</code>
                 </th>
                 <td>
                   A thumbnail or avatar at the start, text beside it in
                   <code>.wp-media-body</code>, and buttons at the end in
-                  <code>.wp-media-actions</code>. On narrow screens, the buttons
-                  move to a line of their own.
+                  <code>.wp-actions</code>. On narrow screens, the buttons move
+                  to a line of their own.
                 </td>
               </tr>
             </table>
@@ -3379,7 +3406,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                         >Photographer · San Francisco</span
                       >
                     </div>
-                    <div class="wp-media-actions">
+                    <div class="wp-actions">
                       <button class="wp-button wp-button-sm" type="button">
                         Invite
                       </button>
@@ -3461,7 +3488,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 aria-label="Events"
                 data-markup
               >
-                <table class="wp-table wp-table-wide">
+                <table class="wp-table wp-table-wide wp-table-middle">
                   <thead>
                     <tr>
                       <th><span class="wp-visually-hidden">Photo</span></th>
@@ -3519,7 +3546,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               when the table sorts.
             </p>
             <div class="demo">
-              <table class="wp-table" data-markup>
+              <table class="wp-table wp-table-middle" data-markup>
                 <thead>
                   <tr>
                     <th data-wp-sort>Event</th>
@@ -3593,8 +3620,8 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                     <li>On the page: the page background</li>
                     <li>
                       Inside <code>.wp-card</code>, <code>.wp-dialog</code>,
-                      <code>.wp-details</code>, and
-                      <code>.wp-section-alt</code>: the card background
+                      <code>.wp-details</code>, <code>.wp-section-alt</code>,
+                      and <code>.wp-band</code>: the card background
                     </li>
                   </ul>
                   <p>
@@ -3618,8 +3645,14 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <th scope="row"><code>.wp-actions</code></th>
                 <td>
                   Buttons in a cell. Put it directly inside the
-                  <code>td</code>. The buttons stay on one line, and the row's
-                  cells center vertically.
+                  <code>td</code>, and the buttons stay on one line.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-table-middle</code></th>
+                <td>
+                  Centers every cell vertically, for rows with thumbnails,
+                  avatars, or buttons
                 </td>
               </tr>
               <tr>
@@ -3672,18 +3705,18 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
           <section id="filters">
             <h2>Filters</h2>
             <p>
-              A <code>.wp-filters</code> form: fields in a row above a list. To
-              give a field a row of its own, add <code>.wp-field-full</code> to
-              it. On narrow screens, the fields sit two to a row, and the
-              <code>.wp-actions</code> buttons get a row of their own.
+              A <code>.wp-filters</code> form: fields in a row above a list. For
+              a panel around it, add <code>.wp-card</code>, or
+              <a href="#page"><code>.wp-band</code></a> for a bar across the
+              window. To give a field a row of its own, add
+              <code>.wp-field-full</code> to it. On narrow screens, the fields
+              sit two to a row, and the <code>.wp-actions</code> buttons get a
+              row of their own.
             </p>
-            <p>
-              For a bar across the window, add
-              <a href="#page"><code>.wp-band</code></a> to the form.
-            </p>
+
             <div class="demo">
               <form
-                class="wp-filters"
+                class="wp-filters wp-card"
                 method="get"
                 onsubmit="return false;"
                 data-markup

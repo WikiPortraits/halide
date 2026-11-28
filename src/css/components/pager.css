@@ -6,7 +6,6 @@
   align-items: center;
   justify-content: center;
   gap: var(--wp-space-2xs);
-  margin: var(--wp-space-xl) 0;
 }
 
 .wp-pager .wp-button {

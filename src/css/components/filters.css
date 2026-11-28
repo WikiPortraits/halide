@@ -5,11 +5,6 @@
   flex-wrap: wrap;
   align-items: flex-end;
   gap: var(--wp-space-sm) var(--wp-space-md);
-  margin-bottom: var(--wp-space-xl);
-  padding: var(--wp-space-sm) var(--wp-space-md);
-  background: var(--wp-card-bg);
-  border: 1px solid var(--wp-border);
-  border-radius: var(--wp-radius);
 }
 
 .wp-filters > .wp-field {
@@ -18,10 +13,6 @@
 
 .wp-filters > .wp-field-full {
   flex-basis: 100%;
-}
-
-.wp-filters > .wp-actions {
-  margin-top: 0;
 }
 
 /* Same breakpoint as header-footer.css */

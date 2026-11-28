@@ -1,6 +1,7 @@
 /* Band across the window, with content in line with .wp-page */
 
 :where(.wp-band) {
+  --wp-surface-bg: var(--wp-card-bg);
   padding-block: var(--wp-space-sm);
   background: var(--wp-card-bg);
   border: solid var(--wp-border);

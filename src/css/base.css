@@ -99,10 +99,31 @@
   }
 
   .wp-caps {
-    font-size: var(--wp-font-size-sm);
-    font-weight: 600;
     text-transform: uppercase;
-    color: var(--wp-text-subtle);
+  }
+
+  .wp-semibold {
+    font-weight: 600;
+  }
+
+  .wp-text-xs {
+    font-size: var(--wp-font-size-xs);
+  }
+
+  .wp-text-sm {
+    font-size: var(--wp-font-size-sm);
+  }
+
+  .wp-text-lg {
+    font-size: var(--wp-font-size-lg);
+  }
+
+  .wp-push-start {
+    margin-inline-end: auto;
+  }
+
+  .wp-push-end {
+    margin-inline-start: auto;
   }
 
   /* Needs a width limit, its own or its parent's */

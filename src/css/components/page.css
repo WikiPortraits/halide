@@ -1,5 +1,57 @@
 /* Page */
 
+/* Space under block components */
+:where(
+  .wp-card,
+  .wp-rows,
+  .wp-photos,
+  .wp-grid,
+  .wp-table,
+  .wp-table-scroll,
+  .wp-dl,
+  .wp-tags,
+  .wp-media,
+  .wp-empty,
+  .wp-notice,
+  .wp-details,
+  .wp-code,
+  .wp-code-wrap
+) {
+  margin-block: 0 var(--wp-space-md);
+}
+
+:where(.wp-page-head, .wp-tabs, .wp-steps, .wp-stats, .wp-filters, .wp-pager) {
+  margin-block: 0 var(--wp-space-xl);
+}
+
+:where(.wp-section-head, .wp-back) {
+  margin-bottom: var(--wp-space-sm);
+}
+
+:where(* + .wp-section-head) {
+  margin-top: var(--wp-space-2xl);
+}
+
+:where(* + .wp-pager) {
+  margin-top: var(--wp-space-xl);
+}
+
+/* Rows and grids space their items with gap */
+:is(
+    .wp-grid,
+    .wp-filters,
+    .wp-field,
+    .wp-field-row,
+    .wp-field-row-fit,
+    .wp-page-head,
+    .wp-section-head,
+    .wp-media,
+    .wp-actions
+  )
+  > * {
+  margin-block: 0;
+}
+
 .wp-page {
   width: 100%;
   max-width: var(--wp-page-width);
@@ -17,7 +69,6 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--wp-space-sm) var(--wp-space-xl);
-  margin-bottom: var(--wp-space-xl);
 }
 
 .wp-page-head > :first-child {
@@ -35,36 +86,11 @@
   color: var(--wp-text-subtle);
 }
 
-.wp-page-head-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--wp-space-xs);
-}
-
 .wp-section-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: var(--wp-space-xs) var(--wp-space-sm);
-  margin-bottom: var(--wp-space-sm);
-}
-
-/* Let a site's own spacing win */
-:where(* + .wp-section-head) {
-  margin-top: var(--wp-space-2xl);
-}
-
-.wp-section-head > :is(h2, h3) {
-  margin: 0;
-}
-
-.wp-section-head > :last-child:not(:first-child, .wp-count) {
-  margin-inline-start: auto;
-}
-
-.wp-count {
-  font-size: var(--wp-font-size-sm);
-  color: var(--wp-text-subtle);
 }
 
 /* Full-width sections whose content lines up with .wp-page */
@@ -80,6 +106,7 @@
 }
 
 .wp-section-alt {
+  --wp-surface-bg: var(--wp-card-bg);
   background: var(--wp-card-bg);
   border-block: 1px solid var(--wp-border);
 }
@@ -88,7 +115,6 @@
   display: inline-flex;
   align-items: center;
   gap: var(--wp-space-2xs);
-  margin-bottom: var(--wp-space-sm);
   font-size: var(--wp-font-size-base);
   overflow-wrap: anywhere;
 }

@@ -61,10 +61,6 @@ section > h2 {
 section > h3 {
   margin-top: var(--wp-space-xl);
 }
-/* Add space under blocks with no bottom margin */
-section > :is(.wp-grid, .wp-table) {
-  margin-bottom: var(--wp-space-md);
-}
 section > :last-child {
   margin-bottom: 0;
 }
@@ -316,7 +312,7 @@ section > :last-child {
   position: relative;
   padding-block: calc(2 * var(--wp-space-3xl));
 }
-.hero .wp-lead {
+.hero p {
   color: #d9d6cf;
 }
 /* Sidebar breakpoint */

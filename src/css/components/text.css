@@ -19,12 +19,6 @@
   font-size: clamp(var(--wp-font-size-xl), 1rem + 1vw, var(--wp-font-size-2xl));
 }
 
-.wp-lead {
-  max-width: var(--wp-line-length);
-  font-size: var(--wp-font-size-lg);
-  color: var(--wp-text-subtle);
-}
-
 .wp-prose {
   max-width: var(--wp-line-length);
 }

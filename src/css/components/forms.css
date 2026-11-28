@@ -208,8 +208,7 @@
 }
 
 .wp-field > label:not(.wp-check),
-fieldset.wp-field > legend,
-.wp-label {
+fieldset.wp-field > legend {
   font-weight: 600;
 }
 
@@ -320,15 +319,14 @@ fieldset.wp-field > legend {
   display: block;
 }
 
-.wp-checks {
+.wp-checks,
+.wp-choices {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
   gap: var(--wp-space-2xs) var(--wp-space-md);
 }
 
 .wp-choices {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
   gap: var(--wp-space-xs);
 }
 

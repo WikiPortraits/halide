@@ -1,6 +1,7 @@
 /* Dialogs */
 
 .wp-dialog {
+  --wp-surface-bg: var(--wp-card-bg);
   width: 35rem;
   max-width: calc(100vw - 2 * var(--wp-space-md));
   max-height: calc(

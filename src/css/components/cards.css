@@ -1,6 +1,7 @@
 /* Cards */
 
 .wp-card {
+  --wp-surface-bg: var(--wp-card-bg);
   padding: var(--wp-space-lg);
   background: var(--wp-card-bg);
   border: 1px solid var(--wp-border);
@@ -47,6 +48,18 @@ a.wp-card:hover {
   margin-bottom: 0;
 }
 
+:is(
+    .wp-table td,
+    .wp-table th,
+    .wp-dl dd,
+    .wp-rows > li,
+    .wp-grid > li,
+    .wp-media-body
+  )
+  > :last-child {
+  margin-bottom: 0;
+}
+
 /* Set on the grid:
    * --wp-grid-min: smallest column width
    * --wp-grid-columns: most columns
@@ -71,13 +84,8 @@ a.wp-card:hover {
     )
   );
   gap: var(--wp-grid-gap);
-  margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.wp-grid > :is(.wp-notice, .wp-details, .wp-table-scroll) {
-  margin-bottom: 0;
 }
 
 .wp-grid > .wp-card,

@@ -4,7 +4,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--wp-space-xs) var(--wp-space-lg);
-  margin: 0 0 var(--wp-space-xl);
   padding: 0;
   list-style: none;
   counter-reset: wp-step;

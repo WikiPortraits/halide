@@ -8,7 +8,7 @@
   border-radius: var(--wp-radius);
 }
 
-.wp-empty > strong:first-child {
+.wp-empty-title {
   display: block;
   padding-bottom: var(--wp-space-2xs);
   font-weight: 600;

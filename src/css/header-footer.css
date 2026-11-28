@@ -493,10 +493,6 @@
     margin-bottom: 0;
   }
 
-  .wp-footer-meta {
-    font-size: var(--wp-font-size-sm);
-  }
-
   .wp-footer-columns {
     display: grid;
     grid-template-columns: minmax(0, 2fr);

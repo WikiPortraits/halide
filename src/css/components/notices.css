@@ -2,7 +2,6 @@
 
 .wp-notice {
   position: relative;
-  margin-bottom: var(--wp-space-md);
   padding: var(--wp-space-sm) var(--wp-space-md);
   overflow-wrap: anywhere;
   background: var(--wp-link-soft);
@@ -16,10 +15,7 @@
   font-weight: 600;
 }
 
-.wp-notice-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--wp-space-xs);
+.wp-notice > .wp-actions {
   margin-top: var(--wp-space-xs);
 }
 

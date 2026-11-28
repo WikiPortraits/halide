@@ -8,7 +8,6 @@
     minmax(min(50% - var(--wp-space-sm) / 2, var(--wp-photo-min)), 1fr)
   );
   gap: var(--wp-space-sm);
-  margin: 0;
   padding: 0;
   list-style: none;
 }

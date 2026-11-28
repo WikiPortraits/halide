@@ -14,7 +14,7 @@
   border-bottom: 1px solid var(--wp-border);
 }
 
-.wp-table tr:has(> td > :is(.wp-thumb, .wp-avatar, .wp-actions)) > * {
+.wp-table-middle :is(th, td) {
   vertical-align: middle;
 }
 
@@ -36,7 +36,6 @@
 
 .wp-table td > .wp-actions {
   flex-wrap: nowrap;
-  margin-top: 0;
 }
 
 .wp-table .wp-table-empty {
@@ -89,7 +88,7 @@ th[aria-sort="descending"] .wp-sort::after {
    Shade overflowing sides, covered at the ends by the first two layers */
 .wp-table-scroll,
 .wp-tabs {
-  --wp-scroll-bg: var(--wp-bg);
+  --wp-scroll-bg: var(--wp-surface-bg, var(--wp-bg));
   overflow-x: auto;
   background:
     linear-gradient(to right, var(--wp-scroll-bg) 50%, transparent) left /
@@ -112,13 +111,8 @@ th[aria-sort="descending"] .wp-sort::after {
   background-attachment: local, local, scroll, scroll;
 }
 
-:is(.wp-card, .wp-dialog, .wp-details, .wp-section-alt, .wp-band)
-  :is(.wp-table-scroll, .wp-tabs) {
-  --wp-scroll-bg: var(--wp-card-bg);
-}
-
-.wp-table-scroll {
-  margin-bottom: var(--wp-space-md);
+.wp-table-scroll > .wp-table {
+  margin-bottom: 0;
 }
 
 .wp-table-scroll:focus-visible,

@@ -4,7 +4,6 @@
   display: grid;
   grid-template-columns: minmax(min(8rem, 35%), max-content) minmax(50%, 1fr);
   gap: var(--wp-space-xs) var(--wp-space-lg);
-  margin: 0;
   overflow-wrap: anywhere;
 }
 

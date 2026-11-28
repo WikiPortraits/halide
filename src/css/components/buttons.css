@@ -60,25 +60,10 @@
   background: var(--wp-danger-soft);
 }
 
-/* Row actions and toolbars */
-.wp-button-quiet {
-  padding-inline: var(--wp-space-xs);
-  background: none;
-  border-color: transparent;
-}
-
-.wp-button-quiet:hover {
-  background: color-mix(in srgb, currentColor 12%, transparent);
-}
-
 .wp-button-sm {
   min-height: var(--wp-control-height-sm);
   padding: var(--wp-space-2xs) var(--wp-space-sm);
   font-size: var(--wp-font-size-sm);
-}
-
-.wp-button-quiet.wp-button-sm {
-  padding-inline: var(--wp-space-xs);
 }
 
 .wp-button-full {
@@ -89,6 +74,17 @@
 .wp-button-lg {
   min-height: var(--wp-tap-size);
   padding: var(--wp-space-2xs) var(--wp-space-lg);
+}
+
+/* Row actions and toolbars */
+.wp-button-quiet {
+  padding-inline: var(--wp-space-xs);
+  background: none;
+  border-color: transparent;
+}
+
+.wp-button-quiet:hover {
+  background: color-mix(in srgb, currentColor 12%, transparent);
 }
 
 .wp-button:is([aria-pressed="true"], [aria-current="page"]),
@@ -234,17 +230,16 @@
   inset: calc(-1 * var(--wp-space-xs));
 }
 
-/* Row of buttons under a form */
+/* Row of buttons */
 .wp-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--wp-space-xs);
-  margin-top: var(--wp-space-lg);
 }
 
-.wp-push-start {
-  margin-inline-end: auto;
+:where(* + .wp-actions) {
+  margin-top: var(--wp-space-lg);
 }
 
 .wp-actions-sticky {
@@ -252,13 +247,8 @@
   bottom: 0;
   z-index: 1;
   padding-block: var(--wp-space-sm);
-  background: var(--wp-bg);
+  background: var(--wp-surface-bg, var(--wp-bg));
   border-top: 1px solid var(--wp-border);
-}
-
-:is(.wp-card, .wp-dialog, .wp-details, .wp-section-alt, .wp-band)
-  .wp-actions-sticky {
-  background: var(--wp-card-bg);
 }
 
 /* Keep focused fields clear of the sticky row */

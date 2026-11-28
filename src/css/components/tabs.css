@@ -3,7 +3,6 @@
 .wp-tabs {
   display: flex;
   gap: var(--wp-space-2xs);
-  margin-bottom: var(--wp-space-xl);
   box-shadow: inset 0 -1px var(--wp-border);
 }
 

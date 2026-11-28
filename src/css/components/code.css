@@ -8,7 +8,6 @@
 }
 
 .wp-code {
-  margin: 0 0 var(--wp-space-md);
   padding: var(--wp-space-sm) var(--wp-space-md);
   overflow: auto;
   font-size: var(--wp-font-size-sm);
@@ -21,7 +20,6 @@
 
 .wp-code-wrap {
   position: relative;
-  margin-bottom: var(--wp-space-md);
 }
 
 .wp-code-wrap > .wp-code {
