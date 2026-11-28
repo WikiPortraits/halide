@@ -254,6 +254,11 @@ fieldset.wp-field > legend {
   padding-left: var(--wp-control-height);
 }
 
+/* Full width while the button is hidden */
+.wp-input-wrap:has(> .wp-input-button[hidden]) > input {
+  padding-inline: var(--wp-space-sm);
+}
+
 .wp-input-button {
   position: absolute;
   inset-block: 0;
