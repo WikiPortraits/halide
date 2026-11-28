@@ -78,6 +78,7 @@
     padding: var(--wp-space-xs) 0;
     font: inherit;
     font-size: var(--wp-font-size-base);
+    font-weight: 500;
     color: var(--wp-bar-text-subtle);
     text-align: start;
     text-decoration: none;
