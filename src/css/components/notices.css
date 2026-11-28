@@ -2,6 +2,7 @@
 
 .wp-notice {
   position: relative;
+  margin-bottom: var(--wp-space-md);
   padding: var(--wp-space-sm) var(--wp-space-md);
   overflow-wrap: anywhere;
   background: var(--wp-link-soft);

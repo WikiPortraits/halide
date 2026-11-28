@@ -14,7 +14,7 @@
   border-bottom: 1px solid var(--wp-border);
 }
 
-.wp-table tr:has(> td > :is(.wp-thumb, .wp-avatar)) > * {
+.wp-table tr:has(> td > :is(.wp-thumb, .wp-avatar, .wp-actions)) > * {
   vertical-align: middle;
 }
 
@@ -32,6 +32,11 @@
 .wp-table .wp-num {
   text-align: end;
   font-variant-numeric: tabular-nums;
+}
+
+.wp-table td > .wp-actions {
+  flex-wrap: nowrap;
+  margin-top: 0;
 }
 
 .wp-table .wp-table-empty {
@@ -110,6 +115,10 @@ th[aria-sort="descending"] .wp-sort::after {
 :is(.wp-card, .wp-dialog, .wp-details, .wp-section-alt)
   :is(.wp-table-scroll, .wp-tabs) {
   --wp-scroll-bg: var(--wp-card-bg);
+}
+
+.wp-table-scroll {
+  margin-bottom: var(--wp-space-md);
 }
 
 .wp-table-scroll:focus-visible,

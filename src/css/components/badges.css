@@ -30,6 +30,14 @@
   background: var(--wp-danger-soft);
 }
 
+a.wp-badge {
+  text-decoration: none;
+}
+
+a.wp-badge:hover {
+  border-color: currentColor;
+}
+
 .wp-dot {
   display: inline-block;
   width: 0.5rem;

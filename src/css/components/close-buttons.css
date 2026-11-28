@@ -20,6 +20,7 @@
 .wp-dialog-close::before,
 .wp-toast-close::before,
 .wp-notice-close::before,
+.wp-input-clear::before,
 .wp-lightbox-button::before {
   --wp-button-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.2 3.2l9.6 9.6m0-9.6-9.6 9.6' stroke='%23000' stroke-width='1.7'/%3E%3C/svg%3E");
   content: "";
@@ -36,6 +37,7 @@
   .wp-dialog-close::before,
   .wp-toast-close::before,
   .wp-notice-close::before,
+  .wp-input-clear::before,
   .wp-lightbox-button::before {
     forced-color-adjust: none;
     background: ButtonText;

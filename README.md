@@ -42,6 +42,8 @@ Add the four stylesheets, your own stylesheet, and the Halide script to the page
 <script src="/halide/js/ui.js" defer></script>
 ```
 
+Halide draws its icons with `data:` URLs. If your site sends a `Content-Security-Policy` header, add `img-src 'self' data:` to the allowlist.
+
 ## Development
 
 The source files are in `src`. Run `npm run build` to create `dist` (the folder published on npm).

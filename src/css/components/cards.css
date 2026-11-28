@@ -74,6 +74,10 @@ a.wp-card:hover {
   list-style: none;
 }
 
+.wp-grid > :is(.wp-notice, .wp-details, .wp-table-scroll) {
+  margin-bottom: 0;
+}
+
 .wp-grid > .wp-card,
 .wp-grid > li > a.wp-card {
   display: flex;

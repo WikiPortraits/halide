@@ -237,6 +237,54 @@ fieldset.wp-field > legend {
   color: var(--wp-danger);
 }
 
+/* Button inside end of an input */
+.wp-input-wrap {
+  position: relative;
+  display: block;
+}
+
+/* Pad the button's side */
+.wp-input-wrap > input {
+  width: 100%;
+  padding-right: var(--wp-control-height);
+}
+
+.wp-input-wrap:dir(rtl) > input {
+  padding-right: var(--wp-space-sm);
+  padding-left: var(--wp-control-height);
+}
+
+.wp-input-button {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--wp-control-height);
+  color: var(--wp-text-subtle);
+  border-radius: var(--wp-radius);
+}
+
+.wp-input-button:hover {
+  color: var(--wp-text);
+}
+
+.wp-input-button:focus-visible {
+  outline: 2px solid var(--wp-focus-color);
+  outline-offset: -2px;
+  box-shadow: none;
+}
+
+.wp-input-clear {
+  font-size: 0;
+}
+
+/* Hide browser's own clear button in search input */
+.wp-input-wrap:has(> .wp-input-clear) > input::-webkit-search-cancel-button {
+  display: none;
+}
+
 /* Checkbox or radio with its label: bare, or in a tile */
 .wp-check,
 .wp-choice {

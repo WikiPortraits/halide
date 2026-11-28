@@ -941,7 +941,13 @@
                 <th scope="row"><code>.wp-truncate</code></th>
                 <td>
                   Cuts off long text in the menu, such as a user's name, with an
-                  ellipsis. See <a href="#text">Helpers</a>.
+                  ellipsis. Put it on a <code>&lt;span&gt;</code> inside the
+                  link, as in
+                  <code
+                    >&lt;a href="/account"&gt;&lt;span
+                    class="wp-truncate"&gt;Dorothea
+                    Lange&lt;/span&gt;&lt;/a&gt;</code
+                  >. See <a href="#text">Helpers</a>.
                 </td>
               </tr>
               <tr>
@@ -1366,6 +1372,12 @@
                 </td>
               </tr>
               <tr>
+                <th scope="row"><code>.wp-lead</code></th>
+                <td>
+                  An intro paragraph under a page title, in larger gray text
+                </td>
+              </tr>
+              <tr>
                 <th scope="row"><code>.wp-prose</code></th>
                 <td>
                   <p>
@@ -1456,6 +1468,14 @@
             </div>
             <table class="wp-table spec">
               <tr>
+                <th scope="row"><code>.wp-subtle</code></th>
+                <td>
+                  Gray text. For small gray notes, use
+                  <a href="#forms"><code>.wp-hint</code></a
+                  >.
+                </td>
+              </tr>
+              <tr>
                 <th scope="row"><code>.wp-truncate</code></th>
                 <td>
                   Cuts off a line of text with an ellipsis. To set where it cuts
@@ -1544,10 +1564,7 @@
                 Give the button <code>data-wp-copy="id"</code>, where
                 <code>id</code> is the ID of the element to copy.
               </li>
-              <li>
-                Load the script, and put a <code>.wp-toasts</code> holder on the
-                page for the "Copied" toast.
-              </li>
+              <li>Load the script. It confirms the copy with a toast.</li>
             </ol>
             <div class="demo">
               <div class="wp-code-wrap" data-markup>
@@ -1570,8 +1587,9 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
           <section id="buttons">
             <h2>Buttons</h2>
             <p>
-              Use one filled button per screen, and pick either brand or black
-              for the whole site. Style and size classes go with
+              Use one filled button per screen, not counting the header, and
+              pick either brand or black for the whole site. Style and size
+              classes go with
               <code>.wp-button</code>, as in
               <code>class="wp-button wp-button-brand"</code>.
             </p>
@@ -1648,14 +1666,32 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
             </div>
             <table class="wp-table spec">
               <tr>
-                <th scope="row"><code>.wp-button-brand</code></th>
-                <td>Colored by <code>--wp-brand</code>.</td>
+                <th scope="row">
+                  <code>.wp-button-brand</code> <code>.wp-button-black</code>
+                </th>
+                <td>
+                  Filled button for the main action, colored by
+                  <code>--wp-brand</code> or <code>--wp-black</code>.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-button-danger</code></th>
+                <td>Red button for a destructive action.</td>
               </tr>
               <tr>
                 <th scope="row"><code>.wp-button-quiet</code></th>
                 <td>
                   Button for row actions and toolbars, with a background only on
                   hover.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <code>.wp-link-button</code> <code>-danger</code>
+                </th>
+                <td>
+                  A button that looks like a link. To make it red, add
+                  <code>-danger</code>.
                 </td>
               </tr>
             </table>
@@ -1707,8 +1743,16 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
             </div>
             <table class="wp-table spec">
               <tr>
+                <th scope="row"><code>.wp-button-sm</code></th>
+                <td>A smaller button, for tight spaces such as table rows.</td>
+              </tr>
+              <tr>
                 <th scope="row"><code>.wp-button-lg</code></th>
                 <td>A larger button for a call to action.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-button-full</code></th>
+                <td>A button as wide as its container.</td>
               </tr>
             </table>
 
@@ -1775,6 +1819,17 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </button>
                 <p id="toggle-demo" hidden data-markup>The options.</p>
                 <figcaption><code>data-wp-toggle="id"</code></figcaption>
+              </figure>
+              <figure class="specimen">
+                <button
+                  class="wp-button"
+                  type="button"
+                  data-wp-copy-text="https://example.com/events/12"
+                  data-markup
+                >
+                  Copy link
+                </button>
+                <figcaption><code>data-wp-copy-text</code></figcaption>
               </figure>
               <figure class="specimen">
                 <div class="specimen-row">
@@ -1868,6 +1923,13 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   the button <code>aria-expanded="false"</code> and the target
                   <code>hidden</code>. A chevron directly inside the button
                   rotates when open.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>data-wp-copy-text="text"</code></th>
+                <td>
+                  Copies the attribute's text and confirms with a toast. To copy
+                  text on the page, see <a href="#code">Code</a>.
                 </td>
               </tr>
               <tr>
@@ -2098,6 +2160,61 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </td>
               </tr>
             </table>
+            <h3>Buttons in a field</h3>
+            <div class="demo specimens">
+              <figure class="specimen specimen-block">
+                <div class="wp-field" data-markup>
+                  <label for="f-search">Search photos</label>
+                  <div class="wp-input-wrap">
+                    <input id="f-search" type="text" />
+                    <button
+                      class="wp-input-button"
+                      type="submit"
+                      aria-label="Search"
+                    >
+                      &rarr;
+                    </button>
+                  </div>
+                </div>
+                <figcaption>
+                  <code>.wp-input-wrap</code> <code>.wp-input-button</code>
+                </figcaption>
+              </figure>
+              <figure class="specimen specimen-block">
+                <div class="wp-field" data-markup>
+                  <label for="f-filter">Filter by photographer</label>
+                  <div class="wp-input-wrap">
+                    <input id="f-filter" type="text" value="Dorothea Lange" />
+                    <button
+                      class="wp-input-button wp-input-clear"
+                      type="button"
+                      aria-label="Clear"
+                    >
+                      &times;
+                    </button>
+                  </div>
+                </div>
+                <figcaption><code>.wp-input-clear</code></figcaption>
+              </figure>
+            </div>
+            <table class="wp-table spec">
+              <tr>
+                <th scope="row">
+                  <code>.wp-input-wrap</code> <code>.wp-input-button</code>
+                </th>
+                <td>
+                  A button at the end of an input, such as search or clear. Wrap
+                  both in <code>.wp-input-wrap</code>, give the button an
+                  <code>aria-label</code>, and handle its click in-code. For a
+                  combobox, put <code>.wp-input-wrap</code> on the
+                  <code>.wp-combo</code>.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-input-clear</code></th>
+                <td>Draws the button as an ×.</td>
+              </tr>
+            </table>
             <h3>Labels and messages</h3>
             <table class="wp-table spec">
               <tr>
@@ -2115,7 +2232,8 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <th scope="row"><code>.wp-hint</code></th>
                 <td>
                   Help text under a field. To tie it to the field, use
-                  <code>aria-describedby</code>.
+                  <code>aria-describedby</code>. Also use it for small gray
+                  notes elsewhere on the page.
                 </td>
               </tr>
               <tr>
@@ -2319,6 +2437,47 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </td>
               </tr>
             </table>
+            <h3>List classes</h3>
+            <p>
+              The script builds the list with these classes. Use them to restyle
+              it, or to style a list of your own.
+            </p>
+            <table class="wp-table spec">
+              <tr>
+                <th scope="row"><code>.wp-combo-list</code></th>
+                <td>
+                  The <code>ul</code>, as wide as the <code>.wp-combo</code>. A
+                  long list scrolls.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-combo-group</code></th>
+                <td>A group heading</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <code>.wp-combo-option</code> <code>.wp-combo-action</code>
+                </th>
+                <td>
+                  A row. <code>aria-selected="true"</code> highlights it.
+                  <code>.wp-combo-action</code> marks a command row and colors
+                  its label like a link.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <code>.wp-combo-label</code> <code>.wp-combo-meta</code>
+                  <code>.wp-combo-description</code>
+                </th>
+                <td>
+                  A row's label, the short text beside it, and the line under it
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-combo-status</code></th>
+                <td>A message row, such as "No matches"</td>
+              </tr>
+            </table>
           </section>
 
           <section id="badges">
@@ -2351,6 +2510,10 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 >
                 <figcaption><code>.wp-badge-error</code></figcaption>
               </figure>
+              <figure class="specimen">
+                <a class="wp-badge" href="#badges" data-markup>CC BY-SA 4.0</a>
+                <figcaption><code>a.wp-badge</code></figcaption>
+              </figure>
             </div>
             <div class="demo specimens">
               <figure class="specimen">
@@ -2376,8 +2539,29 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
             </div>
             <table class="wp-table spec">
               <tr>
-                <th scope="row"><code>.wp-dot</code></th>
-                <td>A dot before a status word</td>
+                <th scope="row">
+                  <code>.wp-badge</code> <code>-info</code>
+                  <code>-success</code> <code>-warning</code>
+                  <code>-error</code>
+                </th>
+                <td>
+                  A status label, gray by default, and the classes that make it
+                  blue, green, amber, or red
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>a.wp-badge</code></th>
+                <td>A badge as a link, outlined on hover</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <code>.wp-dot</code> <code>-pending</code> <code>-error</code>
+                  <code>-off</code>
+                </th>
+                <td>
+                  A dot before a status word, green by default, and the classes
+                  that make it an amber ring, red, or gray
+                </td>
               </tr>
             </table>
           </section>
@@ -2438,19 +2622,29 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
             </div>
             <table class="wp-table spec">
               <tr>
-                <th scope="row"><code>.wp-notice</code></th>
-                <td>A notice for information, in blue</td>
+                <th scope="row">
+                  <code>.wp-notice</code> <code>-success</code>
+                  <code>-warning</code> <code>-error</code>
+                </th>
+                <td>
+                  A notice, blue by default, and the classes that make it green,
+                  amber, or red
+                </td>
               </tr>
               <tr>
                 <th scope="row">
-                  <code>.wp-notice-success</code>
-                  <code>.wp-notice-close</code>
+                  <code>.wp-notice-title</code>
+                  <code>.wp-notice-actions</code>
                 </th>
+                <td>A bold heading, and a row of buttons under the text</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-notice-close</code></th>
                 <td>
-                  A notice for success, in green. To let the user close the
-                  notice, end it with a <code>.wp-notice-close</code> button,
-                  and give the button an <code>aria-label</code>. The script
-                  removes the notice when the button is pressed.
+                  To let the user close the notice, end it with a
+                  <code>.wp-notice-close</code> button, and give the button an
+                  <code>aria-label</code>. The script removes the notice when
+                  the button is pressed.
                 </td>
               </tr>
             </table>
@@ -2596,10 +2790,13 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
             </div>
             <table class="wp-table spec">
               <tr>
-                <th scope="row"><code>.wp-avatar</code></th>
+                <th scope="row">
+                  <code>.wp-avatar</code> <code>-sm</code> <code>-lg</code>
+                </th>
                 <td>
-                  A person's photo or initials in a circle. To change the size,
-                  set <code>--wp-avatar-size</code>.
+                  A person's photo or initials in a 40px circle. For 32px or
+                  64px, add <code>-sm</code> or <code>-lg</code>. For any other
+                  size, set <code>--wp-avatar-size</code>.
                 </td>
               </tr>
               <tr>
@@ -2644,12 +2841,14 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
             <table class="wp-table spec">
               <tr>
                 <th scope="row">
-                  <code>.wp-thumb</code> <code>-contain</code>
+                  <code>.wp-thumb</code> <code>-sm</code> <code>-lg</code>
+                  <code>-contain</code>
                 </th>
                 <td>
-                  A small square that crops its picture to fill it. To fit the
-                  whole picture in the square, add <code>-contain</code>. To
-                  change the size, set <code>--wp-thumb-size</code>.
+                  A 64px square that crops its picture to fill it. For 40px or
+                  96px, add <code>-sm</code> or <code>-lg</code>. For any other
+                  size, set <code>--wp-thumb-size</code>. To fit the whole
+                  picture in the square, add <code>-contain</code>.
                 </td>
               </tr>
             </table>
@@ -2737,7 +2936,9 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   Photo grid, and a tile. The picture is cropped toward the top.
                   The grid always has at least two columns. To change the
                   minimum tile width (10rem by default), set
-                  <code>--wp-photo-min</code> on the list.
+                  <code>--wp-photo-min</code> on the list. To change the tile's
+                  shape, set <code>--wp-photo-ratio</code> on the list or on a
+                  tile, as in <code>style="--wp-photo-ratio: 3 / 2"</code>.
                 </td>
               </tr>
               <tr>
@@ -3245,6 +3446,68 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </table>
               </div>
             </div>
+            <p>
+              Put a cell's buttons in <code>.wp-actions</code>. Give a row
+              <code>data-wp-detail</code> to keep it under the row before it
+              when the table sorts.
+            </p>
+            <div class="demo">
+              <table class="wp-table" data-markup>
+                <thead>
+                  <tr>
+                    <th data-wp-sort>Event</th>
+                    <th data-wp-sort="number" class="wp-num">Photos</th>
+                    <th><span class="wp-visually-hidden">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>National Book Awards</td>
+                    <td class="wp-num">1,204</td>
+                    <td>
+                      <div class="wp-actions">
+                        <button
+                          class="wp-button wp-button-sm"
+                          type="button"
+                          data-wp-toggle="detail-awards"
+                          aria-expanded="false"
+                        >
+                          Details
+                          <span class="wp-visually-hidden"
+                            >for National Book Awards</span
+                          >
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr id="detail-awards" data-wp-detail hidden>
+                    <td colspan="3">
+                      Photographed by Dorothea Lange in New York.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Comic-Con</td>
+                    <td class="wp-num">0</td>
+                    <td>
+                      <div class="wp-actions">
+                        <button
+                          class="wp-button wp-button-sm"
+                          type="button"
+                          data-wp-toggle="detail-comic-con"
+                          aria-expanded="false"
+                        >
+                          Details
+                          <span class="wp-visually-hidden">for Comic-Con</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr id="detail-comic-con" data-wp-detail hidden>
+                    <td colspan="3">No photographer yet.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
             <table class="wp-table spec">
               <tr>
                 <th scope="row"><code>.wp-table-scroll</code></th>
@@ -3285,6 +3548,14 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </td>
               </tr>
               <tr>
+                <th scope="row"><code>.wp-actions</code></th>
+                <td>
+                  Buttons in a cell. Put it directly inside the
+                  <code>td</code>. The buttons stay on one line, and the row's
+                  cells center vertically.
+                </td>
+              </tr>
+              <tr>
                 <th scope="row">
                   <code>th[data-wp-sort]</code> <code>.wp-sort</code>
                 </th>
@@ -3307,6 +3578,11 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                     <li>
                       To sort a cell by a value in place of its text, give the
                       cell <code>data-wp-value</code>.
+                    </li>
+                    <li>
+                      To keep a row under the one before it (such as an
+                      expandable details row), give the <code>tr</code>
+                      <code>data-wp-detail</code>.
                     </li>
                   </ul>
                   <p>
@@ -3663,8 +3939,9 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
             <p>
               A short message at the bottom of the screen. Put one
               <code>.wp-toasts</code> holder at the end of the page. Every toast
-              needs it, including the ones from <code>wpBusy</code> and
-              <code>data-wp-copy</code>.
+              goes in it, including the ones from <code>wpBusy</code> and
+              <code>data-wp-copy</code>. If the page has none, the script adds
+              one on load.
             </p>
             <p>
               To show a toast, call <code>wpToast('Saved.')</code>, which needs
@@ -3836,7 +4113,8 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <td>
                   <p>
                     Shows a toast in the page's <code>.wp-toasts</code> holder,
-                    or in the open dialog's own holder when it has one.
+                    or in the open dialog's own holder when it has one. If the
+                    page has none, the script adds one on load.
                   </p>
                   <ul>
                     <li>
@@ -3947,6 +4225,14 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </td>
               </tr>
               <tr>
+                <th scope="row"><code>data-wp-copy-text="text"</code></th>
+                <td>
+                  Copies the attribute's text (e.g. link that isn't on the
+                  page), and confirms via toast. Takes priority over
+                  <code>data-wp-copy</code>.
+                </td>
+              </tr>
+              <tr>
                 <th scope="row"><code>data-wp-toggle="id"</code></th>
                 <td>
                   Shows or hides that element and sets the button's
@@ -4045,6 +4331,12 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               <tr>
                 <th scope="row"><code>td[data-wp-value]</code></th>
                 <td>Value a cell sorts by, in place of its text</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>tr[data-wp-detail]</code></th>
+                <td>
+                  Row that stays under the row before it when the table sorts
+                </td>
               </tr>
             </table>
             <h3>Lightbox and combobox</h3>

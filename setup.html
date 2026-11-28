@@ -164,6 +164,11 @@ await cp('node_modules/@wikiportraits/halide/dist', 'dist/halide', { recursive: 
 &lt;link rel="stylesheet" href="/css/site.css"&gt;
 &lt;script src="/halide/js/ui.js" defer&gt;&lt;/script&gt;
 ...</code></pre>
+            <p>
+              Halide draws its icons with <code>data:</code> URLs. If your site
+              sends <code>Content-Security-Policy</code> header, add
+              <code>img-src 'self' data:</code> to the allowlist.
+            </p>
           </section>
         </div>
       </div>

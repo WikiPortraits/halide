@@ -1,13 +1,14 @@
 /* Details */
 
 .wp-details {
+  margin-bottom: var(--wp-space-md);
   border: 1px solid var(--wp-border);
   border-radius: var(--wp-radius);
   background: var(--wp-card-bg);
 }
 
-.wp-details + .wp-details {
-  margin-top: var(--wp-space-xs);
+.wp-details:has(+ .wp-details:not([hidden])) {
+  margin-bottom: var(--wp-space-xs);
 }
 
 .wp-details > summary {

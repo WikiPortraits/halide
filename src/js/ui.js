@@ -186,15 +186,22 @@
     true,
   );
 
+  // Returns the page's holder / add when there is none
+  function pageToasts() {
+    let holder = document.querySelector(".wp-toasts:not(dialog .wp-toasts)");
+    if (!holder) {
+      holder = make("div", { class: "wp-toasts", role: "status" });
+      document.body.append(holder);
+    }
+    return holder;
+  }
+
   window.wpToast = function (message, kind, options) {
     // Use the focused modal's holder
     const modal =
       document.activeElement.closest("dialog:modal") ||
       document.querySelector("dialog:modal");
-    let holder = modal?.querySelector(".wp-toasts");
-    if (!holder)
-      holder = document.querySelector(".wp-toasts:not(dialog .wp-toasts)");
-    if (!holder) return;
+    const holder = modal?.querySelector(".wp-toasts") || pageToasts();
     const link = options?.link;
     const closeButton = make(
       "button",
@@ -415,17 +422,35 @@
 
   // Copy button
   // data-wp-copy="#id" copies that element's text or field value
-  document.addEventListener("click", function (e) {
-    const button = e.target.closest("[data-wp-copy]");
-    if (!button) return;
-    const target = document.getElementById(
-      button.dataset.wpCopy.replace(/^#/, ""),
+  // data-wp-copy-text="text" copies the text in the attribute
+  function copyWithTemporaryField(text, button) {
+    const field = make(
+      "textarea",
+      { class: "wp-visually-hidden", readonly: true },
+      text,
     );
-    if (!target) return;
+    button.after(field);
+    field.select();
+    const copied = document.execCommand("copy");
+    field.remove();
+    button.focus();
+    return copied;
+  }
+
+  document.addEventListener("click", function (e) {
+    const button = e.target.closest("[data-wp-copy], [data-wp-copy-text]");
+    if (!button) return;
+    const ownText = button.dataset.wpCopyText;
+    let target = null;
+    if (ownText === undefined) {
+      target = document.getElementById(button.dataset.wpCopy.replace(/^#/, ""));
+      if (!target) return;
+    }
     const isField =
       target instanceof HTMLInputElement ||
       target instanceof HTMLTextAreaElement;
-    const text = isField ? target.value : target.textContent;
+    let text = ownText;
+    if (target) text = isField ? target.value : target.textContent;
     const clipboard = navigator.clipboard
       ? navigator.clipboard.writeText(text)
       : Promise.reject();
@@ -434,6 +459,11 @@
         wpToast("Copied.");
       },
       function () {
+        if (!target) {
+          if (copyWithTemporaryField(text, button)) wpToast("Copied.");
+          else wpToast("Couldn't copy.", "error");
+          return;
+        }
         if (isField) {
           target.select();
         } else {
@@ -669,6 +699,7 @@
   // wpSortable(table) adds a sort button to each th[data-wp-sort]
   // data-wp-sort="number" compares numbers, otherwise text
   // A cell's data-wp-value stands in for its text
+  // A tr[data-wp-detail] stays under the row before it
   // A second call leaves the table as it is
   window.wpSortable = function (table) {
     const headRow = table.tHead?.rows[0];
@@ -711,9 +742,15 @@
         });
         th.setAttribute("aria-sort", ascending ? "ascending" : "descending");
         for (const body of table.tBodies) {
-          const keyed = [...body.rows].map(function (row) {
-            return { row, key: valueOf(row) };
-          });
+          const keyed = [];
+          for (const row of body.rows) {
+            const parent = keyed[keyed.length - 1];
+            if (parent && row.hasAttribute("data-wp-detail")) {
+              parent.rows.push(row);
+            } else {
+              keyed.push({ rows: [row], key: valueOf(row) });
+            }
+          }
           keyed.sort(function (a, b) {
             const order = asNumber
               ? a.key - b.key
@@ -721,8 +758,8 @@
             return ascending ? order : -order;
           });
           body.append(
-            ...keyed.map(function (entry) {
-              return entry.row;
+            ...keyed.flatMap(function (entry) {
+              return entry.rows;
             }),
           );
         }
@@ -1316,6 +1353,7 @@
   function init() {
     wpMarkCurrentPage();
     wpClamp();
+    pageToasts();
     document.querySelectorAll("img[data-wp-initials]").forEach(function (img) {
       if (img.complete && img.naturalWidth === 0) showInitials(img);
     });
