@@ -98,6 +98,13 @@
     color: var(--wp-text-subtle);
   }
 
+  .wp-caps {
+    font-size: var(--wp-font-size-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--wp-text-subtle);
+  }
+
   /* Needs a width limit, its own or its parent's */
   .wp-truncate {
     display: block;

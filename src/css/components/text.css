@@ -1,14 +1,22 @@
 /* Text and helpers */
 
+.wp-title-xl,
+.wp-title-lg {
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
 .wp-title-xl {
   font-size: clamp(
     var(--wp-font-size-2xl),
     1.25rem + 2.5vw,
     var(--wp-font-size-4xl)
   );
-  font-weight: 600;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
+}
+
+.wp-title-lg {
+  font-size: clamp(var(--wp-font-size-xl), 1rem + 1vw, var(--wp-font-size-2xl));
 }
 
 .wp-lead {

@@ -1357,6 +1357,10 @@
                 <figcaption><code>.wp-title-xl</code></figcaption>
               </figure>
               <figure class="specimen specimen-block">
+                <h3 class="wp-title-lg" data-markup="h2">A section title</h3>
+                <figcaption><code>.wp-title-lg</code></figcaption>
+              </figure>
+              <figure class="specimen specimen-block">
                 <p class="wp-lead" data-markup>
                   An intro paragraph under a page title, in larger gray text.
                 </p>
@@ -1369,6 +1373,12 @@
                 <td>
                   Largest title style, such as for a landing page's main
                   heading. It scales from 28px to 48px as the screen widens.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-title-lg</code></th>
+                <td>
+                  Larger title for a section (28px instead of 20px).
                 </td>
               </tr>
               <tr>
@@ -1449,6 +1459,10 @@
                 <figcaption><code>.wp-subtle</code></figcaption>
               </figure>
               <figure class="specimen">
+                <span class="wp-caps" data-markup>Depicted</span>
+                <figcaption><code>.wp-caps</code></figcaption>
+              </figure>
+              <figure class="specimen">
                 <span class="wp-truncate" style="max-width: 16rem" data-markup
                   >A line too long for its column ends in an ellipsis</span
                 >
@@ -1473,6 +1487,13 @@
                   Gray text. For small gray notes, use
                   <a href="#forms"><code>.wp-hint</code></a
                   >.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-caps</code></th>
+                <td>
+                  Small uppercase label, such as a <code>dt</code> or a heading
+                  above a list of tags
                 </td>
               </tr>
               <tr>
@@ -3171,6 +3192,23 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </ul>
                 <figcaption><code>.wp-tag-remove</code></figcaption>
               </figure>
+              <figure class="specimen">
+                <ul class="wp-tags" data-markup>
+                  <li>
+                    <a class="wp-badge wp-badge-info" href="#tags"
+                      >Dorothea Lange</a
+                    >
+                  </li>
+                  <li>
+                    <a class="wp-badge wp-badge-info" href="#tags"
+                      >Gordon Parks</a
+                    >
+                  </li>
+                </ul>
+                <figcaption>
+                  <code>.wp-tags</code> <code>.wp-badge</code>
+                </figcaption>
+              </figure>
             </div>
             <table class="wp-table spec">
               <tr>
@@ -3178,6 +3216,13 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <td>
                   A row of tags, and a tag. Put <code>.wp-tag</code> on the
                   <code>li</code>, or on a link or button inside it.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-badge</code></th>
+                <td>
+                  For tags in a solid color, use
+                  <a href="#badges">badges</a> in the list.
                 </td>
               </tr>
               <tr>

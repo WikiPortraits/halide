@@ -108,6 +108,13 @@
     margin-block: var(--wp-space-2xs);
   }
 
+  /* Extra gap before button in the top bar */
+  @media (width > 760px) {
+    body:not(.wp-sidebar) .wp-menu a:not(.wp-button) + .wp-button {
+      margin-inline-start: var(--wp-space-xs);
+    }
+  }
+
   /* Use outline, leaving box-shadow to the current link's underline */
   .wp-header :focus-visible,
   .wp-footer :focus-visible {
