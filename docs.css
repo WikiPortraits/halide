@@ -294,7 +294,7 @@ section > :last-child {
   align-items: center;
   color: #f3f1ec;
   background: radial-gradient(
-    ellipse 90% 120% at var(--light-x) var(--light-y),
+    circle hypot(75vw, 50vh) at var(--light-x) var(--light-y),
     #000000,
     #3d3b37
   );

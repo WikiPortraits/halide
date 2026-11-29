@@ -1,8 +1,5 @@
 const hero = document.querySelector(".hero");
-if (
-  matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)")
-    .matches
-) {
+if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
   const home = { x: 0.25, y: 0.5 };
   let target = home;
   let x = home.x;
@@ -21,18 +18,31 @@ if (
     target = point;
     if (frame === null) frame = requestAnimationFrame(step);
   };
-  hero.addEventListener("pointermove", function (e) {
+  const follow = function (point) {
     const box = hero.getBoundingClientRect();
     const pointer = {
-      x: (e.clientX - box.left) / box.width,
-      y: (e.clientY - box.top) / box.height,
+      x: (point.clientX - box.left) / box.width,
+      y: (point.clientY - box.top) / box.height,
     };
     aim({
       x: home.x + (pointer.x - home.x) * 0.75,
       y: home.y + (pointer.y - home.y) * 0.75,
     });
-  });
-  hero.addEventListener("pointerleave", function () {
+  };
+  const release = function () {
     aim(home);
+  };
+  hero.addEventListener("pointermove", function (e) {
+    if (e.pointerType !== "touch") follow(e);
   });
+  hero.addEventListener("pointerleave", function (e) {
+    if (e.pointerType !== "touch") release();
+  });
+  const touch = function (e) {
+    follow(e.touches[0]);
+  };
+  hero.addEventListener("touchstart", touch, { passive: true });
+  hero.addEventListener("touchmove", touch, { passive: true });
+  hero.addEventListener("touchend", release);
+  hero.addEventListener("touchcancel", release);
 }
