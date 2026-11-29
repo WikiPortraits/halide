@@ -29,6 +29,10 @@
   background: var(--wp-hover-bg);
 }
 
+.wp-button-soft {
+  border-color: var(--wp-border);
+}
+
 .wp-button-brand {
   color: var(--wp-on-brand);
   background: var(--wp-brand);
