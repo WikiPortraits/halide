@@ -66,10 +66,10 @@
       -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
       "Noto Sans", "Liberation Sans", Arial, sans-serif;
     --wp-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    --wp-font-size-xs: 0.75rem; /* 12px */
+    --wp-font-size-xs: 0.6875rem; /* 11px */
     --wp-font-size-sm: 0.8125rem; /* 13px */
     --wp-font-size-base: 0.9375rem; /* 15px */
-    --wp-font-size-lg: 1.0625rem; /* 17px */
+    --wp-font-size-lg: 1.1rem; /* 17px */
     --wp-font-size-xl: 1.25rem; /* 20px */
     --wp-font-size-2xl: 1.75rem; /* 28px */
     --wp-font-size-3xl: 2.25rem; /* 36px, large page titles */
