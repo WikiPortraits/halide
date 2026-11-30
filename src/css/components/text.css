@@ -73,12 +73,6 @@
   border-inline-start: 3px solid var(--wp-border-strong);
 }
 
-.wp-prose :where(hr) {
-  margin: var(--wp-space-xl) 0;
-  border: 0;
-  border-top: 1px solid var(--wp-border);
-}
-
 .wp-prose :where(dl:not([class]) dt) {
   font-weight: 600;
 }

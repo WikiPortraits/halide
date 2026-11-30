@@ -115,10 +115,9 @@
     }
   }
 
-  /* Touch screens: 44px buttons and fields, 36px small buttons */
+  /* Touch screens: 36px small buttons */
   @media (pointer: coarse) {
     :root {
-      --wp-control-height: var(--wp-tap-size);
       --wp-control-height-sm: 2.25rem;
     }
   }

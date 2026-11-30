@@ -14,7 +14,8 @@
     [type="image"]
   ),
   select,
-  textarea
+  textarea,
+  .wp-field-button
 ) {
   min-height: var(--wp-control-height);
   padding: var(--wp-space-2xs) var(--wp-space-sm);
@@ -34,9 +35,37 @@
   resize: vertical;
 }
 
+/* Button that looks like a field, for opening a picker */
+.wp-field-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wp-space-xs);
+  text-align: start;
+  cursor: pointer;
+}
+
+.wp-field-button > .wp-chevron {
+  color: var(--wp-text-subtle);
+}
+
+.wp-field-button[aria-busy="true"] {
+  cursor: progress;
+}
+
 /* Drop Safari's rounded search box */
 :where(input[type="search"]) {
   appearance: none;
+}
+
+/* Safari ignores min-height on a dropdown select */
+:where(select:not([multiple], [size])) {
+  height: var(--wp-control-height);
+}
+
+/* Drop the padding that makes Safari's date and time fields taller */
+:where(input)::-webkit-datetime-edit {
+  padding-block: 0;
 }
 
 :where(input[type="file"]) {
@@ -76,19 +105,20 @@
       [type="image"]
     ),
     select,
-    textarea
+    textarea,
+    .wp-field-button
   ) {
     font-size: max(1rem, 1em);
   }
 }
 
-:where(input, select, textarea):focus-visible {
+:where(input, select, textarea, .wp-field-button):focus-visible {
   border-color: var(--wp-link);
   outline-offset: 0;
   box-shadow: 0 0 0 1px var(--wp-link);
 }
 
-:where(input, select, textarea):disabled {
+:where(input, select, textarea, .wp-field-button):disabled {
   color: var(--wp-text-subtle);
   background: var(--wp-bg);
   border-color: var(--wp-border);
@@ -159,7 +189,7 @@
   gap: var(--wp-space-2xs);
 }
 
-.wp-field > :is(input, select, textarea),
+.wp-field > :is(input, select, textarea, .wp-field-button),
 .wp-field > .wp-combo > input {
   width: 100%;
 }
@@ -254,8 +284,27 @@ fieldset.wp-field > legend {
 }
 
 /* Full width while the button is hidden */
-.wp-input-wrap:has(> .wp-input-button[hidden]) > input {
+.wp-input-wrap:not([aria-busy="true"]):has(> .wp-input-button[hidden]) > input {
   padding-inline: var(--wp-space-sm);
+}
+
+.wp-input-wrap[aria-busy="true"] > .wp-input-button,
+.wp-field-button[aria-busy="true"] > .wp-chevron {
+  display: none;
+}
+
+.wp-input-wrap[aria-busy="true"]::after,
+.wp-field-button[aria-busy="true"]::after {
+  content: "";
+  color: var(--wp-text-subtle);
+}
+
+/* Centered where the button sits */
+.wp-input-wrap[aria-busy="true"]::after {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: calc((var(--wp-control-height) - 1em) / 2);
+  margin-block: auto;
 }
 
 .wp-input-button {
@@ -371,5 +420,12 @@ fieldset.wp-field > legend {
 @media (pointer: coarse) {
   .wp-check {
     min-height: var(--wp-tap-size);
+  }
+
+  /* Extend taps to 44px */
+  .wp-input-button::after {
+    content: "";
+    position: absolute;
+    inset: calc((var(--wp-control-height) - var(--wp-tap-size)) / 2);
   }
 }

@@ -545,7 +545,7 @@
                     <th scope="row"><code>--wp-control-height</code></th>
                     <td><code>2.25rem</code> (36px)</td>
                     <td></td>
-                    <td>Buttons and fields, 44px on touch screens</td>
+                    <td>Buttons and fields</td>
                   </tr>
                   <tr>
                     <th scope="row"><code>--wp-control-height-sm</code></th>
@@ -831,9 +831,7 @@
               <li>
                 On touch screens, <code>(pointer: coarse)</code>:
                 <ul>
-                  <li>
-                    Buttons and fields become 44px tall, and small buttons 36px.
-                  </li>
+                  <li>Small buttons become 36px tall.</li>
                   <li>
                     Small controls get 44px touch areas (e.g. checkbox rows,
                     header links, and tag-remove buttons).
@@ -1173,7 +1171,9 @@
                   <p>
                     It also works as a class on <code>.wp-filters</code>,
                     <code>.wp-notice</code>, or <code>.wp-card</code>, which
-                    keep their own colors.
+                    keep their own colors. For a colored banner, such as a
+                    warning across the window, add it to a
+                    <code>.wp-notice</code> variant.
                   </p>
                 </td>
               </tr>
@@ -1559,6 +1559,12 @@
                 <td>
                   Cuts off a line of text with an ellipsis. To set where it cuts
                   off, limit the width of the element or of its parent.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-focus-inset</code></th>
+                <td>
+                  Draws the focus ring inside the element.
                 </td>
               </tr>
               <tr>
@@ -2248,10 +2254,8 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               <tr>
                 <th scope="row">Touch screens</th>
                 <td>
-                  Buttons, fields, checkbox and radio rows, and the dialog close
-                  button grow to 44px tall, and small buttons to 36px. Field
-                  text is at least 16px, which keeps iOS Safari from zooming in
-                  on focus.
+                  Checkbox and radio rows grow to 44px tall, and small buttons
+                  to 36px. Field text is at least 16px.
                 </td>
               </tr>
             </table>
@@ -2291,6 +2295,24 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </div>
                 <figcaption><code>.wp-input-clear</code></figcaption>
               </figure>
+              <figure class="specimen specimen-block">
+                <div class="wp-field" data-markup>
+                  <label for="f-busy">Subject</label>
+                  <div class="wp-input-wrap" aria-busy="true">
+                    <input id="f-busy" type="text" />
+                    <button
+                      class="wp-input-button wp-input-clear"
+                      type="button"
+                      aria-label="Clear"
+                    >
+                      &times;
+                    </button>
+                  </div>
+                </div>
+                <figcaption>
+                  <code>.wp-input-wrap[aria-busy="true"]</code>
+                </figcaption>
+              </figure>
             </div>
             <table class="wp-table spec">
               <tr>
@@ -2309,6 +2331,56 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               <tr>
                 <th scope="row"><code>.wp-input-clear</code></th>
                 <td>Draws the button as an ×.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>aria-busy="true"</code></th>
+                <td>
+                  On the <code>.wp-input-wrap</code>, shows a spinner in place
+                  of the button while the field loads (e.g. combobox
+                  fetching its options).
+                </td>
+              </tr>
+            </table>
+            <h3>Field buttons</h3>
+            <div class="demo specimens">
+              <figure class="specimen specimen-block">
+                <div class="wp-field" data-markup>
+                  <label id="f-event-label" for="f-event">Event</label>
+                  <button
+                    class="wp-field-button"
+                    id="f-event"
+                    type="button"
+                    aria-haspopup="dialog"
+                    aria-labelledby="f-event-label f-event-value"
+                  >
+                    <span class="wp-truncate" id="f-event-value"
+                      >Sundance Film Festival 2026</span
+                    >
+                    <span class="wp-chevron"></span>
+                  </button>
+                </div>
+                <figcaption><code>.wp-field-button</code></figcaption>
+              </figure>
+            </div>
+            <table class="wp-table spec">
+              <tr>
+                <th scope="row"><code>.wp-field-button</code></th>
+                <td>
+                  A button that looks like a field, for a value chosen in a
+                  dialog or other picker. Put the value in a
+                  <code>.wp-truncate</code> span and a
+                  <code>.wp-chevron</code> after it. While nothing is chosen,
+                  add <code>.wp-subtle</code> to the span. To have screen
+                  readers read the label and the value, point
+                  <code>aria-labelledby</code> at both.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>aria-busy="true"</code></th>
+                <td>
+                  On the button, shows a spinner in place of the chevron while
+                  its options load.
+                </td>
               </tr>
             </table>
             <h3>Labels and messages</h3>
@@ -3729,6 +3801,11 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               sit two to a row, and the <code>.wp-actions</code> buttons get a
               row of their own.
             </p>
+            <p>
+              To mark a field whose filter is narrowing the results, add
+              <code>.wp-field-applied</code>. Its label and border take the link
+              color, and a dot follows the label.
+            </p>
 
             <div class="demo">
               <form
@@ -3746,11 +3823,11 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                     placeholder="Event or person"
                   />
                 </div>
-                <div class="wp-field">
+                <div class="wp-field wp-field-applied">
                   <label for="fl-city">City</label>
                   <select id="fl-city" name="city">
                     <option value="">Any</option>
-                    <option>New York</option>
+                    <option selected>New York</option>
                     <option>Toronto</option>
                   </select>
                 </div>

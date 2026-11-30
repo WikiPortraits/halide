@@ -15,6 +15,26 @@
   flex-basis: 100%;
 }
 
+/* Field whose filter is narrowing the results */
+.wp-field-applied > :is(label:not(.wp-check), legend) {
+  color: var(--wp-link);
+}
+
+/* Drawn with a border so the dot shows in forced colors */
+.wp-field-applied > :is(label:not(.wp-check), legend)::after {
+  content: "";
+  display: inline-block;
+  margin-inline-start: var(--wp-space-2xs);
+  vertical-align: middle;
+  border: 0.2em solid;
+  border-radius: var(--wp-radius-full);
+}
+
+.wp-field-applied
+  :is(input, select, textarea, .wp-field-button):not([aria-invalid="true"]) {
+  border-color: var(--wp-link);
+}
+
 /* Same breakpoint as header-footer.css */
 @media (max-width: 760px) {
   .wp-filters {

@@ -63,6 +63,12 @@
     height: auto;
   }
 
+  :where(hr) {
+    margin: var(--wp-space-xl) 0;
+    border: 0;
+    border-top: 1px solid var(--wp-border);
+  }
+
   :where(code, kbd, pre) {
     font-family: var(--wp-font-mono);
     font-size: 0.9375em;
@@ -87,6 +93,13 @@
     outline: 2px solid transparent;
     outline-offset: 2px;
     box-shadow: var(--wp-focus-ring);
+  }
+
+  /* Ring inside the element */
+  .wp-focus-inset:focus-visible {
+    outline: 2px solid var(--wp-focus-color);
+    outline-offset: -2px;
+    box-shadow: none;
   }
 
   /* Keep [hidden] elements hidden when a class sets display */
