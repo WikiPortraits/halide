@@ -83,6 +83,15 @@
   overscroll-behavior: contain;
 }
 
+/* Same breakpoint as header-footer.css */
+@media (max-width: 760px) {
+  .wp-dialog-head,
+  .wp-dialog-body,
+  .wp-dialog-foot {
+    padding-inline: var(--wp-space-md);
+  }
+}
+
 /* Built by wpConfirm() */
 .wp-dialog-confirm {
   width: 26rem;

@@ -111,6 +111,21 @@
   border-block: 1px solid var(--wp-border);
 }
 
+/* Same breakpoint as header-footer.css */
+@media (max-width: 760px) {
+  :where(* + .wp-section-head) {
+    margin-top: var(--wp-space-xl);
+  }
+
+  .wp-page {
+    padding-block: var(--wp-space-xl);
+  }
+
+  .wp-section {
+    padding-block: var(--wp-space-2xl);
+  }
+}
+
 .wp-back {
   display: inline-flex;
   align-items: center;

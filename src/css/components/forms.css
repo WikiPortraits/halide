@@ -418,12 +418,8 @@ fieldset.wp-field > legend {
   box-shadow: none;
 }
 
+/* Extend taps to 44px */
 @media (pointer: coarse) {
-  .wp-check {
-    min-height: var(--wp-tap-size);
-  }
-
-  /* Extend taps to 44px */
   .wp-input-button::after {
     content: "";
     position: absolute;

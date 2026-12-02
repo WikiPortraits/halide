@@ -8,6 +8,13 @@
   border-radius: var(--wp-radius);
 }
 
+/* Same breakpoint as header-footer.css */
+@media (max-width: 760px) {
+  .wp-empty {
+    padding-block: var(--wp-space-2xl);
+  }
+}
+
 .wp-empty-title {
   display: block;
   padding-bottom: var(--wp-space-2xs);

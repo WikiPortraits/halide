@@ -32,9 +32,11 @@
   }
 }
 
+/* Extend taps to 44px */
 @media (pointer: coarse) {
-  .wp-photo-toggle {
-    width: var(--wp-tap-size);
-    height: var(--wp-tap-size);
+  .wp-photo-toggle::after {
+    content: "";
+    position: absolute;
+    inset: calc((2rem - var(--wp-tap-size)) / 2 - 1px);
   }
 }

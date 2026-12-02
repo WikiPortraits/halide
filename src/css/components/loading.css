@@ -40,6 +40,13 @@
   color: var(--wp-text-subtle);
 }
 
+/* Same breakpoint as header-footer.css */
+@media (max-width: 760px) {
+  .wp-loading {
+    padding-block: var(--wp-space-2xl);
+  }
+}
+
 .wp-loading-list {
   min-height: 24rem;
 }

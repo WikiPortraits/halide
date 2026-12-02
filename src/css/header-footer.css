@@ -204,7 +204,8 @@
 
     .wp-menu a:not(.wp-button),
     .wp-menu-link {
-      min-height: var(--wp-tap-size);
+      min-height: var(--wp-control-height);
+      padding-block: var(--wp-space-2xs);
       white-space: normal;
       overflow-wrap: anywhere;
     }
@@ -282,7 +283,8 @@
 
     .wp-sidebar .wp-menu a:not(.wp-button),
     .wp-sidebar .wp-menu-link {
-      min-height: var(--wp-tap-size);
+      min-height: var(--wp-control-height);
+      padding-block: var(--wp-space-2xs);
     }
 
     .wp-sidebar
@@ -532,6 +534,16 @@
     }
   }
 
+  @media (max-width: 760px) {
+    .wp-footer {
+      padding-block: var(--wp-space-xl);
+    }
+
+    .wp-footer-columns {
+      gap: var(--wp-space-xl);
+    }
+  }
+
   @media (max-width: 480px) {
     .wp-footer-columns {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -552,19 +564,6 @@
     .wp-header .wp-menu-button,
     .wp-js .wp-sidebar .wp-menu-button {
       display: none;
-    }
-  }
-
-  @media (pointer: coarse) {
-    .wp-menu a:not(.wp-button),
-    .wp-menu-link {
-      min-height: var(--wp-tap-size);
-    }
-
-    .wp-footer-links a:not(.wp-button) {
-      display: inline-flex;
-      align-items: center;
-      min-height: var(--wp-tap-size);
     }
   }
 }

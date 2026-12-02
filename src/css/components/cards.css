@@ -8,6 +8,13 @@
   border-radius: var(--wp-radius);
 }
 
+/* Same breakpoint as header-footer.css */
+@media (max-width: 760px) {
+  .wp-card {
+    padding: var(--wp-space-md);
+  }
+}
+
 a.wp-card {
   display: block;
   color: inherit;

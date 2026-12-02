@@ -809,7 +809,10 @@
                 At <code>760px</code> or less:
                 <ul>
                   <li>Header links move behind a menu button.</li>
-                  <li>Page margins shrink.</li>
+                  <li>
+                    Page, section, card, dialog, and footer padding shrinks.
+                  </li>
+                  <li>Menu links sit closer together.</li>
                   <li>
                     Buttons in <code>.wp-actions-stacked</code> stack
                     vertically.
@@ -834,10 +837,10 @@
               <li>
                 On touch screens, <code>(pointer: coarse)</code>:
                 <ul>
-                  <li>Small buttons become 36px tall.</li>
+                  <li>Small buttons and checkbox rows become 36px tall.</li>
                   <li>
-                    Small controls get 44px touch areas (e.g. checkbox rows,
-                    header links, and tag-remove buttons).
+                    Small controls get 44px touch areas (e.g. photo toggles,
+                    tag-remove buttons, and the dialog close button).
                   </li>
                   <li>Field text is at least 16px.</li>
                 </ul>
@@ -2267,8 +2270,8 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               <tr>
                 <th scope="row">Touch screens</th>
                 <td>
-                  Checkbox and radio rows grow to 44px tall, and small buttons
-                  to 36px. Field text is at least 16px.
+                  Checkbox and radio rows and small buttons grow to 36px tall.
+                  Field text is at least 16px.
                 </td>
               </tr>
             </table>

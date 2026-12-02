@@ -47,12 +47,6 @@
   cursor: pointer;
 }
 
-@media (pointer: coarse) {
-  .wp-combo-option {
-    padding-block: var(--wp-space-sm);
-  }
-}
-
 /* Transparent outline for forced colors */
 .wp-combo-option[aria-selected="true"] {
   background: var(--wp-link-soft);
