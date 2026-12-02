@@ -233,7 +233,8 @@
   margin-top: var(--wp-space-md);
 }
 
-:is(.wp-field-row, .wp-field-row-fit, .wp-filters) > .wp-field {
+:is(.wp-field-row, .wp-field-row-fit) > .wp-field,
+.wp-filters > :is(.wp-field, .wp-field-row, .wp-field-row-fit) {
   margin-top: 0;
 }
 

@@ -7,6 +7,10 @@
   height: 2rem;
 }
 
+.wp-photo-toggle-end {
+  inset-inline: auto var(--wp-space-xs);
+}
+
 .wp-lightbox-toggle:disabled,
 .wp-photo-toggle:disabled {
   background: var(--wp-overlay);

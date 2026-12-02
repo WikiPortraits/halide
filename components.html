@@ -816,6 +816,9 @@
                   </li>
                   <li>Description list values move below their terms.</li>
                   <li>Filters use two columns.</li>
+                  <li>
+                    Details with <code>.wp-details-narrow</code> can collapse.
+                  </li>
                   <li>Media-row actions move to their own line.</li>
                   <li>Step lists show only the current step's name.</li>
                 </ul>
@@ -1171,9 +1174,8 @@
                   <p>
                     It also works as a class on <code>.wp-filters</code>,
                     <code>.wp-notice</code>, or <code>.wp-card</code>, which
-                    keep their own colors. For a colored banner, such as a
-                    warning across the window, add it to a
-                    <code>.wp-notice</code> variant.
+                    keep their own colors. For a colored banner, add it to a
+                    <code>.wp-notice</code>.
                   </p>
                 </td>
               </tr>
@@ -1563,9 +1565,7 @@
               </tr>
               <tr>
                 <th scope="row"><code>.wp-focus-inset</code></th>
-                <td>
-                  Draws the focus ring inside the element.
-                </td>
+                <td>Draws the focus ring inside the element.</td>
               </tr>
               <tr>
                 <th scope="row"><code>.wp-new-tab</code></th>
@@ -1596,6 +1596,12 @@
               opens and closes without the script. Put the content after the
               <code>summary</code> in a <code>.wp-details-body</code>.
             </p>
+            <p>
+              To collapse it only at 760px or less, add
+              <code>.wp-details-narrow</code>. Wider screens hide the summary
+              and always show the content. Older browsers keep the summary at
+              every width.
+            </p>
             <div class="demo">
               <details class="wp-details" data-markup>
                 <summary>Example 1</summary>
@@ -1607,6 +1613,15 @@
                 <summary>Example 2</summary>
                 <div class="wp-details-body">
                   <p>To start open, add the <code>open</code> attribute.</p>
+                </div>
+              </details>
+              <details class="wp-details wp-details-narrow" data-markup>
+                <summary>Example 3</summary>
+                <div class="wp-details-body">
+                  <p>
+                    With <code>.wp-details-narrow</code>, this collapses on
+                    narrow screens only.
+                  </p>
                 </div>
               </details>
             </div>
@@ -1622,7 +1637,7 @@
             <div class="demo">
               <details>
                 <summary style="cursor: pointer; list-style: none">
-                  Example 3 <span class="wp-chevron"></span>
+                  Example 4 <span class="wp-chevron"></span>
                 </summary>
                 <pre
                   class="wp-code"
@@ -1771,9 +1786,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               </tr>
               <tr>
                 <th scope="row"><code>.wp-button-soft</code></th>
-                <td>
-                  Lighter border for a less prominent button.
-                </td>
+                <td>Lighter border for a less prominent button.</td>
               </tr>
               <tr>
                 <th scope="row"><code>.wp-button-danger</code></th>
@@ -2336,8 +2349,8 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <th scope="row"><code>aria-busy="true"</code></th>
                 <td>
                   On the <code>.wp-input-wrap</code>, shows a spinner in place
-                  of the button while the field loads (e.g. combobox
-                  fetching its options).
+                  of the button while the field loads (e.g. combobox fetching
+                  its options).
                 </td>
               </tr>
             </table>
@@ -2366,13 +2379,12 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               <tr>
                 <th scope="row"><code>.wp-field-button</code></th>
                 <td>
-                  A button that looks like a field, for a value chosen in a
-                  dialog or other picker. Put the value in a
-                  <code>.wp-truncate</code> span and a
-                  <code>.wp-chevron</code> after it. While nothing is chosen,
-                  add <code>.wp-subtle</code> to the span. To have screen
-                  readers read the label and the value, point
-                  <code>aria-labelledby</code> at both.
+                  A button styled as a field, for opening a dialog or other
+                  picker. Put the value in a <code>.wp-truncate</code> span,
+                  followed by a <code>.wp-chevron</code>. For placeholder text,
+                  add <code>.wp-subtle</code> to the span. Point
+                  <code>aria-labelledby</code> at the label and the span so
+                  screen readers read both.
                 </td>
               </tr>
               <tr>
@@ -3181,6 +3193,11 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               shows a matching button. Pressing it clicks the tile's button, so
               the tile's click handler runs and both stay in step.
             </p>
+            <p>
+              For a second toggle on a tile, add
+              <code>.wp-photo-toggle-end</code> to put it in the opposite
+              corner. The lightbox shows only the tile's first toggle.
+            </p>
             <div class="demo">
               <ul class="wp-photos" style="--wp-photo-min: 8rem">
                 <li>
@@ -3207,6 +3224,14 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                     aria-label="Star Girl with a Pearl Earring"
                   >
                     ★
+                  </button>
+                  <button
+                    class="wp-photo-toggle wp-photo-toggle-end"
+                    type="button"
+                    aria-pressed="false"
+                    aria-label="Select Girl with a Pearl Earring"
+                  >
+                    ✓
                   </button>
                 </li>
                 <li>
@@ -3793,18 +3818,22 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
           <section id="filters">
             <h2>Filters</h2>
             <p>
-              A <code>.wp-filters</code> form: fields in a row above a list. For
-              a panel around it, add <code>.wp-card</code>, or
+              With a form above a list, apply <code>.wp-filters</code> on the
+              form to position the inputs/fields in a row. To put the form in a
+              panel, add <code>.wp-card</code>, or
               <a href="#page"><code>.wp-band</code></a> for a bar across the
               window. To give a field a row of its own, add
-              <code>.wp-field-full</code> to it. On narrow screens, the fields
-              sit two to a row, and the <code>.wp-actions</code> buttons get a
-              row of their own.
+              <code>.wp-field-full</code>. On narrow screens, fields sit two to
+              a row and the <code>.wp-actions</code> buttons get their own row.
             </p>
             <p>
-              To mark a field whose filter is narrowing the results, add
-              <code>.wp-field-applied</code>. Its label and border take the link
-              color, and a dot follows the label.
+              To mark an actively filtered field, add
+              <code>.wp-field-applied</code> (label and border become link
+              colored, and a dot is placed next to the label).
+            </p>
+            <p>
+              Inputs that should be kept together (e.g. two date-range inputs), but the inputs in a containing
+              <code>.wp-field-row</code> to keep them together.
             </p>
 
             <div class="demo">
@@ -3831,9 +3860,15 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                     <option>Toronto</option>
                   </select>
                 </div>
-                <div class="wp-field">
-                  <label for="fl-from">From</label>
-                  <input id="fl-from" name="from" type="date" />
+                <div class="wp-field-row">
+                  <div class="wp-field">
+                    <label for="fl-from">From</label>
+                    <input id="fl-from" name="from" type="date" />
+                  </div>
+                  <div class="wp-field">
+                    <label for="fl-to">To</label>
+                    <input id="fl-to" name="to" type="date" />
+                  </div>
                 </div>
                 <div class="wp-field">
                   <label for="fl-status">Status</label>
@@ -3847,6 +3882,83 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   <a class="wp-button wp-button-quiet" href="#filters">Clear</a>
                 </div>
               </form>
+            </div>
+            <h3>Collapsed on narrow screens</h3>
+            <p>
+              To collapse the filters at 760px or less, put the form in a
+              <a href="#details"><code>.wp-details-narrow</code></a
+              >. Show the number of filters in use in its summary, and add
+              <code>open</code> if a field has an error.
+            </p>
+            <div class="demo">
+              <details class="wp-details wp-details-narrow" data-markup>
+                <summary>
+                  Filters
+                  <span class="wp-badge wp-badge-info"
+                    >1<span class="wp-visually-hidden"> in use</span></span
+                  >
+                </summary>
+                <div class="wp-details-body">
+                  <form
+                    class="wp-filters"
+                    method="get"
+                    onsubmit="return false;"
+                  >
+                    <div class="wp-field wp-field-applied">
+                      <label for="fc-city">City</label>
+                      <select id="fc-city" name="city">
+                        <option value="">Any</option>
+                        <option selected>New York</option>
+                        <option>Toronto</option>
+                      </select>
+                    </div>
+                    <div class="wp-field">
+                      <label for="fc-status">Status</label>
+                      <select id="fc-status" name="status">
+                        <option value="">Any</option>
+                        <option>Confirmed</option>
+                      </select>
+                    </div>
+                    <div class="wp-actions">
+                      <button class="wp-button" type="submit">Filter</button>
+                      <a class="wp-button wp-button-quiet" href="#filters"
+                        >Clear</a
+                      >
+                    </div>
+                  </form>
+                </div>
+              </details>
+            </div>
+            <h3>In a band</h3>
+            <p>
+              Add <code>.wp-band</code> to the form and put it before the
+              <code>div.wp-page</code>.
+            </p>
+            <div class="demo" style="padding: 0; overflow: hidden">
+              <form
+                class="wp-filters wp-band"
+                method="get"
+                onsubmit="return false;"
+                data-markup
+              >
+                <div class="wp-field">
+                  <label for="fb-q">Search</label>
+                  <input id="fb-q" name="q" type="search" />
+                </div>
+                <div class="wp-field">
+                  <label for="fb-status">Status</label>
+                  <select id="fb-status" name="status">
+                    <option value="">Any</option>
+                    <option>Confirmed</option>
+                  </select>
+                </div>
+                <div class="wp-actions">
+                  <button class="wp-button" type="submit">Filter</button>
+                </div>
+              </form>
+              <div class="wp-page">
+                <p class="wp-subtle">The list goes here.</p>
+              </div>
             </div>
           </section>
 

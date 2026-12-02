@@ -15,6 +15,11 @@
   flex-basis: 100%;
 }
 
+/* A pair (such as a date range) */
+.wp-filters > .wp-field-row {
+  flex: 2 1 calc(2 * var(--wp-field-min) + var(--wp-space-md));
+}
+
 /* Field whose filter is narrowing the results */
 .wp-field-applied > :is(label:not(.wp-check), legend) {
   color: var(--wp-link);
@@ -44,7 +49,13 @@
   }
 
   .wp-filters > .wp-field-full,
+  .wp-filters > .wp-field-row,
   .wp-filters > .wp-actions {
     grid-column: 1 / -1;
+  }
+
+  /* Line the pair up with the two columns */
+  .wp-filters > .wp-field-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

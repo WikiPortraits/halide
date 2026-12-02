@@ -45,3 +45,16 @@
 .wp-details-body {
   padding: var(--wp-space-md);
 }
+
+/* Collapse on narrow screens only */
+@media (width > 760px) {
+  @supports selector(::details-content) {
+    .wp-details-narrow > summary {
+      display: none;
+    }
+
+    .wp-details-narrow::details-content {
+      content-visibility: visible;
+    }
+  }
+}

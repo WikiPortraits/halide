@@ -83,7 +83,7 @@ function markup(el) {
   const html = el.outerHTML
     .replace(' onsubmit="return false;"', "")
     .replace(
-      / (checked|disabled|hidden|open|data-wp-confirm-danger|data-wp-dialog-close|data-wp-sort|data-wp-tabs)=""/g,
+      / (checked|disabled|hidden|open|selected|data-wp-confirm-danger|data-wp-dialog-close|data-wp-sort|data-wp-tabs)=""/g,
       " $1",
     )
     .replace(/ onclick="[^"]*"/g, "")
