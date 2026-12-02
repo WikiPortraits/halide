@@ -7,7 +7,7 @@
   font-weight: 600;
   line-height: 1.5;
   overflow-wrap: anywhere;
-  color: var(--wp-text);
+  color: var(--wp-text-subtle);
   background: var(--wp-hover-bg);
   border: 1px solid transparent;
   border-radius: var(--wp-radius-full);
