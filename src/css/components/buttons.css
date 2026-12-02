@@ -209,12 +209,14 @@
   color: var(--wp-link);
   text-align: inherit;
   text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 
 .wp-link-button:hover {
   color: var(--wp-link-hover);
+  text-decoration-color: currentColor;
 }
 
 .wp-link-button-danger,
