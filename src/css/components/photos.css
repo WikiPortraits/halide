@@ -32,6 +32,7 @@
   height: 100%;
   object-fit: cover;
   object-position: 50% 30%;
+  color: var(--wp-text-subtle);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -91,6 +92,13 @@
 .wp-photo:is(:hover, :focus-visible) .wp-photo-caption,
 .wp-photo-caption-always {
   opacity: 1;
+}
+
+/* Print the gradient behind the light text */
+@media print {
+  .wp-photo-caption {
+    print-color-adjust: exact;
+  }
 }
 
 @media (hover: none) {

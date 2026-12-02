@@ -60,6 +60,13 @@
   border-color: var(--wp-black-hover);
 }
 
+@media print {
+  .wp-button-brand,
+  .wp-button-black {
+    print-color-adjust: exact;
+  }
+}
+
 .wp-button-danger {
   color: var(--wp-danger);
   border-color: currentColor;

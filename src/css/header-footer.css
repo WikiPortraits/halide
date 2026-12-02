@@ -124,6 +124,12 @@
     box-shadow: none;
   }
 
+  /* Buttons with no box take the bar's text color */
+  :where(.wp-header, .wp-footer) :is(.wp-button-quiet, .wp-link-button),
+  :where(.wp-header, .wp-footer) .wp-link-button:hover {
+    color: var(--wp-bar-text);
+  }
+
   /* Hide except on narrow screens with scripting on or .wp-js set */
   .wp-menu-button {
     display: none;

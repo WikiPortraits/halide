@@ -32,6 +32,12 @@
   }
 }
 
+@media print {
+  .wp-photo-toggle {
+    print-color-adjust: exact;
+  }
+}
+
 /* Extend taps to 44px */
 @media (pointer: coarse) {
   .wp-photo-toggle::after {
