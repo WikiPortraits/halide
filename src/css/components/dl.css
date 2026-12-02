@@ -29,6 +29,11 @@
   margin-top: var(--wp-space-xs);
 }
 
+.wp-dl-stacked
+  dd:has(> :is(.wp-badge, .wp-tags, .wp-button, .wp-actions):first-child) {
+  padding-top: var(--wp-space-2xs);
+}
+
 /* Same breakpoint as header-footer.css */
 @media (max-width: 760px) {
   .wp-dl {
@@ -38,5 +43,10 @@
 
   .wp-dl :is(dd + dt, div + div > dt:first-child) {
     margin-top: var(--wp-space-xs);
+  }
+
+  .wp-dl
+    dd:has(> :is(.wp-badge, .wp-tags, .wp-button, .wp-actions):first-child) {
+    padding-top: var(--wp-space-2xs);
   }
 }

@@ -131,6 +131,14 @@
     font-size: var(--wp-font-size-lg);
   }
 
+  /* Small uppercase label */
+  .wp-label {
+    font-size: var(--wp-font-size-xs);
+    font-weight: 600;
+    color: var(--wp-text-subtle);
+    text-transform: uppercase;
+  }
+
   .wp-push-start {
     margin-inline-end: auto;
   }
