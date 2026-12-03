@@ -1473,7 +1473,8 @@
                   <code>data-wp-clamp</code> and load the script. The script
                   measures the text on load and when it opens a tab, dialog, or
                   <code>data-wp-toggle</code> target. For text added or shown
-                  any other way, call <code>wpClamp(root)</code>.
+                  any other way, call <code>wpClamp(root)</code>. With scripting
+                  off, text with <code>data-wp-clamp</code> shows in full.
                 </td>
               </tr>
             </table>
@@ -1577,7 +1578,9 @@
                 <td>
                   An icon marking a link with <code>target="_blank"</code> as
                   opening in a new tab. Screen readers read it as "opens in a
-                  new tab".
+                  new tab". It goes on the link itself (including a
+                  <code>.wp-button</code>, a <code>.wp-tag</code>, or a menu
+                  link).
                 </td>
               </tr>
               <tr>
@@ -1791,9 +1794,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               </tr>
               <tr>
                 <th scope="row"><code>.wp-button-soft</code></th>
-                <td>
-                  Lighter border and text for a less prominent button.
-                </td>
+                <td>Lighter border and text for a less prominent button.</td>
               </tr>
               <tr>
                 <th scope="row"><code>.wp-button-danger</code></th>
@@ -3927,7 +3928,8 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               colored, and a dot is placed next to the label).
             </p>
             <p>
-              Inputs that should be kept together (e.g. two date-range inputs), but the inputs in a containing
+              Inputs that should be kept together (e.g. two date-range inputs),
+              but the inputs in a containing
               <code>.wp-field-row</code> to keep them together.
             </p>
 

@@ -105,7 +105,7 @@ a.wp-card:hover {
   height: 100%;
 }
 
-.wp-grid > .wp-card > :is(.wp-button, .wp-badge, .wp-tag, img),
+.wp-grid > .wp-card > :is(.wp-button, .wp-link-button, .wp-badge, .wp-tag, img),
 .wp-grid > li > a.wp-card > :is(.wp-button, .wp-badge, .wp-tag, img) {
   align-self: flex-start;
 }

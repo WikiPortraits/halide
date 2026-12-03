@@ -17,6 +17,10 @@
   margin: 0;
 }
 
+.wp-media-body > * + .wp-tags {
+  margin-top: var(--wp-space-2xs);
+}
+
 .wp-media > .wp-actions {
   flex: none;
 }

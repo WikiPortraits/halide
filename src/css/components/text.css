@@ -125,6 +125,14 @@
   margin-bottom: 1em;
 }
 
+/* Without JS, shows in full */
+@media (scripting: none) {
+  .wp-clamp[data-wp-clamp] {
+    -webkit-line-clamp: none;
+    line-clamp: none;
+  }
+}
+
 @media print {
   .wp-clamp {
     -webkit-line-clamp: none;
@@ -145,6 +153,13 @@
   background: currentColor;
   -webkit-mask: var(--wp-new-tab-icon) right center / 0.7em 0.7em no-repeat;
   mask: var(--wp-new-tab-icon) right center / 0.7em 0.7em no-repeat;
+}
+
+/* In flex row, row gap spaces the icon */
+:is(.wp-button, .wp-tag, .wp-menu a).wp-new-tab::after {
+  flex: none;
+  width: 0.7em;
+  padding: 0;
 }
 
 .wp-new-tab:dir(rtl)::after {
