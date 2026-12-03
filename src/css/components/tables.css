@@ -125,3 +125,18 @@ th[aria-sort="descending"] .wp-sort::after {
 .wp-table-wide {
   min-width: 44rem;
 }
+
+.wp-table-card {
+  --wp-surface-bg: var(--wp-card-bg);
+  background-color: var(--wp-card-bg);
+  border: 1px solid var(--wp-border);
+  border-radius: var(--wp-radius);
+}
+
+.wp-table-card
+  > .wp-table
+  > :last-child
+  > tr:nth-last-child(1 of :not([hidden]))
+  > * {
+  border-bottom: 0;
+}

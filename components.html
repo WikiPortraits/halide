@@ -3722,6 +3722,85 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </tbody>
               </table>
             </div>
+            <p>
+              For a table on the page background, add
+              <code>.wp-table-card</code> to the <code>.wp-table-scroll</code>.
+              It gets a card's background, border, and corners, without the
+              padding.
+            </p>
+            <div class="demo">
+              <div
+                class="wp-table-scroll wp-table-card"
+                tabindex="0"
+                role="region"
+                aria-label="Photographers"
+                data-markup
+              >
+                <table class="wp-table wp-table-wide wp-table-middle">
+                  <thead>
+                    <tr>
+                      <th>Photographer</th>
+                      <th>City</th>
+                      <th class="wp-num">Events</th>
+                      <th class="wp-num">Photos</th>
+                      <th><span class="wp-visually-hidden">Actions</span></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Dorothea Lange</td>
+                      <td>New York</td>
+                      <td class="wp-num">12</td>
+                      <td class="wp-num">1,204</td>
+                      <td>
+                        <div class="wp-actions">
+                          <button
+                            class="wp-button wp-button-sm"
+                            type="button"
+                            data-wp-toggle="detail-lange"
+                            aria-expanded="false"
+                          >
+                            Details
+                            <span class="wp-visually-hidden"
+                              >for Dorothea Lange</span
+                            >
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr id="detail-lange" data-wp-detail hidden>
+                      <td colspan="5">Last event: National Book Awards.</td>
+                    </tr>
+                    <tr>
+                      <td>Gordon Parks</td>
+                      <td>Toronto</td>
+                      <td class="wp-num">3</td>
+                      <td class="wp-num">86</td>
+                      <td>
+                        <div class="wp-actions">
+                          <button
+                            class="wp-button wp-button-sm"
+                            type="button"
+                            data-wp-toggle="detail-parks"
+                            aria-expanded="false"
+                          >
+                            Details
+                            <span class="wp-visually-hidden"
+                              >for Gordon Parks</span
+                            >
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr id="detail-parks" data-wp-detail hidden>
+                      <td colspan="5">
+                        Last event: Toronto International Film Festival.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
             <table class="wp-table spec">
               <tr>
                 <th scope="row"><code>.wp-table-scroll</code></th>
@@ -3741,13 +3820,22 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                     <li>
                       Inside <code>.wp-card</code>, <code>.wp-dialog</code>,
                       <code>.wp-details</code>, <code>.wp-section-alt</code>,
-                      and <code>.wp-band</code>: the card background
+                      and <code>.wp-band</code>, or with
+                      <code>.wp-table-card</code>: the card background
                     </li>
                   </ul>
                   <p>
                     On any other background, set <code>--wp-scroll-bg</code> on
                     the <code>.wp-table-scroll</code> to that color.
                   </p>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-table-card</code></th>
+                <td>
+                  On the <code>.wp-table-scroll</code>: a card's background,
+                  border, and corners without the padding, for a table on the
+                  page background
                 </td>
               </tr>
               <tr>
