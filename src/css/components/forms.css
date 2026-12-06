@@ -100,28 +100,6 @@
   background: var(--wp-hover-bg);
 }
 
-/* Keep fields at 16px or more to stop iOS Safari zooming on focus */
-@media (pointer: coarse) {
-  :where(
-    input:not(
-      [type="checkbox"],
-      [type="radio"],
-      [type="file"],
-      [type="range"],
-      [type="color"],
-      [type="submit"],
-      [type="reset"],
-      [type="button"],
-      [type="image"]
-    ),
-    select,
-    textarea,
-    .wp-field-button
-  ) {
-    font-size: max(1rem, 1em);
-  }
-}
-
 :where(input, select, textarea, .wp-field-button):focus-visible {
   border-color: var(--wp-link);
   outline-offset: 0;
@@ -155,17 +133,7 @@
   border-color: var(--wp-danger);
 }
 
-:where(input, select, textarea)[aria-invalid="true"]:focus-visible {
-  outline-offset: 2px;
-  box-shadow: var(--wp-focus-ring);
-}
-
-@media (forced-colors: active) {
-  :where(input, select, textarea)[aria-invalid="true"]:not(:focus-visible) {
-    outline: 1px solid CanvasText;
-  }
-}
-
+:where(input, select, textarea)[aria-invalid="true"]:focus-visible,
 :where(
   input:is(
     [type="checkbox"],
@@ -181,6 +149,12 @@
 ):focus-visible {
   outline-offset: 2px;
   box-shadow: var(--wp-focus-ring);
+}
+
+@media (forced-colors: active) {
+  :where(input, select, textarea)[aria-invalid="true"]:not(:focus-visible) {
+    outline: 1px solid CanvasText;
+  }
 }
 
 :where(
@@ -306,12 +280,7 @@ fieldset.wp-field > legend {
 /* Pad the button's side */
 .wp-input-wrap > input {
   width: 100%;
-  padding-right: var(--wp-control-height);
-}
-
-.wp-input-wrap:dir(rtl) > input {
-  padding-right: var(--wp-space-sm);
-  padding-left: var(--wp-control-height);
+  padding-inline-end: var(--wp-control-height);
 }
 
 /* Full width while the button is hidden */
@@ -420,8 +389,24 @@ textarea.wp-input-sm {
   min-height: calc(2 * var(--wp-control-height-sm));
 }
 
-/* Stop iOS Safari zooming on focus */
+/* Keep fields at 16px or more to stop iOS Safari zooming on focus */
 @media (pointer: coarse) {
+  :where(
+    input:not(
+      [type="checkbox"],
+      [type="radio"],
+      [type="file"],
+      [type="range"],
+      [type="color"],
+      [type="submit"],
+      [type="reset"],
+      [type="button"],
+      [type="image"]
+    ),
+    select,
+    textarea,
+    .wp-field-button
+  ),
   :where(input, select, textarea, .wp-field-button).wp-input-sm {
     font-size: max(1rem, 1em);
   }
@@ -507,7 +492,7 @@ textarea.wp-input-sm {
     var(--wp-focus-ring);
 }
 
-.wp-choice:has(input:focus-visible) > input:focus-visible {
+.wp-choice > input:focus-visible {
   box-shadow: none;
 }
 

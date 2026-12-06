@@ -121,7 +121,7 @@
   //   preventDefault() keeps it open
   //   detail.trigger is "button", "backdrop", or "escape"
 
-  // Fire wp-dialog-close, unless the dialog is locked
+  // Fire wp-dialog-close unless the dialog is locked
   function mayClose(dialog, trigger) {
     if (dialog.hasAttribute("data-wp-dialog-locked")) return false;
     return dialog.dispatchEvent(
@@ -513,17 +513,17 @@
   document.addEventListener("click", function (e) {
     const button = e.target.closest("[data-wp-copy], [data-wp-copy-text]");
     if (!button) return;
-    const ownText = button.dataset.wpCopyText;
+    let text = button.dataset.wpCopyText;
     let target = null;
-    if (ownText === undefined) {
+    let isField = false;
+    if (text === undefined) {
       target = document.getElementById(button.dataset.wpCopy.replace(/^#/, ""));
       if (!target) return;
+      isField =
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement;
+      text = isField ? target.value : target.textContent;
     }
-    const isField =
-      target instanceof HTMLInputElement ||
-      target instanceof HTMLTextAreaElement;
-    let text = ownText;
-    if (target) text = isField ? target.value : target.textContent;
     const clipboard = navigator.clipboard
       ? navigator.clipboard.writeText(text)
       : Promise.reject();

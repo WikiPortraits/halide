@@ -170,7 +170,7 @@
   }
 
   .wp-visually-hidden,
-  .wp-visually-hidden-focusable:not(:focus, :focus-within) {
+  .wp-visually-hidden-focusable:not(:focus-within) {
     position: absolute;
     width: 1px;
     height: 1px;

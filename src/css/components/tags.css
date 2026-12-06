@@ -101,7 +101,7 @@ button.wp-tag:disabled {
   box-shadow: 0 0 0 1px var(--wp-link);
 }
 
-.wp-tag-input:has(> input:focus-visible) > input {
+.wp-tag-input > input:focus-visible {
   box-shadow: none;
 }
 
