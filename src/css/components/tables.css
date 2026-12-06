@@ -18,6 +18,15 @@
   vertical-align: middle;
 }
 
+/* Line outer columns up with the text around the table */
+.wp-table-flush :is(th, td):first-child {
+  padding-inline-start: 0;
+}
+
+.wp-table-flush :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
 .wp-table thead th {
   font-size: var(--wp-font-size-sm);
   font-weight: 600;

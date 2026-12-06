@@ -4,6 +4,11 @@
   position: relative;
 }
 
+/* As wide as the list */
+.wp-combo > input {
+  width: 100%;
+}
+
 .wp-combo-list {
   position: absolute;
   top: calc(100% + var(--wp-space-2xs));
@@ -19,6 +24,12 @@
   border: 1px solid var(--wp-border-strong);
   border-radius: var(--wp-radius);
   box-shadow: var(--wp-shadow);
+}
+
+/* Line the list up with a tag input's border */
+.wp-tag-input > .wp-combo-list {
+  top: calc(100% + 1px + var(--wp-space-2xs));
+  inset-inline: -1px;
 }
 
 /* In a dialog, lists escape the body and flip above the field */

@@ -64,12 +64,68 @@ button.wp-tag:disabled {
   font-size: var(--wp-font-size-sm);
 }
 
+.wp-tag-input {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--wp-space-2xs);
+  min-height: var(--wp-control-height);
+  padding: var(--wp-space-2xs);
+  background: var(--wp-card-bg);
+  border: 1px solid var(--wp-border-strong);
+  border-radius: var(--wp-radius);
+  cursor: text;
+  transition:
+    border-color var(--wp-duration),
+    box-shadow var(--wp-duration);
+}
+
+/* Wrap tags and input as one row */
+.wp-tag-input > .wp-tags {
+  display: contents;
+}
+
+/* Start text where other fields start theirs */
+.wp-tag-input > input {
+  flex: 1 1 6rem;
+  min-width: 0;
+  min-height: 0;
+  padding: 0 calc(var(--wp-space-sm) - var(--wp-space-2xs));
+  background: none;
+  border: 0;
+}
+
+/* Move input's focus ring to the box */
+.wp-tag-input:has(> input:focus-visible) {
+  border-color: var(--wp-link);
+  box-shadow: 0 0 0 1px var(--wp-link);
+}
+
+.wp-tag-input:has(> input:focus-visible) > input {
+  box-shadow: none;
+}
+
+.wp-tag-input:has(> input[aria-invalid="true"]) {
+  border-color: var(--wp-danger);
+}
+
+.wp-tag-input:has(> input[aria-invalid="true"]:focus-visible) {
+  box-shadow: var(--wp-focus-ring);
+}
+
+.wp-tag-input:has(> input:disabled) {
+  background: var(--wp-bg);
+  border-color: var(--wp-border);
+  cursor: not-allowed;
+}
+
 @media (pointer: coarse) {
   .wp-tag-remove::after {
     inset: calc((1.25 * var(--wp-font-size-sm) - var(--wp-tap-size)) / 2);
   }
 
-  .wp-tags {
+  .wp-tags,
+  .wp-tag-input {
     gap: var(--wp-space-xs);
   }
 }

@@ -172,6 +172,7 @@
   // * message: text or a node
   // * kind: 'error', 'warning', 'info', or omitted
   // * options.link: { href, text, newTab }
+  // Replaces an open toast with the same text and kind
 
   // Remember last focus outside the toasts
   let focusBeforeToasts = null;
@@ -241,7 +242,17 @@
       if (next) next.querySelector(".wp-toast-close").focus();
       else if (focusBeforeToasts) focusBeforeToasts.focus();
     });
+
+    const duplicate = [...holder.children].find(function (open) {
+      return (
+        open.className === toast.className &&
+        open.textContent === toast.textContent
+      );
+    });
+    const duplicateHadFocus = duplicate?.contains(document.activeElement);
+    if (duplicate) duplicate.remove();
     holder.append(toast);
+    if (duplicateHadFocus) closeButton.focus();
 
     if (kind === "error" || toast.querySelector("a")) return;
     let timer;
@@ -384,6 +395,7 @@
   );
 
   // Dismissible notice
+  // data-wp-notice-keep on the notice hides it, to show again later
   document.addEventListener("click", function (e) {
     const button = e.target.closest(".wp-notice-close");
     if (!button) return;
@@ -399,7 +411,8 @@
         notice.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING
       );
     });
-    notice.remove();
+    if (notice.hasAttribute("data-wp-notice-keep")) notice.hidden = true;
+    else notice.remove();
     if (!hadFocus) return;
     // Try each following control until one takes focus
     for (const el of following) {
@@ -516,6 +529,13 @@
     // Tell listeners, such as a combobox, that the text changed
     input.dispatchEvent(new Event("input", { bubbles: true }));
     input.focus();
+  });
+
+  // Tag input
+  // A click on the box's empty space focuses its input
+  document.addEventListener("click", function (e) {
+    if (e.target.matches(".wp-tag-input"))
+      e.target.querySelector("input").focus();
   });
 
   // Clamped text

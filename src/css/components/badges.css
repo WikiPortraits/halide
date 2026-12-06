@@ -49,6 +49,11 @@ a.wp-badge:hover {
   border-radius: var(--wp-radius-full);
 }
 
+.wp-dot-info {
+  background: var(--wp-link);
+  border-color: var(--wp-link);
+}
+
 .wp-dot-pending {
   background: transparent;
   border-color: var(--wp-warning);

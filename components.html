@@ -969,7 +969,8 @@
                 <td>
                   Button that shows and hides the links on narrow screens. It
                   needs the script. Put it before <code>.wp-menu</code> in the
-                  same <code>.wp-header-inner</code>.
+                  same <code>.wp-header-inner</code>. When the menu holds only a
+                  button (e.g. "Log in"), leave the menu button out.
                 </td>
               </tr>
               <tr>
@@ -1288,6 +1289,21 @@
                 <figcaption><code>a.wp-card</code></figcaption>
               </figure>
               <figure class="specimen specimen-block">
+                <div class="wp-card wp-card-selected" data-markup>
+                  <p>Girl with a Pearl Earring.jpg</p>
+                </div>
+                <figcaption><code>.wp-card-selected</code></figcaption>
+              </figure>
+              <figure class="specimen specimen-block">
+                <div class="wp-card" data-markup>
+                  <p>Uploads are open until 30 November.</p>
+                  <div class="wp-card wp-card-alt">
+                    <p class="wp-subtle">12 photos so far.</p>
+                  </div>
+                </div>
+                <figcaption><code>.wp-card-alt</code></figcaption>
+              </figure>
+              <figure class="specimen specimen-block">
                 <ul class="wp-grid" style="--wp-grid-min: 14rem" data-markup>
                   <li class="wp-card">
                     <h3>National Book Awards</h3>
@@ -1320,6 +1336,17 @@
               <tr>
                 <th scope="row"><code>a.wp-card</code></th>
                 <td>Linked card with a link-color border on hover</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-card-selected</code></th>
+                <td>
+                  Link-color border and ring for a selected card. Toggle the
+                  class in your own code.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-card-alt</code></th>
+                <td>Page background, for a quieter panel inside a card</td>
               </tr>
               <tr>
                 <th scope="row">
@@ -2224,6 +2251,16 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   </div>
                   <button class="wp-button" type="button">Check</button>
                 </div>
+                <div class="wp-field-row-fit">
+                  <div class="wp-field">
+                    <label for="f-number">Number</label>
+                    <input id="f-number" type="text" size="6" />
+                  </div>
+                  <div class="wp-field wp-field-grow">
+                    <label for="f-street">Street</label>
+                    <input id="f-street" type="text" />
+                  </div>
+                </div>
                 <fieldset class="wp-field">
                   <legend>Newsletter</legend>
                   <label class="wp-check"
@@ -2319,6 +2356,13 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   The first field stretches to fill the row, and a short field
                   or a button beside it keeps its own width. To keep the button
                   aligned with the input, put any hint or error after the row.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-field-grow</code></th>
+                <td>
+                  In a <code>.wp-field-row-fit</code>, the field that stretches
+                  in place of the first (such as a wide field after a short one)
                 </td>
               </tr>
               <tr>
@@ -2573,10 +2617,9 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
             <p>A text input with a list of suggestions. To set one up:</p>
             <ol>
               <li>
-                Wrap the input in <code>.wp-combo</code>. The list is as wide as
-                the <code>.wp-combo</code>, so place it in a
-                <code>.wp-field</code>, or give it a width and give the input
-                <code>width: 100%</code>.
+                Wrap the input in <code>.wp-combo</code>. The input and list
+                fill its width, so place it in a <code>.wp-field</code> or give
+                it a width.
               </li>
               <li>
                 Give the input a <code>&lt;label&gt;</code>. Screen readers use
@@ -2831,6 +2874,10 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <figcaption><code>.wp-dot</code></figcaption>
               </figure>
               <figure class="specimen">
+                <p data-markup><span class="wp-dot wp-dot-info"></span>Ready</p>
+                <figcaption><code>.wp-dot-info</code></figcaption>
+              </figure>
+              <figure class="specimen">
                 <p data-markup>
                   <span class="wp-dot wp-dot-pending"></span>Uploading
                 </p>
@@ -2865,12 +2912,12 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               </tr>
               <tr>
                 <th scope="row">
-                  <code>.wp-dot</code> <code>-pending</code> <code>-error</code>
-                  <code>-off</code>
+                  <code>.wp-dot</code> <code>-info</code> <code>-pending</code>
+                  <code>-error</code> <code>-off</code>
                 </th>
                 <td>
                   A dot before a status word, green by default, and the classes
-                  that make it an amber ring, red, or gray
+                  that make it blue, an amber ring, red, or gray
                 </td>
               </tr>
             </table>
@@ -2954,6 +3001,13 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   <code>.wp-notice-close</code> button, and give the button an
                   <code>aria-label</code>. The script removes the notice when
                   the button is pressed.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>data-wp-notice-keep</code></th>
+                <td>
+                  On the notice, the close button sets <code>hidden</code> on it
+                  in place of removing it, so your code can show it again.
                 </td>
               </tr>
             </table>
@@ -3494,6 +3548,37 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </ul>
                 <figcaption><code>.wp-tag-remove</code></figcaption>
               </figure>
+              <figure class="specimen specimen-block">
+                <div class="wp-field" data-markup>
+                  <label for="t-subjects">Subjects</label>
+                  <div class="wp-tag-input">
+                    <ul class="wp-tags" aria-label="Subjects">
+                      <li class="wp-tag">
+                        Dorothea Lange
+                        <button
+                          class="wp-tag-remove"
+                          type="button"
+                          aria-label="Remove Dorothea Lange"
+                        >
+                          &times;
+                        </button>
+                      </li>
+                      <li class="wp-tag">
+                        Gordon Parks
+                        <button
+                          class="wp-tag-remove"
+                          type="button"
+                          aria-label="Remove Gordon Parks"
+                        >
+                          &times;
+                        </button>
+                      </li>
+                    </ul>
+                    <input id="t-subjects" type="text" />
+                  </div>
+                </div>
+                <figcaption><code>.wp-tag-input</code></figcaption>
+              </figure>
               <figure class="specimen">
                 <ul class="wp-tags" data-markup>
                   <li>
@@ -3542,6 +3627,16 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   Round × button for removing a tag. Give it an
                   <code>aria-label</code> that names the tag, and handle removal
                   in your own code.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-tag-input</code></th>
+                <td>
+                  A field that holds tags and a text input in one box. Put the
+                  <code>.wp-tags</code> list first and the input after it, and
+                  handle adding and removing tags in your own code. With the
+                  script, clicking empty space in the box focuses the input. For
+                  a combobox, add <code>.wp-combo</code> to the box.
                 </td>
               </tr>
             </table>
@@ -3686,7 +3781,9 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                     In a link, put both in one <code>span</code>. To mark the
                     row whose details are open beside the list, put
                     <code>aria-current="true"</code> on its link and remove the
-                    attribute from the other rows.
+                    attribute from the other rows. For an unavailable row, use a
+                    <code>.wp-media</code> with <code>.wp-subtle</code> on its
+                    <code>.wp-media-body</code>.
                   </p>
                 </td>
               </tr>
@@ -3973,6 +4070,13 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   On the <code>.wp-table-scroll</code>: a card's background,
                   border, and corners without the padding, for a table on the
                   page background
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-table-flush</code></th>
+                <td>
+                  Drops the table's side padding, so its outer columns line up
+                  with the text around it (e.g. in a <code>.wp-card</code>)
                 </td>
               </tr>
               <tr>
@@ -4506,6 +4610,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               A toast closes after four seconds. Hovering or focusing it stops
               the timer, which restarts once the pointer and focus have both
               left. A toast with a link stays visible until the user closes it.
+              A toast replaces an open one with the same message and color.
             </p>
             <div class="demo">
               <div class="wp-actions">
@@ -4819,8 +4924,14 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </td>
               </tr>
               <tr>
-                <th scope="row"><code>.wp-notice-close</code></th>
-                <td>Removes the notice it is in</td>
+                <th scope="row">
+                  <code>.wp-notice-close</code>
+                  <code>data-wp-notice-keep</code>
+                </th>
+                <td>
+                  Removes the notice it is in, or hides it with
+                  <code>data-wp-notice-keep</code>
+                </td>
               </tr>
               <tr>
                 <th scope="row"><code>img[data-wp-initials]</code></th>
