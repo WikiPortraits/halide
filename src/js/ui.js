@@ -116,6 +116,22 @@
   // * data-wp-dialog-close or a backdrop click closes it
   // * data-wp-dialog-static on the dialog ignores backdrop clicks and Escape
   // * data-wp-dialog-static="backdrop" ignores backdrop clicks only
+  // * data-wp-dialog-locked on the dialog keeps it open
+  // * wp-dialog-close fires on the dialog before it closes
+  //   preventDefault() keeps it open
+  //   detail.trigger is "button", "backdrop", or "escape"
+
+  // Fire wp-dialog-close, unless the dialog is locked
+  function mayClose(dialog, trigger) {
+    if (dialog.hasAttribute("data-wp-dialog-locked")) return false;
+    return dialog.dispatchEvent(
+      new CustomEvent("wp-dialog-close", {
+        bubbles: true,
+        cancelable: true,
+        detail: { trigger },
+      }),
+    );
+  }
 
   // Keep the dialog open after a drag out of a field
   let pressedOn = null;
@@ -135,34 +151,50 @@
     const closer = e.target.closest("[data-wp-dialog-close]");
     if (closer) {
       const dialog = closer.closest("dialog");
-      if (dialog) dialog.close();
+      if (dialog && mayClose(dialog, "button")) dialog.close();
       return;
     }
     // Close on a click outside the dialog's box
+    // Skip the second click of the double-click that opened it
     const dialog = e.target;
     if (
       dialog instanceof HTMLDialogElement &&
       dialog.classList.contains("wp-dialog") &&
       !dialog.hasAttribute("data-wp-dialog-static") &&
-      pressedOn === dialog
+      pressedOn === dialog &&
+      e.detail < 2
     ) {
       const box = dialog.getBoundingClientRect();
       const insideX = e.clientX >= box.left && e.clientX <= box.right;
       const insideY = e.clientY >= box.top && e.clientY <= box.bottom;
-      if (!insideX || !insideY) dialog.close();
+      if ((!insideX || !insideY) && mayClose(dialog, "backdrop"))
+        dialog.close();
     }
   });
 
-  // Cancel Escape on static dialogs
+  // Cancel Escape on static dialogs and ones that may not close
   document.addEventListener(
     "cancel",
     function (e) {
+      const dialog = e.target;
+      if (!(dialog instanceof HTMLDialogElement)) return;
+      const ignoresEscape =
+        dialog.hasAttribute("data-wp-dialog-static") &&
+        dialog.getAttribute("data-wp-dialog-static") !== "backdrop";
+      if (ignoresEscape || !mayClose(dialog, "escape")) e.preventDefault();
+    },
+    true,
+  );
+
+  // Reopen a locked dialog, which browsers close on a repeated Escape
+  document.addEventListener(
+    "close",
+    function (e) {
       if (
         e.target instanceof HTMLDialogElement &&
-        e.target.hasAttribute("data-wp-dialog-static") &&
-        e.target.getAttribute("data-wp-dialog-static") !== "backdrop"
+        e.target.hasAttribute("data-wp-dialog-locked")
       )
-        e.preventDefault();
+        e.target.showModal();
     },
     true,
   );
@@ -180,16 +212,6 @@
     if (!e.target.closest(".wp-toasts")) focusBeforeToasts = e.target;
   });
 
-  document.addEventListener(
-    "close",
-    function (e) {
-      if (!(e.target instanceof HTMLDialogElement)) return;
-      const holder = e.target.querySelector(".wp-toasts");
-      if (holder) holder.replaceChildren();
-    },
-    true,
-  );
-
   // Returns the page's holder / add when there is none
   function pageToasts() {
     let holder = document.querySelector(".wp-toasts:not(dialog .wp-toasts)");
@@ -200,12 +222,39 @@
     return holder;
   }
 
-  window.wpToast = function (message, kind, options) {
-    // Use the focused modal's holder
+  // Returns the focused modal's holder, or the page's
+  function currentToasts() {
     const modal =
       document.activeElement.closest("dialog:modal") ||
       document.querySelector("dialog:modal");
-    const holder = modal?.querySelector(".wp-toasts") || pageToasts();
+    return modal?.querySelector(".wp-toasts") || pageToasts();
+  }
+
+  // Errors and toasts with a link stay until dismissed
+  function staysOpen(toast) {
+    return (
+      toast.classList.contains("wp-toast-error") ||
+      Boolean(toast.querySelector("a"))
+    );
+  }
+
+  // Move toasts that stay open out of a closing dialog and drop the rest
+  document.addEventListener(
+    "close",
+    function (e) {
+      // Skip a locked dialog that has reopened
+      if (!(e.target instanceof HTMLDialogElement) || e.target.open) return;
+      const holder = e.target.querySelector(".wp-toasts");
+      if (!holder) return;
+      const staying = [...holder.children].filter(staysOpen);
+      holder.replaceChildren();
+      currentToasts().append(...staying);
+    },
+    true,
+  );
+
+  window.wpToast = function (message, kind, options) {
+    const holder = currentToasts();
     const link = options?.link;
     const closeButton = make(
       "button",
@@ -254,7 +303,7 @@
     holder.append(toast);
     if (duplicateHadFocus) closeButton.focus();
 
-    if (kind === "error" || toast.querySelector("a")) return;
+    if (staysOpen(toast)) return;
     let timer;
     let hovered = false;
     let focused = false;
@@ -287,6 +336,7 @@
   // Confirm dialog
   // wpConfirm({ title, body, confirmLabel, cancelLabel, danger, buttonClass })
   // resolves true on confirm
+  // <html data-wp-confirm-class="..."> sets the default buttonClass
   // Queues behind any open question
   let confirmParts = null;
   let confirmQueue = Promise.resolve();
@@ -333,7 +383,10 @@
     body.hidden = !options.body;
     cancel.textContent = options.cancelLabel || "Cancel";
     confirm.textContent = options.confirmLabel || "OK";
-    let variant = options.buttonClass || "wp-button-brand";
+    let variant =
+      options.buttonClass ||
+      document.documentElement.dataset.wpConfirmClass ||
+      "wp-button-brand";
     if (options.danger) variant = "wp-button-danger";
     confirm.className = "wp-button " + variant;
     dialog.returnValue = "";
@@ -518,6 +571,29 @@
     target.hidden = !open;
     button.setAttribute("aria-expanded", String(open));
     if (open) wpClamp(target);
+  });
+
+  // Password reveal
+  // data-wp-reveal="id" on a button shows or hides that password field
+  function setRevealed(button, input, shown) {
+    input.type = shown ? "text" : "password";
+    button.textContent = shown ? "Hide" : "Show";
+  }
+
+  document.addEventListener("click", function (e) {
+    const button = e.target.closest("[data-wp-reveal]");
+    if (!button) return;
+    const input = document.getElementById(button.dataset.wpReveal);
+    if (input) setRevealed(button, input, input.type === "password");
+  });
+
+  // Hide the password on submit, so browsers don't save it as text
+  document.addEventListener("submit", function (e) {
+    document.querySelectorAll("[data-wp-reveal]").forEach(function (button) {
+      const input = document.getElementById(button.dataset.wpReveal);
+      if (input?.form === e.target && input.type === "text")
+        setRevealed(button, input, false);
+    });
   });
 
   // Clear button in a field
@@ -1022,7 +1098,7 @@
 
   // Combobox
   // wpCombobox(input, options) adds a suggestion list to an input in .wp-combo
-  // Returns { close, destroy }, the same object on repeat calls
+  // Returns { close, destroy, search }, the same object on repeat calls
   // options:
   // - sources: functions (text, signal) returning a promise of items
   //   { label, meta, description, group, action }
@@ -1033,8 +1109,12 @@
   // - emptyText(text): message for no matches, "No matches" by default
   //   false shows no message
   // - errorText(error): message when a source fails, "Couldn't search." by default
+  // - noteText(text, items): message under the results
   // - showOnFocus: search the empty field on focus
+  // - showOnArrow: search the empty field on Up or Down
   // - preselectFirst: highlight the first result
+  // - manual: search on Enter or search() only
+  // - submitOnEnter: false stops Enter from submitting the form
   const combos = new WeakMap();
   let comboCount = 0;
   window.wpCombobox = function (input, options) {
@@ -1198,6 +1278,8 @@
           : "Couldn't search.";
       else if (!outstanding && !found && options.emptyText !== false)
         message = options.emptyText ? options.emptyText(query) : "No matches";
+      else if (!outstanding && found && options.noteText)
+        message = options.noteText(query, items);
       if (message) {
         list.append(
           make(
@@ -1209,11 +1291,12 @@
           ),
         );
       }
+      // Announce the count + any message
+      const count = found === 1 ? "1 result" : found + " results";
       if (outstanding) status.textContent = "";
-      else if (message) status.textContent = message;
-      else if (found)
-        status.textContent = found === 1 ? "1 result" : found + " results";
-      else status.textContent = "";
+      else if (found && !failed)
+        status.textContent = message ? count + ". " + message : count;
+      else status.textContent = message || "";
 
       const wasHidden = list.hidden;
       if (wasHidden) nameList();
@@ -1246,10 +1329,12 @@
       setActive(active);
     }
 
-    function search() {
+    function search(byArrow) {
       clearTimeout(timer);
       const query = input.value.trim();
-      if (!query && !options.showOnFocus) {
+      const searchesEmpty =
+        options.showOnFocus || (byArrow && options.showOnArrow);
+      if (!query && !searchesEmpty) {
         close();
         return;
       }
@@ -1324,7 +1409,8 @@
       stale = true;
       openStep = 0;
       setActive(-1);
-      if (!e.isComposing) searchSoon();
+      if (options.manual) close();
+      else if (!e.isComposing) searchSoon();
     }
 
     function onKeydown(e) {
@@ -1335,7 +1421,7 @@
         const step = e.key === "ArrowDown" ? 1 : -1;
         if (list.hidden) {
           openStep = e.altKey ? 0 : step;
-          search();
+          search(true);
         } else if (stale) {
           openStep = e.altKey ? 0 : step;
         } else if (items.length) {
@@ -1346,10 +1432,15 @@
         if (active >= 0) {
           e.preventDefault();
           pick(items[active]);
+        } else if (options.manual && typed) {
+          e.preventDefault();
+          search();
         } else if (options.onEnter && typed) {
           e.preventDefault();
           close();
           options.onEnter(typed);
+        } else if (options.submitOnEnter === false) {
+          e.preventDefault();
         }
       } else if (e.key === "Escape" && !list.hidden) {
         e.preventDefault();
@@ -1398,7 +1489,7 @@
     }
 
     input.addEventListener("input", onInput);
-    input.addEventListener("compositionend", searchSoon);
+    if (!options.manual) input.addEventListener("compositionend", searchSoon);
     input.addEventListener("focus", onFocus);
     input.addEventListener("blur", close);
     input.addEventListener("keydown", onKeydown);
@@ -1406,7 +1497,13 @@
     list.addEventListener("mousemove", onListMousemove);
     list.addEventListener("click", onListClick);
 
-    const combo = { close, destroy };
+    const combo = {
+      close,
+      destroy,
+      search: function () {
+        search();
+      },
+    };
     combos.set(input, combo);
     // Catch a focus event that fired before setup
     if (document.activeElement === input) onFocus();

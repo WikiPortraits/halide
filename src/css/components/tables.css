@@ -47,6 +47,15 @@
   flex-wrap: nowrap;
 }
 
+.wp-table td > .wp-actions-wrap {
+  flex-wrap: wrap;
+}
+
+/* Keep a column as wide as its longest word */
+.wp-table :is(.wp-badge, .wp-tag) {
+  overflow-wrap: break-word;
+}
+
 .wp-table .wp-table-empty {
   padding: var(--wp-space-xl);
   text-align: center;

@@ -418,7 +418,7 @@
                   </tr>
                   <tr>
                     <th scope="row"><code>--wp-font-size-xs</code></th>
-                    <td><code>0.75rem</code> (12px)</td>
+                    <td><code>0.6875rem</code> (11px)</td>
                     <td></td>
                     <td>Fine print</td>
                   </tr>
@@ -439,7 +439,7 @@
                   </tr>
                   <tr>
                     <th scope="row"><code>--wp-font-size-lg</code></th>
-                    <td><code>1.0625rem</code> (17px)</td>
+                    <td><code>1.1rem</code> (17.6px)</td>
                     <td></td>
                     <td>
                       <code>h3</code>, intro paragraphs, and the site name
@@ -1115,10 +1115,11 @@
                 <th scope="row"><code>.wp-page</code></th>
                 <td>
                   Centers <code>&lt;main&gt;</code> and limits its width to
-                  <code>--wp-page-width</code>. To make one page full width, set
-                  that token to <code>none</code> on its <code>main</code>. When
-                  set on <code>:root</code>, the token also sets the width of
-                  the header, footer, and full-width sections.
+                  <code>--wp-page-width</code>. To give one page another width,
+                  set that token on its <code>main</code>: <code>none</code> for
+                  full width, or about <code>28rem</code> for something like a
+                  login form. When set on <code>:root</code>, the token also
+                  sets the width of the header, footer, and full-width sections.
                 </td>
               </tr>
               <tr>
@@ -1272,9 +1273,7 @@
 
           <section id="cards">
             <h2>Cards</h2>
-            <p>
-              A panel with a thin border, on its own or in a grid.
-            </p>
+            <p>A panel with a thin border, on its own or in a grid.</p>
             <div class="demo specimens">
               <figure class="specimen specimen-block">
                 <div class="wp-card" data-markup>
@@ -1463,7 +1462,10 @@
               </tr>
               <tr>
                 <th scope="row"><code>.wp-title-lg</code></th>
-                <td>Larger title for a section (28px instead of 20px).</td>
+                <td>
+                  Larger title for a section. It scales from 20px to 28px as the
+                  screen widens.
+                </td>
               </tr>
 
               <tr>
@@ -1625,7 +1627,7 @@
                   <code>.wp-text-xs</code>
                 </th>
                 <td>
-                  17px, 13px, and 12px text. Components with their own size
+                  17.6px, 13px, and 11px text. Components with their own size
                   (such as badges) keep it.
                 </td>
               </tr>
@@ -1646,6 +1648,10 @@
                 </td>
               </tr>
               <tr>
+                <th scope="row"><code>.wp-nowrap</code></th>
+                <td>Keeps text on one line (such as a date range)</td>
+              </tr>
+              <tr>
                 <th scope="row"><code>.wp-focus-inset</code></th>
                 <td>Draws the focus ring inside the element.</td>
               </tr>
@@ -1656,7 +1662,9 @@
                   opening in a new tab. Screen readers read it as "opens in a
                   new tab". It goes on the link itself (including a
                   <code>.wp-button</code>, a <code>.wp-tag</code>, or a menu
-                  link).
+                  link). In a <code>.wp-rows</code> link, moves the icon to the
+                  row's end. On a <code>.wp-photo</code>, drops the icon and
+                  keeps the screen-reader text.
                 </td>
               </tr>
               <tr>
@@ -2189,8 +2197,9 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
           <section id="forms">
             <h2>Form fields</h2>
             <p>
-              Text inputs, selects, textareas, and file pickers need no class.
-              Wrap each label and control in <code>.wp-field</code>.
+              Text inputs, selects, textareas, file pickers, and color pickers
+              don't need a class. Wrap each label and control in
+              <code>.wp-field</code>.
             </p>
             <div class="demo">
               <form class="wp-page-narrow" onsubmit="return false;">
@@ -2363,9 +2372,8 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <td>
                   The first field stretches to fill the row, and a short field
                   or a button beside it keeps its own width. Beside a button,
-                  put any hint or error after the row, to keep the button
-                  aligned with the input. In a row of only fields, each field
-                  holds its own.
+                  put the hint, warning, or error after the row (two of them at
+                  most), to keep the button aligned with the input.
                 </td>
               </tr>
               <tr>
@@ -2560,6 +2568,45 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </div>
                 <figcaption><code>.wp-field-head</code></figcaption>
               </figure>
+              <figure class="specimen specimen-block">
+                <div class="wp-field" data-markup>
+                  <div class="wp-field-head">
+                    <label id="f-password-label" for="f-password"
+                      >Password</label
+                    >
+                    <button
+                      class="wp-link-button"
+                      type="button"
+                      id="f-password-reveal"
+                      data-wp-reveal="f-password"
+                      aria-labelledby="f-password-reveal f-password-label"
+                    >
+                      Show
+                    </button>
+                  </div>
+                  <input
+                    id="f-password"
+                    type="password"
+                    autocomplete="current-password"
+                  />
+                </div>
+                <figcaption><code>data-wp-reveal</code></figcaption>
+              </figure>
+              <figure class="specimen specimen-block">
+                <div class="wp-field" data-markup>
+                  <label for="f-category">Category</label>
+                  <input
+                    id="f-category"
+                    type="text"
+                    value="Portraits by year"
+                    aria-describedby="f-category-warning"
+                  />
+                  <span class="wp-field-warning" id="f-category-warning"
+                    >This category has no parent category.</span
+                  >
+                </div>
+                <figcaption><code>.wp-field-warning</code></figcaption>
+              </figure>
             </div>
             <table class="wp-table spec">
               <tr>
@@ -2571,8 +2618,21 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </td>
               </tr>
               <tr>
+                <th scope="row"><code>data-wp-reveal="id"</code></th>
+                <td>
+                  Makes a button show or hide a password in a field with that
+                  ID. The script switches the button's text between "Show" and
+                  "Hide". Point the button's <code>aria-labelledby</code> at the
+                  button itself and the field's label, so screen readers read
+                  "Show Password".
+                </td>
+              </tr>
+              <tr>
                 <th scope="row"><code>.wp-optional</code></th>
-                <td>Marks a field you may leave empty</td>
+                <td>
+                  Marks an optional input field. Fields without it count as
+                  required.
+                </td>
               </tr>
               <tr>
                 <th scope="row"><code>.wp-hint</code></th>
@@ -2588,6 +2648,16 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   <code>aria-invalid="true"</code>
                   on the control, and tie the two together with
                   <code>aria-describedby</code>.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-field-warning</code></th>
+                <td>
+                  Shows a non-blocking warning under a field. (e.g. a name that
+                  already exists but may still be intentional). Tie the warning
+                  to its control with
+                  <code>aria-describedby</code>, and leave
+                  <code>aria-invalid</code> off the control.
                 </td>
               </tr>
             </table>
@@ -2606,7 +2676,9 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <th scope="row"><code>.wp-checks</code></th>
                 <td>
                   Lays out many <code>.wp-check</code> items in columns. Put it
-                  inside a <code>fieldset.wp-field</code>.
+                  inside a <code>fieldset.wp-field</code>. Stretches anything
+                  else in it (such as a loading or error line) across the
+                  columns.
                 </td>
               </tr>
               <tr>
@@ -2718,6 +2790,13 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </td>
               </tr>
               <tr>
+                <th scope="row"><code>submitOnEnter</code></th>
+                <td>
+                  If <code>false</code>, pressing "Enter" in the field doesn't
+                  submit the form.
+                </td>
+              </tr>
+              <tr>
                 <th scope="row"><code>emptyText(text)</code></th>
                 <td>
                   Returns the message to show in place of "No matches". Command
@@ -2734,10 +2813,31 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </td>
               </tr>
               <tr>
+                <th scope="row"><code>noteText(text, items)</code></th>
+                <td>Returns a message to show under the results.</td>
+              </tr>
+              <tr>
                 <th scope="row"><code>showOnFocus</code></th>
                 <td>
                   If <code>true</code>, the list opens when the empty field gets
                   focus, and each source is called with empty text.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>showOnArrow</code></th>
+                <td>
+                  If <code>true</code>, pressing "Up" or "Down" opens the list
+                  on the empty field, and each source is called with empty text.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>manual</code></th>
+                <td>
+                  If <code>true</code>, typing doesn't search. Pressing "Enter"
+                  in a field with text runs the search (in place of
+                  <code>onEnter</code>), and so does calling
+                  <code>search()</code>. Use it for search APIs that limit
+                  requests or don't allow a query per keystroke.
                 </td>
               </tr>
               <tr>
@@ -2752,7 +2852,10 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <th scope="row">Keys</th>
                 <td>
                   <ul>
-                    <li>Up and Down open the list and move through it.</li>
+                    <li>
+                      Pressing "Up" or "Down" opens the list on a field with
+                      text, and moves through it.
+                    </li>
                     <li>Enter picks the highlighted row.</li>
                     <li>
                       Escape closes the list and leaves a dialog around the
@@ -2778,7 +2881,10 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </td>
               </tr>
               <tr>
-                <th scope="row"><code>close()</code> <code>destroy()</code></th>
+                <th scope="row">
+                  <code>close()</code> <code>destroy()</code>
+                  <code>search()</code>
+                </th>
                 <td>
                   <p>
                     Methods on the object that <code>wpCombobox()</code>
@@ -2786,6 +2892,11 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   </p>
                   <ul>
                     <li><code>close()</code> closes the list.</li>
+                    <li>
+                      <code>search()</code> triggers a search for the field's
+                      text (e.g. use with a Find button beside a
+                      <code>manual</code> combobox).
+                    </li>
                     <li>
                       <code>destroy()</code> removes the list, and the event
                       listeners and attributes that the script added to the
@@ -3747,6 +3858,14 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   to a line of their own.
                 </td>
               </tr>
+              <tr>
+                <th scope="row"><code>.wp-media-nowrap</code></th>
+                <td>
+                  Stops the row from wrapping, so a small item after the text
+                  stays beside it when the row gets narrow (useful for a logo or
+                  badge).
+                </td>
+              </tr>
             </table>
           </section>
 
@@ -4125,7 +4244,12 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               </tr>
               <tr>
                 <th scope="row"><code>.wp-table-wide</code></th>
-                <td>A 44rem minimum width, so the wrapper scrolls</td>
+                <td>
+                  Sets a 44rem minimum width, so the wrapper scrolls. To keep
+                  one column from shrinking, set a <code>min-width</code> on its
+                  <code>th</code> (e.g.
+                  <code>&lt;th style="min-width: 12rem"&gt;</code>).
+                </td>
               </tr>
               <tr>
                 <th scope="row"><code>.wp-num</code></th>
@@ -4138,7 +4262,8 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <th scope="row"><code>.wp-actions</code></th>
                 <td>
                   Buttons in a cell. Put it directly inside the
-                  <code>td</code>, and the buttons stay on one line.
+                  <code>td</code>, and the buttons stay on one line. To let many
+                  buttons wrap, add <code>.wp-actions-wrap</code>.
                 </td>
               </tr>
               <tr>
@@ -4212,9 +4337,11 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               colored, and a dot is placed next to the label).
             </p>
             <p>
-              Inputs that should be kept together (e.g. two date-range inputs),
-              but the inputs in a containing
-              <code>.wp-field-row</code> to keep them together.
+              To keep inputs together (e.g. two date-range inputs), put them in
+              a <code>.wp-field-row</code>. To keep a control with what sits
+              under it (e.g. its own results list or a status line), wrap them
+              all in one <code>.wp-field</code>, since
+              <code>.wp-filters</code> lays out only its direct children.
             </p>
 
             <div class="demo">
@@ -4610,6 +4737,30 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </td>
               </tr>
               <tr>
+                <th scope="row"><code>data-wp-dialog-locked</code></th>
+                <td>
+                  Stops the dialog from being closed (i.e. disables close
+                  button, backdrop clicks, and Escape). Useful for when a
+                  blocking action is running, such as saving/uploading. Remove
+                  it before running
+                  <code>dialog.close()</code> to close the dialog.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>wp-dialog-close</code> event</th>
+                <td>
+                  Fires on the dialog before its closed via close button, a
+                  backdrop click, or Escape. To keep the dialog open (e.g. to
+                  ask about unsaved changes), call
+                  <code>preventDefault()</code>, then close it yourself with
+                  <code>dialog.close()</code>. Read
+                  <code>detail.trigger</code> to identify the trigger (either
+                  <code>"button"</code>, <code>"backdrop"</code>, or
+                  <code>"escape"</code>). The event bubbles, so a listener on
+                  <code>document</code> hears it for every dialog.
+                </td>
+              </tr>
+              <tr>
                 <th scope="row">
                   <code>wpConfirm()</code> <code>.wp-dialog-confirm</code>
                 </th>
@@ -4721,7 +4872,10 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
             <p>
               Load <code>ui.js</code> with <code>defer</code>. Put your setup
               code in another deferred script after it, or run it on
-              <code>DOMContentLoaded</code>.
+              <code>DOMContentLoaded</code>. Load it in the head without
+              <code>defer</code> if your own scripts aren't deferred and call
+              <code>wpToast()</code>, <code>wpCombobox()</code>, or
+              <code>wpTabs()</code> as they load.
             </p>
             <ul>
               <li>
@@ -4783,6 +4937,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   <code>data-wp-dialog="id"</code>
                   <code>data-wp-dialog-close</code>
                   <code>data-wp-dialog-static</code>
+                  <code>data-wp-dialog-locked</code>
                 </th>
                 <td>
                   <ul>
@@ -4800,9 +4955,17 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                       on repeated Escape presses. Set it to
                       <code>"backdrop"</code> to block only backdrop clicks.
                     </li>
+                    <li>
+                      <code>data-wp-dialog-locked</code>: on a dialog, also
+                      blocks the close button, and opens the dialog again if a
+                      repeated Escape closes it
+                    </li>
                   </ul>
                   <p>
-                    A click on the backdrop closes a <code>.wp-dialog</code>.
+                    A click on the backdrop closes a <code>.wp-dialog</code>. To
+                    stop a close, listen for the
+                    <code>wp-dialog-close</code> event, described under
+                    <a href="#dialogs">Dialogs</a>.
                   </p>
                 </td>
               </tr>
@@ -4814,7 +4977,9 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   <p>
                     Shows a toast in the page's <code>.wp-toasts</code> holder,
                     or in the open dialog's own holder when it has one. If the
-                    page has none, the script adds one on load.
+                    page has none, the script adds one on load. Errors and
+                    toasts with a link stay until dismissed, and move to the
+                    page's holder when their dialog closes.
                   </p>
                   <ul>
                     <li>
@@ -4864,7 +5029,10 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                     </li>
                     <li>
                       <code>buttonClass</code>: the confirm button's class,
-                      <code>wp-button-brand</code> by default
+                      <code>wp-button-brand</code> by default. To change the
+                      default for the whole site, set
+                      <code>data-wp-confirm-class</code> on
+                      <code>&lt;html&gt;</code>.
                     </li>
                   </ul>
                   <p>
@@ -4949,6 +5117,14 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <td>
                   Empties the input in its <code>.wp-input-wrap</code>, fires an
                   <code>input</code> event on it, and focuses it
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>data-wp-reveal="id"</code></th>
+                <td>
+                  Makes a button show or hide the password in the field with
+                  that ID, and switches the button's text between "Show" and
+                  "Hide"
                 </td>
               </tr>
             </table>
@@ -5085,8 +5261,8 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   <code>.wp-combo</code> as the user types. The
                   <code>options</code> argument is described under
                   <a href="#combobox">Combobox</a>. Returns
-                  <code>{ close, destroy }</code>, the same object on each call
-                  for that input.
+                  <code>{ close, destroy, search }</code>, the same object on
+                  each call for that input.
                 </td>
               </tr>
             </table>

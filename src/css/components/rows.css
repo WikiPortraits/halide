@@ -110,6 +110,14 @@
   color: var(--wp-text-subtle);
 }
 
+/* New-tab icon at the row's end */
+.wp-rows > li > a.wp-new-tab::after {
+  flex: none;
+  width: 0.7em;
+  margin-inline-start: auto;
+  padding: 0;
+}
+
 .wp-row-title {
   display: block;
   font-weight: 600;

@@ -7,6 +7,10 @@
   gap: var(--wp-space-sm);
 }
 
+.wp-media-nowrap {
+  flex-wrap: nowrap;
+}
+
 .wp-media-body {
   flex: 1 1 12rem;
   min-width: 0;

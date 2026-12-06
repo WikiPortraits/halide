@@ -68,6 +68,16 @@
   padding-block: 0;
 }
 
+:where(input[type="color"]) {
+  width: calc(1.5 * var(--wp-control-height));
+  height: var(--wp-control-height);
+  padding: var(--wp-space-3xs);
+  background: var(--wp-card-bg);
+  border: 1px solid var(--wp-border-strong);
+  border-radius: var(--wp-radius);
+  cursor: pointer;
+}
+
 :where(input[type="file"]) {
   font: inherit;
 }
@@ -230,8 +240,11 @@
   align-items: flex-start;
 }
 
-/* Put a hint or error after the row */
-.wp-field-row-fit + :is(.wp-hint, .wp-field-error) {
+/* Put one or two messages after the row */
+.wp-field-row-fit + :is(.wp-hint, .wp-field-warning, .wp-field-error),
+.wp-field-row-fit
+  + :is(.wp-hint, .wp-field-warning, .wp-field-error)
+  + :is(.wp-hint, .wp-field-warning, .wp-field-error) {
   display: block;
   margin-top: var(--wp-space-2xs);
 }
@@ -271,8 +284,16 @@ fieldset.wp-field > legend {
   color: var(--wp-text-subtle);
 }
 
+.wp-field-warning,
 .wp-field-error {
   font-size: var(--wp-font-size-sm);
+}
+
+.wp-field-warning {
+  color: var(--wp-warning);
+}
+
+.wp-field-error {
   color: var(--wp-danger);
 }
 
@@ -445,6 +466,11 @@ textarea.wp-input-sm {
 
 .wp-choices {
   gap: var(--wp-space-xs);
+}
+
+:is(.wp-checks, .wp-choices) > :not(.wp-check, .wp-choice) {
+  grid-column: 1 / -1;
+  margin-block: 0;
 }
 
 .wp-choice {

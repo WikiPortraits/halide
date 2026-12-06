@@ -99,7 +99,8 @@
   margin-block: var(--wp-space-lg);
 }
 
-.wp-prose > :first-child {
+.wp-prose > :first-child,
+.wp-prose > section:first-child > :first-child {
   margin-top: 0;
 }
 

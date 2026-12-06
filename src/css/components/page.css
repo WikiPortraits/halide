@@ -20,9 +20,19 @@
   margin-block: 0 var(--wp-space-md);
 }
 
-/* Space after a field */
-:where(.wp-field, .wp-field-row, .wp-field-row-fit) + *,
-:where(.wp-field-row-fit + :is(.wp-hint, .wp-field-error)) + * {
+/* Space after a shown field */
+:where(.wp-field, .wp-field-row, .wp-field-row-fit):where(:not([hidden])) + *,
+:where(.wp-field, .wp-field-row, .wp-field-row-fit):where(:not([hidden]))
+  + :where([hidden])
+  + *,
+:where(.wp-field-row-fit + :is(.wp-hint, .wp-field-warning, .wp-field-error))
+  + *,
+:where(
+    .wp-field-row-fit
+      + :is(.wp-hint, .wp-field-warning, .wp-field-error)
+      + :is(.wp-hint, .wp-field-warning, .wp-field-error)
+  )
+  + * {
   margin-top: var(--wp-space-md);
 }
 

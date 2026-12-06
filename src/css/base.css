@@ -157,6 +157,10 @@
     margin-inline-start: auto;
   }
 
+  .wp-nowrap {
+    white-space: nowrap;
+  }
+
   /* Needs a width limit, its own or its parent's */
   .wp-truncate {
     display: block;

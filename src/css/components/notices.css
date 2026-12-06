@@ -3,6 +3,7 @@
 .wp-notice {
   position: relative;
   padding: var(--wp-space-sm) var(--wp-space-md);
+  color: var(--wp-text);
   overflow-wrap: anywhere;
   background: var(--wp-link-soft);
   border: 1px solid var(--wp-link);

@@ -54,6 +54,16 @@
   pointer-events: none;
 }
 
+/* Keep the new-tab text on the ring's ::after */
+.wp-photo.wp-new-tab::after {
+  content: "\00a0";
+  content: "\00a0" / " (opens in a new tab)";
+  padding: 0;
+  background: none;
+  -webkit-mask: none;
+  mask: none;
+}
+
 .wp-photo:focus-visible {
   outline: 3px solid var(--wp-on-media);
   outline-offset: -3px;

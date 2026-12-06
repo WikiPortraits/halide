@@ -89,7 +89,7 @@ a.wp-card:hover {
   margin-bottom: 0;
 }
 
-/* Child before a hidden last one */
+/* Last shown child */
 :is(
     .wp-page,
     .wp-container,
@@ -100,7 +100,7 @@ a.wp-card:hover {
     .wp-notice,
     .wp-band
   )
-  > :nth-last-child(2):has(+ [hidden]) {
+  > :nth-last-child(1 of :not([hidden])) {
   margin-bottom: 0;
 }
 
