@@ -89,6 +89,7 @@ th[aria-sort="descending"] .wp-sort::after {
 .wp-table-scroll,
 .wp-tabs {
   --wp-scroll-bg: var(--wp-surface-bg, var(--wp-bg));
+  position: relative;
   overflow-x: auto;
   background:
     linear-gradient(to right, var(--wp-scroll-bg) 50%, transparent) left /

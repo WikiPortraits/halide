@@ -13,6 +13,7 @@
 .wp-stats > div {
   flex: 1 1 8rem;
   padding: var(--wp-space-xs) var(--wp-space-sm);
+  overflow-wrap: anywhere;
   background: var(--wp-card-bg);
   outline: 1px solid transparent;
 }

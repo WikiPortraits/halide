@@ -30,12 +30,7 @@
 }
 
 .wp-button-soft {
-  color: var(--wp-text-subtle);
   border-color: var(--wp-border);
-}
-
-.wp-button-soft:hover {
-  color: var(--wp-text);
 }
 
 .wp-button-brand {

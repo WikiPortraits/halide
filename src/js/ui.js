@@ -507,6 +507,17 @@
     if (open) wpClamp(target);
   });
 
+  // Clear button in a field
+  document.addEventListener("click", function (e) {
+    const button = e.target.closest(".wp-input-clear");
+    if (!button) return;
+    const input = button.closest(".wp-input-wrap").querySelector("input");
+    input.value = "";
+    // Tell listeners, such as a combobox, that the text changed
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.focus();
+  });
+
   // Clamped text
   // .wp-clamp[data-wp-clamp] gets a Read more button when its text is cut
   // wpClamp(root) checks text added later

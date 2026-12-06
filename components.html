@@ -47,6 +47,7 @@
           <div class="wp-menu-group">
             <a href="setup.html">Setup</a>
             <a href="components.html" aria-current="page">Components</a>
+            <a href="sample.html">Sample</a>
           </div>
         </nav>
       </div>
@@ -1841,7 +1842,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               </tr>
               <tr>
                 <th scope="row"><code>.wp-button-soft</code></th>
-                <td>Lighter border and text for a less prominent button.</td>
+                <td>Lighter border for a less prominent button.</td>
               </tr>
               <tr>
                 <th scope="row"><code>.wp-button-danger</code></th>
@@ -2429,7 +2430,10 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               </tr>
               <tr>
                 <th scope="row"><code>.wp-input-clear</code></th>
-                <td>Draws the button as an ×.</td>
+                <td>
+                  Draws the button as an ×. With the script, pressing it empties
+                  the input and moves focus to it.
+                </td>
               </tr>
               <tr>
                 <th scope="row"><code>aria-busy="true"</code></th>
@@ -3819,6 +3823,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                           <span class="wp-visually-hidden"
                             >for National Book Awards</span
                           >
+                          <span class="wp-chevron"></span>
                         </button>
                       </div>
                     </td>
@@ -3841,6 +3846,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                         >
                           Details
                           <span class="wp-visually-hidden">for Comic-Con</span>
+                          <span class="wp-chevron"></span>
                         </button>
                       </div>
                     </td>
@@ -3893,6 +3899,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                             <span class="wp-visually-hidden"
                               >for Dorothea Lange</span
                             >
+                            <span class="wp-chevron"></span>
                           </button>
                         </div>
                       </td>
@@ -3917,6 +3924,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                             <span class="wp-visually-hidden"
                               >for Gordon Parks</span
                             >
+                            <span class="wp-chevron"></span>
                           </button>
                         </div>
                       </td>
@@ -4420,7 +4428,9 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   <code>.wp-dialog-wide</code>. Give it an
                   <code>aria-labelledby</code> with its title's ID. The page
                   behind it can't scroll while it's open. With the script, a
-                  click on the backdrop closes it.
+                  click on the backdrop closes it. Focus starts on the first
+                  control, usually the close button. To start it on a field,
+                  give that field <code>autofocus</code>.
                 </td>
               </tr>
               <tr>
@@ -4783,6 +4793,13 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <td>
                   Shows or hides that element and sets the button's
                   <code>aria-expanded</code>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-input-clear</code></th>
+                <td>
+                  Empties the input in its <code>.wp-input-wrap</code>, fires an
+                  <code>input</code> event on it, and focuses it
                 </td>
               </tr>
             </table>

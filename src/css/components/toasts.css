@@ -11,6 +11,14 @@
   max-width: min(24rem, 100vw - 2 * var(--wp-space-md));
 }
 
+/* Sit above a sticky row of buttons */
+:root:has(.wp-actions-sticky:not([hidden], [hidden] *))
+  .wp-toasts:not(dialog .wp-toasts) {
+  bottom: calc(
+    var(--wp-control-height) + 2 * var(--wp-space-sm) + 1px + var(--wp-space-md)
+  );
+}
+
 .wp-toast {
   display: flex;
   align-items: flex-start;

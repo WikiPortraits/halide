@@ -42,19 +42,19 @@
 
 /* Same breakpoint as header-footer.css */
 @media (max-width: 760px) {
-  .wp-filters {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: end;
+  /* Two fields to a row */
+  .wp-filters > .wp-field {
+    flex-basis: 40%;
+    min-width: 0;
   }
 
   .wp-filters > .wp-field-full,
   .wp-filters > .wp-field-row,
   .wp-filters > .wp-actions {
-    grid-column: 1 / -1;
+    flex-basis: 100%;
   }
 
-  /* Line the pair up with the two columns */
+  /* Line the pair up with two fields in a row */
   .wp-filters > .wp-field-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
