@@ -49,5 +49,3 @@ Halide draws its icons with `data:` URLs. If your site sends a `Content-Security
 The source files are in `src`. Run `npm run build` to create `dist` (the folder published on npm).
 
 `src/css/components.css` lists the files in `src/css/components` (one per component). The build script joins them into `dist/css/components.css`.
-
-On every push to `main`, every version tag, and every merge request, a GitLab pipeline builds the package with `npm pack`. To get the tarball, open the pipeline under Build > Pipelines and download the artifacts from the `package` job.
