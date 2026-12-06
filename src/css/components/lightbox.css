@@ -50,7 +50,7 @@
 }
 
 @supports (color: color-mix(in srgb, red, red)) {
-  .wp-lightbox-button:hover,
+  .wp-lightbox-button:not(:disabled):hover,
   .wp-lightbox-toggle:hover,
   .wp-photo-toggle:hover {
     background: color-mix(in srgb, var(--wp-on-media) 20%, var(--wp-media-bg));
@@ -74,6 +74,12 @@
 
 .wp-lightbox-button {
   font-size: 0;
+}
+
+/* Fade previous or next at end of list */
+.wp-lightbox-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
 .wp-lightbox-close {

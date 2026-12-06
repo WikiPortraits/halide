@@ -25,6 +25,10 @@
   gap: 0;
 }
 
+.wp-dl-stacked dt {
+  max-width: none;
+}
+
 .wp-dl-stacked :is(dd + dt, div + div > dt:first-child) {
   margin-top: var(--wp-space-xs);
 }
@@ -39,6 +43,10 @@
   .wp-dl {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
+  }
+
+  .wp-dl dt {
+    max-width: none;
   }
 
   .wp-dl :is(dd + dt, div + div > dt:first-child) {

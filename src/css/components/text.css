@@ -28,12 +28,26 @@
 }
 
 /* Lists without a class */
-.wp-prose :where(ul:not([class]), ol:not([class])) {
+:is(
+    .wp-prose,
+    .wp-card,
+    .wp-notice,
+    .wp-details-body,
+    .wp-dialog-body
+  )
+  :where(ul:not([class]), ol:not([class])) {
   margin-top: 0;
   padding-inline-start: var(--wp-space-xl);
 }
 
-.wp-prose :where(:not([class]) > li + li) {
+:is(
+    .wp-prose,
+    .wp-card,
+    .wp-notice,
+    .wp-details-body,
+    .wp-dialog-body
+  )
+  :where(:not([class]) > li + li) {
   margin-top: var(--wp-space-2xs);
 }
 

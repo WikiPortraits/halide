@@ -15,6 +15,17 @@
   }
 }
 
+/* Bordered group of fields */
+fieldset.wp-card {
+  min-width: 0;
+  margin-inline: 0;
+}
+
+fieldset.wp-card > legend {
+  padding-inline: var(--wp-space-2xs);
+  font-weight: 600;
+}
+
 a.wp-card {
   display: block;
   color: inherit;

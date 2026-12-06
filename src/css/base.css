@@ -113,6 +113,14 @@
     color: var(--wp-text-subtle);
   }
 
+  .wp-text-danger {
+    color: var(--wp-danger);
+  }
+
+  .wp-text-success {
+    color: var(--wp-success);
+  }
+
   .wp-caps {
     text-transform: uppercase;
   }

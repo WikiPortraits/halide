@@ -1,6 +1,7 @@
 /* Loading */
 
 .wp-spinner,
+.wp-button[aria-busy="true"]::before,
 .wp-lightbox-stage[aria-busy="true"]::after,
 .wp-input-wrap[aria-busy="true"]::after,
 .wp-field-button[aria-busy="true"]::after {
@@ -17,6 +18,7 @@
 
 @media (forced-colors: active) {
   .wp-spinner,
+  .wp-button[aria-busy="true"]::before,
   .wp-lightbox-stage[aria-busy="true"]::after,
   .wp-input-wrap[aria-busy="true"]::after,
   .wp-field-button[aria-busy="true"]::after {

@@ -21,6 +21,24 @@
   box-shadow: var(--wp-shadow);
 }
 
+/* In a dialog, lists escape the body and flip above the field */
+@supports (position-try-fallbacks: flip-block) {
+  .wp-dialog .wp-combo-list {
+    position: fixed;
+    inset: auto;
+    top: anchor(bottom);
+    left: anchor(left);
+    right: anchor(right);
+    margin-top: var(--wp-space-2xs);
+    max-height: min(
+      18rem,
+      50dvh - var(--wp-control-height) / 2 - var(--wp-space-2xs)
+    );
+    position-try-fallbacks: flip-block;
+    position-visibility: anchors-visible;
+  }
+}
+
 .wp-combo-list ul {
   padding: 0;
   list-style: none;

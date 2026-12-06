@@ -20,6 +20,16 @@
   margin-block: 0 var(--wp-space-md);
 }
 
+/* Space after a field */
+:where(.wp-field, .wp-field-row, .wp-field-row-fit) + *,
+:where(.wp-field-row-fit + :is(.wp-hint, .wp-field-error)) + * {
+  margin-top: var(--wp-space-md);
+}
+
+:is(.wp-rows, .wp-tags, .wp-grid, .wp-photos):empty {
+  display: none;
+}
+
 :where(.wp-page-head, .wp-tabs, .wp-steps, .wp-stats, .wp-filters, .wp-pager) {
   margin-block: 0 var(--wp-space-xl);
 }
@@ -28,7 +38,8 @@
   margin-bottom: var(--wp-space-sm);
 }
 
-:where(* + .wp-section-head) {
+/* Space a collapsible section like a section head */
+:where(* + .wp-section-head, * + details:has(> summary.wp-section-head)) {
   margin-top: var(--wp-space-2xl);
 }
 
@@ -93,6 +104,16 @@
   gap: var(--wp-space-xs) var(--wp-space-sm);
 }
 
+/* Collapsible section: <details><summary class="wp-section-head"> */
+summary.wp-section-head {
+  list-style: none;
+  cursor: pointer;
+}
+
+summary.wp-section-head::-webkit-details-marker {
+  display: none;
+}
+
 /* Full-width sections whose content lines up with .wp-page */
 .wp-container {
   width: 100%;
@@ -113,7 +134,7 @@
 
 /* Same breakpoint as header-footer.css */
 @media (max-width: 760px) {
-  :where(* + .wp-section-head) {
+  :where(* + .wp-section-head, * + details:has(> summary.wp-section-head)) {
     margin-top: var(--wp-space-xl);
   }
 

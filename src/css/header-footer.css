@@ -71,7 +71,8 @@
   }
 
   .wp-menu a:not(.wp-button),
-  .wp-menu-link {
+  .wp-menu-link,
+  .wp-menu-text {
     display: inline-flex;
     align-items: center;
     gap: var(--wp-space-xs);
@@ -88,6 +89,11 @@
     border: 0;
     cursor: pointer;
     transition: color var(--wp-duration);
+  }
+
+  /* Text such as the user's name */
+  .wp-menu-text {
+    cursor: auto;
   }
 
   .wp-menu a:not(.wp-button):hover,
@@ -169,7 +175,8 @@
   }
 
   .wp-sidebar .wp-menu a:not(.wp-button),
-  .wp-sidebar .wp-menu-link {
+  .wp-sidebar .wp-menu-link,
+  .wp-sidebar .wp-menu-text {
     white-space: normal;
     overflow-wrap: anywhere;
   }
@@ -209,7 +216,8 @@
     }
 
     .wp-menu a:not(.wp-button),
-    .wp-menu-link {
+    .wp-menu-link,
+    .wp-menu-text {
       min-height: var(--wp-control-height);
       padding-block: var(--wp-space-2xs);
       white-space: normal;
@@ -288,7 +296,8 @@
     }
 
     .wp-sidebar .wp-menu a:not(.wp-button),
-    .wp-sidebar .wp-menu-link {
+    .wp-sidebar .wp-menu-link,
+    .wp-sidebar .wp-menu-text {
       min-height: var(--wp-control-height);
       padding-block: var(--wp-space-2xs);
     }
@@ -400,7 +409,8 @@
     }
 
     .wp-sidebar .wp-menu a:not(.wp-button),
-    .wp-sidebar .wp-menu-link {
+    .wp-sidebar .wp-menu-link,
+    .wp-sidebar .wp-menu-text {
       padding: var(--wp-space-xs) var(--wp-space-sm);
       border-radius: var(--wp-radius);
       transition:

@@ -115,6 +115,7 @@
   // * data-wp-dialog="id" opens that dialog
   // * data-wp-dialog-close or a backdrop click closes it
   // * data-wp-dialog-static on the dialog ignores backdrop clicks and Escape
+  // * data-wp-dialog-static="backdrop" ignores backdrop clicks only
 
   // Keep the dialog open after a drag out of a field
   let pressedOn = null;
@@ -158,7 +159,8 @@
     function (e) {
       if (
         e.target instanceof HTMLDialogElement &&
-        e.target.hasAttribute("data-wp-dialog-static")
+        e.target.hasAttribute("data-wp-dialog-static") &&
+        e.target.getAttribute("data-wp-dialog-static") !== "backdrop"
       )
         e.preventDefault();
     },
@@ -167,8 +169,9 @@
 
   // Toasts
   // wpToast(message, kind, options):
+  // * message: text or a node
   // * kind: 'error', 'warning', 'info', or omitted
-  // * options.link: { href, text }
+  // * options.link: { href, text, newTab }
 
   // Remember last focus outside the toasts
   let focusBeforeToasts = null;
@@ -216,7 +219,17 @@
         {},
         message,
         link && " ",
-        link && make("a", { href: link.href }, link.text),
+        link &&
+          make(
+            "a",
+            {
+              href: link.href,
+              target: link.newTab && "_blank",
+              rel: link.newTab && "noopener",
+              class: link.newTab && "wp-new-tab",
+            },
+            link.text,
+          ),
       ),
       closeButton,
     );
@@ -230,7 +243,7 @@
     });
     holder.append(toast);
 
-    if (kind === "error" || link) return;
+    if (kind === "error" || toast.querySelector("a")) return;
     let timer;
     let hovered = false;
     let focused = false;
@@ -403,18 +416,12 @@
     if (button.getAttribute("aria-busy") === "true") return Promise.resolve();
     button.setAttribute("aria-busy", "true");
     button.setAttribute("aria-disabled", "true");
-    const spinner = make("span", {
-      class: "wp-spinner",
-      "aria-hidden": "true",
-    });
-    button.prepend(spinner);
     return Promise.resolve()
       .then(task)
       .catch(function (err) {
         wpToast(err?.message || "Couldn't finish. Try again.", "error");
       })
       .finally(function () {
-        spinner.remove();
         button.removeAttribute("aria-busy");
         button.removeAttribute("aria-disabled");
       });
@@ -993,6 +1000,8 @@
   // - onPick(item): chosen row
   // - onEnter(text): Enter on typed text with no row highlighted
   // - emptyText(text): message for no matches, "No matches" by default
+  //   false shows no message
+  // - errorText(error): message when a source fails, "Couldn't search." by default
   // - showOnFocus: search the empty field on focus
   // - preselectFirst: highlight the first result
   const combos = new WeakMap();
@@ -1010,21 +1019,10 @@
     // Announce messages and counts outside the listbox
     const status = make("div", { class: "wp-visually-hidden", role: "status" });
     input.after(list, status);
-    const label = input.labels[0];
-    if (label) {
-      if (!label.id) label.id = list.id + "-label";
-      list.setAttribute("aria-labelledby", label.id);
-    } else if (input.hasAttribute("aria-labelledby")) {
-      list.setAttribute(
-        "aria-labelledby",
-        input.getAttribute("aria-labelledby"),
-      );
-    } else {
-      list.setAttribute(
-        "aria-label",
-        input.getAttribute("aria-label") || input.placeholder,
-      );
-    }
+    // Anchor the list in a dialog
+    const anchorName = "--" + list.id;
+    list.parentElement.style.setProperty("anchor-name", anchorName);
+    list.style.setProperty("position-anchor", anchorName);
     input.setAttribute("role", "combobox");
     input.setAttribute("aria-autocomplete", "list");
     input.setAttribute("aria-expanded", "false");
@@ -1039,10 +1037,33 @@
     let controller = null;
     let shownResults = false;
     let failed = false;
+    let failure = null;
     // Rows on screen are for text that has since changed
     let stale = false;
     // Arrow that opened the list: 1 for the first result, -1 for the last row
     let openStep = 0;
+
+    // Name the list on opening, once its label is on the page
+    function nameList() {
+      if (
+        list.hasAttribute("aria-labelledby") ||
+        list.hasAttribute("aria-label")
+      )
+        return;
+      const label = input.labels[0];
+      if (label) {
+        if (!label.id) label.id = list.id + "-label";
+        list.setAttribute("aria-labelledby", label.id);
+      } else if (input.hasAttribute("aria-labelledby")) {
+        list.setAttribute(
+          "aria-labelledby",
+          input.getAttribute("aria-labelledby"),
+        );
+      } else {
+        const name = input.getAttribute("aria-label") || input.placeholder;
+        if (name) list.setAttribute("aria-label", name);
+      }
+    }
 
     function close() {
       clearTimeout(timer);
@@ -1140,8 +1161,11 @@
       }).length;
       let message = null;
       if (outstanding && slow) message = "Searching...";
-      else if (failed) message = "Couldn't search.";
-      else if (!outstanding && !found)
+      else if (failed)
+        message = options.errorText
+          ? options.errorText(failure)
+          : "Couldn't search.";
+      else if (!outstanding && !found && options.emptyText !== false)
         message = options.emptyText ? options.emptyText(query) : "No matches";
       if (message) {
         list.append(
@@ -1156,14 +1180,19 @@
       }
       if (outstanding) status.textContent = "";
       else if (message) status.textContent = message;
-      else status.textContent = found === 1 ? "1 result" : found + " results";
+      else if (found)
+        status.textContent = found === 1 ? "1 result" : found + " results";
+      else status.textContent = "";
 
       const wasHidden = list.hidden;
+      if (wasHidden) nameList();
       list.hidden = list.childElementCount === 0;
       input.setAttribute("aria-expanded", String(!list.hidden));
       // Show the list, but keep the input visible if both don't fit
+      // Let a fixed list in a dialog flip into view
       if (wasHidden && !list.hidden) {
-        list.scrollIntoView({ block: "nearest" });
+        if (getComputedStyle(list).position !== "fixed")
+          list.scrollIntoView({ block: "nearest" });
         input.scrollIntoView({ block: "nearest" });
       }
 
@@ -1206,6 +1235,7 @@
       setActive(-1);
       shownResults = false;
       failed = false;
+      failure = null;
       status.textContent = "";
 
       setTimeout(function () {
@@ -1223,8 +1253,10 @@
             function (result) {
               if (id === searchId) results[index] = result || [];
             },
-            function () {
-              if (id === searchId) failed = true;
+            function (error) {
+              if (id !== searchId) return;
+              failed = true;
+              failure = error;
             },
           )
           .then(function () {
@@ -1319,6 +1351,7 @@
       input.removeEventListener("focus", onFocus);
       input.removeEventListener("blur", close);
       input.removeEventListener("keydown", onKeydown);
+      list.parentElement.style.removeProperty("anchor-name");
       list.remove();
       status.remove();
       for (const name of [

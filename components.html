@@ -943,6 +943,10 @@
                 <td>Form button that looks like the menu links</td>
               </tr>
               <tr>
+                <th scope="row"><code>.wp-menu-text</code></th>
+                <td>Plain text styled like the menu links</td>
+              </tr>
+              <tr>
                 <th scope="row"><code>.wp-button</code></th>
                 <td>A link or button that keeps its button look</td>
               </tr>
@@ -1133,6 +1137,7 @@
               you're using your own flex or grid layout, set
               <code>margin: 0</code> on its items.
             </p>
+            <p>Anything after a field gets a 16px top margin.</p>
             <h3>Full-width sections</h3>
             <table class="wp-table spec">
               <tr>
@@ -1215,6 +1220,18 @@
                   <code>.wp-section-head</code> <code>.wp-push-end</code>
                 </figcaption>
               </figure>
+              <figure class="specimen specimen-block">
+                <details data-markup="h2">
+                  <summary class="wp-section-head">
+                    <h3>Past events</h3>
+                    <span class="wp-chevron"></span>
+                  </summary>
+                  <p>Events from earlier years.</p>
+                </details>
+                <figcaption>
+                  <code>summary.wp-section-head</code>
+                </figcaption>
+              </figure>
             </div>
             <table class="wp-table spec">
               <tr>
@@ -1239,6 +1256,14 @@
                   Heading row for a section of a page. Other items sit beside
                   the heading. To move one to the far side, apply
                   <code>.wp-push-end</code>.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>summary.wp-section-head</code></th>
+                <td>
+                  A collapsible section. Place the heading and a
+                  <code>.wp-chevron</code> in the <code>summary</code> of a
+                  <code>details</code>.
                 </td>
               </tr>
             </table>
@@ -1421,6 +1446,10 @@
                     and code blocks inside it.
                   </p>
                   <p>
+                    Lists without a class get the same spacing and indent in
+                    cards, notices, details, and dialog bodies.
+                  </p>
+                  <p>
                     To show labels and values in two columns, use
                     <a href="#dl"><code>.wp-dl</code></a
                     >.
@@ -1501,6 +1530,14 @@
                 <figcaption><code>.wp-label</code></figcaption>
               </figure>
               <figure class="specimen">
+                <span class="wp-text-danger" data-markup>3 photos failed</span>
+                <figcaption><code>.wp-text-danger</code></figcaption>
+              </figure>
+              <figure class="specimen">
+                <span class="wp-text-success" data-markup>All saved</span>
+                <figcaption><code>.wp-text-success</code></figcaption>
+              </figure>
+              <figure class="specimen">
                 <span class="wp-truncate" style="max-width: 16rem" data-markup
                   >A line too long for its column ends in an ellipsis</span
                 >
@@ -1542,6 +1579,16 @@
               <tr>
                 <th scope="row"><code>.wp-semibold</code></th>
                 <td>Weight 600, as in headings and labels</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <code>.wp-text-danger</code> <code>.wp-text-success</code>
+                </th>
+                <td>
+                  Red or green status text (useful for count of failed or saved
+                  items, for example). For an error under a field, use
+                  <code>.wp-field-error</code>.
+                </td>
               </tr>
               <tr>
                 <th scope="row">
@@ -1904,9 +1951,9 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   aria-disabled="true"
                   data-markup
                 >
-                  <span class="wp-spinner" aria-hidden="true"></span>Saving
+                  Saving
                 </button>
-                <figcaption><code>.wp-spinner</code></figcaption>
+                <figcaption><code>aria-busy="true"</code></figcaption>
               </figure>
               <figure class="specimen">
                 <button class="wp-button" type="button" id="busy-demo">
@@ -1986,14 +2033,15 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               </tr>
               <tr>
                 <th scope="row">
-                  <code>.wp-spinner</code> <code>wpBusy(button, task)</code>
+                  <code>aria-busy="true"</code>
+                  <code>wpBusy(button, task)</code>
                 </th>
                 <td>
                   To show a spinner in place of the label, either:
                   <ul>
                     <li>
-                      Add a <code>.wp-spinner</code> inside the button and set
-                      <code>aria-busy="true"</code>.
+                      Set <code>aria-busy="true"</code> and
+                      <code>aria-disabled="true"</code> on the button.
                     </li>
                     <li>
                       Call <code>wpBusy</code> with a function that returns a
@@ -2273,6 +2321,21 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </td>
               </tr>
               <tr>
+                <th scope="row"><code>fieldset.wp-card</code></th>
+                <td>
+                  A bordered group of fields, with its
+                  <code>legend</code> on the top border
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-input-sm</code></th>
+                <td>
+                  Shrinks an input, select, textarea, or
+                  <code>.wp-field-button</code> to match
+                  <code>.wp-button-sm</code> (such as for a table row)
+                </td>
+              </tr>
+              <tr>
                 <th scope="row">Touch screens</th>
                 <td>
                   Checkbox and radio rows and small buttons grow to 36px tall.
@@ -2334,6 +2397,21 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   <code>.wp-input-wrap[aria-busy="true"]</code>
                 </figcaption>
               </figure>
+              <figure class="specimen specimen-block">
+                <div class="wp-field" data-markup>
+                  <label for="f-file-name">File name</label>
+                  <div class="wp-input-wrap">
+                    <input
+                      id="f-file-name"
+                      type="text"
+                      value="Mona Lisa"
+                      aria-describedby="f-file-ext"
+                    />
+                    <span class="wp-input-suffix" id="f-file-ext">.jpg</span>
+                  </div>
+                </div>
+                <figcaption><code>.wp-input-suffix</code></figcaption>
+              </figure>
             </div>
             <table class="wp-table spec">
               <tr>
@@ -2359,6 +2437,15 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   On the <code>.wp-input-wrap</code>, shows a spinner in place
                   of the button while the field loads (e.g. combobox fetching
                   its options).
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-input-suffix</code></th>
+                <td>
+                  Text appended to an input (e.g. file extension). Place it
+                  after the input in <code>.wp-input-wrap</code>. For screen
+                  reader support, give it an ID and point the input's
+                  <code>aria-describedby</code> at it.
                 </td>
               </tr>
             </table>
@@ -2404,7 +2491,27 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               </tr>
             </table>
             <h3>Labels and messages</h3>
+            <div class="demo specimens">
+              <figure class="specimen specimen-block">
+                <div class="wp-field" data-markup>
+                  <div class="wp-field-head">
+                    <label for="f-caption">Caption</label>
+                    <button class="wp-link-button" type="button">Reset</button>
+                  </div>
+                  <input id="f-caption" type="text" value="Mona Lisa, 1503" />
+                </div>
+                <figcaption><code>.wp-field-head</code></figcaption>
+              </figure>
+            </div>
             <table class="wp-table spec">
+              <tr>
+                <th scope="row"><code>.wp-field-head</code></th>
+                <td>
+                  Puts a button, link, or count on the same line as a field's
+                  label. Wrap the label and the item in it inside the
+                  <code>.wp-field</code>.
+                </td>
+              </tr>
               <tr>
                 <th scope="row"><code>.wp-optional</code></th>
                 <td>Marks a field you may leave empty</td>
@@ -2513,7 +2620,8 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   </p>
                   <p>
                     The signal aborts when a newer search starts or the list
-                    closes. If a source fails, the list shows "Couldn't search."
+                    closes. If a source fails, the list shows an error. Set its
+                    text with <code>errorText</code>.
                   </p>
                 </td>
               </tr>
@@ -2556,7 +2664,16 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <th scope="row"><code>emptyText(text)</code></th>
                 <td>
                   Returns the message to show in place of "No matches". Command
-                  rows don't count as matches.
+                  rows don't count as matches. Pass <code>false</code> to show
+                  and announce nothing (such as for a field that takes any
+                  text).
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>errorText(error)</code></th>
+                <td>
+                  Returns the message to show in place of "Couldn't search."
+                  Takes the failed source's error.
                 </td>
               </tr>
               <tr>
@@ -2590,8 +2707,17 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               <tr>
                 <th scope="row">Screen readers</th>
                 <td>
-                  The highlighted row, the number of results, and any message
-                  are announced.
+                  Screen readers announce the highlighted row, the number of
+                  results, and any message. The list takes its name from the
+                  input's label when it first opens, so you can add the label
+                  after calling <code>wpCombobox</code>.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">In a dialog</th>
+                <td>
+                  The list can extend past the dialog's edges, and opens above
+                  the field when there's no room below.
                 </td>
               </tr>
               <tr>
@@ -3170,7 +3296,9 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                     buttons in <code>.wp-lightbox-stage</code>, which dims the
                     image under a spinner while the stage has
                     <code>aria-busy="true"</code>. Give the close, previous, and
-                    next buttons <code>.wp-lightbox-button</code> as well.
+                    next buttons <code>.wp-lightbox-button</code> as well. To
+                    stop at the first and last photo, disable the previous or
+                    next button there.
                   </p>
                 </td>
               </tr>
@@ -4319,7 +4447,8 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <td>
                   On the dialog, stops a backdrop click or Escape from closing
                   it. Use it for a long form. Browsers may still close the
-                  dialog on repeated Escape presses.
+                  dialog on repeated Escape presses. To stop only backdrop
+                  clicks and keep Escape, set it to <code>"backdrop"</code>.
                 </td>
               </tr>
               <tr>
@@ -4355,13 +4484,18 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               <code>'warning'</code>, or <code>'info'</code> makes the toast
               red, amber, or blue. A third argument of
               <code>{ link: { href, text } }</code> ends the message with a
-              link. A green toast with a link takes <code>null</code> as the
-              second.
+              link. To open the link in a new tab, add
+              <code>newTab: true</code>. A green toast with a link takes
+              <code>null</code> as the second.
+            </p>
+            <p>
+              The message can also be an element, such as a
+              <code>&lt;span&gt;</code> with a link in the middle of its text.
             </p>
             <p>
               A toast closes after four seconds. Hovering or focusing it stops
               the timer, which restarts once the pointer and focus have both
-              left. An error, or a toast with a link, stays until closed.
+              left. A toast with a link stays visible until the user closes it.
             </p>
             <div class="demo">
               <div class="wp-actions">
@@ -4503,8 +4637,9 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                     </li>
                     <li>
                       <code>data-wp-dialog-static</code>: on a dialog, blocks
-                      backdrop clicks and the first Escape. Browsers may still
-                      close it on repeated Escape presses.
+                      backdrop clicks and Escape, though browsers may close it
+                      on repeated Escape presses. Set it to
+                      <code>"backdrop"</code> to block only backdrop clicks.
                     </li>
                   </ul>
                   <p>
@@ -4524,6 +4659,10 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   </p>
                   <ul>
                     <li>
+                      <code>message</code>: text or an element, such as a
+                      <code>&lt;span&gt;</code> with a link inside
+                    </li>
+                    <li>
                       <code>kind</code>: <code>'error'</code>,
                       <code>'warning'</code>, or <code>'info'</code>. For green,
                       leave it out, or pass <code>null</code> when a
@@ -4531,7 +4670,8 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                     </li>
                     <li>
                       <code>link</code>: <code>{ href, text }</code> for a link
-                      after the message
+                      after the message. Add <code>newTab: true</code> to open
+                      it in a new tab.
                     </li>
                   </ul>
                 </td>

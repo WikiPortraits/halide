@@ -163,27 +163,32 @@
   cursor: progress;
 }
 
-.wp-button[aria-busy="true"] > .wp-spinner {
+.wp-button[aria-busy="true"]::before {
+  content: "";
   position: absolute;
   inset: 0;
   margin: auto;
   color: var(--wp-text-subtle);
 }
 
-.wp-button-brand[aria-busy="true"] > .wp-spinner {
+.wp-button[aria-busy="true"] > .wp-spinner {
+  display: none;
+}
+
+.wp-button-brand[aria-busy="true"]::before {
   color: var(--wp-on-brand);
 }
 
-.wp-button-black[aria-busy="true"] > .wp-spinner {
+.wp-button-black[aria-busy="true"]::before {
   color: var(--wp-on-black);
 }
 
-.wp-button-danger[aria-busy="true"] > .wp-spinner {
+.wp-button-danger[aria-busy="true"]::before {
   color: var(--wp-danger);
 }
 
 @media (forced-colors: active) {
-  .wp-button[aria-busy="true"] > .wp-spinner {
+  .wp-button[aria-busy="true"]::before {
     position: static;
     margin: 0;
   }
