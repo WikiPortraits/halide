@@ -225,6 +225,11 @@
   flex: initial;
 }
 
+/* A row of only fields aligns their labels */
+.wp-field-row-fit:not(:has(> :not(.wp-field))) {
+  align-items: flex-start;
+}
+
 /* Put a hint or error after the row */
 .wp-field-row-fit + :is(.wp-hint, .wp-field-error) {
   display: block;
@@ -372,6 +377,11 @@ fieldset.wp-field > legend {
   border-inline-start: 0;
   border-start-end-radius: var(--wp-radius);
   border-end-end-radius: var(--wp-radius);
+}
+
+.wp-input-wrap:has(> input:disabled) > .wp-input-suffix {
+  border-color: var(--wp-border);
+  cursor: not-allowed;
 }
 
 /* Small field */

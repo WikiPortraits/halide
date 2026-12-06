@@ -119,6 +119,20 @@ button.wp-tag:disabled {
   cursor: not-allowed;
 }
 
+/* Small box, for an input with .wp-input-sm */
+.wp-tag-input:has(> .wp-input-sm) {
+  min-height: var(--wp-control-height-sm);
+  padding: var(--wp-space-3xs);
+}
+
+.wp-tag-input:has(> .wp-input-sm) > input {
+  padding-inline: calc(var(--wp-space-xs) - var(--wp-space-3xs));
+}
+
+.wp-tag-input:has(> .wp-input-sm) .wp-tag {
+  padding-block: 0;
+}
+
 @media (pointer: coarse) {
   .wp-tag-remove::after {
     inset: calc((1.25 * var(--wp-font-size-sm) - var(--wp-tap-size)) / 2);

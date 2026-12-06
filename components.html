@@ -969,8 +969,7 @@
                 <td>
                   Button that shows and hides the links on narrow screens. It
                   needs the script. Put it before <code>.wp-menu</code> in the
-                  same <code>.wp-header-inner</code>. When the menu holds only a
-                  button (e.g. "Log in"), leave the menu button out.
+                  same <code>.wp-header-inner</code>.
                 </td>
               </tr>
               <tr>
@@ -1273,7 +1272,9 @@
 
           <section id="cards">
             <h2>Cards</h2>
-            <p>A panel with a thin border, on its own or in a grid.</p>
+            <p>
+              A panel with a thin border, on its own or in a grid.
+            </p>
             <div class="demo specimens">
               <figure class="specimen specimen-block">
                 <div class="wp-card" data-markup>
@@ -2258,7 +2259,14 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   </div>
                   <div class="wp-field wp-field-grow">
                     <label for="f-street">Street</label>
-                    <input id="f-street" type="text" />
+                    <input
+                      id="f-street"
+                      type="text"
+                      aria-describedby="f-street-hint"
+                    />
+                    <span class="wp-hint" id="f-street-hint"
+                      >Leave out the flat or unit.</span
+                    >
                   </div>
                 </div>
                 <fieldset class="wp-field">
@@ -2354,8 +2362,10 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <th scope="row"><code>.wp-field-row-fit</code></th>
                 <td>
                   The first field stretches to fill the row, and a short field
-                  or a button beside it keeps its own width. To keep the button
-                  aligned with the input, put any hint or error after the row.
+                  or a button beside it keeps its own width. Beside a button,
+                  put any hint or error after the row, to keep the button
+                  aligned with the input. In a row of only fields, each field
+                  holds its own.
                 </td>
               </tr>
               <tr>
@@ -3579,6 +3589,29 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </div>
                 <figcaption><code>.wp-tag-input</code></figcaption>
               </figure>
+              <figure class="specimen specimen-block">
+                <div class="wp-field" data-markup>
+                  <label for="t-places">Places</label>
+                  <div class="wp-tag-input">
+                    <ul class="wp-tags" aria-label="Places">
+                      <li class="wp-tag">
+                        New York
+                        <button
+                          class="wp-tag-remove"
+                          type="button"
+                          aria-label="Remove New York"
+                        >
+                          &times;
+                        </button>
+                      </li>
+                    </ul>
+                    <input class="wp-input-sm" id="t-places" type="text" />
+                  </div>
+                </div>
+                <figcaption>
+                  <code>.wp-tag-input</code> <code>.wp-input-sm</code>
+                </figcaption>
+              </figure>
               <figure class="specimen">
                 <ul class="wp-tags" data-markup>
                   <li>
@@ -3636,7 +3669,9 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   <code>.wp-tags</code> list first and the input after it, and
                   handle adding and removing tags in your own code. With the
                   script, clicking empty space in the box focuses the input. For
-                  a combobox, add <code>.wp-combo</code> to the box.
+                  a combobox, add <code>.wp-combo</code> to the box. For a small
+                  box that matches small fields, put
+                  <code>.wp-input-sm</code> on the input.
                 </td>
               </tr>
             </table>
@@ -3746,6 +3781,15 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   </a>
                 </li>
                 <li>
+                  <a aria-disabled="true">
+                    <span>
+                      <span class="wp-row-title">Comic-Con</span>
+                      <span class="wp-row-meta">San Diego · 24–27 July</span>
+                    </span>
+                    <span class="wp-badge wp-push-end">No access</span>
+                  </a>
+                </li>
+                <li>
                   <div class="wp-media">
                     <span class="wp-avatar" aria-hidden="true">DL</span>
                     <div class="wp-media-body">
@@ -3781,9 +3825,9 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                     In a link, put both in one <code>span</code>. To mark the
                     row whose details are open beside the list, put
                     <code>aria-current="true"</code> on its link and remove the
-                    attribute from the other rows. For an unavailable row, use a
-                    <code>.wp-media</code> with <code>.wp-subtle</code> on its
-                    <code>.wp-media-body</code>.
+                    attribute from the other rows. For an unavailable row, give
+                    its link <code>aria-disabled="true"</code> and no
+                    <code>href</code>.
                   </p>
                 </td>
               </tr>

@@ -93,6 +93,18 @@
   }
 }
 
+/* Link with no href */
+.wp-rows > li > a[aria-disabled="true"] {
+  color: var(--wp-text-subtle);
+  background: none;
+}
+
+@media (forced-colors: active) {
+  .wp-rows > li > a[aria-disabled="true"] {
+    color: GrayText;
+  }
+}
+
 .wp-rows > li > a > .wp-chevron {
   margin-inline-start: auto;
   color: var(--wp-text-subtle);
