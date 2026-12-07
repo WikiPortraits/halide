@@ -30,6 +30,10 @@
   min-width: 0;
 }
 
+.wp-rows > li > a > .wp-badge {
+  flex: none;
+}
+
 .wp-rows > li > a:hover {
   background: var(--wp-hover-bg);
 }

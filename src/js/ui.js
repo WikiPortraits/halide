@@ -230,15 +230,7 @@
     return modal?.querySelector(".wp-toasts") || pageToasts();
   }
 
-  // Errors and toasts with a link stay until dismissed
-  function staysOpen(toast) {
-    return (
-      toast.classList.contains("wp-toast-error") ||
-      Boolean(toast.querySelector("a"))
-    );
-  }
-
-  // Move toasts that stay open out of a closing dialog and drop the rest
+  // Move toasts with a link out of a closing dialog and drop the rest
   document.addEventListener(
     "close",
     function (e) {
@@ -246,9 +238,11 @@
       if (!(e.target instanceof HTMLDialogElement) || e.target.open) return;
       const holder = e.target.querySelector(".wp-toasts");
       if (!holder) return;
-      const staying = [...holder.children].filter(staysOpen);
+      const withLink = [...holder.children].filter(function (toast) {
+        return toast.querySelector("a");
+      });
       holder.replaceChildren();
-      currentToasts().append(...staying);
+      currentToasts().append(...withLink);
     },
     true,
   );
@@ -303,7 +297,7 @@
     holder.append(toast);
     if (duplicateHadFocus) closeButton.focus();
 
-    if (staysOpen(toast)) return;
+    if (kind === "error" || toast.querySelector("a")) return;
     let timer;
     let hovered = false;
     let focused = false;
