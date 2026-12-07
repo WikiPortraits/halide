@@ -3,7 +3,7 @@
 
 .wp-toasts {
   position: fixed;
-  right: var(--wp-space-md);
+  inset-inline-end: var(--wp-space-md);
   bottom: var(--wp-space-md);
   z-index: 1100; /* above the skip link and any fixed header */
   display: grid;
@@ -71,7 +71,7 @@
 
 @media (max-width: 480px) {
   .wp-toasts {
-    left: var(--wp-space-md);
+    inset-inline-start: var(--wp-space-md);
     max-width: none;
   }
 }

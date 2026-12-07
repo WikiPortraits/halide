@@ -376,6 +376,17 @@
       padding-top: 0;
       column-gap: var(--wp-space-2xl);
     }
+
+    .wp-menu-button:not(
+        :has(~ .wp-menu :is(a:not(.wp-button), .wp-menu-link, .wp-menu-text))
+      )
+      ~ .wp-menu:not(.wp-open)
+      .wp-menu-group
+      + .wp-menu-group {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
+    }
   }
 
   /* Use a range to catch widths between 960px and 961px */
