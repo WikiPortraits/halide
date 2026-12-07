@@ -37,7 +37,8 @@
   margin-top: var(--wp-space-md);
 }
 
-:is(.wp-rows, .wp-tags, .wp-grid, .wp-photos):empty {
+/* Hide a list with nothing shown */
+:is(.wp-rows, .wp-tags, .wp-grid, .wp-photos):not(:has(> :not([hidden]))) {
   display: none;
 }
 

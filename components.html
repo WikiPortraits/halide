@@ -2494,7 +2494,8 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <th scope="row"><code>.wp-input-clear</code></th>
                 <td>
                   Draws the button as an ×. With the script, pressing it empties
-                  the input and moves focus to it.
+                  the input and moves focus to it. To handle the click yourself,
+                  call <code>preventDefault()</code> in your own click handler.
                 </td>
               </tr>
               <tr>
@@ -3389,7 +3390,10 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                       height="592"
                     />
                     <span class="wp-photo-caption"
-                      >Girl with a Pearl Earring · The Hague</span
+                      >Girl with a Pearl Earring
+                      <span class="wp-photo-meta"
+                        >The Hague · c. 1665</span
+                      ></span
                     >
                   </a>
                 </li>
@@ -3459,6 +3463,14 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   Caption over the bottom of the picture. To keep a status such
                   as "Missing since 1911" visible at all times, add
                   <code>-always</code>.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-photo-meta</code></th>
+                <td>
+                  A second, quieter line of the caption (e.g. a credit or a
+                  date). Put it on a <code>span</code> inside the
+                  <code>.wp-photo-caption</code>.
                 </td>
               </tr>
               <tr>
@@ -4095,7 +4107,8 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
             </div>
             <p>
               Put a cell's buttons in <code>.wp-actions</code>. Give a row
-              <code>data-wp-detail</code> to keep it under the row before it
+              <code>data-wp-detail</code> to mark it as the details of the row
+              before it. It gets a shaded background and stays under that row
               when the table sorts.
             </p>
             <div class="demo">
@@ -4239,6 +4252,14 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               </div>
             </div>
             <table class="wp-table spec">
+              <tr>
+                <th scope="row"><code>caption</code></th>
+                <td>
+                  The table's title, shown in bold above the first column. To
+                  hide it from view and keep it for screen readers, add
+                  <code>.wp-visually-hidden</code>.
+                </td>
+              </tr>
               <tr>
                 <th scope="row"><code>.wp-table-scroll</code></th>
                 <td>
@@ -4811,9 +4832,8 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <th scope="row"><code>data-wp-dialog-static</code></th>
                 <td>
                   On the dialog, stops a backdrop click or Escape from closing
-                  it. Use it for a long form. Browsers may still close the
-                  dialog on repeated Escape presses. To stop only backdrop
-                  clicks and keep Escape, set it to <code>"backdrop"</code>.
+                  it. Use it for a long form. To stop only backdrop clicks and
+                  keep Escape, set it to <code>"backdrop"</code>.
                 </td>
               </tr>
               <tr>
@@ -4837,8 +4857,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   <code>detail.trigger</code> to identify the trigger (either
                   <code>"button"</code>, <code>"backdrop"</code>, or
                   <code>"escape"</code>). The event bubbles, so a listener on
-                  <code>document</code> hears it for every dialog. Browsers may
-                  still close the dialog on repeated Escape presses.
+                  <code>document</code> hears it for every dialog.
                 </td>
               </tr>
               <tr>
@@ -5032,14 +5051,12 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                     </li>
                     <li>
                       <code>data-wp-dialog-static</code>: on a dialog, blocks
-                      backdrop clicks and Escape, though browsers may close it
-                      on repeated Escape presses. Set it to
+                      backdrop clicks and Escape. Set it to
                       <code>"backdrop"</code> to block only backdrop clicks.
                     </li>
                     <li>
                       <code>data-wp-dialog-locked</code>: on a dialog, also
-                      blocks the close button, and opens the dialog again if a
-                      repeated Escape closes it
+                      blocks the close button
                     </li>
                   </ul>
                   <p>
@@ -5047,6 +5064,12 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                     stop a close, listen for the
                     <code>wp-dialog-close</code> event, described under
                     <a href="#dialogs">Dialogs</a>.
+                  </p>
+                  <p>
+                    Pressing Escape repeatedly doesn't close a static or locked
+                    dialog, or one whose <code>wp-dialog-close</code> listener
+                    calls <code>preventDefault()</code>. A dialog that stays
+                    open doesn't fire a <code>close</code> event.
                   </p>
                 </td>
               </tr>
@@ -5194,10 +5217,24 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </td>
               </tr>
               <tr>
+                <th scope="row"><code>wp-toggle</code> event</th>
+                <td>
+                  Fires on an element after a
+                  <code>data-wp-toggle</code> button shows or hides it. Read
+                  <code>detail.open</code> to see whether the element is shown,
+                  and <code>detail.button</code> to get the button. The event
+                  bubbles, so a listener on <code>document</code> hears every
+                  toggle. Use it to load content the first time an element
+                  opens.
+                </td>
+              </tr>
+              <tr>
                 <th scope="row"><code>.wp-input-clear</code></th>
                 <td>
                   Empties the input in its <code>.wp-input-wrap</code>, fires an
-                  <code>input</code> event on it, and focuses it
+                  <code>input</code> event on it, and focuses it. To handle the
+                  click yourself, call <code>preventDefault()</code> in your own
+                  click handler.
                 </td>
               </tr>
               <tr>

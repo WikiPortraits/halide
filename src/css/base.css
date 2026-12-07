@@ -97,6 +97,12 @@
     box-shadow: var(--wp-focus-ring);
   }
 
+  /* Skip ring on a focused main */
+  main:focus-visible {
+    outline: 0;
+    box-shadow: none;
+  }
+
   /* Ring inside the element */
   .wp-focus-inset:focus-visible {
     outline: 2px solid var(--wp-focus-color);

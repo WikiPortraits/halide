@@ -27,6 +27,16 @@
   padding-inline-end: 0;
 }
 
+.wp-table > caption {
+  padding: var(--wp-space-xs) var(--wp-space-sm);
+  font-weight: 600;
+  text-align: start;
+}
+
+.wp-table-flush > caption {
+  padding-inline: 0;
+}
+
 .wp-table thead th {
   font-size: var(--wp-font-size-sm);
   font-weight: 600;
@@ -54,6 +64,10 @@
 /* Keep a column as wide as its longest word */
 .wp-table :is(.wp-badge, .wp-tag) {
   overflow-wrap: break-word;
+}
+
+.wp-table tr[data-wp-detail] > td {
+  background: var(--wp-sunken-bg);
 }
 
 .wp-table .wp-table-empty {

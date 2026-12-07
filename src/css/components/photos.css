@@ -105,6 +105,13 @@
   opacity: 1;
 }
 
+.wp-photo-meta {
+  display: block;
+  font-size: var(--wp-font-size-xs);
+  font-weight: 400;
+  opacity: 0.85;
+}
+
 /* Print the gradient behind the light text */
 @media print {
   .wp-photo-caption {

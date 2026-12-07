@@ -178,30 +178,56 @@
     }
   });
 
-  // Cancel Escape on static dialogs and ones that may not close
+  // Ask if Escape may close the dialog
+  function escapeMayClose(dialog) {
+    const ignoresEscape =
+      dialog.hasAttribute("data-wp-dialog-static") &&
+      dialog.getAttribute("data-wp-dialog-static") !== "backdrop";
+    return !ignoresEscape && mayClose(dialog, "escape");
+  }
+
+  // Track dialogs closed by a repeated Escape, which pages can't cancel
+  const forcedClosed = new WeakMap();
+  let escapeClosedTop = false;
+
   document.addEventListener(
     "cancel",
     function (e) {
       const dialog = e.target;
       if (!(dialog instanceof HTMLDialogElement)) return;
-      if (!e.cancelable) return;
-      const ignoresEscape =
-        dialog.hasAttribute("data-wp-dialog-static") &&
-        dialog.getAttribute("data-wp-dialog-static") !== "backdrop";
-      if (ignoresEscape || !mayClose(dialog, "escape")) e.preventDefault();
+      if (e.cancelable) {
+        if (!escapeMayClose(dialog)) e.preventDefault();
+        return;
+      }
+      // Mark the first dialog closed as the top one
+      forcedClosed.set(dialog, {
+        focused: document.activeElement,
+        onTop: !escapeClosedTop,
+      });
+      escapeClosedTop = true;
+      setTimeout(function () {
+        escapeClosedTop = false;
+      });
     },
     true,
   );
 
-  // Reopen a locked dialog, which browsers close on a repeated Escape
+  // Reopen locked and force-closed dialogs
   document.addEventListener(
     "close",
     function (e) {
-      if (
-        e.target instanceof HTMLDialogElement &&
-        e.target.hasAttribute("data-wp-dialog-locked")
-      )
-        e.target.showModal();
+      const dialog = e.target;
+      if (!(dialog instanceof HTMLDialogElement)) return;
+      const forced = forcedClosed.get(dialog);
+      forcedClosed.delete(dialog);
+      if (!forced && !dialog.hasAttribute("data-wp-dialog-locked")) return;
+      // Hide close from the page
+      e.stopImmediatePropagation();
+      // Reopen before asking
+      dialog.showModal();
+      if (!forced) return;
+      forced.focused.focus();
+      if (forced.onTop && escapeMayClose(dialog)) dialog.close();
     },
     true,
   );
@@ -241,8 +267,7 @@
   document.addEventListener(
     "close",
     function (e) {
-      // Skip a locked dialog that has reopened
-      if (!(e.target instanceof HTMLDialogElement) || e.target.open) return;
+      if (!(e.target instanceof HTMLDialogElement)) return;
       const holder = e.target.querySelector(".wp-toasts");
       if (!holder) return;
       const withLink = [...holder.children].filter(function (toast) {
@@ -562,6 +587,7 @@
 
   // Disclosure button
   // data-wp-toggle="id" shows or hides that element
+  // Fires wp-toggle on the element, with detail.open and detail.button
   document.addEventListener("click", function (e) {
     const button = e.target.closest("[data-wp-toggle]");
     if (!button) return;
@@ -572,6 +598,12 @@
     target.hidden = !open;
     button.setAttribute("aria-expanded", String(open));
     if (open) wpClamp(target);
+    target.dispatchEvent(
+      new CustomEvent("wp-toggle", {
+        bubbles: true,
+        detail: { open, button },
+      }),
+    );
   });
 
   // Password reveal
@@ -598,10 +630,13 @@
   });
 
   // Clear button in a field
+  // Skips clicks that the page's own handler prevented
   document.addEventListener("click", function (e) {
     const button = e.target.closest(".wp-input-clear");
-    if (!button) return;
-    const input = button.closest(".wp-input-wrap").querySelector("input");
+    if (!button || e.defaultPrevented) return;
+    const input = button
+      .closest(".wp-input-wrap")
+      .querySelector('input:not([type="hidden"])');
     input.value = "";
     // Tell listeners, such as a combobox, that the text changed
     input.dispatchEvent(new Event("input", { bubbles: true }));
@@ -1178,17 +1213,27 @@
       }
     }
 
+    function hide() {
+      list.hidden = true;
+      openStep = 0;
+      status.textContent = "";
+      input.setAttribute("aria-expanded", "false");
+      setActive(-1);
+    }
+
     function close() {
       clearTimeout(timer);
       // Make any running search stale
       searchId += 1;
       if (controller) controller.abort();
       runningQuery = null;
-      list.hidden = true;
-      openStep = 0;
-      status.textContent = "";
-      input.setAttribute("aria-expanded", "false");
-      setActive(-1);
+      hide();
+    }
+
+    // Keep a manual search running when a click on its button blurs the input
+    function onBlur() {
+      if (options.manual && runningQuery !== null) hide();
+      else close();
     }
 
     // Scroll only the list
@@ -1362,7 +1407,8 @@
 
       setTimeout(function () {
         slow = true;
-        if (id === searchId && outstanding > 0)
+        const waiting = id === searchId && outstanding > 0;
+        if (waiting && document.activeElement === input)
           render(results, query, true, true);
       }, 200);
 
@@ -1385,7 +1431,9 @@
             outstanding -= 1;
             if (id !== searchId) return;
             if (outstanding === 0) runningQuery = null;
-            render(results, query, outstanding > 0, slow);
+            // Drop answers that arrive after focus leaves
+            if (document.activeElement === input)
+              render(results, query, outstanding > 0, slow);
           });
       });
     }
@@ -1479,7 +1527,7 @@
       input.removeEventListener("input", onInput);
       input.removeEventListener("compositionend", searchSoon);
       input.removeEventListener("focus", onFocus);
-      input.removeEventListener("blur", close);
+      input.removeEventListener("blur", onBlur);
       input.removeEventListener("keydown", onKeydown);
       list.parentElement.style.removeProperty("anchor-name");
       list.remove();
@@ -1499,7 +1547,7 @@
     input.addEventListener("input", onInput);
     if (!options.manual) input.addEventListener("compositionend", searchSoon);
     input.addEventListener("focus", onFocus);
-    input.addEventListener("blur", close);
+    input.addEventListener("blur", onBlur);
     input.addEventListener("keydown", onKeydown);
     list.addEventListener("mousedown", onListMousedown);
     list.addEventListener("mousemove", onListMousemove);
