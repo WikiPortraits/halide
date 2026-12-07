@@ -62,6 +62,7 @@
   background: none;
   -webkit-mask: none;
   mask: none;
+  forced-color-adjust: auto;
 }
 
 .wp-photo:focus-visible {

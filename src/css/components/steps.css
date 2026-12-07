@@ -58,7 +58,7 @@
   text-decoration: none;
 }
 
-.wp-steps :is(a, button)::after {
+.wp-steps :is(a, button)::before {
   content: "";
   position: absolute;
   inset: 0;

@@ -173,7 +173,8 @@
   gap: var(--wp-space-2xs);
 }
 
-.wp-field > :is(input, select, textarea, .wp-field-button) {
+.wp-field
+  > :is(input, select, textarea, .wp-field-button):where(:not([type="color"])) {
   width: 100%;
 }
 

@@ -151,7 +151,13 @@
     const closer = e.target.closest("[data-wp-dialog-close]");
     if (closer) {
       const dialog = closer.closest("dialog");
-      if (dialog && mayClose(dialog, "button")) dialog.close();
+      if (!dialog) return;
+      if (mayClose(dialog, "button")) {
+        dialog.close();
+      } else {
+        // Stop a submit button in a method="dialog" form from closing it
+        e.preventDefault();
+      }
       return;
     }
     // Close on a click outside the dialog's box
@@ -178,6 +184,7 @@
     function (e) {
       const dialog = e.target;
       if (!(dialog instanceof HTMLDialogElement)) return;
+      if (!e.cancelable) return;
       const ignoresEscape =
         dialog.hasAttribute("data-wp-dialog-static") &&
         dialog.getAttribute("data-wp-dialog-static") !== "backdrop";

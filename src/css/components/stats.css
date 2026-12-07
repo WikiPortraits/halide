@@ -31,7 +31,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-.wp-stats dt > :is(a, button)::after {
+.wp-stats dt > :is(a, button)::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -46,7 +46,7 @@
   box-shadow: none;
 }
 
-.wp-stats dt > :is(a, button):focus-visible::after {
+.wp-stats dt > :is(a, button):focus-visible::before {
   outline: 2px solid var(--wp-focus-color);
   outline-offset: -2px;
 }

@@ -21,10 +21,13 @@
   margin-block: 0 var(--wp-space-md);
 }
 
-/* Space after a shown field */
+/* Space after a shown field, and after hidden fields below one */
 :where(
   :is(.wp-field, .wp-field-row, .wp-field-row-fit):not([hidden]) + *,
   :is(.wp-field, .wp-field-row, .wp-field-row-fit):not([hidden]) + [hidden] + *,
+  :is(.wp-field, .wp-field-row, .wp-field-row-fit):not([hidden])
+    ~ :is(.wp-field, .wp-field-row, .wp-field-row-fit)[hidden]
+    + *,
   .wp-field-row-fit + :is(.wp-hint, .wp-field-warning, .wp-field-error) + *,
   .wp-field-row-fit
     + :is(.wp-hint, .wp-field-warning, .wp-field-error)

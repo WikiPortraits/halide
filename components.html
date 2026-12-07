@@ -4837,7 +4837,8 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   <code>detail.trigger</code> to identify the trigger (either
                   <code>"button"</code>, <code>"backdrop"</code>, or
                   <code>"escape"</code>). The event bubbles, so a listener on
-                  <code>document</code> hears it for every dialog.
+                  <code>document</code> hears it for every dialog. Browsers may
+                  still close the dialog on repeated Escape presses.
                 </td>
               </tr>
               <tr>
