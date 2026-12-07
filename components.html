@@ -2607,6 +2607,16 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </div>
                 <figcaption><code>.wp-field-warning</code></figcaption>
               </figure>
+              <figure class="specimen specimen-block">
+                <div class="wp-field" data-markup>
+                  <label for="f-venue"
+                    >Venue
+                    <span class="wp-required" aria-hidden="true">*</span></label
+                  >
+                  <input id="f-venue" type="text" required />
+                </div>
+                <figcaption><code>.wp-required</code></figcaption>
+              </figure>
             </div>
             <table class="wp-table spec">
               <tr>
@@ -2630,8 +2640,21 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               <tr>
                 <th scope="row"><code>.wp-optional</code></th>
                 <td>
-                  Marks an optional input field. Fields without it count as
+                  Marks an optional field, for forms where most fields are
                   required.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-required</code></th>
+                <td>
+                  To mark an input field as required with an asterisk, wrap the
+                  asterisk in a span with this class and
+                  <code>aria-hidden="true"</code>
+                  inside the field's label or legend. Set
+                  <code>required</code> on the control so screen readers
+                  announce the field as required. A group of checkboxes has no
+                  <code>required</code> attribute, so add "required" to its
+                  legend in a <code>.wp-visually-hidden</code> span.
                 </td>
               </tr>
               <tr>
@@ -2837,7 +2860,10 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   in a field with text runs the search (in place of
                   <code>onEnter</code>), and so does calling
                   <code>search()</code>. Use it for search APIs that limit
-                  requests or don't allow a query per keystroke.
+                  requests or don't allow a query per keystroke. While a search
+                  is running, a repeat for the same text is ignored. The input
+                  keeps its own <code>autocomplete</code> value, so the
+                  browser's autofill still works; other comboboxes turn it off.
                 </td>
               </tr>
               <tr>
@@ -2893,9 +2919,9 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   <ul>
                     <li><code>close()</code> closes the list.</li>
                     <li>
-                      <code>search()</code> triggers a search for the field's
-                      text (e.g. use with a Find button beside a
-                      <code>manual</code> combobox).
+                      <code>search()</code> moves focus to the field and
+                      searches for its text (e.g. use with a Find button beside
+                      a <code>manual</code> combobox).
                     </li>
                     <li>
                       <code>destroy()</code> removes the list, and the event
@@ -3958,7 +3984,8 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
             <p>
               Numbers with labels in a row of boxes. Write the row as a
               <code>dl</code> with each <code>dt</code> and <code>dd</code> pair
-              in a <code>div</code>.
+              in a <code>div</code>. To make a whole box clickable, put a link
+              or button in its <code>dt</code>.
             </p>
             <div class="demo specimens">
               <figure class="specimen specimen-block">
@@ -3981,6 +4008,19 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   </div>
                 </dl>
                 <figcaption><code>.wp-stats</code></figcaption>
+              </figure>
+              <figure class="specimen specimen-block">
+                <dl class="wp-stats" data-markup>
+                  <div>
+                    <dt><a href="#stats">Awaiting review</a></dt>
+                    <dd>14</dd>
+                  </div>
+                  <div>
+                    <dt><a href="#stats">Failed uploads</a></dt>
+                    <dd>3</dd>
+                  </div>
+                </dl>
+                <figcaption>A link in each <code>dt</code></figcaption>
               </figure>
             </div>
           </section>
@@ -4467,6 +4507,46 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               <div class="wp-page">
                 <p class="wp-subtle">The list goes here.</p>
               </div>
+            </div>
+          </section>
+
+          <section id="toolbar">
+            <h2>Toolbar</h2>
+            <p>
+              A row of display options above a list, such as checkboxes and a
+              view switch. Add <code>.wp-push-end</code> to the item that starts
+              the far end. The items wrap on narrow screens.
+            </p>
+            <div class="demo">
+              <div class="wp-toolbar" data-markup>
+                <label class="wp-check"
+                  ><input type="checkbox" checked /> Upcoming only</label
+                >
+                <label class="wp-check"
+                  ><input type="checkbox" /> Show details</label
+                >
+                <div
+                  class="wp-actions wp-push-end"
+                  role="group"
+                  aria-label="View"
+                >
+                  <button
+                    class="wp-button wp-button-sm"
+                    type="button"
+                    aria-pressed="true"
+                  >
+                    Cards
+                  </button>
+                  <button
+                    class="wp-button wp-button-sm"
+                    type="button"
+                    aria-pressed="false"
+                  >
+                    Table
+                  </button>
+                </div>
+              </div>
+              <p class="wp-subtle">The list goes here.</p>
             </div>
           </section>
 

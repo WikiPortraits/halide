@@ -1108,6 +1108,7 @@
   // - showOnArrow: search the empty field on Up or Down
   // - preselectFirst: highlight the first result
   // - manual: search on Enter or search() only
+  //   keeps the input's autocomplete attribute
   // - submitOnEnter: false stops Enter from submitting the form
   const combos = new WeakMap();
   let comboCount = 0;
@@ -1133,20 +1134,20 @@
     input.setAttribute("aria-expanded", "false");
     input.setAttribute("aria-controls", list.id);
     const autocomplete = input.getAttribute("autocomplete");
-    input.setAttribute("autocomplete", "off");
+    // In manual mode, typing doesn't open the list so browser's autofill still works
+    if (!options.manual) input.setAttribute("autocomplete", "off");
 
     let items = [];
     let active = -1;
     let searchId = 0;
     let timer = null;
     let controller = null;
+    let runningQuery = null;
     let shownResults = false;
     let failed = false;
     let failure = null;
-    // Rows on screen are for text that has since changed
     let stale = false;
-    // Arrow that opened the list: 1 for the first result, -1 for the last row
-    let openStep = 0;
+    let openStep = 0; // Arrow that opened the list: 1 for first result, -1 for last row
 
     // Name the list on opening, once its label is on the page
     function nameList() {
@@ -1175,6 +1176,7 @@
       // Make any running search stale
       searchId += 1;
       if (controller) controller.abort();
+      runningQuery = null;
       list.hidden = true;
       openStep = 0;
       status.textContent = "";
@@ -1332,10 +1334,13 @@
         close();
         return;
       }
+      // Let a running manual search for the same text finish
+      if (options.manual && query === runningQuery) return;
       searchId += 1;
       const id = searchId;
       if (controller) controller.abort();
       controller = new AbortController();
+      runningQuery = query;
       const signal = controller.signal;
       const results = options.sources.map(function () {
         return [];
@@ -1371,7 +1376,9 @@
           )
           .then(function () {
             outstanding -= 1;
-            if (id === searchId) render(results, query, outstanding > 0, slow);
+            if (id !== searchId) return;
+            if (outstanding === 0) runningQuery = null;
+            render(results, query, outstanding > 0, slow);
           });
       });
     }
@@ -1494,7 +1501,9 @@
     const combo = {
       close,
       destroy,
+      // Focus the input, whose keys and blur control the list
       search: function () {
+        input.focus();
         search();
       },
     };

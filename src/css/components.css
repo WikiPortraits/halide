@@ -37,6 +37,7 @@
 /* Tables */
 @import "components/tables.css" layer(wp);
 @import "components/filters.css" layer(wp);
+@import "components/toolbar.css" layer(wp);
 @import "components/pager.css" layer(wp);
 
 /* Navigation */

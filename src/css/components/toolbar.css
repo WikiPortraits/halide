@@ -1,0 +1,8 @@
+/* Toolbar */
+
+.wp-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--wp-space-xs) var(--wp-space-md);
+}

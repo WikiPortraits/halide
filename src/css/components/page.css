@@ -10,6 +10,7 @@
   .wp-table-scroll,
   .wp-dl,
   .wp-tags,
+  .wp-toolbar,
   .wp-media,
   .wp-empty,
   .wp-notice,
@@ -58,6 +59,7 @@
 :is(
     .wp-grid,
     .wp-filters,
+    .wp-toolbar,
     .wp-field,
     .wp-field-row,
     .wp-field-row-fit,

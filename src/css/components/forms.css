@@ -258,6 +258,10 @@ fieldset.wp-field > legend {
   color: var(--wp-text-subtle);
 }
 
+.wp-required {
+  color: var(--wp-danger);
+}
+
 .wp-field-warning,
 .wp-field-error {
   font-size: var(--wp-font-size-sm);

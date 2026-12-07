@@ -11,6 +11,7 @@
 }
 
 .wp-stats > div {
+  position: relative;
   flex: 1 1 8rem;
   padding: var(--wp-space-xs) var(--wp-space-sm);
   overflow-wrap: anywhere;
@@ -28,4 +29,24 @@
   font-size: var(--wp-font-size-xl);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+}
+
+.wp-stats dt > :is(a, button)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.wp-stats > div:has(> dt > :is(a, button):hover) {
+  background: var(--wp-hover-bg);
+}
+
+.wp-stats dt > :is(a, button):focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.wp-stats dt > :is(a, button):focus-visible::after {
+  outline: 2px solid var(--wp-focus-color);
+  outline-offset: -2px;
 }
