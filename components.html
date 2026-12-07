@@ -1120,6 +1120,8 @@
                   full width, or about <code>28rem</code> for something like a
                   login form. When set on <code>:root</code>, the token also
                   sets the width of the header, footer, and full-width sections.
+                  To move focus to <code>main</code> from a script, give it
+                  <code>tabindex="-1"</code>.
                 </td>
               </tr>
               <tr>
@@ -1139,7 +1141,17 @@
               you're using your own flex or grid layout, set
               <code>margin: 0</code> on its items.
             </p>
+            <p>
+              To remove the margin from the last item inside a wrapper (e.g. a
+              <code>div</code> that a script fills), add
+              <code>.wp-trim</code> to the wrapper.
+            </p>
             <p>Anything after a field gets a 16px top margin.</p>
+            <p>
+              A <code>.wp-rows</code>, <code>.wp-tags</code>,
+              <code>.wp-grid</code>, or <code>.wp-photos</code> list is hidden
+              when it's empty or all its items are hidden.
+            </p>
             <h3>Full-width sections</h3>
             <table class="wp-table spec">
               <tr>
@@ -1644,7 +1656,8 @@
                 <th scope="row"><code>.wp-truncate</code></th>
                 <td>
                   Cuts off a line of text with an ellipsis. To set where it cuts
-                  off, limit the width of the element or of its parent.
+                  off, limit the width of the element or of its parent. A table
+                  cell needs its own <code>max-width</code>.
                 </td>
               </tr>
               <tr>
@@ -2635,7 +2648,9 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   ID. The script switches the button's text between "Show" and
                   "Hide". Point the button's <code>aria-labelledby</code> at the
                   button itself and the field's label, so screen readers read
-                  "Show Password".
+                  "Show Password". To submit from a
+                  script, call <code>form.requestSubmit()</code>, since
+                  <code>form.submit()</code> skips this.
                 </td>
               </tr>
               <tr>
@@ -4109,7 +4124,10 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               Put a cell's buttons in <code>.wp-actions</code>. Give a row
               <code>data-wp-detail</code> to mark it as the details of the row
               before it. It gets a shaded background and stays under that row
-              when the table sorts.
+              when the table sorts. To make it expandable, add
+              <code>hidden</code> to it and put a
+              <code>data-wp-toggle</code> button with its <code>id</code> in the
+              row before it.
             </p>
             <div class="demo">
               <table class="wp-table wp-table-middle" data-markup>
@@ -4324,7 +4342,9 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <td>
                   Buttons in a cell. Put it directly inside the
                   <code>td</code>, and the buttons stay on one line. To let many
-                  buttons wrap, add <code>.wp-actions-wrap</code>.
+                  buttons wrap, add <code>.wp-actions-wrap</code>. To align them
+                  to the end of the cell, add <code>.wp-push-end</code> to the
+                  first button.
                 </td>
               </tr>
               <tr>

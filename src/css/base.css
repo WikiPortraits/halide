@@ -175,6 +175,10 @@
     white-space: nowrap;
   }
 
+  :is(td, th).wp-truncate {
+    display: table-cell;
+  }
+
   .wp-visually-hidden,
   .wp-visually-hidden-focusable:not(:focus-within) {
     position: absolute;

@@ -83,7 +83,8 @@ a.wp-card:hover {
     .wp-details-body,
     .wp-dialog-body,
     .wp-notice,
-    .wp-band
+    .wp-band,
+    .wp-trim
   )
   > :last-child {
   margin-bottom: 0;
@@ -98,7 +99,8 @@ a.wp-card:hover {
     .wp-details-body,
     .wp-dialog-body,
     .wp-notice,
-    .wp-band
+    .wp-band,
+    .wp-trim
   )
   > :nth-last-child(1 of :not([hidden])) {
   margin-bottom: 0;

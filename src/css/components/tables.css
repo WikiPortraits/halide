@@ -14,16 +14,17 @@
   border-bottom: 1px solid var(--wp-border);
 }
 
-.wp-table-middle :is(th, td) {
+/* Skip cells of a nested table */
+.wp-table-middle > * > tr > * {
   vertical-align: middle;
 }
 
 /* Line outer columns up with the text around the table */
-.wp-table-flush :is(th, td):first-child {
+.wp-table-flush > * > tr > :first-child {
   padding-inline-start: 0;
 }
 
-.wp-table-flush :is(th, td):last-child {
+.wp-table-flush > * > tr > :last-child {
   padding-inline-end: 0;
 }
 
