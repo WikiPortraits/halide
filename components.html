@@ -5450,7 +5450,9 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   <code>.wp-field-error</code> of the control's
                   <code>.wp-field</code>, adding one if needed, and sets
                   <code>aria-invalid</code> and <code>aria-describedby</code> on
-                  the control. Call it with no message to clear the error.
+                  the control. Call it with no message to clear the error. An
+                  error that several controls in a field share stays until the
+                  last one is cleared.
                 </td>
               </tr>
             </table>

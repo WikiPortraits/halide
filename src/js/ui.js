@@ -662,8 +662,6 @@
       fieldErrorCount += 1;
       error.id = "wp-field-error-" + fieldErrorCount;
     }
-    error.textContent = message || "";
-    error.hidden = !message;
 
     // Keep other descriptions, such as a hint
     const described = control.getAttribute("aria-describedby") || "";
@@ -673,6 +671,12 @@
     if (message) ids.push(error.id);
     if (ids.length) control.setAttribute("aria-describedby", ids.join(" "));
     else control.removeAttribute("aria-describedby");
+
+    // Keep an error that another control in the field still shows
+    const shown = '[aria-describedby~="' + CSS.escape(error.id) + '"]';
+    if (!message && field.querySelector(shown)) return;
+    error.textContent = message || "";
+    error.hidden = !message;
   };
 
   // Tag input
