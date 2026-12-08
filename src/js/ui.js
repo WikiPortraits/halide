@@ -643,12 +643,143 @@
     input.focus();
   });
 
+  // Field error
+  // wpFieldError(control, message) shows an error in the control's .wp-field
+  // Empty message clears the error
+  let fieldErrorCount = 0;
+  window.wpFieldError = function (control, message) {
+    if (message) control.setAttribute("aria-invalid", "true");
+    else control.removeAttribute("aria-invalid");
+
+    const field = control.closest(".wp-field");
+    let error = field.querySelector(":scope > .wp-field-error");
+    if (!error) {
+      if (!message) return;
+      error = make("span", { class: "wp-field-error" });
+      field.append(error);
+    }
+    if (!error.id) {
+      fieldErrorCount += 1;
+      error.id = "wp-field-error-" + fieldErrorCount;
+    }
+    error.textContent = message || "";
+    error.hidden = !message;
+
+    // Keep other descriptions, such as a hint
+    const described = control.getAttribute("aria-describedby") || "";
+    const ids = described.split(/\s+/).filter(function (id) {
+      return id && id !== error.id;
+    });
+    if (message) ids.push(error.id);
+    if (ids.length) control.setAttribute("aria-describedby", ids.join(" "));
+    else control.removeAttribute("aria-describedby");
+  };
+
   // Tag input
   // A click on the box's empty space focuses its input
   document.addEventListener("click", function (e) {
     if (e.target.matches(".wp-tag-input"))
       e.target.querySelector("input").focus();
   });
+
+  // wpTagInput(input, options) adds and removes tags in a .wp-tag-input
+  // Starts with the tags in its .wp-tags list
+  // Returns { add, commit, get, set }, the same object on repeat calls
+  // - add(text): adds a tag
+  // - commit(): adds the typed text
+  // - get(): returns the tags
+  // - set(tags): replaces the tags
+  // options:
+  // - clean(text): returns the tag to add, or nothing to skip it
+  // - onChange(tags): the user added or removed a tag
+  const tagInputs = new WeakMap();
+  window.wpTagInput = function (input, options = {}) {
+    if (tagInputs.has(input)) return tagInputs.get(input);
+    const list = input.parentElement.querySelector(".wp-tags");
+    const status = make("div", { class: "wp-visually-hidden", role: "status" });
+    input.after(status);
+    let tags = [...list.children].map(function (row) {
+      return row.firstChild.textContent.trim();
+    });
+
+    function tagRow(tag) {
+      return make(
+        "li",
+        { class: "wp-tag" },
+        tag,
+        make(
+          "button",
+          {
+            type: "button",
+            class: "wp-tag-remove",
+            "aria-label": "Remove " + tag,
+          },
+          "×",
+        ),
+      );
+    }
+
+    function get() {
+      return [...tags];
+    }
+
+    function set(next) {
+      tags = [...next];
+      list.replaceChildren(...tags.map(tagRow));
+    }
+
+    function add(text) {
+      const typed = text.trim();
+      if (!typed) return;
+      const tag = options.clean ? options.clean(typed) : typed;
+      if (!tag) return;
+      input.value = "";
+      combos.get(input)?.close();
+      if (tags.includes(tag)) {
+        status.textContent = tag + " is already added.";
+        return;
+      }
+      tags.push(tag);
+      list.append(tagRow(tag));
+      status.textContent = tag + " added.";
+      if (options.onChange) options.onChange(get());
+    }
+
+    function commit() {
+      add(input.value);
+    }
+
+    input.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" || e.isComposing || e.keyCode === 229) return;
+      // Leave Enter to the combobox
+      if (e.defaultPrevented || input.hasAttribute("aria-activedescendant"))
+        return;
+      e.preventDefault();
+      add(input.value);
+    });
+
+    list.addEventListener("click", function (e) {
+      const button = e.target.closest(".wp-tag-remove");
+      if (!button) return;
+      const row = button.closest(".wp-tag");
+      const index = [...list.children].indexOf(row);
+      const hadFocus = document.activeElement === button;
+      const removed = tags.splice(index, 1)[0];
+      row.remove();
+      status.textContent = removed + " removed.";
+      if (hadFocus) {
+        // Move focus to a neighboring tag, or the input
+        const neighbor = list.children[index] || list.children[index - 1];
+        if (neighbor) neighbor.querySelector(".wp-tag-remove").focus();
+        else input.focus();
+      }
+      if (options.onChange) options.onChange(get());
+    });
+
+    const tagInput = { add, commit, get, set };
+    tagInputs.set(input, tagInput);
+    return tagInput;
+  };
 
   // Clamped text
   // .wp-clamp[data-wp-clamp] gets a Read more button when its text is cut

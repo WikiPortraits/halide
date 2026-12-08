@@ -2700,6 +2700,8 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   <code>aria-invalid="true"</code>
                   on the control, and tie the two together with
                   <code>aria-describedby</code>.
+                  <code>wpFieldError()</code> (from under
+                  <a href="#script">Script</a>) does all three.
                 </td>
               </tr>
               <tr>
@@ -3887,12 +3889,127 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <th scope="row"><code>.wp-tag-input</code></th>
                 <td>
                   A field that holds tags and a text input in one box. Put the
-                  <code>.wp-tags</code> list first and the input after it, and
-                  handle adding and removing tags in your own code. With the
-                  script, clicking empty space in the box focuses the input. For
-                  a combobox, add <code>.wp-combo</code> to the box. For a small
-                  box that matches small fields, put
-                  <code>.wp-input-sm</code> on the input.
+                  <code>.wp-tags</code> list first and the input after it. To
+                  add and remove tags, call <code>wpTagInput()</code> (below) or
+                  use your own code. With the script, clicking empty space in
+                  the box focuses the input. For a combobox, add
+                  <code>.wp-combo</code> to the box. For a small box that
+                  matches small fields, put <code>.wp-input-sm</code> on the
+                  input.
+                </td>
+              </tr>
+            </table>
+            <h3>Tag input script</h3>
+            <p>
+              Call <code>wpTagInput(input, options)</code> after the input and
+              <code>ui.js</code> have loaded. It starts with the tags already in
+              the list.
+            </p>
+            <div
+              class="wp-grid"
+              style="
+                --wp-grid-columns: 2;
+                --wp-grid-min: 24rem;
+                --wp-grid-gap: var(--wp-space-xl);
+              "
+            >
+              <div class="demo" style="align-self: start">
+                <form id="tag-form">
+                  <div class="wp-field">
+                    <label for="tag-demo">Subjects</label>
+                    <div class="wp-tag-input">
+                      <ul class="wp-tags" aria-label="Subjects">
+                        <li class="wp-tag">
+                          Dorothea Lange
+                          <button
+                            class="wp-tag-remove"
+                            type="button"
+                            aria-label="Remove Dorothea Lange"
+                          >
+                            &times;
+                          </button>
+                        </li>
+                      </ul>
+                      <input id="tag-demo" type="text" />
+                    </div>
+                  </div>
+                  <div class="wp-actions">
+                    <button class="wp-button wp-button-brand" type="submit">
+                      Save
+                    </button>
+                  </div>
+                </form>
+              </div>
+              <pre class="wp-code"><code id="tag-markup"></code></pre>
+            </div>
+            <table class="wp-table spec">
+              <tr>
+                <th scope="row">Adding</th>
+                <td>
+                  Enter adds the typed text as a tag without submitting the
+                  form.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Removing</th>
+                <td>
+                  A tag's × button removes it. Focus moves to a neighboring
+                  tag's button, or to the input when no tags are left.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>clean(text)</code></th>
+                <td>
+                  Called with the trimmed text. Return the tag to add, or
+                  nothing to refuse it. Refused text stays in the input.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>onChange(tags)</code></th>
+                <td>
+                  Called with the tags after the user adds or removes one.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <code>add(text)</code> <code>commit()</code>
+                  <code>get()</code> <code>set(tags)</code>
+                </th>
+                <td>
+                  <p>Methods of the returned object:</p>
+                  <ul>
+                    <li><code>add(text)</code> adds a tag.</li>
+                    <li>
+                      <code>commit()</code> adds the text still in the input.
+                      Call it before saving.
+                    </li>
+                    <li>
+                      <code>get()</code> returns the tags as an array of
+                      strings.
+                    </li>
+                    <li>
+                      <code>set(tags)</code> replaces the tags, without calling
+                      <code>onChange</code>.
+                    </li>
+                  </ul>
+                  <p>Each call for an input returns the same object.</p>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">With a combobox</th>
+                <td>
+                  Add <code>.wp-combo</code> to the box, call
+                  <code>wpCombobox()</code> on the same input, and pass the
+                  picked item's label to <code>add()</code> in
+                  <code>onPick</code>. Enter picks the highlighted row, or adds
+                  the typed text if there is none.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Screen readers</th>
+                <td>
+                  Screen readers announce each tag that's added or removed. Give
+                  the <code>.wp-tags</code> list an <code>aria-label</code>.
                 </td>
               </tr>
             </table>
@@ -5324,6 +5441,18 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   "Hide"
                 </td>
               </tr>
+              <tr>
+                <th scope="row">
+                  <code>wpFieldError(control, message)</code>
+                </th>
+                <td>
+                  Shows <code>message</code> in the
+                  <code>.wp-field-error</code> of the control's
+                  <code>.wp-field</code>, adding one if needed, and sets
+                  <code>aria-invalid</code> and <code>aria-describedby</code> on
+                  the control. Call it with no message to clear the error.
+                </td>
+              </tr>
             </table>
             <h3>Content</h3>
             <table class="wp-table spec">
@@ -5430,7 +5559,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </td>
               </tr>
             </table>
-            <h3>Lightbox and combobox</h3>
+            <h3>Lightbox, combobox, and tag input</h3>
             <table class="wp-table spec">
               <tr>
                 <th scope="row"><code>a[data-wp-lightbox="group"]</code></th>
@@ -5459,6 +5588,16 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   <code>options</code> argument is described under
                   <a href="#combobox">Combobox</a>. Returns
                   <code>{ close, destroy, search }</code>, the same object on
+                  each call for that input.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>wpTagInput(input, options)</code></th>
+                <td>
+                  Adds and removes tags in a <code>.wp-tag-input</code>. The
+                  <code>options</code> argument is described under
+                  <a href="#tags">Tags</a>. Returns
+                  <code>{ add, commit, get, set }</code>, the same object on
                   each call for that input.
                 </td>
               </tr>

@@ -108,6 +108,27 @@ document.getElementById("combo-markup").textContent =
   dedent(comboBody);
 setUpCombobox();
 
+// Tag input
+function setUpTagInput() {
+  const tags = wpTagInput(document.getElementById("tag-demo"));
+  const form = document.getElementById("tag-form");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    // Add the text still in the box
+    tags.commit();
+    wpToast("Saved " + tags.get().join(", ") + ".");
+  });
+}
+// Read form markup before the script adds its status line
+const tagSource = setUpTagInput.toString();
+const tagBody = tagSource.slice(
+  tagSource.indexOf("\n") + 1,
+  tagSource.lastIndexOf("\n"),
+);
+document.getElementById("tag-markup").textContent =
+  markup(document.getElementById("tag-form")) + "\n\n" + dedent(tagBody);
+setUpTagInput();
+
 // Star and select toggles
 document
   .querySelectorAll("#toggles .wp-photo-toggle")
