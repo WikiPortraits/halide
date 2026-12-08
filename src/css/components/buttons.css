@@ -260,6 +260,11 @@
   margin-top: var(--wp-space-lg);
 }
 
+/* Buttons share the row's width */
+.wp-actions-equal > .wp-button {
+  flex: 1 1 0;
+}
+
 .wp-actions-sticky {
   position: sticky;
   bottom: 0;

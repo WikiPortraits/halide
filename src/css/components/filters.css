@@ -44,7 +44,7 @@
 @media (max-width: 760px) {
   /* Two fields to a row */
   .wp-filters > .wp-field {
-    flex-basis: 40%;
+    flex-basis: calc(50% - var(--wp-space-md) / 2);
     min-width: 0;
   }
 

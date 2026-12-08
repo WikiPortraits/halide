@@ -2180,6 +2180,15 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   <code>.wp-actions</code> <code>.wp-push-start</code>
                 </figcaption>
               </figure>
+              <figure class="specimen specimen-block">
+                <div class="wp-actions wp-actions-equal" data-markup>
+                  <button class="wp-button" type="button">Cancel</button>
+                  <button class="wp-button wp-button-brand" type="button">
+                    Save
+                  </button>
+                </div>
+                <figcaption><code>.wp-actions-equal</code></figcaption>
+              </figure>
             </div>
             <table class="wp-table spec">
               <tr>
@@ -2203,6 +2212,10 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   window while a long form scrolls, add <code>-sticky</code>.
                   With both, the buttons share one row.
                 </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-actions-equal</code></th>
+                <td>Stretches the buttons to fill the row at equal widths.</td>
               </tr>
             </table>
           </section>
@@ -2648,8 +2661,8 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   ID. The script switches the button's text between "Show" and
                   "Hide". Point the button's <code>aria-labelledby</code> at the
                   button itself and the field's label, so screen readers read
-                  "Show Password". To submit from a
-                  script, call <code>form.requestSubmit()</code>, since
+                  "Show Password". To submit from a script, call
+                  <code>form.requestSubmit()</code>, since
                   <code>form.submit()</code> skips this.
                 </td>
               </tr>
@@ -2888,6 +2901,33 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   If <code>true</code>, the first result is highlighted so that
                   Enter picks it. Left, Right, Home, or End clears the
                   highlight.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>restore</code></th>
+                <td>
+                  <p>
+                    Set to <code>true</code> when the field should only accept
+                    values from the provided suggestions. If the user leaves the
+                    field or presses Escape without selecting a suggestion, the
+                    previous value is restored.
+                  </p>
+                  <ul>
+                    <li>
+                      The user can still clear the field. If an
+                      <code>input</code>
+                      event leaves the field empty, clear your stored value as
+                      well.
+                    </li>
+                    <li>
+                      The restored value is the last value set by
+                      <code>onPick</code> or <code>onEnter</code>.
+                    </li>
+                    <li>
+                      Do not combine with <code>manual</code>, as clicking the
+                      Find button causes the field to lose focus.
+                    </li>
+                  </ul>
                 </td>
               </tr>
               <tr>
@@ -3156,6 +3196,17 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   <code>.wp-notice-title</code> <code>.wp-actions</code>
                 </th>
                 <td>A bold heading, and a row of buttons under the text</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <code>.wp-toolbar</code> <code>.wp-push-start</code>
+                </th>
+                <td>
+                  To put a link at the far end of a one-line notice, add
+                  <code>.wp-toolbar</code> to the notice and wrap the text in a
+                  <code>span</code> with <code>.wp-push-start</code>. The link
+                  moves under the text when they don't fit on one line.
+                </td>
               </tr>
               <tr>
                 <th scope="row"><code>.wp-notice-close</code></th>
@@ -4409,8 +4460,10 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               panel, add <code>.wp-card</code>, or
               <a href="#page"><code>.wp-band</code></a> for a bar across the
               window. To give a field a row of its own, add
-              <code>.wp-field-full</code>. On narrow screens, fields sit two to
-              a row and the <code>.wp-actions</code> buttons get their own row.
+              <code>.wp-field-full</code>. To make a field wider than the rest,
+              set its <code>flex-grow</code> (e.g. <code>flex-grow: 2</code>).
+              On narrow screens, fields sit two to a row at equal widths and the
+              <code>.wp-actions</code> buttons get their own row.
             </p>
             <p>
               To mark an actively filtered field, add

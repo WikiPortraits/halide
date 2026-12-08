@@ -1149,6 +1149,8 @@
   // - showOnFocus: search the empty field on focus
   // - showOnArrow: search the empty field on Up or Down
   // - preselectFirst: highlight the first result
+  // - restore: put back the text from before the user's edit when they leave
+  //   the field or press Escape without picking
   // - manual: search on Enter or search() only
   //   keeps the input's autocomplete attribute
   // - submitOnEnter: false stops Enter from submitting the form
@@ -1190,6 +1192,7 @@
     let failure = null;
     let stale = false;
     let openStep = 0; // Arrow that opened the list: 1 for first result, -1 for last row
+    let textBeforeEdit = null; // null while the user has no edit to undo
 
     // Name the list on opening, once its label is on the page
     function nameList() {
@@ -1230,10 +1233,17 @@
       hide();
     }
 
+    function restore() {
+      if (textBeforeEdit === null) return;
+      input.value = textBeforeEdit;
+      textBeforeEdit = null;
+    }
+
     // Keep a manual search running when a click on its button blurs the input
     function onBlur() {
       if (options.manual && runningQuery !== null) hide();
       else close();
+      restore();
     }
 
     // Scroll only the list
@@ -1441,6 +1451,7 @@
     function pick(item) {
       close();
       options.onPick(item);
+      textBeforeEdit = null;
     }
 
     function moveActive(step) {
@@ -1461,7 +1472,12 @@
       if (options.showOnFocus && !input.value.trim()) searchSoon();
     }
 
+    function onBeforeInput() {
+      if (textBeforeEdit === null) textBeforeEdit = input.value;
+    }
+
     function onInput(e) {
+      if (input.value === "") textBeforeEdit = null;
       stale = true;
       openStep = 0;
       setActive(-1);
@@ -1495,13 +1511,18 @@
           e.preventDefault();
           close();
           options.onEnter(typed);
+          textBeforeEdit = null;
         } else if (options.submitOnEnter === false) {
           e.preventDefault();
         }
-      } else if (e.key === "Escape" && !list.hidden) {
+      } else if (e.key === "Escape") {
+        const edited =
+          textBeforeEdit !== null && textBeforeEdit !== input.value;
+        if (list.hidden && !edited) return;
         e.preventDefault();
         e.stopPropagation();
         close();
+        restore();
       } else if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) {
         setActive(-1);
       }
@@ -1524,6 +1545,7 @@
 
     function destroy() {
       close();
+      input.removeEventListener("beforeinput", onBeforeInput);
       input.removeEventListener("input", onInput);
       input.removeEventListener("compositionend", searchSoon);
       input.removeEventListener("focus", onFocus);
@@ -1544,6 +1566,7 @@
       combos.delete(input);
     }
 
+    if (options.restore) input.addEventListener("beforeinput", onBeforeInput);
     input.addEventListener("input", onInput);
     if (!options.manual) input.addEventListener("compositionend", searchSoon);
     input.addEventListener("focus", onFocus);
