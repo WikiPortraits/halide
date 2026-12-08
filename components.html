@@ -5458,7 +5458,10 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   error that several controls in a field share stays until the
                   last one is cleared. Beside a button in a
                   <code>.wp-field-row-fit</code>, the error goes right after the
-                  row.
+                  row. To have screen readers announce an error that appears
+                  while the user is typing, put your own hidden
+                  <code>.wp-field-error</code> with <code>role="alert"</code> in
+                  the field.
                 </td>
               </tr>
             </table>
