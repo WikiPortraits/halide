@@ -2920,6 +2920,12 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                       well.
                     </li>
                     <li>
+                      Set to <code>"always"</code> to restore a cleared field as
+                      well. Use it where a pick applies right away (such as a
+                      filter). Add a <code>.wp-input-clear</code> button, and
+                      clear your stored value when it is clicked.
+                    </li>
+                    <li>
                       The restored value is the last value set by
                       <code>onPick</code> or <code>onEnter</code>.
                     </li>

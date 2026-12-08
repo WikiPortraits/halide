@@ -1151,6 +1151,7 @@
   // - preselectFirst: highlight the first result
   // - restore: put back the text from before the user's edit when they leave
   //   the field or press Escape without picking
+  //   "always" also puts it back in a field the user emptied
   // - manual: search on Enter or search() only
   //   keeps the input's autocomplete attribute
   // - submitOnEnter: false stops Enter from submitting the form
@@ -1477,7 +1478,8 @@
     }
 
     function onInput(e) {
-      if (input.value === "") textBeforeEdit = null;
+      const emptied = input.value === "" && options.restore !== "always";
+      if (emptied || !e.isTrusted) textBeforeEdit = null;
       stale = true;
       openStep = 0;
       setActive(-1);
