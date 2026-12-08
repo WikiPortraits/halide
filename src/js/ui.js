@@ -652,11 +652,21 @@
     else control.removeAttribute("aria-invalid");
 
     const field = control.closest(".wp-field");
-    let error = field.querySelector(":scope > .wp-field-error");
+    // Beside a button, put the error after the row to keep the button level
+    const row = field.parentElement;
+    const afterRow = row.matches(".wp-field-row-fit:has(> :not(.wp-field))");
+    let error;
+    if (afterRow) {
+      const next = row.nextElementSibling;
+      if (next?.matches(".wp-field-error")) error = next;
+    } else {
+      error = field.querySelector(":scope > .wp-field-error");
+    }
     if (!error) {
       if (!message) return;
       error = make("span", { class: "wp-field-error" });
-      field.append(error);
+      if (afterRow) row.after(error);
+      else field.append(error);
     }
     if (!error.id) {
       fieldErrorCount += 1;
@@ -672,9 +682,10 @@
     if (ids.length) control.setAttribute("aria-describedby", ids.join(" "));
     else control.removeAttribute("aria-describedby");
 
-    // Keep an error that another control in the field still shows
+    // Keep an error that another control still shows
     const shown = '[aria-describedby~="' + CSS.escape(error.id) + '"]';
-    if (!message && field.querySelector(shown)) return;
+    const holder = afterRow ? row : field;
+    if (!message && holder.querySelector(shown)) return;
     error.textContent = message || "";
     error.hidden = !message;
   };
@@ -1277,6 +1288,7 @@
   //   signal aborts when the search goes stale
   // - onPick(item): chosen row
   // - onEnter(text): Enter on typed text with no row highlighted
+  //   return false to keep restore's text
   // - emptyText(text): message for no matches, "No matches" by default
   //   false shows no message
   // - errorText(error): message when a source fails, "Couldn't search." by default
@@ -1647,8 +1659,7 @@
         } else if (options.onEnter && typed) {
           e.preventDefault();
           close();
-          options.onEnter(typed);
-          textBeforeEdit = null;
+          if (options.onEnter(typed) !== false) textBeforeEdit = null;
         } else if (options.submitOnEnter === false) {
           e.preventDefault();
         }

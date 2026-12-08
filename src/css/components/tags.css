@@ -80,8 +80,9 @@ button.wp-tag:disabled {
     box-shadow var(--wp-duration);
 }
 
-/* Wrap tags and input as one row */
-.wp-tag-input > .wp-tags {
+/* Wrap tags and input as one row
+   Leave an empty list hidden */
+.wp-tag-input > .wp-tags:has(> :not([hidden])) {
   display: contents;
 }
 

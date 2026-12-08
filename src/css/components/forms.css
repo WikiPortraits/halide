@@ -215,9 +215,13 @@
   align-items: flex-start;
 }
 
-/* Put one or two messages after the row */
+/* Put up to three messages after the row */
 .wp-field-row-fit + :is(.wp-hint, .wp-field-warning, .wp-field-error),
 .wp-field-row-fit
+  + :is(.wp-hint, .wp-field-warning, .wp-field-error)
+  + :is(.wp-hint, .wp-field-warning, .wp-field-error),
+.wp-field-row-fit
+  + :is(.wp-hint, .wp-field-warning, .wp-field-error)
   + :is(.wp-hint, .wp-field-warning, .wp-field-error)
   + :is(.wp-hint, .wp-field-warning, .wp-field-error) {
   display: block;

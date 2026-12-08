@@ -2398,8 +2398,8 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <td>
                   The first field stretches to fill the row, and a short field
                   or a button beside it keeps its own width. Beside a button,
-                  put the hint, warning, or error after the row (two of them at
-                  most), to keep the button aligned with the input.
+                  put the hint, warning, or error after the row (three at most),
+                  to keep the button aligned with the input.
                 </td>
               </tr>
               <tr>
@@ -2840,7 +2840,8 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   Called with the trimmed text when the user presses Enter in a
                   field that has text and no highlighted row. If the field is
                   empty or you leave out <code>onEnter</code>, Enter submits the
-                  form.
+                  form. With <code>restore</code>, return <code>false</code> if
+                  you set no value, so the previous value is still restored.
                 </td>
               </tr>
               <tr>
@@ -2892,7 +2893,9 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   <code>onEnter</code>), and so does calling
                   <code>search()</code>. Use it for search APIs that limit
                   requests or don't allow a query per keystroke. While a search
-                  is running, a repeat for the same text is ignored. The input
+                  is running, a repeat for the same text is ignored. A search
+                  keeps running when the field loses focus, and results that
+                  arrive while the field has no focus are dropped. The input
                   keeps its own <code>autocomplete</code> value, so the
                   browser's autofill still works; other comboboxes turn it off.
                 </td>
@@ -2929,7 +2932,8 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                     </li>
                     <li>
                       The restored value is the last value set by
-                      <code>onPick</code> or <code>onEnter</code>.
+                      <code>onPick</code> or <code>onEnter</code> (unless
+                      <code>onEnter</code> returned <code>false</code>).
                     </li>
                     <li>
                       Do not combine with <code>manual</code>, as clicking the
@@ -5452,7 +5456,9 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   <code>aria-invalid</code> and <code>aria-describedby</code> on
                   the control. Call it with no message to clear the error. An
                   error that several controls in a field share stays until the
-                  last one is cleared.
+                  last one is cleared. Beside a button in a
+                  <code>.wp-field-row-fit</code>, the error goes right after the
+                  row.
                 </td>
               </tr>
             </table>

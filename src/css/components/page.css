@@ -32,6 +32,11 @@
   .wp-field-row-fit
     + :is(.wp-hint, .wp-field-warning, .wp-field-error)
     + :is(.wp-hint, .wp-field-warning, .wp-field-error)
+    + *,
+  .wp-field-row-fit
+    + :is(.wp-hint, .wp-field-warning, .wp-field-error)
+    + :is(.wp-hint, .wp-field-warning, .wp-field-error)
+    + :is(.wp-hint, .wp-field-warning, .wp-field-error)
     + *
 ) {
   margin-top: var(--wp-space-md);
