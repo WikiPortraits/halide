@@ -255,26 +255,38 @@
     return holder;
   }
 
+  // Returns the dialog's holder / add when there is none
+  function dialogToasts(dialog) {
+    let holder = dialog.querySelector(".wp-toasts");
+    if (!holder) {
+      holder = make("div", { class: "wp-toasts", role: "status" });
+      dialog.append(holder);
+    }
+    return holder;
+  }
+
   // Returns the focused modal's holder, or the page's
   function currentToasts() {
     const modal =
       document.activeElement.closest("dialog:modal") ||
       document.querySelector("dialog:modal");
-    return modal?.querySelector(".wp-toasts") || pageToasts();
+    return modal ? dialogToasts(modal) : pageToasts();
   }
 
-  // Move toasts with a link out of a closing dialog and drop the rest
+  // Empty a closing dialog's holder
+  // Toasts with a link move to the holder in front
   document.addEventListener(
     "close",
     function (e) {
       if (!(e.target instanceof HTMLDialogElement)) return;
       const holder = e.target.querySelector(".wp-toasts");
       if (!holder) return;
-      const withLink = [...holder.children].filter(function (toast) {
-        return toast.querySelector("a");
+      const isConfirm = e.target.matches(".wp-dialog-confirm");
+      const kept = [...holder.children].filter(function (toast) {
+        return isConfirm || toast.querySelector("a");
       });
       holder.replaceChildren();
-      currentToasts().append(...withLink);
+      currentToasts().append(...kept);
     },
     true,
   );
@@ -395,6 +407,7 @@
         body,
         make("div", { class: "wp-dialog-foot" }, cancel, confirm),
       ),
+      make("div", { class: "wp-toasts", role: "status" }),
     );
     document.body.append(dialog);
     confirmParts = { dialog, title, body, bodyText, cancel, confirm };
@@ -1744,6 +1757,9 @@
     wpMarkCurrentPage();
     wpClamp();
     pageToasts();
+    document.querySelectorAll("dialog").forEach(function (dialog) {
+      dialogToasts(dialog);
+    });
     document.querySelectorAll("img[data-wp-initials]").forEach(function (img) {
       if (img.complete && img.naturalWidth === 0) showInitials(img);
     });

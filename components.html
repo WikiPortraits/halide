@@ -4051,8 +4051,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   Labels in the first column and values in the second. On narrow
                   screens, each label sits above its value. For that layout at
                   every width, add <code>.wp-dl-stacked</code>. Give each
-                  <code>dt</code> a single <code>dd</code>, and wrap each pair
-                  in a <code>div</code> if you like.
+                  <code>dt</code> a single <code>dd</code>, and optionally wrap each pair in a <code>div</code>.
                 </td>
               </tr>
             </table>
@@ -4974,10 +4973,12 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               its clamped text.
             </p>
             <p>
-              A dialog that shows toasts needs its own
-              <code>.wp-toasts</code> holder, since an open dialog covers the
-              page's toasts and hides them from screen readers. The script
-              empties that holder when the dialog closes.
+              An open dialog covers the page's toasts and hides them from screen
+              readers, so the script gives each dialog its own
+              <code>.wp-toasts</code> holder and empties it when the dialog
+              closes. A dialog you add after the page loads gets its holder with
+              its first toast, which screen readers may not announce. To have
+              them announce it, put the holder in that dialog's markup.
             </p>
             <div class="demo">
               <button
@@ -5275,10 +5276,12 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <td>
                   <p>
                     Shows a toast in the page's <code>.wp-toasts</code> holder,
-                    or in the open dialog's own holder when it has one. If the
-                    page has no holder, the script adds one on load. Errors and
-                    toasts with a link stay until dismissed. A toast with a link
-                    moves to the page's holder when its dialog closes.
+                    or in the open dialog's own holder. If the page or a dialog
+                    has no holder, the script adds one on load. Errors and
+                    toasts with a link stay until dismissed. When its dialog
+                    closes, a toast with a link moves to the dialog beneath, or
+                    to the page. Every toast shown during a
+                    <code>wpConfirm()</code> question moves the same way.
                   </p>
                   <ul>
                     <li>
@@ -5664,7 +5667,6 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
           </button>
         </div>
       </form>
-      <div class="wp-toasts" role="status"></div>
     </dialog>
 
     <div class="wp-toasts" role="status"></div>

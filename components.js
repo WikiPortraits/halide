@@ -151,10 +151,10 @@ document.getElementById("header-markup").textContent =
 document.getElementById("form-markup").textContent = markup(
   document.querySelector("#forms form"),
 );
-const dialogMarkup = markup(document.getElementById("demo-dialog")).replace(
-  /demo-dialog/g,
-  "publish",
-);
+// Leave out the toast holder the script adds
+const dialogMarkup = markup(document.getElementById("demo-dialog"))
+  .replace(/demo-dialog/g, "publish")
+  .replace('<div class="wp-toasts" role="status"></div></dialog>', "</dialog>");
 document.getElementById("dialog-markup").textContent =
   '<button class="wp-button" type="button" data-wp-dialog="publish">Open</button>\n\n' +
   dialogMarkup;
