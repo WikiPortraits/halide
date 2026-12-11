@@ -17,8 +17,10 @@
     <link rel="stylesheet" href="dist/css/header-footer.css" />
     <script src="dist/js/ui.js" defer></script>
     <link rel="stylesheet" href="docs.css" />
-    <script src="docs.js" defer></script>
+    <link rel="stylesheet" href="catalog.css" />
     <script src="components.js" defer></script>
+    <script src="docs.js" defer></script>
+    <script src="catalog.js" defer></script>
   </head>
   <body>
     <a class="wp-skip-link" href="#main">Skip to main content</a>
@@ -46,7 +48,9 @@
         <nav class="wp-menu" id="wp-menu" aria-label="Main">
           <div class="wp-menu-group">
             <a href="setup.html">Setup</a>
-            <a href="components.html" aria-current="page">Components</a>
+            <a href="#tokens">Foundations</a>
+            <a href="#catalog" aria-current="page">Components</a>
+            <a href="#script">JavaScript</a>
             <a href="sample.html">Sample</a>
           </div>
         </nav>
@@ -54,45 +58,251 @@
     </header>
 
     <main id="main" class="wp-page">
-      <div class="wp-page-head">
-        <div>
-          <h1>Components</h1>
-        </div>
-        <div class="wp-actions" role="group" aria-label="Theme">
-          <button
-            class="wp-button wp-button-sm"
-            type="button"
-            data-set-theme=""
-            aria-pressed="true"
-          >
-            System
-          </button>
-          <button
-            class="wp-button wp-button-sm"
-            type="button"
-            data-set-theme="light"
-            aria-pressed="false"
-          >
-            Light
-          </button>
-          <button
-            class="wp-button wp-button-sm"
-            type="button"
-            data-set-theme="dark"
-            aria-pressed="false"
-          >
-            Dark
-          </button>
-        </div>
-      </div>
-
-      <div class="docs">
-        <nav class="contents" aria-label="Contents">
-          <h2>Contents</h2>
-          <div id="contents"></div>
+      <div class="docs library">
+        <nav class="browse" aria-label="Documentation" hidden>
+          <input
+            type="search"
+            id="doc-search"
+            aria-label="Search components, classes, and functions"
+            placeholder="Search docs"
+            autocomplete="off"
+          />
+          <select id="doc-picker" aria-label="Browse documentation"></select>
+          <div id="doc-links"></div>
         </nav>
 
-        <div>
+        <div class="reader">
+          <a class="wp-back" href="#catalog" hidden>All components</a>
+          <div class="wp-page-head">
+            <div>
+              <h1 tabindex="-1">Components</h1>
+            </div>
+            <div class="wp-actions" role="group" aria-label="Theme">
+              <button
+                class="wp-button wp-button-sm"
+                type="button"
+                data-set-theme=""
+                aria-pressed="true"
+              >
+                System
+              </button>
+              <button
+                class="wp-button wp-button-sm"
+                type="button"
+                data-set-theme="light"
+                aria-pressed="false"
+              >
+                Light
+              </button>
+              <button
+                class="wp-button wp-button-sm"
+                type="button"
+                data-set-theme="dark"
+                aria-pressed="false"
+              >
+                Dark
+              </button>
+            </div>
+          </div>
+
+          <div id="catalog" hidden>
+            <p id="results" role="status"></p>
+            <h2>Layout</h2>
+            <div class="wp-grid">
+              <div data-doc="page">
+                <div class="wp-page-head">
+                  <div><strong class="wp-text-lg">Events</strong><p>Upcoming events</p></div>
+                </div>
+              </div>
+              <div data-doc="header">
+                <div class="wp-header">
+                  <span class="wp-brand-logo"><img src="dist/img/wikiportraits-logo.svg" alt="" /></span>
+                  <span class="wp-brand-name">Halide UI</span>
+                </div>
+              </div>
+              <div data-doc="footer">
+                <div class="wp-footer">About &nbsp; Help &nbsp; Privacy</div>
+              </div>
+            </div>
+            <h2>Navigation</h2>
+            <div class="wp-grid">
+              <div data-doc="tabs">
+                <div class="wp-tabs">
+                  <span role="tab" aria-selected="true">Photos</span>
+                  <span role="tab">Uploads</span>
+                </div>
+              </div>
+              <div data-doc="steps">
+                <ol class="wp-steps">
+                  <li class="wp-step-done"></li>
+                  <li aria-current="step">Upload</li>
+                  <li></li>
+                </ol>
+              </div>
+              <div data-doc="pager">
+                <span class="wp-button wp-button-sm">1</span>
+                <span class="wp-button wp-button-sm" aria-current="page">2</span>
+                <span class="wp-button wp-button-sm">3</span>
+              </div>
+            </div>
+            <h2>Controls</h2>
+            <div class="wp-grid">
+              <div data-doc="buttons">
+                <span class="wp-button">Cancel</span>
+                <span class="wp-button wp-button-brand">Save</span>
+              </div>
+              <div data-doc="forms">
+                <div class="wp-field">
+                  <span class="wp-semibold">Event name</span>
+                  <input type="text" value="City Photo Walk" readonly />
+                </div>
+              </div>
+              <div data-doc="combobox">
+                <div class="wp-combo">
+                  <input type="text" value="Mona" readonly />
+                  <div class="wp-combo-list">
+                    <div class="wp-combo-option" aria-selected="true">
+                      <span class="wp-combo-label">Mona Lisa</span>
+                      <span class="wp-combo-meta">Paris</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div data-doc="tags">
+                <span class="wp-tag">New York</span>
+                <span class="wp-tag">Portraits</span>
+              </div>
+            </div>
+            <h2>Content</h2>
+            <div class="wp-grid">
+              <div data-doc="text">
+                <span class="wp-title-lg">Aa</span>
+                <span class="wp-text-lg">Aa</span>
+                <span class="wp-subtle">Aa</span>
+              </div>
+              <div data-doc="cards">
+                <div class="wp-card">
+                  <strong>Comic-Con</strong>
+                  <div class="wp-subtle">San Diego</div>
+                </div>
+              </div>
+              <div data-doc="details">
+                <details class="wp-details"><summary>Photo credits</summary></details>
+              </div>
+              <div data-doc="code">
+                <pre class="wp-code"><code>npm run build</code></pre>
+              </div>
+            </div>
+            <h2>Pictures</h2>
+            <div class="wp-grid">
+              <div data-doc="avatars">
+                <span class="wp-avatar wp-avatar-sm">GP</span>
+                <span class="wp-avatar"><img src="sample-ermine.jpg" alt="" /></span>
+                <span class="wp-avatar wp-avatar-lg">DL</span>
+              </div>
+              <div data-doc="thumbs">
+                <span class="wp-thumb wp-thumb-sm"><img src="sample-ermine.jpg" alt="" /></span>
+                <span class="wp-thumb"><img src="sample-pearl-earring.jpg" alt="" /></span>
+              </div>
+              <div data-doc="photos">
+                <div class="wp-photo"><img src="sample-pearl-earring.jpg" alt="" /></div>
+                <div class="wp-photo"><img src="sample-mona-lisa.jpg" alt="" /></div>
+              </div>
+              <div data-doc="toggles">
+                <div class="wp-photo">
+                  <img src="sample-ermine.jpg" alt="" />
+                  <span class="wp-photo-toggle" aria-pressed="true">★</span>
+                </div>
+              </div>
+            </div>
+            <h2>Lists</h2>
+            <div class="wp-grid">
+              <div data-doc="rows">
+                <ul class="wp-rows">
+                  <li><div class="wp-media">Past events <span class="wp-chevron"></span></div></li>
+                  <li><div class="wp-media">All events <span class="wp-chevron"></span></div></li>
+                </ul>
+              </div>
+              <div data-doc="media">
+                <div class="wp-media wp-media-nowrap">
+                  <span class="wp-thumb"><img src="sample-mona-lisa.jpg" alt="" /></span>
+                  <div class="wp-media-body"><strong>Mona Lisa</strong><p>Paris</p></div>
+                </div>
+              </div>
+              <div data-doc="dl">
+                <dl class="wp-dl">
+                  <dt>Artist</dt><dd>Vermeer</dd>
+                  <dt>Year</dt><dd>1665</dd>
+                </dl>
+              </div>
+              <div data-doc="stats">
+                <dl class="wp-stats">
+                  <div><dt>Photos</dt><dd>1,204</dd></div>
+                  <div><dt>Events</dt><dd>31</dd></div>
+                </dl>
+              </div>
+            </div>
+            <h2>Tables</h2>
+            <div class="wp-grid">
+              <div data-doc="tables">
+                <table class="wp-table">
+                  <thead><tr><th>Event</th><th class="wp-num">Photos</th></tr></thead>
+                  <tbody><tr><td>Film Festival</td><td class="wp-num">86</td></tr></tbody>
+                </table>
+              </div>
+              <div data-doc="filters">
+                <div class="wp-field wp-field-applied">
+                  <label>Year</label><select><option>2026</option></select>
+                </div>
+              </div>
+              <div data-doc="toolbar">
+                <div class="wp-toolbar">
+                  <label class="wp-check"><input type="checkbox" checked /> Show drafts</label>
+                  <span class="wp-button wp-button-sm">Export</span>
+                </div>
+              </div>
+            </div>
+            <h2>Status</h2>
+            <div class="wp-grid">
+              <div data-doc="badges">
+                <span class="wp-badge wp-badge-success">Confirmed</span>
+                <span class="wp-badge wp-badge-warning">Pending</span>
+              </div>
+              <div data-doc="empty">
+                <div class="wp-empty">
+                  <div class="wp-empty-title">No photos yet</div>
+                </div>
+              </div>
+              <div data-doc="loading">
+                <span class="wp-spinner"></span> Loading photos…
+              </div>
+              <div data-doc="progress">
+                <div class="wp-field">
+                  <span>Uploading 7 of 12</span>
+                  <progress max="12" value="7"></progress>
+                </div>
+              </div>
+            </div>
+            <h2>Messages</h2>
+            <div class="wp-grid">
+              <div data-doc="notices">
+                <div class="wp-notice">An upload is in progress.</div>
+              </div>
+              <div data-doc="toasts">
+                <div class="wp-toast">Changes saved.</div>
+              </div>
+              <div data-doc="dialogs">
+                <div class="wp-card">
+                  <strong>Publish photos?</strong>
+                  <div class="wp-actions">
+                    <span class="wp-button wp-button-sm">Cancel</span>
+                    <span class="wp-button wp-button-sm wp-button-brand">Publish</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <section id="tokens">
             <h2>Tokens</h2>
             <p>
@@ -1038,6 +1248,36 @@
                 </div>
               </footer>
             </div>
+            <div class="demo">
+              <footer class="wp-footer" data-markup="h2">
+                <div class="wp-footer-inner">
+                  <div class="wp-footer-columns">
+                    <div>
+                      <h3 class="wp-footer-heading">Photo Library</h3>
+                      <p>Brought to you by WikiPortraits.</p>
+                    </div>
+                    <div>
+                      <h3 class="wp-footer-heading">Browse</h3>
+                      <ul class="wp-footer-links">
+                        <li><a href="#photos">Photos</a></li>
+                        <li><a href="#events">Events</a></li>
+                      </ul>
+                    </div>
+                    <div>
+                      <h3 class="wp-footer-heading">About</h3>
+                      <ul class="wp-footer-links">
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#privacy">Privacy</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                  <p class="wp-footer-divider">
+                    Photos licensed under CC BY-SA 4.0.
+                  </p>
+                </div>
+              </footer>
+            </div>
+            <h3>Reference</h3>
             <table class="wp-table spec">
               <tr>
                 <th scope="row">
@@ -1069,35 +1309,6 @@
                 </td>
               </tr>
             </table>
-            <div class="demo">
-              <footer class="wp-footer" data-markup="h2">
-                <div class="wp-footer-inner">
-                  <div class="wp-footer-columns">
-                    <div>
-                      <h3 class="wp-footer-heading">Photo Library</h3>
-                      <p>Brought to you by WikiPortraits.</p>
-                    </div>
-                    <div>
-                      <h3 class="wp-footer-heading">Browse</h3>
-                      <ul class="wp-footer-links">
-                        <li><a href="#photos">Photos</a></li>
-                        <li><a href="#events">Events</a></li>
-                      </ul>
-                    </div>
-                    <div>
-                      <h3 class="wp-footer-heading">About</h3>
-                      <ul class="wp-footer-links">
-                        <li><a href="#about">About</a></li>
-                        <li><a href="#privacy">Privacy</a></li>
-                      </ul>
-                    </div>
-                  </div>
-                  <p class="wp-footer-divider">
-                    Photos licensed under CC BY-SA 4.0.
-                  </p>
-                </div>
-              </footer>
-            </div>
           </section>
 
           <section id="page">
@@ -1105,7 +1316,68 @@
             <p>
               Layouts for the main column, full-width sections, and title rows.
             </p>
-            <h3>Main column</h3>
+            <h3>Title rows</h3>
+            <div class="demo specimens">
+              <figure class="specimen">
+                <a class="wp-back" href="#page" data-markup>All events</a>
+                <figcaption><code>.wp-back</code></figcaption>
+              </figure>
+              <figure class="specimen specimen-block">
+                <div class="wp-page-head" data-markup="h1">
+                  <div>
+                    <h3>Events</h3>
+                    <p>Upcoming events with a photographer.</p>
+                  </div>
+                  <div class="wp-actions">
+                    <button class="wp-button wp-button-brand" type="button">
+                      New event
+                    </button>
+                  </div>
+                </div>
+                <figcaption>
+                  <code>.wp-page-head</code> <code>.wp-actions</code>
+                </figcaption>
+              </figure>
+              <figure class="specimen specimen-block">
+                <div class="wp-section-head" data-markup="h2">
+                  <h3>Photographers</h3>
+                  <span class="wp-text-sm wp-subtle">12</span>
+                  <a class="wp-push-end" href="#page">See all</a>
+                </div>
+                <figcaption>
+                  <code>.wp-section-head</code> <code>.wp-push-end</code>
+                </figcaption>
+              </figure>
+              <figure class="specimen specimen-block">
+                <details data-markup="h2">
+                  <summary class="wp-section-head">
+                    <h3>Past events</h3>
+                    <span class="wp-chevron"></span>
+                  </summary>
+                  <p>Events from earlier years.</p>
+                </details>
+                <figcaption>
+                  <code>summary.wp-section-head</code>
+                </figcaption>
+              </figure>
+            </div>
+            <h3>Spacing</h3>
+            <p>
+              Most block components have a 16px bottom margin, and page heads,
+              tabs, steps, stats, filters, and pagers have 24px. The margin is
+              removed from the last item in a page, card, dialog, or table cell,
+              and from items in Halide rows and grids. If you're using your own
+              flex or grid layout, set <code>margin: 0</code> on its items.
+            </p>
+            <p>
+              To remove the last item's margin in a plain wrapper, add
+              <code>.wp-trim</code> to the wrapper. Anything after a field gets
+              a 16px top margin. A <code>.wp-rows</code>, <code>.wp-tags</code>,
+              <code>.wp-grid</code>, or <code>.wp-photos</code> list is hidden
+              when it's empty or all its items are hidden.
+            </p>
+            <h3>Reference</h3>
+            <h4>Main column</h4>
             <table class="wp-table spec">
               <tr>
                 <th scope="row"><code>.wp-page</code></th>
@@ -1123,27 +1395,12 @@
               <tr>
                 <th scope="row"><code>.wp-page-narrow</code></th>
                 <td>
-                  A narrower main column (max 48rem wide), such as for a form..
+                  A narrower main column (max 48rem wide), such as for a form.
                   Use it with <code>.wp-page</code>.
                 </td>
               </tr>
             </table>
-            <h3>Spacing</h3>
-            <p>
-              Most block components have a 16px bottom margin, and page heads,
-              tabs, steps, stats, filters, and pagers have 24px. The margin is
-              removed from the last item in a page, card, dialog, or table cell,
-              and from items in Halide rows and grids. If you're using your own
-              flex or grid layout, set <code>margin: 0</code> on its items.
-            </p>
-            <p>
-              To remove the last item's margin in a plain wrapper, add
-              <code>.wp-trim</code> to the wrapper. Anything after a field gets
-              a 16px top margin. A <code>.wp-rows</code>, <code>.wp-tags</code>,
-              <code>.wp-grid</code>, or <code>.wp-photos</code> list is hidden
-              when it's empty or all its items are hidden.
-            </p>
-            <h3>Full-width sections</h3>
+            <h4>Full-width sections</h4>
             <table class="wp-table spec">
               <tr>
                 <th scope="row">
@@ -1191,51 +1448,7 @@
                 </td>
               </tr>
             </table>
-            <h3>Title rows</h3>
-            <div class="demo specimens">
-              <figure class="specimen">
-                <a class="wp-back" href="#page" data-markup>All events</a>
-                <figcaption><code>.wp-back</code></figcaption>
-              </figure>
-              <figure class="specimen specimen-block">
-                <div class="wp-page-head" data-markup="h1">
-                  <div>
-                    <h3>Events</h3>
-                    <p>Upcoming events with a photographer.</p>
-                  </div>
-                  <div class="wp-actions">
-                    <button class="wp-button wp-button-brand" type="button">
-                      New event
-                    </button>
-                  </div>
-                </div>
-                <figcaption>
-                  <code>.wp-page-head</code> <code>.wp-actions</code>
-                </figcaption>
-              </figure>
-              <figure class="specimen specimen-block">
-                <div class="wp-section-head" data-markup="h2">
-                  <h3>Photographers</h3>
-                  <span class="wp-text-sm wp-subtle">12</span>
-                  <a class="wp-push-end" href="#page">See all</a>
-                </div>
-                <figcaption>
-                  <code>.wp-section-head</code> <code>.wp-push-end</code>
-                </figcaption>
-              </figure>
-              <figure class="specimen specimen-block">
-                <details data-markup="h2">
-                  <summary class="wp-section-head">
-                    <h3>Past events</h3>
-                    <span class="wp-chevron"></span>
-                  </summary>
-                  <p>Events from earlier years.</p>
-                </details>
-                <figcaption>
-                  <code>summary.wp-section-head</code>
-                </figcaption>
-              </figure>
-            </div>
+            <h4>Title row classes</h4>
             <table class="wp-table spec">
               <tr>
                 <th scope="row"><code>.wp-back</code></th>
@@ -1333,6 +1546,7 @@
                 </figcaption>
               </figure>
             </div>
+            <h3>Reference</h3>
             <table class="wp-table spec">
               <tr>
                 <th scope="row"><code>a.wp-card</code></th>
@@ -1406,6 +1620,7 @@
                 <figcaption><code>.wp-empty</code></figcaption>
               </figure>
             </div>
+            <h3>Reference</h3>
             <table class="wp-table spec">
               <tr>
                 <th scope="row">
@@ -1454,42 +1669,6 @@
                 </figcaption>
               </figure>
             </div>
-            <table class="wp-table spec">
-              <tr>
-                <th scope="row"><code>.wp-title-xl</code></th>
-                <td>
-                  Largest title style, such as for a landing page's main
-                  heading. It scales from 28px to 48px as the screen widens.
-                </td>
-              </tr>
-              <tr>
-                <th scope="row"><code>.wp-title-lg</code></th>
-                <td>
-                  Larger title for a section. It scales from 20px to 28px as the
-                  screen widens.
-                </td>
-              </tr>
-
-              <tr>
-                <th scope="row"><code>.wp-prose</code></th>
-                <td>
-                  <p>
-                    For long-form text, with lines ~75 characters wide. It
-                    styles the headings, lists, quotes, figures, notices, and
-                    code blocks inside it.
-                  </p>
-                  <p>
-                    Lists without a class get the same spacing and indent in
-                    cards, notices, details, and dialog bodies.
-                  </p>
-                  <p>
-                    To show labels and values in two columns, use
-                    <a href="#dl"><code>.wp-dl</code></a
-                    >.
-                  </p>
-                </td>
-              </tr>
-            </table>
             <h3>User-written text</h3>
             <div class="demo specimens">
               <figure class="specimen specimen-block">
@@ -1515,31 +1694,6 @@
                 </figcaption>
               </figure>
             </div>
-            <table class="wp-table spec">
-              <tr>
-                <th scope="row"><code>.wp-user-text</code></th>
-                <td>
-                  User-written text, such as a profile bio, with its spaces and
-                  line breaks kept. Start and end the text on the same lines as
-                  the tags.
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <code>.wp-clamp</code> <code>data-wp-clamp</code>
-                </th>
-                <td>
-                  By default, truncates text after three lines. Set
-                  <code>--wp-clamp-lines</code> on the element to change the
-                  limit. To add a Read more button, add
-                  <code>data-wp-clamp</code> and load the script. The script
-                  checks the text on page load and when a tab, dialog, or
-                  <code>data-wp-toggle</code> target opens. For text added or
-                  shown in other ways, call <code>wpClamp(root)</code>. Without
-                  scripting, text with <code>data-wp-clamp</code> shows in full.
-                </td>
-              </tr>
-            </table>
             <h3>Helpers</h3>
             <div class="demo specimens">
               <figure class="specimen">
@@ -1588,6 +1742,71 @@
                 <figcaption><code>.wp-new-tab</code></figcaption>
               </figure>
             </div>
+            <h3>Reference</h3>
+            <h4>Titles and long text</h4>
+            <table class="wp-table spec">
+              <tr>
+                <th scope="row"><code>.wp-title-xl</code></th>
+                <td>
+                  Largest title style, such as for a landing page's main
+                  heading. It scales from 28px to 48px as the screen widens.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-title-lg</code></th>
+                <td>
+                  Larger title for a section. It scales from 20px to 28px as the
+                  screen widens.
+                </td>
+              </tr>
+
+              <tr>
+                <th scope="row"><code>.wp-prose</code></th>
+                <td>
+                  <p>
+                    For long-form text, with lines ~75 characters wide. It
+                    styles the headings, lists, quotes, figures, notices, and
+                    code blocks inside it.
+                  </p>
+                  <p>
+                    Lists without a class get the same spacing and indent in
+                    cards, notices, details, and dialog bodies.
+                  </p>
+                  <p>
+                    To show labels and values in two columns, use
+                    <a href="#dl"><code>.wp-dl</code></a
+                    >.
+                  </p>
+                </td>
+              </tr>
+            </table>
+            <h4>User-written text</h4>
+            <table class="wp-table spec">
+              <tr>
+                <th scope="row"><code>.wp-user-text</code></th>
+                <td>
+                  User-written text, such as a profile bio, with its spaces and
+                  line breaks kept. Start and end the text on the same lines as
+                  the tags.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <code>.wp-clamp</code> <code>data-wp-clamp</code>
+                </th>
+                <td>
+                  By default, truncates text after three lines. Set
+                  <code>--wp-clamp-lines</code> on the element to change the
+                  limit. To add a Read more button, add
+                  <code>data-wp-clamp</code> and load the script. The script
+                  checks the text on page load and when a tab, dialog, or
+                  <code>data-wp-toggle</code> target opens. For text added or
+                  shown in other ways, call <code>wpClamp(root)</code>. Without
+                  scripting, text with <code>data-wp-clamp</code> shows in full.
+                </td>
+              </tr>
+            </table>
+            <h4>Helpers</h4>
             <table class="wp-table spec">
               <tr>
                 <th scope="row"><code>.wp-subtle</code></th>
@@ -1869,41 +2088,6 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <figcaption><code>.wp-link-button-danger</code></figcaption>
               </figure>
             </div>
-            <table class="wp-table spec">
-              <tr>
-                <th scope="row">
-                  <code>.wp-button-brand</code> <code>.wp-button-black</code>
-                </th>
-                <td>
-                  Filled button for the main action, colored by
-                  <code>--wp-brand</code> or <code>--wp-black</code>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row"><code>.wp-button-soft</code></th>
-                <td>Lighter border for a less prominent button</td>
-              </tr>
-              <tr>
-                <th scope="row"><code>.wp-button-danger</code></th>
-                <td>Red button for a destructive action</td>
-              </tr>
-              <tr>
-                <th scope="row"><code>.wp-button-quiet</code></th>
-                <td>
-                  Button for row actions and toolbars, with a background only on
-                  hover
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">
-                  <code>.wp-link-button</code> <code>-danger</code>
-                </th>
-                <td>
-                  A button that looks like a link. To make it red, add
-                  <code>-danger</code>.
-                </td>
-              </tr>
-            </table>
 
             <h3>Sizes</h3>
             <div class="demo specimens">
@@ -1950,20 +2134,6 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <figcaption><code>.wp-button-full</code></figcaption>
               </figure>
             </div>
-            <table class="wp-table spec">
-              <tr>
-                <th scope="row"><code>.wp-button-sm</code></th>
-                <td>A smaller button, for tight spaces such as table rows</td>
-              </tr>
-              <tr>
-                <th scope="row"><code>.wp-button-lg</code></th>
-                <td>A larger button for a call to action</td>
-              </tr>
-              <tr>
-                <th scope="row"><code>.wp-button-full</code></th>
-                <td>A button as wide as its container</td>
-              </tr>
-            </table>
 
             <h3>States and behaviors</h3>
             <div class="demo specimens">
@@ -2062,6 +2232,89 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <figcaption><code>aria-pressed="true"</code></figcaption>
               </figure>
             </div>
+
+            <h3>Button rows</h3>
+            <div class="demo specimens">
+              <figure class="specimen specimen-block">
+                <div class="wp-actions" data-markup>
+                  <button
+                    class="wp-button wp-button-danger wp-push-start"
+                    type="button"
+                  >
+                    Delete
+                  </button>
+                  <button class="wp-button" type="button">Cancel</button>
+                  <button class="wp-button wp-button-brand" type="button">
+                    Save
+                  </button>
+                </div>
+                <figcaption>
+                  <code>.wp-actions</code> <code>.wp-push-start</code>
+                </figcaption>
+              </figure>
+              <figure class="specimen specimen-block">
+                <div class="wp-actions wp-actions-equal" data-markup>
+                  <button class="wp-button" type="button">Cancel</button>
+                  <button class="wp-button wp-button-brand" type="button">
+                    Save
+                  </button>
+                </div>
+                <figcaption><code>.wp-actions-equal</code></figcaption>
+              </figure>
+            </div>
+            <h3>Reference</h3>
+            <h4>Variants</h4>
+            <table class="wp-table spec">
+              <tr>
+                <th scope="row">
+                  <code>.wp-button-brand</code> <code>.wp-button-black</code>
+                </th>
+                <td>
+                  Filled button for the main action, colored by
+                  <code>--wp-brand</code> or <code>--wp-black</code>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-button-soft</code></th>
+                <td>Lighter border for a less prominent button</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-button-danger</code></th>
+                <td>Red button for a destructive action</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-button-quiet</code></th>
+                <td>
+                  Button for row actions and toolbars, with a background only on
+                  hover
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <code>.wp-link-button</code> <code>-danger</code>
+                </th>
+                <td>
+                  A button that looks like a link. To make it red, add
+                  <code>-danger</code>.
+                </td>
+              </tr>
+            </table>
+            <h4>Sizes</h4>
+            <table class="wp-table spec">
+              <tr>
+                <th scope="row"><code>.wp-button-sm</code></th>
+                <td>A smaller button, for tight spaces such as table rows</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-button-lg</code></th>
+                <td>A larger button for a call to action</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-button-full</code></th>
+                <td>A button as wide as its container</td>
+              </tr>
+            </table>
+            <h4>States and behaviors</h4>
             <table class="wp-table spec">
               <tr>
                 <th scope="row"><code>disabled</code></th>
@@ -2120,7 +2373,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                     is skipped for Ctrl-, Cmd-, Shift-, and middle-clicks, so
                     use a button for destructive actions. To ask from code, call
                     <code>wpConfirm()</code>, listed under
-                    <a href="#script">Script</a>.
+                    <a href="#script">JavaScript</a>.
                   </p>
                 </td>
               </tr>
@@ -2150,36 +2403,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </td>
               </tr>
             </table>
-
-            <h3>Button rows</h3>
-            <div class="demo specimens">
-              <figure class="specimen specimen-block">
-                <div class="wp-actions" data-markup>
-                  <button
-                    class="wp-button wp-button-danger wp-push-start"
-                    type="button"
-                  >
-                    Delete
-                  </button>
-                  <button class="wp-button" type="button">Cancel</button>
-                  <button class="wp-button wp-button-brand" type="button">
-                    Save
-                  </button>
-                </div>
-                <figcaption>
-                  <code>.wp-actions</code> <code>.wp-push-start</code>
-                </figcaption>
-              </figure>
-              <figure class="specimen specimen-block">
-                <div class="wp-actions wp-actions-equal" data-markup>
-                  <button class="wp-button" type="button">Cancel</button>
-                  <button class="wp-button wp-button-brand" type="button">
-                    Save
-                  </button>
-                </div>
-                <figcaption><code>.wp-actions-equal</code></figcaption>
-              </figure>
-            </div>
+            <h4>Button rows</h4>
             <table class="wp-table spec">
               <tr>
                 <th scope="row">
@@ -2364,65 +2588,6 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               <summary>Markup</summary>
               <pre class="wp-code"><code id="form-markup"></code></pre>
             </details>
-            <h3>Layout</h3>
-            <table class="wp-table spec">
-              <tr>
-                <th scope="row"><code>.wp-field</code></th>
-                <td>
-                  Stacks a label above its control and makes the control full
-                  width. To group checkboxes or radios, use a
-                  <code>fieldset.wp-field</code> with a <code>legend</code>.
-                </td>
-              </tr>
-              <tr>
-                <th scope="row"><code>.wp-field-row</code></th>
-                <td>
-                  Fields side by side, sharing the width evenly. They wrap when
-                  the row can't give each field 10rem. To change that minimum,
-                  set
-                  <code>--wp-field-min</code> on the row.
-                </td>
-              </tr>
-              <tr>
-                <th scope="row"><code>.wp-field-row-fit</code></th>
-                <td>
-                  The first field stretches to fill the row, and a short field
-                  or a button beside it keeps its own width. When the row has a
-                  button, put the hint, warning, or error after the row, to keep
-                  the button aligned with the input. Up to three of these
-                  messages can follow a row.
-                </td>
-              </tr>
-              <tr>
-                <th scope="row"><code>.wp-field-grow</code></th>
-                <td>
-                  In a <code>.wp-field-row-fit</code>, the field that stretches
-                  instead of the first (such as a wide field after a short one)
-                </td>
-              </tr>
-              <tr>
-                <th scope="row"><code>fieldset.wp-card</code></th>
-                <td>
-                  A bordered group of fields, with its
-                  <code>legend</code> on the top border
-                </td>
-              </tr>
-              <tr>
-                <th scope="row"><code>.wp-input-sm</code></th>
-                <td>
-                  Shrinks an input, select, textarea, or
-                  <code>.wp-field-button</code> to match
-                  <code>.wp-button-sm</code> (e.g. in a table row)
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">Touch screens</th>
-                <td>
-                  Checkbox and radio rows and small buttons grow to 36px tall.
-                  Field text is at least 16px.
-                </td>
-              </tr>
-            </table>
             <h3>Buttons in a field</h3>
             <div class="demo specimens">
               <figure class="specimen specimen-block">
@@ -2493,46 +2658,6 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <figcaption><code>.wp-input-suffix</code></figcaption>
               </figure>
             </div>
-            <table class="wp-table spec">
-              <tr>
-                <th scope="row">
-                  <code>.wp-input-wrap</code> <code>.wp-input-button</code>
-                </th>
-                <td>
-                  A button at the end of an input, such as search or clear. Wrap
-                  both in <code>.wp-input-wrap</code>, give the button an
-                  <code>aria-label</code>, and handle its click in your own
-                  code. While the button is <code>hidden</code>, the input uses
-                  the full width. For a combobox, put
-                  <code>.wp-input-wrap</code> on the <code>.wp-combo</code>.
-                </td>
-              </tr>
-              <tr>
-                <th scope="row"><code>.wp-input-clear</code></th>
-                <td>
-                  Draws the button as an ×. With the script, pressing it empties
-                  the input and moves focus to it. To handle the click yourself,
-                  call <code>preventDefault()</code> in your own click handler.
-                </td>
-              </tr>
-              <tr>
-                <th scope="row"><code>aria-busy="true"</code></th>
-                <td>
-                  On the <code>.wp-input-wrap</code>, shows a spinner in place
-                  of the button while the field loads (e.g. a combobox fetching
-                  its options).
-                </td>
-              </tr>
-              <tr>
-                <th scope="row"><code>.wp-input-suffix</code></th>
-                <td>
-                  Text appended to an input (e.g. a file extension). Put it
-                  after the input in <code>.wp-input-wrap</code>. Give it an ID
-                  and point the input's <code>aria-describedby</code> at it, so
-                  screen readers read it with the field.
-                </td>
-              </tr>
-            </table>
             <h3>Field buttons</h3>
             <div class="demo specimens">
               <figure class="specimen specimen-block">
@@ -2554,26 +2679,6 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <figcaption><code>.wp-field-button</code></figcaption>
               </figure>
             </div>
-            <table class="wp-table spec">
-              <tr>
-                <th scope="row"><code>.wp-field-button</code></th>
-                <td>
-                  A button styled as a field, for opening a dialog or other
-                  picker. Put the value in a <code>.wp-truncate</code> span,
-                  followed by a <code>.wp-chevron</code>. For placeholder text,
-                  add <code>.wp-subtle</code> to the span. Point
-                  <code>aria-labelledby</code> at the label and the span so
-                  screen readers read both.
-                </td>
-              </tr>
-              <tr>
-                <th scope="row"><code>aria-busy="true"</code></th>
-                <td>
-                  On the button, shows a spinner in place of the chevron while
-                  its options load.
-                </td>
-              </tr>
-            </table>
             <h3>Labels and messages</h3>
             <div class="demo specimens">
               <figure class="specimen specimen-block">
@@ -2636,6 +2741,129 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <figcaption><code>.wp-required</code></figcaption>
               </figure>
             </div>
+            <h3>Reference</h3>
+            <h4>Layout</h4>
+            <table class="wp-table spec">
+              <tr>
+                <th scope="row"><code>.wp-field</code></th>
+                <td>
+                  Stacks a label above its control and makes the control full
+                  width. To group checkboxes or radios, use a
+                  <code>fieldset.wp-field</code> with a <code>legend</code>.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-field-row</code></th>
+                <td>
+                  Fields side by side, sharing the width evenly. They wrap when
+                  the row can't give each field 10rem. To change that minimum,
+                  set
+                  <code>--wp-field-min</code> on the row.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-field-row-fit</code></th>
+                <td>
+                  The first field stretches to fill the row, and a short field
+                  or a button beside it keeps its own width. When the row has a
+                  button, put the hint, warning, or error after the row, to keep
+                  the button aligned with the input. Up to three of these
+                  messages can follow a row.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-field-grow</code></th>
+                <td>
+                  In a <code>.wp-field-row-fit</code>, the field that stretches
+                  instead of the first (such as a wide field after a short one)
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>fieldset.wp-card</code></th>
+                <td>
+                  A bordered group of fields, with its
+                  <code>legend</code> on the top border
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-input-sm</code></th>
+                <td>
+                  Shrinks an input, select, textarea, or
+                  <code>.wp-field-button</code> to match
+                  <code>.wp-button-sm</code> (e.g. in a table row)
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Touch screens</th>
+                <td>
+                  Checkbox and radio rows and small buttons grow to 36px tall.
+                  Field text is at least 16px.
+                </td>
+              </tr>
+            </table>
+            <h4>Buttons in a field</h4>
+            <table class="wp-table spec">
+              <tr>
+                <th scope="row">
+                  <code>.wp-input-wrap</code> <code>.wp-input-button</code>
+                </th>
+                <td>
+                  A button at the end of an input, such as search or clear. Wrap
+                  both in <code>.wp-input-wrap</code>, give the button an
+                  <code>aria-label</code>, and handle its click in your own
+                  code. While the button is <code>hidden</code>, the input uses
+                  the full width. For a combobox, put
+                  <code>.wp-input-wrap</code> on the <code>.wp-combo</code>.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-input-clear</code></th>
+                <td>
+                  Draws the button as an ×. With the script, pressing it empties
+                  the input and moves focus to it. To handle the click yourself,
+                  call <code>preventDefault()</code> in your own click handler.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>aria-busy="true"</code></th>
+                <td>
+                  On the <code>.wp-input-wrap</code>, shows a spinner in place
+                  of the button while the field loads (e.g. a combobox fetching
+                  its options).
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-input-suffix</code></th>
+                <td>
+                  Text appended to an input (e.g. a file extension). Put it
+                  after the input in <code>.wp-input-wrap</code>. Give it an ID
+                  and point the input's <code>aria-describedby</code> at it, so
+                  screen readers read it with the field.
+                </td>
+              </tr>
+            </table>
+            <h4>Field buttons</h4>
+            <table class="wp-table spec">
+              <tr>
+                <th scope="row"><code>.wp-field-button</code></th>
+                <td>
+                  A button styled as a field, for opening a dialog or other
+                  picker. Put the value in a <code>.wp-truncate</code> span,
+                  followed by a <code>.wp-chevron</code>. For placeholder text,
+                  add <code>.wp-subtle</code> to the span. Point
+                  <code>aria-labelledby</code> at the label and the span so
+                  screen readers read both.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>aria-busy="true"</code></th>
+                <td>
+                  On the button, shows a spinner in place of the chevron while
+                  its options load.
+                </td>
+              </tr>
+            </table>
+            <h4>Labels and messages</h4>
             <table class="wp-table spec">
               <tr>
                 <th scope="row"><code>.wp-field-head</code></th>
@@ -2691,7 +2919,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   <code>aria-invalid="true"</code>
                   on the control, and tie the two together with
                   <code>aria-describedby</code>. <code>wpFieldError()</code>,
-                  listed under <a href="#script">Script</a>, does all three.
+                  listed under <a href="#script">JavaScript</a>, does all three.
                 </td>
               </tr>
               <tr>
@@ -2705,7 +2933,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </td>
               </tr>
             </table>
-            <h3>Checks and choices</h3>
+            <h4>Checks and choices</h4>
             <table class="wp-table spec">
               <tr>
                 <th scope="row"><code>.wp-check</code></th>
@@ -2739,7 +2967,27 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
 
           <section id="combobox">
             <h2>Combobox</h2>
-            <p>A text input with a list of suggestions. To set one up:</p>
+            <p>A text input with a list of suggestions.</p>
+            <div class="demo">
+              <form onsubmit="return false;">
+                <div class="wp-field">
+                  <label for="combo-demo">Painting</label>
+                  <div class="wp-combo">
+                    <input
+                      id="combo-demo"
+                      type="text"
+                      placeholder="Start typing a title"
+                    />
+                  </div>
+                </div>
+                <p class="wp-subtle" id="combo-picked" role="status"></p>
+              </form>
+            </div>
+            <details class="markup">
+              <summary>Markup and script</summary>
+              <pre class="wp-code"><code id="combo-markup"></code></pre>
+            </details>
+            <h3>Usage</h3>
             <ol>
               <li>
                 Wrap the input in <code>.wp-combo</code>. The input and list
@@ -2755,31 +3003,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <code>ui.js</code> have loaded.
               </li>
             </ol>
-            <div
-              class="wp-grid"
-              style="
-                --wp-grid-columns: 2;
-                --wp-grid-min: 24rem;
-                --wp-grid-gap: var(--wp-space-xl);
-              "
-            >
-              <div class="demo" style="align-self: start">
-                <form onsubmit="return false;">
-                  <div class="wp-field">
-                    <label for="combo-demo">Painting</label>
-                    <div class="wp-combo">
-                      <input
-                        id="combo-demo"
-                        type="text"
-                        placeholder="Start typing a title"
-                      />
-                    </div>
-                  </div>
-                  <p class="wp-subtle" id="combo-picked" role="status"></p>
-                </form>
-              </div>
-              <pre class="wp-code"><code id="combo-markup"></code></pre>
-            </div>
+            <h3>Options and behavior</h3>
             <table class="wp-table spec">
               <tr>
                 <th scope="row"><code>sources</code></th>
@@ -3113,6 +3337,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <figcaption><code>.wp-dot-off</code></figcaption>
               </figure>
             </div>
+            <h3>Reference</h3>
             <table class="wp-table spec">
               <tr>
                 <th scope="row">
@@ -3196,6 +3421,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <figcaption><code>.wp-notice-error</code></figcaption>
               </figure>
             </div>
+            <h3>Reference</h3>
             <table class="wp-table spec">
               <tr>
                 <th scope="row">
@@ -3275,15 +3501,6 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               loading fails, replace the placeholder with an error notice and a
               Retry button.
             </p>
-            <p>
-              Loading can start after the page loads, such as when a filter
-              changes. To have screen readers announce it, also write a loading
-              message into an element with <code>role="status"</code> that is
-              already on the page and outside the busy region. That element can
-              be <code>.wp-visually-hidden</code>. Inside an element with
-              <code>aria-busy="true"</code>, screen readers may hold back
-              changes until it is no longer busy.
-            </p>
             <div class="demo specimens">
               <figure class="specimen specimen-block">
                 <div class="wp-loading" style="padding: 0.5rem" data-markup>
@@ -3327,6 +3544,17 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <figcaption>A load error</figcaption>
               </figure>
             </div>
+            <h3>Usage</h3>
+            <p>
+              Loading can start after the page loads, such as when a filter
+              changes. To have screen readers announce it, also write a loading
+              message into an element with <code>role="status"</code> that is
+              already on the page and outside the busy region. That element can
+              be <code>.wp-visually-hidden</code>. Inside an element with
+              <code>aria-busy="true"</code>, screen readers may hold back
+              changes until it is no longer busy.
+            </p>
+            <h3>Reference</h3>
             <table class="wp-table spec">
               <tr>
                 <th scope="row">
@@ -3382,6 +3610,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <figcaption><code>data-wp-initials</code></figcaption>
               </figure>
             </div>
+            <h3>Reference</h3>
             <table class="wp-table spec">
               <tr>
                 <th scope="row">
@@ -3432,6 +3661,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <figcaption><code>.wp-thumb-lg</code></figcaption>
               </figure>
             </div>
+            <h3>Reference</h3>
             <table class="wp-table spec">
               <tr>
                 <th scope="row">
@@ -3524,6 +3754,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               <summary>Markup</summary>
               <pre class="wp-code"><code id="photos-markup"></code></pre>
             </details>
+            <h3>Reference</h3>
             <table class="wp-table spec">
               <tr>
                 <th scope="row">
@@ -3560,7 +3791,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <th scope="row"><code>.wp-photo-toggle</code></th>
                 <td>
                   A round button in the top corner of a tile. See
-                  <a href="#toggles">Photo toggles</a> below.
+                  <a href="#toggles">Photo toggles</a>.
                 </td>
               </tr>
               <tr>
@@ -3611,29 +3842,6 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
             <p>
               A round button with a symbol, such as ★ or ✓, in the corner of a
               photo tile.
-            </p>
-            <p>
-              Put it after the photo link in the same <code>li</code>, since
-              links can't contain buttons, and give it an
-              <code>aria-label</code> that names the photo. Set
-              <code>aria-pressed="true"</code> to mark the photo. Your click
-              handler must update this attribute and save the choice.
-            </p>
-            <p>
-              To change the pressed button's color, set
-              <code>--wp-photo-pressed</code> on the button or on
-              <code>:root</code>. Pick a light color, since the symbol on the
-              pressed button is black.
-            </p>
-            <p>
-              When a tile with a toggle opens in the lightbox, the lightbox
-              shows a matching button. Pressing it clicks the tile's button, so
-              the tile's click handler runs and both stay in step.
-            </p>
-            <p>
-              For a second toggle on a tile, add
-              <code>.wp-photo-toggle-end</code> to put it in the opposite
-              corner. The lightbox shows only the tile's first toggle.
             </p>
             <div class="demo">
               <ul class="wp-photos" style="--wp-photo-min: 8rem">
@@ -3728,6 +3936,30 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               <summary>Markup</summary>
               <pre class="wp-code"><code id="photos-toggle-markup"></code></pre>
             </details>
+            <h3>Usage</h3>
+            <p>
+              Put it after the photo link in the same <code>li</code>, since
+              links can't contain buttons, and give it an
+              <code>aria-label</code> that names the photo. Set
+              <code>aria-pressed="true"</code> to mark the photo. Your click
+              handler must update this attribute and save the choice.
+            </p>
+            <p>
+              To change the pressed button's color, set
+              <code>--wp-photo-pressed</code> on the button or on
+              <code>:root</code>. Pick a light color, since the symbol on the
+              pressed button is black.
+            </p>
+            <p>
+              When a tile with a toggle opens in the lightbox, the lightbox
+              shows a matching button. Pressing it clicks the tile's button, so
+              the tile's click handler runs and both stay in step.
+            </p>
+            <p>
+              For a second toggle on a tile, add
+              <code>.wp-photo-toggle-end</code> to put it in the opposite
+              corner. The lightbox shows only the tile's first toggle.
+            </p>
           </section>
 
           <section id="tags">
@@ -3863,6 +4095,45 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </figcaption>
               </figure>
             </div>
+            <h3>Tag input script</h3>
+            <p>
+              Call <code>wpTagInput(input, options)</code> after the input and
+              <code>ui.js</code> have loaded. It starts with the tags already in
+              the list.
+            </p>
+            <div class="demo">
+              <form id="tag-form">
+                <div class="wp-field">
+                  <label for="tag-demo">Subjects</label>
+                  <div class="wp-tag-input">
+                    <ul class="wp-tags" aria-label="Subjects">
+                      <li class="wp-tag">
+                        Dorothea Lange
+                        <button
+                          class="wp-tag-remove"
+                          type="button"
+                          aria-label="Remove Dorothea Lange"
+                        >
+                          &times;
+                        </button>
+                      </li>
+                    </ul>
+                    <input id="tag-demo" type="text" />
+                  </div>
+                </div>
+                <div class="wp-actions">
+                  <button class="wp-button wp-button-brand" type="submit">
+                    Save
+                  </button>
+                </div>
+              </form>
+            </div>
+            <details class="markup">
+              <summary>Markup and script</summary>
+              <pre class="wp-code"><code id="tag-markup"></code></pre>
+            </details>
+            <h3>Reference</h3>
+            <h4>Tag classes</h4>
             <table class="wp-table spec">
               <tr>
                 <th scope="row"><code>.wp-tags</code> <code>.wp-tag</code></th>
@@ -3900,7 +4171,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <td>
                   A field that holds tags and a text input in one box. Put the
                   <code>.wp-tags</code> list first and the input after it. To
-                  add and remove tags, call <code>wpTagInput()</code> (below) or
+                  add and remove tags, call <code>wpTagInput()</code> or
                   use your own code. With the script, clicking empty space in
                   the box focuses the input. For a combobox, add
                   <code>.wp-combo</code> to the box. For a small box that
@@ -3909,49 +4180,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </td>
               </tr>
             </table>
-            <h3>Tag input script</h3>
-            <p>
-              Call <code>wpTagInput(input, options)</code> after the input and
-              <code>ui.js</code> have loaded. It starts with the tags already in
-              the list.
-            </p>
-            <div
-              class="wp-grid"
-              style="
-                --wp-grid-columns: 2;
-                --wp-grid-min: 24rem;
-                --wp-grid-gap: var(--wp-space-xl);
-              "
-            >
-              <div class="demo" style="align-self: start">
-                <form id="tag-form">
-                  <div class="wp-field">
-                    <label for="tag-demo">Subjects</label>
-                    <div class="wp-tag-input">
-                      <ul class="wp-tags" aria-label="Subjects">
-                        <li class="wp-tag">
-                          Dorothea Lange
-                          <button
-                            class="wp-tag-remove"
-                            type="button"
-                            aria-label="Remove Dorothea Lange"
-                          >
-                            &times;
-                          </button>
-                        </li>
-                      </ul>
-                      <input id="tag-demo" type="text" />
-                    </div>
-                  </div>
-                  <div class="wp-actions">
-                    <button class="wp-button wp-button-brand" type="submit">
-                      Save
-                    </button>
-                  </div>
-                </form>
-              </div>
-              <pre class="wp-code"><code id="tag-markup"></code></pre>
-            </div>
+            <h4>Tag input script</h4>
             <table class="wp-table spec">
               <tr>
                 <th scope="row">Adding</th>
@@ -4045,6 +4274,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </div>
               </dl>
             </div>
+            <h3>Reference</h3>
             <table class="wp-table spec">
               <tr>
                 <th scope="row"><code>.wp-dl</code></th>
@@ -4083,6 +4313,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </div>
               </div>
             </div>
+            <h3>Reference</h3>
             <table class="wp-table spec">
               <tr>
                 <th scope="row">
@@ -4163,6 +4394,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </li>
               </ul>
             </div>
+            <h3>Reference</h3>
             <table class="wp-table spec">
               <tr>
                 <th scope="row">
@@ -4451,6 +4683,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </table>
               </div>
             </div>
+            <h3>Reference</h3>
             <table class="wp-table spec">
               <tr>
                 <th scope="row"><code>caption</code></th>
@@ -4774,21 +5007,6 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               Mark the current page with <code>aria-current="page"</code>, which
               makes it look pressed.
             </p>
-            <p>
-              Show the first and last pages and the pages next to the current
-              one, using <code>.wp-pager-gap</code> for skipped pages. If just
-              one page is skipped, show its number instead. On the first page,
-              leave out Previous or disable it: a button with
-              <code>disabled</code>, or a link with
-              <code>aria-disabled="true"</code> and no <code>href</code>.
-            </p>
-            <p>
-              For a list that updates without reloading, add a
-              <code>.wp-pager-info</code> status line with
-              <code>role="status"</code>. After each update, give the list
-              heading <code>tabindex="-1"</code> and move focus to it, since the
-              button the user pressed may disappear or become disabled.
-            </p>
             <div class="demo">
               <nav class="wp-pager" aria-label="Pages" data-markup>
                 <a
@@ -4837,6 +5055,22 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </button>
               </nav>
             </div>
+            <h3>Usage</h3>
+            <p>
+              Show the first and last pages and the pages next to the current
+              one, using <code>.wp-pager-gap</code> for skipped pages. If just
+              one page is skipped, show its number instead. On the first page,
+              leave out Previous or disable it: a button with
+              <code>disabled</code>, or a link with
+              <code>aria-disabled="true"</code> and no <code>href</code>.
+            </p>
+            <p>
+              For a list that updates without reloading, add a
+              <code>.wp-pager-info</code> status line with
+              <code>role="status"</code>. After each update, give the list
+              heading <code>tabindex="-1"</code> and move focus to it, since the
+              button the user pressed may disappear or become disabled.
+            </p>
           </section>
 
           <section id="tabs">
@@ -4847,15 +5081,6 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               with <code>role="tablist"</code> and <code>data-wp-tabs</code>,
               and each button's <code>aria-controls</code> is its panel's ID.
               Leave out any tab the user can't open.
-            </p>
-            <p>
-              The script shows the panel for the tab with
-              <code>aria-selected="true"</code>, or the first tab if none is
-              selected, and lets users move between tabs with Left, Right, Home,
-              and End. Give each panel <code>tabindex="0"</code> if it starts
-              with plain text so users can press Tab to reach it.
-              Wide tab rows scroll sideways and use the same shadows
-              and <code>--wp-scroll-bg</code> as <code>.wp-table-scroll</code>.
             </p>
             <div class="demo">
               <div
@@ -4890,6 +5115,17 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <p>Notes for the team.</p>
               </div>
             </div>
+            <h3>Usage</h3>
+            <p>
+              The script shows the panel for the tab with
+              <code>aria-selected="true"</code>, or the first tab if none is
+              selected, and lets users move between tabs with Left, Right, Home,
+              and End. Give each panel <code>tabindex="0"</code> if it starts
+              with plain text so users can press Tab to reach it.
+              Wide tab rows scroll sideways and use the same shadows
+              and <code>--wp-scroll-bg</code> as <code>.wp-table-scroll</code>.
+            </p>
+            <h3>Reference</h3>
             <table class="wp-table spec">
               <tr>
                 <th scope="row"><code>data-wp-tabs="hash"</code></th>
@@ -4939,13 +5175,6 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               visited. For steps that change without loading a new page, use a
               <code>button</code> instead of the link.
             </p>
-            <p>
-              The current step takes <code>aria-current="step"</code> on its
-              <code>li</code> or on the link inside it. To mark a finished step,
-              add <code>.wp-step-done</code> to its <code>li</code> and put
-              "(done)" in a <code>.wp-visually-hidden</code> span. Narrow
-              screens show every number but only the current step's name.
-            </p>
             <div class="demo">
               <ol class="wp-steps" data-markup>
                 <li class="wp-step-done">
@@ -4962,6 +5191,14 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <li><span>Publish</span></li>
               </ol>
             </div>
+            <h3>Usage</h3>
+            <p>
+              The current step takes <code>aria-current="step"</code> on its
+              <code>li</code> or on the link inside it. To mark a finished step,
+              add <code>.wp-step-done</code> to its <code>li</code> and put
+              "(done)" in a <code>.wp-visually-hidden</code> span. Narrow
+              screens show every number but only the current step's name.
+            </p>
           </section>
 
           <section id="dialogs">
@@ -4977,14 +5214,6 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               call <code>wpClamp(dialog)</code> to add "Read more" buttons to
               its clamped text.
             </p>
-            <p>
-              An open dialog covers the page's toasts and hides them from screen
-              readers, so the script gives each dialog its own
-              <code>.wp-toasts</code> holder and empties it when the dialog
-              closes. A dialog you add after the page loads gets its holder with
-              its first toast, which screen readers may not announce. To have
-              them announce it, put the holder in that dialog's markup.
-            </p>
             <div class="demo">
               <button
                 class="wp-button"
@@ -4998,6 +5227,16 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               <summary>Markup</summary>
               <pre class="wp-code"><code id="dialog-markup"></code></pre>
             </details>
+            <h3>Usage</h3>
+            <p>
+              An open dialog covers the page's toasts and hides them from screen
+              readers, so the script gives each dialog its own
+              <code>.wp-toasts</code> holder and empties it when the dialog
+              closes. A dialog you add after the page loads gets its holder with
+              its first toast, which screen readers may not announce. To have
+              them announce it, put the holder in that dialog's markup.
+            </p>
+            <h3>Reference</h3>
             <table class="wp-table spec">
               <tr>
                 <th scope="row"><code>.wp-dialog</code></th>
@@ -5069,7 +5308,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   Small dialog the script builds for
                   <code>wpConfirm()</code> and <code>data-wp-confirm</code>,
                   described under <a href="#buttons">Buttons</a> and
-                  <a href="#script">Script</a>
+                  <a href="#script">JavaScript</a>
                 </td>
               </tr>
               <tr>
@@ -5087,26 +5326,6 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               goes in it, including the ones from <code>wpBusy</code> and
               <code>data-wp-copy</code>. If the page has none, the script adds
               one on load.
-            </p>
-            <p>
-              To show a toast, call <code>wpToast('Saved.')</code>. A second
-              argument of <code>'error'</code>, <code>'warning'</code>, or
-              <code>'info'</code> makes the toast red, amber, or blue. A third
-              argument of <code>{ link: { href, text } }</code> ends the message
-              with a link. To open the link in a new tab, add
-              <code>newTab: true</code>. For a green toast with a link, pass
-              <code>null</code> as the second argument.
-            </p>
-            <p>
-              The message can also be an element, such as a
-              <code>&lt;span&gt;</code> with a link in the middle of its text.
-            </p>
-            <p>
-              A toast closes after four seconds. Hovering or focusing it stops
-              the timer, which restarts once the pointer and focus have both
-              left. An error toast or a toast with a link stays until the user
-              closes it. A toast replaces an open one with the same message and
-              color.
             </p>
             <div class="demo">
               <div class="wp-actions">
@@ -5137,10 +5356,32 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </button>
               </div>
             </div>
-            <details class="markup" open>
+            <details class="markup">
               <summary>Markup and script</summary>
               <pre class="wp-code"><code id="toast-markup"></code></pre>
             </details>
+            <h3>Usage</h3>
+            <p>
+              To show a toast, call <code>wpToast('Saved.')</code>. A second
+              argument of <code>'error'</code>, <code>'warning'</code>, or
+              <code>'info'</code> makes the toast red, amber, or blue. A third
+              argument of <code>{ link: { href, text } }</code> ends the message
+              with a link. To open the link in a new tab, add
+              <code>newTab: true</code>. For a green toast with a link, pass
+              <code>null</code> as the second argument.
+            </p>
+            <p>
+              The message can also be an element, such as a
+              <code>&lt;span&gt;</code> with a link in the middle of its text.
+            </p>
+            <p>
+              A toast closes after four seconds. Hovering or focusing it stops
+              the timer, which restarts once the pointer and focus have both
+              left. An error toast or a toast with a link stays until the user
+              closes it. A toast replaces an open one with the same message and
+              color.
+            </p>
+            <h3>Reference</h3>
             <table class="wp-table spec">
               <tr>
                 <th scope="row"><code>.wp-toasts</code></th>
@@ -5169,7 +5410,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
           </section>
 
           <section id="script">
-            <h2>Script</h2>
+            <h2>JavaScript</h2>
             <p>
               Load <code>ui.js</code> with <code>defer</code>. Put your setup
               code in another deferred script after it, or run it on

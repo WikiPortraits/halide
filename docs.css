@@ -146,21 +146,9 @@ section > :last-child {
   border-start-end-radius: 0;
 }
 .markup > summary {
-  padding: var(--wp-space-2xs) var(--wp-space-md);
+  padding: var(--wp-space-xs) var(--wp-space-md);
   font-size: var(--wp-font-size-sm);
-  color: var(--wp-text-subtle);
   cursor: pointer;
-}
-@media (pointer: coarse) {
-  .markup > summary {
-    padding-block: var(--wp-space-xs);
-  }
-}
-.markup > .wp-code {
-  margin: 0;
-  padding-top: 0;
-  background: none;
-  border: 0;
 }
 .narrow-header {
   display: block;
@@ -236,9 +224,6 @@ section > :last-child {
 }
 #breakpoints > ul > li + li {
   margin-top: var(--wp-space-xs);
-}
-#combobox .wp-grid > * {
-  margin-bottom: 0;
 }
 /* Hide Safari's summary marker */
 #details .demo summary::-webkit-details-marker {

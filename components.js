@@ -1,19 +1,58 @@
+// Omit demo attributes and changes made by ui.js.
+function markup(el) {
+  const html = el.outerHTML
+    .replace(' onsubmit="return false;"', "")
+    .replace(
+      / (checked|disabled|hidden|open|selected|data-wp-confirm-danger|data-wp-dialog-close|data-wp-sort|data-wp-tabs)=""/g,
+      " $1",
+    )
+    .replace(/ onclick="[^"]*"/g, "")
+    .replace(/ style="[^"]*"/g, "")
+    .replace(/ data-markup(="[^"]*")?/g, "")
+    .replace(/<button class="wp-sort" type="button">([^<]*)<\/button>/g, "$1")
+    .replace(/ (id|aria-labelledby)="[\w-]+-tab"/g, "")
+    .replace(/ role="tabpanel"/g, "")
+    .replace(/ aria-selected="false"/g, "")
+    .replace(/( role="tab"[^>]*) tabindex="(0|-1)"/g, "$1")
+    .replace('class="wp-clamp"', 'class="wp-clamp" data-wp-clamp')
+    .replace(/href="\.\/"/g, 'href="/"')
+    .replace(/href="#(\w)/g, 'href="/$1')
+    .replace(/(href="\?[^"#]*)#\w+"/g, '$1"')
+    .replace(/"dist\/img\//g, '"/halide/img/');
+  return dedent(html);
+}
+
+// Removes the element's own indent, read from its closing line
+function dedent(text) {
+  const lines = text.split("\n");
+  const indent = lines[lines.length - 1].match(/^ */)[0].length;
+  const lead = new RegExp("^ {0," + indent + "}");
+  return lines
+    .map(function (line) {
+      return line.replace(lead, "");
+    })
+    .join("\n");
+}
+
 // Sidebar layout
 const sidebarButton = document.getElementById("sidebar-demo");
 sidebarButton.addEventListener("click", function () {
   const top = sidebarButton.getBoundingClientRect().top;
-  const on = document.body.classList.toggle("wp-sidebar");
+  setSidebar(!document.body.classList.contains("wp-sidebar"));
+  scrollBy(0, sidebarButton.getBoundingClientRect().top - top);
+});
+
+function setSidebar(on) {
+  document.body.classList.toggle("wp-sidebar", on);
   sidebarButton.textContent = on
     ? "Back to the top bar"
     : "Try the sidebar layout";
-  // Keep button in place across layout switch
-  scrollBy(0, sidebarButton.getBoundingClientRect().top - top);
-});
+}
 
 // Force narrow header via iframe
 const narrowHeader = document.getElementById("narrow-header");
 function fitNarrowHeader() {
-  if (narrowHeader.clientWidth === 0) return; // skip while hidden
+  if (!narrowHeader.clientWidth || !narrowHeader.contentDocument.body) return;
   narrowHeader.style.height =
     narrowHeader.contentDocument.body.offsetHeight + "px";
 }
@@ -22,22 +61,28 @@ narrowHeader.addEventListener("load", function () {
     narrowHeader.contentDocument.body,
   );
 });
-narrowHeader.srcdoc =
-  '<!doctype html><html lang="en" class="wp-js"><head><meta charset="utf-8">' +
-  '<link rel="stylesheet" href="dist/css/tokens.css">' +
-  '<link rel="stylesheet" href="dist/css/base.css">' +
-  '<link rel="stylesheet" href="dist/css/components.css">' +
-  '<link rel="stylesheet" href="dist/css/header-footer.css">' +
-  "<style>html{overflow:hidden;scrollbar-gutter:auto}" +
-  "body{min-height:0;background:none}" +
-  ".wp-header{border-radius:var(--wp-radius)}</style>" +
-  "</head><body>" +
-  document
-    .getElementById("header-demo")
-    .outerHTML.replace(' id="header-demo"', "")
-    .replace('aria-expanded="false"', 'aria-expanded="true"')
-    .replace('class="wp-menu"', 'class="wp-menu wp-open"') +
-  "</body></html>";
+function showNarrowHeader() {
+  if (narrowHeader.srcdoc) {
+    fitNarrowHeader();
+    return;
+  }
+  narrowHeader.srcdoc =
+    '<!doctype html><html lang="en" class="wp-js"><head><meta charset="utf-8">' +
+    '<link rel="stylesheet" href="dist/css/tokens.css">' +
+    '<link rel="stylesheet" href="dist/css/base.css">' +
+    '<link rel="stylesheet" href="dist/css/components.css">' +
+    '<link rel="stylesheet" href="dist/css/header-footer.css">' +
+    "<style>html{overflow:hidden;scrollbar-gutter:auto}" +
+    "body{min-height:0;background:none}" +
+    ".wp-header{border-radius:var(--wp-radius)}</style>" +
+    "</head><body>" +
+    document
+      .getElementById("header-demo")
+      .outerHTML.replace(' id="header-demo"', "")
+      .replace('aria-expanded="false"', 'aria-expanded="true"')
+      .replace('class="wp-menu"', 'class="wp-menu wp-open"') +
+    "</body></html>";
+}
 
 // Busy button
 document.getElementById("busy-demo").addEventListener("click", function () {
