@@ -192,7 +192,6 @@
 }
 [data-doc] .wp-combo-list {
   position: static;
-  margin-top: var(--wp-space-2xs);
   box-shadow: none;
 }
 [data-doc] .wp-spinner,
