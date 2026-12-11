@@ -1147,11 +1147,13 @@
       class: "wp-lightbox-toggle",
       type: "button",
     });
+    const error = make("span", { class: "wp-lightbox-error", role: "status" });
     // Tab order: top corners, then previous and next
     const stage = make(
       "div",
       { class: "wp-lightbox-stage" },
       img,
+      error,
       close,
       toggle,
       prev,
@@ -1166,11 +1168,17 @@
     );
     document.body.append(dialog);
 
-    const loaded = function () {
+    img.addEventListener("load", function () {
       stage.removeAttribute("aria-busy");
-    };
-    img.addEventListener("load", loaded);
-    img.addEventListener("error", loaded);
+    });
+    img.addEventListener("error", function () {
+      if (!img.hasAttribute("src")) return;
+      stage.removeAttribute("aria-busy");
+      img.hidden = true;
+      error.textContent = img.alt
+        ? "Couldn't load the photo. " + img.alt
+        : "Couldn't load the photo.";
+    });
     prev.addEventListener("click", function () {
       showLightbox(lightboxIndex - 1);
     });
@@ -1193,6 +1201,7 @@
       dialog,
       stage,
       img,
+      error,
       close,
       toggle,
       toggleWatcher,
@@ -1208,6 +1217,7 @@
       dialog,
       stage,
       img,
+      error,
       close,
       toggle,
       toggleWatcher,
@@ -1219,6 +1229,8 @@
     const link = lightboxLinks[lightboxIndex];
     const thumb = link.querySelector("img");
     stage.setAttribute("aria-busy", "true");
+    error.textContent = "";
+    img.hidden = false;
     img.alt = thumb ? thumb.alt : "";
     img.src = link.dataset.wpLarge || link.href;
 
@@ -1351,7 +1363,6 @@
     let shownResults = false;
     let failed = false;
     let failure = null;
-    let stale = false;
     let openStep = 0; // Arrow that opened the list: 1 for first result, -1 for last row
     let textBeforeEdit = null; // null while the user has no edit to undo
 
@@ -1387,6 +1398,7 @@
 
     function close() {
       clearTimeout(timer);
+      timer = null;
       // Make any running search stale
       searchId += 1;
       if (controller) controller.abort();
@@ -1450,7 +1462,6 @@
     // outstanding: sources yet to answer
     // slow: search has run for 200 ms
     function render(results, query, outstanding, slow) {
-      stale = false;
       // Keep the same row active as sources answer
       const activeItem = items[active];
       items = results.flat();
@@ -1550,6 +1561,7 @@
 
     function search(byArrow) {
       clearTimeout(timer);
+      timer = null;
       const query = input.value.trim();
       const searchesEmpty =
         options.showOnFocus || (byArrow && options.showOnArrow);
@@ -1640,11 +1652,9 @@
     function onInput(e) {
       const emptied = input.value === "" && options.restore !== "always";
       if (emptied || !e.isTrusted) textBeforeEdit = null;
-      stale = true;
-      openStep = 0;
-      setActive(-1);
-      if (options.manual) close();
-      else if (!e.isComposing) searchSoon();
+      // Stop clicks on old results while the next search waits
+      close();
+      if (!options.manual && !e.isComposing) searchSoon();
     }
 
     function onKeydown(e) {
@@ -1656,8 +1666,6 @@
         if (list.hidden) {
           openStep = e.altKey ? 0 : step;
           search(true);
-        } else if (stale) {
-          openStep = e.altKey ? 0 : step;
         } else if (items.length) {
           moveActive(step);
         }
@@ -1679,7 +1687,8 @@
       } else if (e.key === "Escape") {
         const edited =
           textBeforeEdit !== null && textBeforeEdit !== input.value;
-        if (list.hidden && !edited) return;
+        if (list.hidden && !edited && timer === null && runningQuery === null)
+          return;
         e.preventDefault();
         e.stopPropagation();
         close();

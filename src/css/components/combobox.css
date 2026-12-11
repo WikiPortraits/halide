@@ -19,6 +19,7 @@
   margin: 0;
   padding: var(--wp-space-2xs);
   overflow-y: auto;
+  overflow-wrap: anywhere;
   list-style: none;
   background: var(--wp-card-bg);
   border: 1px solid var(--wp-border-strong);
@@ -76,16 +77,14 @@
   cursor: pointer;
 }
 
-/* Transparent outline for forced colors */
 .wp-combo-option[aria-selected="true"] {
   background: var(--wp-link-soft);
-  outline: 2px solid transparent;
+  outline: 2px solid var(--wp-focus-color);
   outline-offset: -2px;
 }
 
 .wp-combo-label {
   font-weight: 600;
-  overflow-wrap: anywhere;
 }
 
 .wp-combo-action .wp-combo-label {

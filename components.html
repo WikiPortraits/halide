@@ -2959,8 +2959,8 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                     </li>
                     <li>Enter picks the highlighted row.</li>
                     <li>
-                      Escape closes the list and leaves a dialog around the
-                      combobox open.
+                      Escape cancels a pending search or closes the list.
+                      It leaves the surrounding dialog open.
                     </li>
                   </ul>
                 </td>
@@ -3586,8 +3586,9 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   <p>
                     Users can move through the links in the same group with the
                     Previous and Next buttons or the Left and Right arrow keys.
-                    When the lightbox closes, focus returns to the link for the
-                    last photo shown.
+                    If a photo fails to load, the lightbox shows an error and
+                    keeps the controls available. When the lightbox closes,
+                    focus returns to the link for the last photo shown.
                   </p>
                   <p>
                     To show more than a caption, build your own dialog with
@@ -4851,7 +4852,9 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               The script shows the panel for the tab with
               <code>aria-selected="true"</code>, or the first tab if none is
               selected, and lets users move between tabs with Left, Right, Home,
-              and End. Wide tab rows scroll sideways and use the same shadows
+              and End. Give each panel <code>tabindex="0"</code> if it starts
+              with plain text so users can press Tab to reach it.
+              Wide tab rows scroll sideways and use the same shadows
               and <code>--wp-scroll-bg</code> as <code>.wp-table-scroll</code>.
             </p>
             <div class="demo">
@@ -4877,11 +4880,13 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   Notes
                 </button>
               </div>
-              <div id="tab-photos" data-markup><p>The event's photos.</p></div>
-              <div id="tab-people" hidden data-markup>
+              <div id="tab-photos" tabindex="0" data-markup>
+                <p>The event's photos.</p>
+              </div>
+              <div id="tab-people" tabindex="0" hidden data-markup>
                 <p>Who is covering it.</p>
               </div>
-              <div id="tab-notes" hidden data-markup>
+              <div id="tab-notes" tabindex="0" hidden data-markup>
                 <p>Notes for the team.</p>
               </div>
             </div>

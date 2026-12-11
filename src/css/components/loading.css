@@ -26,9 +26,11 @@
   }
 }
 
-@keyframes wp-spin {
-  to {
-    transform: rotate(360deg);
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes wp-spin {
+    to {
+      transform: rotate(360deg);
+    }
   }
 }
 
