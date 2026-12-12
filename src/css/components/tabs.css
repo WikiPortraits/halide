@@ -21,13 +21,20 @@
   cursor: pointer;
 }
 
-.wp-tabs [role="tab"]:hover {
+.wp-tabs [role="tab"]:not([aria-selected="true"]):hover {
   color: var(--wp-text);
+  background: var(--wp-hover-bg);
 }
 
 .wp-tabs [role="tab"][aria-selected="true"] {
-  color: var(--wp-text);
+  color: var(--wp-link-hover);
   border-bottom-color: var(--wp-link);
+}
+
+@media (pointer: coarse) {
+  .wp-tabs [role="tab"] {
+    min-height: var(--wp-tap-size);
+  }
 }
 
 .wp-tab-note {

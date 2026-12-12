@@ -1037,6 +1037,10 @@
                   <li>Toasts take up the page width.</li>
                   <li>Footer link lists switch to two per row.</li>
                   <li>The pager's status line moves to its own row.</li>
+                  <li>
+                    Pager links with <code>aria-label</code> hide the text in
+                    <code>.wp-pager-label</code>.
+                  </li>
                 </ul>
               </li>
               <li>
@@ -1050,6 +1054,7 @@
                     tag-remove buttons, and the dialog close button).
                   </li>
                   <li>Field text is at least 16px.</li>
+                  <li>Tabs and pager buttons are at least 44px tall.</li>
                 </ul>
               </li>
               <li>
@@ -5013,10 +5018,10 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   class="wp-button wp-button-sm"
                   href="?page=4#pager"
                   aria-label="Previous page"
-                  >← Previous</a
+                  >← <span class="wp-pager-label">Previous</span></a
                 >
                 <a class="wp-button wp-button-sm" href="?page=1#pager">1</a>
-                <span class="wp-pager-gap" aria-hidden="true">...</span>
+                <span class="wp-pager-gap" aria-hidden="true">…</span>
                 <a class="wp-button wp-button-sm" href="?page=4#pager">4</a>
                 <a
                   class="wp-button wp-button-sm"
@@ -5025,13 +5030,13 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   >5</a
                 >
                 <a class="wp-button wp-button-sm" href="?page=6#pager">6</a>
-                <span class="wp-pager-gap" aria-hidden="true">...</span>
+                <span class="wp-pager-gap" aria-hidden="true">…</span>
                 <a class="wp-button wp-button-sm" href="?page=12#pager">12</a>
                 <a
                   class="wp-button wp-button-sm"
                   href="?page=6#pager"
                   aria-label="Next page"
-                  >Next →</a
+                  ><span class="wp-pager-label">Next</span> →</a
                 >
               </nav>
               <nav class="wp-pager" aria-label="Event pages" data-markup>
@@ -5063,6 +5068,11 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               leave out Previous or disable it: a button with
               <code>disabled</code>, or a link with
               <code>aria-disabled="true"</code> and no <code>href</code>.
+            </p>
+            <p>
+              To show only arrows on small screens, wrap the words Previous and
+              Next in <code>.wp-pager-label</code>. Keep the full name in the
+              link's <code>aria-label</code>.
             </p>
             <p>
               For a list that updates without reloading, add a

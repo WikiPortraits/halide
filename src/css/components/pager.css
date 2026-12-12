@@ -14,10 +14,6 @@
 }
 
 .wp-pager-gap {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: var(--wp-control-height-sm);
   color: var(--wp-text-subtle);
 }
 
@@ -27,7 +23,24 @@
   color: var(--wp-text-subtle);
 }
 
+@media (pointer: coarse) {
+  .wp-pager .wp-button {
+    min-height: var(--wp-tap-size);
+  }
+}
+
 @media (max-width: 480px) {
+  .wp-pager:has(.wp-pager-label) .wp-button {
+    flex: 1;
+    min-width: max-content;
+    max-width: var(--wp-tap-size);
+    padding-inline: var(--wp-space-2xs);
+  }
+
+  .wp-pager [aria-label] > .wp-pager-label {
+    display: none;
+  }
+
   .wp-pager-info {
     flex-basis: 100%;
     order: -1;

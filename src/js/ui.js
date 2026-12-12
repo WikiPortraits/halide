@@ -916,16 +916,12 @@
       });
       const panel = panelOf(chosen);
       wpClamp(panel);
-      if (focus) {
-        chosen.focus();
-      } else {
-        // Scroll only the tab row
-        const row = list.getBoundingClientRect();
-        const box = chosen.getBoundingClientRect();
-        if (box.left < row.left) list.scrollLeft -= row.left - box.left;
-        else if (box.right > row.right)
-          list.scrollLeft += box.right - row.right;
-      }
+      if (focus) chosen.focus();
+      const row = list.getBoundingClientRect();
+      const box = chosen.getBoundingClientRect();
+      if (box.left < row.left) list.scrollLeft -= row.left - box.left;
+      else if (box.right > row.right)
+        list.scrollLeft += box.right - row.right;
       list.dispatchEvent(
         new CustomEvent("wp-tab", {
           bubbles: true,
@@ -1004,7 +1000,17 @@
     return api;
   };
 
-  // Sortable tables
+  // Tables
+  // Keep the full focus ring visible in a scrolling table
+  document.addEventListener("focusin", function (e) {
+    const table = e.target.closest(".wp-table-scroll");
+    if (!table || table === e.target || !e.target.matches(":focus-visible"))
+      return;
+    if (table.scrollWidth > table.clientWidth) {
+      e.target.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+  });
+
   // wpSortable(table) adds a sort button to each th[data-wp-sort]
   // data-wp-sort="number" compares numbers, otherwise text
   // A cell's data-wp-value stands in for its text

@@ -28,7 +28,7 @@
   overflow-wrap: anywhere;
   background: var(--wp-success-soft);
   border: 1px solid var(--wp-success);
-  border-inline-start-width: 3px;
+  border-radius: var(--wp-radius);
   box-shadow: var(--wp-shadow);
 }
 

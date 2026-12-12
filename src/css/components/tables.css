@@ -91,6 +91,7 @@
 
 .wp-sort:hover {
   color: var(--wp-text);
+  text-decoration: underline;
 }
 
 .wp-num .wp-sort {
@@ -100,11 +101,12 @@
 .wp-sort::after {
   content: "↕";
   content: "↕" / "";
-  color: var(--wp-border-strong);
+  font-size: var(--wp-font-size-base);
+  line-height: 1;
 }
 
-th[aria-sort] .wp-sort::after {
-  color: var(--wp-link);
+th:is([aria-sort="ascending"], [aria-sort="descending"]) .wp-sort {
+  color: var(--wp-link-hover);
 }
 
 th[aria-sort="ascending"] .wp-sort::after {
@@ -143,6 +145,10 @@ th[aria-sort="descending"] .wp-sort::after {
       right / 0.75rem 100%;
   background-repeat: no-repeat;
   background-attachment: local, local, scroll, scroll;
+}
+
+.wp-table-scroll {
+  scroll-padding-inline: var(--wp-space-sm);
 }
 
 .wp-table-scroll > .wp-table {
