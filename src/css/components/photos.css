@@ -39,7 +39,7 @@
   overflow: hidden;
   color: var(--wp-on-media);
   background: var(--wp-sunken-bg);
-  border-radius: min(2px, var(--wp-radius));
+  border-radius: var(--wp-photo-radius);
 }
 
 /* Crop toward the top, where faces usually are */

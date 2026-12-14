@@ -101,6 +101,7 @@
     --wp-radius: 6px;
     --wp-radius-lg: 10px; /* dialogs */
     --wp-radius-full: 999px;
+    --wp-photo-radius: min(2px, var(--wp-radius));
     --wp-shadow: 0 4px 16px rgb(0 0 0 / 0.12);
     --wp-focus-color: var(--wp-link);
     --wp-focus-ring:

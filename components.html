@@ -870,6 +870,12 @@
                     </td>
                   </tr>
                   <tr>
+                    <th scope="row"><code>--wp-photo-radius</code></th>
+                    <td><code>min(2px, var(--wp-radius))</code></td>
+                    <td></td>
+                    <td>Photo tile corners</td>
+                  </tr>
+                  <tr>
                     <th scope="row"><code>--wp-shadow</code></th>
                     <td><code>0 4px 16px rgb(0 0 0 / 0.12)</code></td>
                     <td><code>0 4px 16px rgb(0 0 0 / 0.5)</code></td>
@@ -3803,6 +3809,13 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   tile, as in <code>style="--wp-photo-ratio: 3 / 2"</code>.
                   Set <code>--wp-photo-gap</code> on the list to change the
                   column spacing and keep two columns on narrow screens.
+                  <p>
+                    To match the tile corners on a standalone image, use
+                    <code>border-radius: var(--wp-photo-radius)</code>.
+                    Halide sets the default on <code>:root</code>. If you
+                    change <code>--wp-radius</code> on a container, set
+                    <code>--wp-photo-radius</code> there too to adjust its photos.
+                  </p>
                 </td>
               </tr>
               <tr>
