@@ -3073,6 +3073,32 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </td>
               </tr>
               <tr>
+                <th scope="row"><code>onClose(reason, count)</code></th>
+                <td>
+                  <p>
+                    Called when the user closes a list that was showing.
+                    <code>count</code> is the number of rows they could pick, or
+                    0 if the list held only a message. Use it to tell a user who
+                    left the field that they still have to pick a match.
+                    <code>reason</code> is what the user did:
+                  </p>
+                  <ul>
+                    <li><code>"pick"</code>: picked a row</li>
+                    <li><code>"escape"</code>: pressed Escape</li>
+                    <li><code>"blur"</code>: left the field</li>
+                    <li>
+                      <code>"enter"</code>: pressed Enter on text that went to
+                      <code>onEnter</code>
+                    </li>
+                    <li><code>"edit"</code>: changed the text</li>
+                  </ul>
+                  <p>
+                    Closing the list yourself with <code>close()</code> or
+                    <code>destroy()</code> doesn't call it.
+                  </p>
+                </td>
+              </tr>
+              <tr>
                 <th scope="row"><code>submitOnEnter</code></th>
                 <td>
                   If <code>false</code>, Enter in the field doesn't submit the

@@ -1321,6 +1321,8 @@
   // - onPick(item): chosen row
   // - onEnter(text): Enter on typed text with no row highlighted
   //   return false to keep restore's text
+  // - onClose(reason, count): the user closed a list of count rows
+  //   reason is "pick", "escape", "blur", "enter", or "edit"
   // - emptyText(text): message for no matches, "No matches" by default
   //   false shows no message
   // - errorText(error): message when a source fails, "Couldn't search." by default
@@ -1395,22 +1397,26 @@
       }
     }
 
-    function hide() {
+    // reason: what the user did, for onClose
+    function hide(reason) {
+      const wasShown = !list.hidden;
       list.hidden = true;
       openStep = 0;
       status.textContent = "";
       input.setAttribute("aria-expanded", "false");
       setActive(-1);
+      if (wasShown && reason && options.onClose)
+        options.onClose(reason, items.length);
     }
 
-    function close() {
+    function close(reason) {
       clearTimeout(timer);
       timer = null;
       // Make any running search stale
       searchId += 1;
       if (controller) controller.abort();
       runningQuery = null;
-      hide();
+      hide(reason);
     }
 
     function restore() {
@@ -1420,10 +1426,11 @@
     }
 
     // Keep a manual search running when a click on its button blurs the input
+    // Restore first, so onClose sees the field's final text
     function onBlur() {
-      if (options.manual && runningQuery !== null) hide();
-      else close();
       restore();
+      if (options.manual && runningQuery !== null) hide("blur");
+      else close("blur");
     }
 
     // Scroll only the list
@@ -1629,7 +1636,7 @@
     }
 
     function pick(item) {
-      close();
+      close("pick");
       options.onPick(item);
       textBeforeEdit = null;
     }
@@ -1660,7 +1667,7 @@
       const emptied = input.value === "" && options.restore !== "always";
       if (emptied || !e.isTrusted) textBeforeEdit = null;
       // Stop clicks on old results while the next search waits
-      close();
+      close("edit");
       if (!options.manual && !e.isComposing) searchSoon();
     }
 
@@ -1686,7 +1693,7 @@
           search();
         } else if (options.onEnter && typed) {
           e.preventDefault();
-          close();
+          close("enter");
           if (options.onEnter(typed) !== false) textBeforeEdit = null;
         } else if (options.submitOnEnter === false) {
           e.preventDefault();
@@ -1698,8 +1705,8 @@
           return;
         e.preventDefault();
         e.stopPropagation();
-        close();
         restore();
+        close("escape");
       } else if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) {
         setActive(-1);
       }
@@ -1754,7 +1761,10 @@
     list.addEventListener("click", onListClick);
 
     const combo = {
-      close,
+      // Passes no reason, so onClose isn't called
+      close: function () {
+        close();
+      },
       destroy,
       // Focus the input, whose keys and blur control the list
       search: function () {
