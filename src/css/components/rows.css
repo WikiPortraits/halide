@@ -13,12 +13,11 @@
   border-top: 1px solid var(--wp-border);
 }
 
-.wp-rows > li > .wp-media,
-.wp-rows > li > a {
+.wp-rows > li > :is(.wp-media, a, .wp-row-select) {
   padding: var(--wp-space-sm) var(--wp-space-md);
 }
 
-.wp-rows > li > a {
+.wp-rows > li > :is(a, .wp-row-select) {
   display: flex;
   align-items: center;
   gap: var(--wp-space-sm);
@@ -26,65 +25,78 @@
   text-decoration: none;
 }
 
-.wp-rows > li > a > * {
+.wp-rows > li > .wp-row-select {
+  width: 100%;
+  font: inherit;
+  text-align: start;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.wp-rows > li > :is(a, .wp-row-select) > * {
   min-width: 0;
 }
 
-.wp-rows > li > a > .wp-badge {
+.wp-rows > li > :is(a, .wp-row-select) > .wp-badge {
   flex: none;
 }
 
-.wp-rows > li > a:hover {
+.wp-rows > li > :is(a, .wp-row-select):hover {
   background: var(--wp-hover-bg);
 }
 
-.wp-rows > li > a:focus-visible {
+.wp-rows > li > :is(a, .wp-row-select):focus-visible {
   position: relative;
 }
 
-.wp-rows > li:nth-child(1 of :not([hidden])) > a {
+.wp-rows > li:nth-child(1 of :not([hidden])) > :is(a, .wp-row-select) {
   border-start-start-radius: calc(var(--wp-radius) - 1px);
   border-start-end-radius: calc(var(--wp-radius) - 1px);
 }
 
-.wp-rows > li:nth-last-child(1 of :not([hidden])) > a {
+.wp-rows > li:nth-last-child(1 of :not([hidden])) > :is(a, .wp-row-select) {
   border-end-start-radius: calc(var(--wp-radius) - 1px);
   border-end-end-radius: calc(var(--wp-radius) - 1px);
 }
 
-.wp-rows > li > a[aria-current]:not([aria-current="false"]) {
+.wp-rows > li > a[aria-current]:not([aria-current="false"]),
+.wp-rows > li > .wp-row-select[aria-pressed="true"] {
   color: var(--wp-link-hover);
   background: var(--wp-link-soft);
 }
 
-.wp-rows > li > a[aria-current]:not([aria-current="false"]) .wp-row-title {
+.wp-rows > li > a[aria-current]:not([aria-current="false"]) .wp-row-title,
+.wp-rows > li > .wp-row-select[aria-pressed="true"] .wp-row-title {
   font-weight: 700;
 }
 
 @media (forced-colors: active) {
-  .wp-rows > li > a[aria-current]:not([aria-current="false"]) {
+  .wp-rows > li > a[aria-current]:not([aria-current="false"]),
+  .wp-rows > li > .wp-row-select[aria-pressed="true"] {
     outline: 2px solid CanvasText;
     outline-offset: -4px;
   }
 
-  .wp-rows > li > a[aria-current]:not([aria-current="false"]):focus-visible {
+  .wp-rows > li > a[aria-current]:not([aria-current="false"]):focus-visible,
+  .wp-rows > li > .wp-row-select[aria-pressed="true"]:focus-visible {
     outline-offset: 2px;
   }
 }
 
-/* Link with no href */
-.wp-rows > li > a[aria-disabled="true"] {
+.wp-rows > li > :is(a[aria-disabled="true"], .wp-row-select:disabled) {
   color: var(--wp-text-subtle);
   background: none;
+  cursor: default;
 }
 
 @media (forced-colors: active) {
-  .wp-rows > li > a[aria-disabled="true"] {
+  .wp-rows > li > :is(a[aria-disabled="true"], .wp-row-select:disabled) {
     color: GrayText;
   }
 }
 
-.wp-rows > li > a > .wp-chevron {
+.wp-rows > li > :is(a, .wp-row-select) > .wp-chevron {
   margin-inline-start: auto;
   color: var(--wp-text-subtle);
 }

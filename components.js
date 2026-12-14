@@ -184,6 +184,17 @@ document
     });
   });
 
+const venueRows = document.querySelectorAll("#rows .wp-row-select");
+venueRows.forEach(function (button, index) {
+  button.addEventListener("click", function () {
+    venueRows.forEach(function (row) {
+      row.setAttribute("aria-pressed", row === button);
+    });
+    document.getElementById("venue-subjects").textContent =
+      index === 0 ? "Billie Holiday, Louis Armstrong, Charlie Parker" : "Thelonious Monk";
+  });
+});
+
 // Markup samples
 
 document.getElementById("header-markup").textContent =

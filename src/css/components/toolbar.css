@@ -7,6 +7,14 @@
   gap: var(--wp-space-xs) var(--wp-space-md);
 }
 
+.wp-toolbar-compact {
+  column-gap: var(--wp-space-xs);
+}
+
+.wp-toolbar > :where(input[type="search"], select) {
+  min-width: 0;
+}
+
 .wp-toolbar > .wp-check {
   padding-block: calc((var(--wp-control-height-sm) - 1.5em) / 2);
 }

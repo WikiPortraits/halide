@@ -95,7 +95,7 @@
 .wp-page-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: var(--wp-space-sm) var(--wp-space-xl);
 }
@@ -105,14 +105,25 @@
   min-width: 0;
 }
 
+.wp-page-head > :first-child:has(> .wp-title-xl) {
+  flex-basis: 25rem;
+}
+
 .wp-page-head h1 {
   margin-bottom: var(--wp-space-2xs);
 }
 
 .wp-page-head p {
+  text-wrap: balance;
   max-width: var(--wp-line-length);
   margin: 0;
   color: var(--wp-text-subtle);
+}
+
+@media (width > 760px) {
+  .wp-page-head :where(.wp-title-xl + p) {
+    font-size: var(--wp-font-size-lg);
+  }
 }
 
 .wp-section-head {

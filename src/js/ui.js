@@ -1087,7 +1087,7 @@
   // Link attributes:
   // * href: fallback without the script
   // * data-wp-large: image to show, href by default
-  // * data-wp-caption: caption, the link's .wp-photo-caption by default
+  // * data-wp-caption: overrides the tile's caption or label
   // A tile's .wp-photo-toggle gets a copy that clicks the original
   let lightbox = null;
   let lightboxLinks = [];
@@ -1240,9 +1240,11 @@
     img.alt = thumb ? thumb.alt : "";
     img.src = link.dataset.wpLarge || link.href;
 
+    const tile = link.closest(".wp-photos > li");
     const captionText =
       link.dataset.wpCaption ||
       link.querySelector(".wp-photo-caption")?.textContent ||
+      tile?.querySelector(".wp-photo-label")?.innerText.replace(/\s+/g, " ") ||
       "";
     caption.replaceChildren(captionText);
     if (link.dataset.wpLarge) {
@@ -1262,7 +1264,6 @@
     }
     caption.parentElement.hidden = caption.textContent === "";
 
-    const tile = link.closest(".wp-photos > li");
     tileToggle = tile?.querySelector(".wp-photo-toggle");
     toggleWatcher.disconnect();
     if (tileToggle) {

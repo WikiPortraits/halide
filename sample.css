@@ -1,0 +1,28 @@
+#photo-q {
+  width: 15rem;
+}
+
+#photo-grid .wp-photo img {
+  /* Crop scan edges */
+  scale: 1.09;
+}
+
+@media (max-width: 760px) {
+  .gallery-tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .gallery-tools .wp-actions {
+    justify-self: end;
+    margin-inline-end: 0;
+  }
+
+  #photo-q {
+    width: 100%;
+  }
+
+  #photo-venue {
+    max-width: 9rem;
+  }
+}

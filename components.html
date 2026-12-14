@@ -1465,10 +1465,11 @@
               <tr>
                 <th scope="row"><code>.wp-page-head</code></th>
                 <td>
-                  Page title and its intro line, with the page's buttons beside
-                  them in <code>.wp-actions</code>. Use an <code>h1</code> for
-                  the title, and wrap it and the intro line in one
-                  <code>div</code>.
+                  Wrap the <code>h1</code> and intro paragraph in a
+                  <code>div</code>. Halide centers the actions beside them
+                  and moves them below when space runs out. Use
+                  <code>.wp-title-xl</code> for a wider title area and a
+                  larger intro on wide screens.
                 </td>
               </tr>
               <tr>
@@ -3686,8 +3687,9 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
           <section id="photos">
             <h2>Photos / Lightboxes</h2>
             <p>
-              A grid of square photo tiles. Captions appear on hover and focus,
-              and stay visible on touch screens. Each tile links to the photo's
+              A grid of square photo tiles. Put a label below each photo or
+              show a caption over it on hover and focus. Touch screens always
+              show the caption. Each tile links to the photo's
               page or full-size file. To open the photo in a lightbox instead,
               set <code>data-wp-lightbox</code> on the link to a group name and
               load the script.
@@ -3740,7 +3742,6 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                     href="https://example.com/photos/3"
                     data-wp-lightbox="demo"
                     data-wp-large="sample-ermine.jpg"
-                    data-wp-caption="Lady with an Ermine, painted by Leonardo around 1490"
                   >
                     <img
                       src="sample-ermine.jpg"
@@ -3748,10 +3749,11 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                       width="500"
                       height="672"
                     />
-                    <span class="wp-photo-caption"
-                      >Lady with an Ermine · Kraków</span
-                    >
                   </a>
+                  <span class="wp-photo-label">
+                    Lady with an Ermine
+                    <span class="wp-photo-meta">Kraków · c. 1490</span>
+                  </span>
                 </li>
               </ul>
             </div>
@@ -3759,6 +3761,33 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               <summary>Markup</summary>
               <pre class="wp-code"><code id="photos-markup"></code></pre>
             </details>
+            <h3>Large gallery</h3>
+            <div class="demo">
+              <ul class="wp-photos wp-photos-lg" data-markup>
+                <li>
+                  <a class="wp-photo" href="sample-jazz/04261.jpg" data-wp-lightbox="jazz">
+                    <img src="sample-jazz/04261.jpg" alt="Billie Holiday with a flower in her hair" />
+                  </a>
+                  <span class="wp-photo-label">
+                    Billie Holiday
+                    <span class="wp-photo-meta">Carnegie Hall, 1946–1948</span>
+                  </span>
+                </li>
+                <li>
+                  <a class="wp-photo" href="sample-jazz/00211.jpg" data-wp-lightbox="jazz">
+                    <img src="sample-jazz/00211.jpg" alt="Louis Armstrong playing trumpet" />
+                  </a>
+                  <span class="wp-photo-label">
+                    Louis Armstrong
+                    <span class="wp-photo-meta">Carnegie Hall, c. 1947</span>
+                  </span>
+                </li>
+              </ul>
+            </div>
+            <p class="wp-text-sm wp-subtle">
+              Photos by William P. Gottlieb.
+              <a href="sample.html">Browse the sample catalog</a>
+            </p>
             <h3>Reference</h3>
             <table class="wp-table spec">
               <tr>
@@ -3772,6 +3801,17 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   <code>--wp-photo-min</code> on the list. To change the tile's
                   shape, set <code>--wp-photo-ratio</code> on the list or on a
                   tile, as in <code>style="--wp-photo-ratio: 3 / 2"</code>.
+                  Set <code>--wp-photo-gap</code> on the list to change the
+                  column spacing and keep two columns on narrow screens.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-photos-lg</code></th>
+                <td>
+                  Add to <code>.wp-photos</code> for wider gaps and a minimum
+                  tile width of 19rem where space allows. Tiles use a 5:4
+                  ratio. At 760px and below, they become square and the gaps
+                  shrink.
                 </td>
               </tr>
               <tr>
@@ -3785,11 +3825,19 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </td>
               </tr>
               <tr>
+                <th scope="row"><code>.wp-photo-label</code></th>
+                <td>
+                  Place this label after the photo link to keep the name
+                  visible below the image. Use <code>.wp-photo-meta</code>
+                  inside it for a credit, place, or date.
+                </td>
+              </tr>
+              <tr>
                 <th scope="row"><code>.wp-photo-meta</code></th>
                 <td>
-                  A second, quieter line of the caption (e.g. a credit or a
-                  date). Put it on a <code>span</code> inside the
-                  <code>.wp-photo-caption</code>.
+                  A second line for a credit or date. Put it on a
+                  <code>span</code> inside <code>.wp-photo-caption</code>
+                  or <code>.wp-photo-label</code>.
                 </td>
               </tr>
               <tr>
@@ -4345,8 +4393,8 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
           <section id="rows">
             <h2>Rows</h2>
             <p>
-              A bordered list with dividers between items. Each item holds a
-              link or a <code>.wp-media</code>. A link fills the whole item.
+              Use a link to open a page, a button to select a row, or
+              <code>.wp-media</code> for a row with several actions.
             </p>
             <div class="demo">
               <ul class="wp-rows" data-markup>
@@ -4399,6 +4447,31 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </li>
               </ul>
             </div>
+            <h3>Selectable rows</h3>
+            <p>Choose a venue to see who appears in its photos.</p>
+            <div class="demo">
+              <ul class="wp-rows" data-markup>
+                <li>
+                  <button class="wp-row-select" type="button" aria-pressed="true" aria-controls="venue-subjects">
+                    <span>
+                      <span class="wp-row-title">Carnegie Hall</span>
+                      <span class="wp-row-meta">Concert hall · 3 photos</span>
+                    </span>
+                    <span class="wp-chevron"></span>
+                  </button>
+                </li>
+                <li>
+                  <button class="wp-row-select" type="button" aria-pressed="false" aria-controls="venue-subjects">
+                    <span>
+                      <span class="wp-row-title">Minton's Playhouse</span>
+                      <span class="wp-row-meta">Jazz club · 1 photo</span>
+                    </span>
+                    <span class="wp-chevron"></span>
+                  </button>
+                </li>
+              </ul>
+              <p id="venue-subjects" role="status" data-markup>Billie Holiday, Louis Armstrong, Charlie Parker</p>
+            </div>
             <h3>Reference</h3>
             <table class="wp-table spec">
               <tr>
@@ -4415,13 +4488,23 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                     </li>
                   </ul>
                   <p>
-                    In a link, put both in one <code>span</code>. To mark the
-                    row whose details are open beside the list, put
-                    <code>aria-current="true"</code> on its link and remove the
-                    attribute from the other rows. For an unavailable row, give
+                    Put both lines in one <code>span</code>. Mark the current
+                    link with <code>aria-current="true"</code>.
+                    For an unavailable row, give
                     its link <code>aria-disabled="true"</code> and no
                     <code>href</code>.
                   </p>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-row-select</code></th>
+                <td>
+                  Put the button directly inside the <code>li</code>. Use
+                  <code>type="button"</code> and point <code>aria-controls</code>
+                  to the details panel. Your script updates the panel and sets
+                  <code>aria-pressed="true"</code> on the selected button and
+                  <code>"false"</code> on the others. Use <code>disabled</code>
+                  for an unavailable choice.
                 </td>
               </tr>
             </table>
@@ -4970,7 +5053,9 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
             <p>
               A row of display options above a list, such as checkboxes and a
               view switch. Add <code>.wp-push-end</code> to the item that starts
-              the far end. The items wrap on narrow screens.
+              the far end. Items wrap on narrow screens. Search fields and
+              selects can shrink to fit when you place them directly inside
+              <code>.wp-toolbar</code>.
             </p>
             <div class="demo">
               <div class="wp-toolbar" data-markup>
@@ -5002,6 +5087,18 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </div>
               </div>
               <p class="wp-subtle">The list goes here.</p>
+            </div>
+            <h3>Compact toolbar</h3>
+            <p>
+              Add <code>.wp-toolbar-compact</code> to halve the horizontal gap
+              between related controls.
+            </p>
+            <div class="demo">
+              <div class="wp-toolbar wp-toolbar-compact" data-markup>
+                <label class="wp-check"><input type="checkbox" checked /> Captions</label>
+                <label class="wp-check"><input type="checkbox" /> Dates</label>
+                <label class="wp-check"><input type="checkbox" /> Credits</label>
+              </div>
             </div>
           </section>
 
@@ -5843,8 +5940,8 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   On a lightbox link, <code>data-wp-large</code> is the image to
                   show instead of the <code>href</code>, and the
                   <code>href</code> becomes a "View on" link after the caption.
-                  <code>data-wp-caption</code> is the caption, instead of the
-                  link's <code>.wp-photo-caption</code> text.
+                  <code>data-wp-caption</code> overrides the text from
+                  <code>.wp-photo-caption</code> or <code>.wp-photo-label</code>.
                 </td>
               </tr>
               <tr>

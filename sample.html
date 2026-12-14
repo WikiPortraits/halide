@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#1d1d1d" />
+    <meta name="robots" content="noindex, nofollow" />
     <title>Sample - Halide UI</title>
     <meta
       name="description"
@@ -18,6 +19,7 @@
     <link rel="stylesheet" href="dist/css/base.css" />
     <link rel="stylesheet" href="dist/css/components.css" />
     <link rel="stylesheet" href="dist/css/header-footer.css" />
+    <link rel="stylesheet" href="sample.css" />
     <script src="dist/js/ui.js" defer></script>
     <script src="sample.js" defer></script>
   </head>
@@ -33,7 +35,7 @@
               width="40"
               height="40"
           /></span>
-          <span class="wp-brand-name">Halide UI</span>
+          <span class="wp-brand-name">WikiPortraits</span>
         </a>
         <button
           class="wp-menu-button"
@@ -57,44 +59,26 @@
     </header>
 
     <main id="main">
-      <div class="wp-band wp-actions">
-        <p class="wp-subtle wp-push-start">
-          A sample page built with Halide components.
-        </p>
-        <div class="wp-actions" role="group" aria-label="Theme">
-          <button
-            class="wp-button wp-button-sm"
-            type="button"
-            data-set-theme=""
-            aria-pressed="true"
-          >
-            System
-          </button>
-          <button
-            class="wp-button wp-button-sm"
-            type="button"
-            data-set-theme="light"
-            aria-pressed="false"
-          >
-            Light
-          </button>
-          <button
-            class="wp-button wp-button-sm"
-            type="button"
-            data-set-theme="dark"
-            aria-pressed="false"
-          >
-            Dark
-          </button>
-        </div>
-      </div>
-
       <div class="wp-page">
-        <a class="wp-back" href="sample.html">All events</a>
+        <div class="wp-toolbar">
+          <a
+            class="wp-back wp-push-start"
+            href="https://www.loc.gov/collections/jazz-photography-of-william-p-gottlieb/about-this-collection/"
+            >Library of Congress collection</a
+          >
+          <select class="wp-input-sm" id="theme" aria-label="Theme">
+            <option value="">System theme</option>
+            <option value="light">Light theme</option>
+            <option value="dark">Dark theme</option>
+          </select>
+        </div>
         <div class="wp-page-head">
           <div>
-            <h1>The WikiPortraits Awards</h1>
-            <p>New York, New York on 17 October, 2026</p>
+            <h1 class="wp-title-xl">William P. Gottlieb Jazz Photo Catalog</h1>
+            <p>
+              Photographs by <span class="wp-nowrap">William P. Gottlieb</span>,
+              <span class="wp-nowrap">1946–1948</span>
+            </p>
           </div>
           <div class="wp-actions">
             <button
@@ -104,43 +88,16 @@
             >
               Copy link
             </button>
-            <a class="wp-button" href="#settings">Edit event</a>
-          </div>
-        </div>
-
-        <dl class="wp-stats">
-          <div>
-            <dt>Photos</dt>
-            <dd>1,204</dd>
-          </div>
-          <div>
-            <dt>Photographers</dt>
-            <dd>3</dd>
-          </div>
-          <div>
-            <dt>People pictured</dt>
-            <dd>86</dd>
-          </div>
-          <div>
-            <dt>Downloads</dt>
-            <dd>8,902</dd>
-          </div>
-        </dl>
-
-        <div class="wp-notice wp-notice-warning">
-          <strong class="wp-notice-title">An upload is in progress</strong>
-          <p>
-            7 of 12 photos have uploaded. Uploads are open until 31 October.
-          </p>
-          <div class="wp-actions">
-            <a class="wp-button wp-button-sm" href="#uploads">Review uploads</a>
+            <a class="wp-button wp-button-brand" href="#uploads"
+              >Review uploads</a
+            >
           </div>
         </div>
 
         <div
           class="wp-tabs"
           role="tablist"
-          aria-label="Event"
+          aria-label="Catalog"
           data-wp-tabs="hash"
         >
           <button
@@ -151,11 +108,11 @@
           >
             Photos
           </button>
-          <button role="tab" type="button" aria-controls="photographers">
-            Photographers <span class="wp-tab-note">3</span>
+          <button role="tab" type="button" aria-controls="venues">
+            Venues <span class="wp-tab-note">6</span>
           </button>
           <button role="tab" type="button" aria-controls="uploads">
-            Uploads <span class="wp-tab-note">12</span>
+            Upload status <span class="wp-tab-note">7 of 10</span>
           </button>
           <button role="tab" type="button" aria-controls="about">About</button>
           <button role="tab" type="button" aria-controls="settings">
@@ -164,78 +121,9 @@
         </div>
 
         <div id="photos">
-          <details class="wp-details wp-details-narrow">
-            <summary>
-              Filters
-              <span class="wp-badge wp-badge-info" id="photo-filter-badge"
-                ><span>1</span
-                ><span class="wp-visually-hidden"> in use</span></span
-              >
-            </summary>
-            <div class="wp-details-body">
-              <form class="wp-filters" id="photo-filters" method="get">
-                <div class="wp-field wp-field-full">
-                  <label for="photo-q">Search</label>
-                  <div class="wp-input-wrap">
-                    <input
-                      id="photo-q"
-                      name="q"
-                      type="text"
-                      placeholder="Person or caption"
-                    />
-                    <button
-                      class="wp-input-button"
-                      type="submit"
-                      aria-label="Search"
-                    >
-                      &rarr;
-                    </button>
-                  </div>
-                </div>
-                <div class="wp-field wp-field-applied">
-                  <label for="photo-by">Photographer</label>
-                  <select id="photo-by" name="by">
-                    <option value="">Any</option>
-                    <option selected>Dorothea Lange</option>
-                    <option>Gordon Parks</option>
-                  </select>
-                </div>
-                <div class="wp-field-row">
-                  <div class="wp-field">
-                    <label for="photo-from">From</label>
-                    <input id="photo-from" name="from" type="date" />
-                  </div>
-                  <div class="wp-field">
-                    <label for="photo-to">To</label>
-                    <input id="photo-to" name="to" type="date" />
-                  </div>
-                </div>
-                <div class="wp-field">
-                  <label for="photo-status-filter">Status</label>
-                  <select id="photo-status-filter" name="status">
-                    <option value="">Any</option>
-                    <option>Published</option>
-                    <option>Draft</option>
-                  </select>
-                </div>
-                <div class="wp-actions">
-                  <button class="wp-button" type="submit">Filter</button>
-                  <button
-                    class="wp-button wp-button-quiet"
-                    type="button"
-                    id="photo-filters-clear"
-                  >
-                    Clear
-                  </button>
-                </div>
-              </form>
-            </div>
-          </details>
-
-          <div class="wp-section-head">
-            <h2 id="photos-heading" tabindex="-1">Photos</h2>
-            <span class="wp-text-sm wp-subtle">1,118</span>
-            <div class="wp-actions wp-push-end" role="group" aria-label="View">
+          <div class="wp-toolbar wp-toolbar-compact gallery-tools">
+            <h2 id="photos-heading" tabindex="-1">Highlights</h2>
+            <div class="wp-actions wp-push-start" role="group" aria-label="View">
               <button
                 class="wp-button wp-button-sm"
                 type="button"
@@ -253,318 +141,333 @@
                 Table
               </button>
             </div>
+            <input
+              id="photo-q"
+              type="search"
+              class="wp-input-sm"
+              aria-label="Search highlights"
+              placeholder="Search photos"
+            />
+            <select id="photo-venue" class="wp-input-sm" aria-label="Venue">
+              <option value="">All venues</option>
+            </select>
           </div>
 
-          <ul class="wp-tags">
+          <p class="wp-visually-hidden" id="photo-status" role="status"></p>
+          <p class="wp-empty" id="photo-empty" hidden>
+            No photos match. Try another name or venue.
+          </p>
+          <ul class="wp-photos wp-photos-lg" id="photo-grid">
             <li>
-              <button class="wp-tag" type="button" aria-pressed="true">
-                Portraits
+              <a
+                class="wp-photo"
+                href="https://www.loc.gov/resource/music.musgottlieb-03311/"
+                data-wp-lightbox="gottlieb-catalog"
+                data-wp-large="sample-jazz/03311.jpg"
+                data-wp-caption="Dizzy Gillespie · New York City, c. May 1947 · William P. Gottlieb"
+              >
+                <img
+                  src="sample-jazz/03311.jpg"
+                  alt="Gillespie playing trumpet against a patterned wall"
+                />
+              </a>
+              <span class="wp-photo-label"
+                ><span>Dizzy Gillespie</span>
+                <span class="wp-photo-meta">
+                  <span class="photo-place">New York City</span>,
+                  <span class="wp-nowrap">c. May 1947</span>
+                </span>
+              </span>
+              <button
+                class="wp-photo-toggle wp-photo-toggle-end"
+                type="button"
+                aria-pressed="true"
+                aria-label="Star Dizzy Gillespie"
+              >
+                ★
               </button>
             </li>
             <li>
-              <button class="wp-tag" type="button" aria-pressed="false">
-                Red carpet
+              <a
+                class="wp-photo"
+                href="https://www.loc.gov/resource/music.musgottlieb-04261/"
+                data-wp-lightbox="gottlieb-catalog"
+                data-wp-large="sample-jazz/04261.jpg"
+                data-wp-caption="Billie Holiday · Carnegie Hall, 1946–1948 · William P. Gottlieb"
+              >
+                <img
+                  src="sample-jazz/04261.jpg"
+                  alt="Holiday looking up, with a flower in her hair"
+                />
+              </a>
+              <span class="wp-photo-label"
+                ><span>Billie Holiday</span>
+                <span class="wp-photo-meta">
+                  <span class="photo-place">Carnegie Hall</span>,
+                  <span class="wp-nowrap">1946–1948</span>
+                </span>
+              </span>
+              <button
+                class="wp-photo-toggle wp-photo-toggle-end"
+                type="button"
+                aria-pressed="false"
+                aria-label="Star Billie Holiday"
+              >
+                ★
               </button>
             </li>
             <li>
-              <button class="wp-tag" type="button" aria-pressed="false">
-                Ceremony
+              <a
+                class="wp-photo"
+                href="https://www.loc.gov/resource/music.musgottlieb-06241/"
+                data-wp-lightbox="gottlieb-catalog"
+                data-wp-large="sample-jazz/06241.jpg"
+                data-wp-caption="Thelonious Monk · Minton's Playhouse, c. 1947 · William P. Gottlieb"
+              >
+                <img
+                  src="sample-jazz/06241.jpg"
+                  alt="Monk looking over his shoulder at the piano"
+                />
+              </a>
+              <span class="wp-photo-label"
+                ><span>Thelonious Monk</span>
+                <span class="wp-photo-meta">
+                  <span class="photo-place">Minton's Playhouse</span>,
+                  <span class="wp-nowrap">c. 1947</span>
+                </span>
+              </span>
+              <button
+                class="wp-photo-toggle wp-photo-toggle-end"
+                type="button"
+                aria-pressed="false"
+                aria-label="Star Thelonious Monk"
+              >
+                ★
               </button>
             </li>
             <li>
-              <button class="wp-tag" type="button" aria-pressed="false">
-                Group photos
+              <a
+                class="wp-photo"
+                href="https://www.loc.gov/resource/music.musgottlieb-09241/"
+                data-wp-lightbox="gottlieb-catalog"
+                data-wp-large="sample-jazz/09241.jpg"
+                data-wp-caption="Mary Lou Williams · CBS studio, c. 1947 · William P. Gottlieb"
+              >
+                <img
+                  src="sample-jazz/09241.jpg"
+                  alt="Williams smiling at the piano"
+                />
+              </a>
+              <span class="wp-photo-label"
+                ><span>Mary Lou Williams</span>
+                <span class="wp-photo-meta">
+                  <span class="photo-place">CBS studio</span>,
+                  <span class="wp-nowrap">c. 1947</span>
+                </span>
+              </span>
+              <button
+                class="wp-photo-toggle wp-photo-toggle-end"
+                type="button"
+                aria-pressed="false"
+                aria-label="Star Mary Lou Williams"
+              >
+                ★
+              </button>
+            </li>
+            <li>
+              <a
+                class="wp-photo"
+                href="https://www.loc.gov/resource/music.musgottlieb-00211/"
+                data-wp-lightbox="gottlieb-catalog"
+                data-wp-large="sample-jazz/00211.jpg"
+                data-wp-caption="Louis Armstrong · Carnegie Hall, c. 1947 · William P. Gottlieb"
+              >
+                <img
+                  src="sample-jazz/00211.jpg"
+                  alt="Armstrong in a white jacket playing trumpet"
+                />
+              </a>
+              <span class="wp-photo-label"
+                ><span>Louis Armstrong</span>
+                <span class="wp-photo-meta">
+                  <span class="photo-place">Carnegie Hall</span>,
+                  <span class="wp-nowrap">c. 1947</span>
+                </span>
+              </span>
+              <button
+                class="wp-photo-toggle wp-photo-toggle-end"
+                type="button"
+                aria-pressed="true"
+                aria-label="Star Louis Armstrong"
+              >
+                ★
+              </button>
+            </li>
+            <li>
+              <a
+                class="wp-photo"
+                href="https://www.loc.gov/resource/music.musgottlieb-11471/"
+                data-wp-lightbox="gottlieb-catalog"
+                data-wp-large="sample-jazz/11471.jpg"
+                data-wp-caption="Ella Fitzgerald · New York City, c. 1946 · William P. Gottlieb"
+              >
+                <img
+                  src="sample-jazz/11471.jpg"
+                  alt="Fitzgerald singing, seen from below"
+                />
+              </a>
+              <span class="wp-photo-label"
+                ><span>Ella Fitzgerald</span>
+                <span class="wp-photo-meta">
+                  <span class="photo-place">New York City</span>,
+                  <span class="wp-nowrap">c. 1946</span>
+                </span>
+              </span>
+              <button
+                class="wp-photo-toggle wp-photo-toggle-end"
+                type="button"
+                aria-pressed="false"
+                aria-label="Star Ella Fitzgerald"
+              >
+                ★
+              </button>
+            </li>
+            <li>
+              <a
+                class="wp-photo"
+                href="https://www.loc.gov/resource/music.musgottlieb-02511/"
+                data-wp-lightbox="gottlieb-catalog"
+                data-wp-large="sample-jazz/02511.jpg"
+                data-wp-caption="Duke Ellington · Aquarium, 1946–1948 · William P. Gottlieb"
+              >
+                <img
+                  src="sample-jazz/02511.jpg"
+                  alt="Ellington leaning over the piano keys"
+                />
+              </a>
+              <span class="wp-photo-label"
+                ><span>Duke Ellington</span>
+                <span class="wp-photo-meta">
+                  <span class="photo-place">Aquarium</span>,
+                  <span class="wp-nowrap">1946–1948</span>
+                </span>
+              </span>
+              <button
+                class="wp-photo-toggle wp-photo-toggle-end"
+                type="button"
+                aria-pressed="false"
+                aria-label="Star Duke Ellington"
+              >
+                ★
+              </button>
+            </li>
+            <li>
+              <a
+                class="wp-photo"
+                href="https://www.loc.gov/resource/music.musgottlieb-06901/"
+                data-wp-lightbox="gottlieb-catalog"
+                data-wp-large="sample-jazz/06901.jpg"
+                data-wp-caption="Charlie Parker · Carnegie Hall, c. 1947 · William P. Gottlieb"
+              >
+                <img
+                  src="sample-jazz/06901.jpg"
+                  alt="Parker holding his saxophone backstage"
+                />
+              </a>
+              <span class="wp-photo-label"
+                ><span>Charlie Parker</span>
+                <span class="wp-photo-meta">
+                  <span class="photo-place">Carnegie Hall</span>,
+                  <span class="wp-nowrap">c. 1947</span>
+                </span>
+              </span>
+              <button
+                class="wp-photo-toggle wp-photo-toggle-end"
+                type="button"
+                aria-pressed="false"
+                aria-label="Star Charlie Parker"
+              >
+                ★
+              </button>
+            </li>
+            <li>
+              <a
+                class="wp-photo"
+                href="https://www.loc.gov/resource/music.musgottlieb-04301/"
+                data-wp-lightbox="gottlieb-catalog"
+                data-wp-large="sample-jazz/04301.jpg"
+                data-wp-caption="Lena Horne and Lennie Hayton · New York City, 1946–1948 · William P. Gottlieb"
+              >
+                <img
+                  src="sample-jazz/04301.jpg"
+                  alt="Horne holding sheet music beside Hayton"
+                />
+              </a>
+              <span class="wp-photo-label"
+                ><span>Lena Horne and Lennie Hayton</span>
+                <span class="wp-photo-meta">
+                  <span class="photo-place">New York City</span>,
+                  <span class="wp-nowrap">1946–1948</span>
+                </span>
+              </span>
+              <button
+                class="wp-photo-toggle wp-photo-toggle-end"
+                type="button"
+                aria-pressed="false"
+                aria-label="Star Lena Horne and Lennie Hayton"
+              >
+                ★
+              </button>
+            </li>
+            <li>
+              <a
+                class="wp-photo"
+                href="https://www.loc.gov/resource/music.musgottlieb-03171/"
+                data-wp-lightbox="gottlieb-catalog"
+                data-wp-large="sample-jazz/03171.jpg"
+                data-wp-caption="Dizzy Gillespie and his band · Downbeat, c. 1947 · William P. Gottlieb"
+              >
+                <img
+                  src="sample-jazz/03171.jpg"
+                  alt="Gillespie and the horn section performing together"
+                />
+              </a>
+              <span class="wp-photo-label"
+                ><span>Dizzy Gillespie and his band</span>
+                <span class="wp-photo-meta">
+                  <span class="photo-place">Downbeat</span>,
+                  <span class="wp-nowrap">c. 1947</span>
+                </span>
+              </span>
+              <button
+                class="wp-photo-toggle wp-photo-toggle-end"
+                type="button"
+                aria-pressed="false"
+                aria-label="Star Dizzy Gillespie and his band"
+              >
+                ★
               </button>
             </li>
           </ul>
-
-          <p class="wp-visually-hidden" id="photo-status" role="status"></p>
-          <div class="wp-busy-region" id="photo-results">
-            <ul class="wp-photos" id="photo-grid">
-              <li>
-                <a
-                  class="wp-photo"
-                  href="sample-pearl-earring.jpg"
-                  data-wp-lightbox="event"
-                >
-                  <img
-                    src="sample-pearl-earring.jpg"
-                    alt="Girl with a Pearl Earring"
-                    width="500"
-                    height="592"
-                  />
-                  <span class="wp-photo-caption"
-                    >Girl with a Pearl Earring · The Hague</span
-                  >
-                </a>
-                <button
-                  class="wp-photo-toggle"
-                  type="button"
-                  aria-pressed="true"
-                  aria-label="Star Girl with a Pearl Earring"
-                >
-                  ★
-                </button>
-                <button
-                  class="wp-photo-toggle wp-photo-toggle-end"
-                  type="button"
-                  aria-pressed="false"
-                  aria-label="Select Girl with a Pearl Earring"
-                >
-                  ✓
-                </button>
-              </li>
-              <li>
-                <a
-                  class="wp-photo"
-                  href="sample-mona-lisa.jpg"
-                  data-wp-lightbox="event"
-                >
-                  <img
-                    src="sample-mona-lisa.jpg"
-                    alt="Mona Lisa"
-                    width="500"
-                    height="745"
-                    style="object-position: 50% 12%"
-                  />
-                  <span class="wp-photo-caption wp-photo-caption-always"
-                    >Needs a caption</span
-                  >
-                </a>
-                <button
-                  class="wp-photo-toggle"
-                  type="button"
-                  aria-pressed="false"
-                  aria-label="Star Mona Lisa"
-                >
-                  ★
-                </button>
-              </li>
-              <li>
-                <a
-                  class="wp-photo"
-                  href="sample-ermine.jpg"
-                  data-wp-lightbox="event"
-                  data-wp-caption="Lady with an Ermine, painted by Leonardo around 1490"
-                >
-                  <img
-                    src="sample-ermine.jpg"
-                    alt="Lady with an Ermine"
-                    width="500"
-                    height="672"
-                  />
-                  <span class="wp-photo-caption"
-                    >Lady with an Ermine · Kraków</span
-                  >
-                </a>
-                <button
-                  class="wp-photo-toggle"
-                  type="button"
-                  aria-pressed="true"
-                  aria-label="Star Lady with an Ermine"
-                >
-                  ★
-                </button>
-              </li>
-              <li>
-                <a
-                  class="wp-photo"
-                  href="sample-mona-lisa.jpg"
-                  data-wp-lightbox="event"
-                >
-                  <img
-                    src="sample-mona-lisa.jpg"
-                    alt="Mona Lisa, cropped lower"
-                    width="500"
-                    height="745"
-                    style="object-position: 50% 45%"
-                  />
-                  <span class="wp-photo-caption"
-                    >Mona Lisa · Paris · second crop</span
-                  >
-                </a>
-                <button
-                  class="wp-photo-toggle"
-                  type="button"
-                  aria-pressed="false"
-                  aria-label="Star Mona Lisa, second crop"
-                >
-                  ★
-                </button>
-              </li>
-              <li>
-                <a
-                  class="wp-photo"
-                  href="sample-ermine.jpg"
-                  data-wp-lightbox="event"
-                >
-                  <img
-                    src="sample-ermine.jpg"
-                    alt="Lady with an Ermine, cropped lower"
-                    width="500"
-                    height="672"
-                    style="object-position: 50% 70%"
-                  />
-                  <span class="wp-photo-caption"
-                    >Lady with an Ermine · Kraków · second crop</span
-                  >
-                </a>
-                <button
-                  class="wp-photo-toggle"
-                  type="button"
-                  aria-pressed="false"
-                  aria-label="Star Lady with an Ermine, second crop"
-                >
-                  ★
-                </button>
-              </li>
-              <li>
-                <a
-                  class="wp-photo"
-                  href="sample-pearl-earring.jpg"
-                  data-wp-lightbox="event"
-                >
-                  <img
-                    src="sample-pearl-earring.jpg"
-                    alt="Girl with a Pearl Earring, cropped lower"
-                    width="500"
-                    height="592"
-                    style="object-position: 50% 80%"
-                  />
-                  <span class="wp-photo-caption"
-                    >Girl with a Pearl Earring · The Hague · second crop</span
-                  >
-                </a>
-                <button
-                  class="wp-photo-toggle"
-                  type="button"
-                  aria-pressed="false"
-                  aria-label="Star Girl with a Pearl Earring, second crop"
-                >
-                  ★
-                </button>
-              </li>
-            </ul>
-
-            <div
-              class="wp-table-scroll wp-table-card"
-              id="photo-table"
-              tabindex="0"
-              role="region"
-              aria-label="Photos"
-              hidden
-            >
-              <table class="wp-table wp-table-wide wp-table-middle">
-                <thead>
-                  <tr>
-                    <th><span class="wp-visually-hidden">Photo</span></th>
-                    <th data-wp-sort>File</th>
-                    <th data-wp-sort>Uploaded</th>
-                    <th data-wp-sort="number" class="wp-num">Size</th>
-                    <th>Status</th>
-                    <th><span class="wp-visually-hidden">Actions</span></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>
-                      <span class="wp-thumb wp-thumb-sm"
-                        ><img src="sample-pearl-earring.jpg" alt=""
-                      /></span>
-                    </td>
-                    <td>Girl with a Pearl Earring.jpg</td>
-                    <td data-wp-value="2026-10-18">18 October</td>
-                    <td class="wp-num">4.1 MB</td>
-                    <td><span class="wp-dot"></span>Published</td>
-                    <td>
-                      <div class="wp-actions">
-                        <button
-                          class="wp-button wp-button-sm"
-                          type="button"
-                          data-wp-toggle="detail-pearl-earring"
-                          aria-expanded="false"
-                        >
-                          Details
-                          <span class="wp-visually-hidden"
-                            >for Girl with a Pearl Earring.jpg</span
-                          >
-                          <span class="wp-chevron"></span>
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr id="detail-pearl-earring" data-wp-detail hidden>
-                    <td colspan="6">3,000 × 3,552 pixels · CC BY-SA 4.0</td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <span class="wp-thumb wp-thumb-sm"
-                        ><img src="sample-mona-lisa.jpg" alt=""
-                      /></span>
-                    </td>
-                    <td>Mona Lisa.jpg</td>
-                    <td data-wp-value="2026-10-19">19 October</td>
-                    <td class="wp-num">6.8 MB</td>
-                    <td><span class="wp-dot wp-dot-off"></span>Draft</td>
-                    <td>
-                      <div class="wp-actions">
-                        <button
-                          class="wp-button wp-button-sm"
-                          type="button"
-                          data-wp-toggle="detail-mona-lisa"
-                          aria-expanded="false"
-                        >
-                          Details
-                          <span class="wp-visually-hidden"
-                            >for Mona Lisa.jpg</span
-                          >
-                          <span class="wp-chevron"></span>
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr id="detail-mona-lisa" data-wp-detail hidden>
-                    <td colspan="6">3,000 × 4,470 pixels · Needs a caption</td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <span class="wp-thumb wp-thumb-sm"
-                        ><img src="sample-ermine.jpg" alt=""
-                      /></span>
-                    </td>
-                    <td>Lady with an Ermine.jpg</td>
-                    <td data-wp-value="2026-10-19">19 October</td>
-                    <td class="wp-num">3.2 MB</td>
-                    <td><span class="wp-dot"></span>Published</td>
-                    <td>
-                      <div class="wp-actions">
-                        <button
-                          class="wp-button wp-button-sm"
-                          type="button"
-                          data-wp-toggle="detail-ermine"
-                          aria-expanded="false"
-                        >
-                          Details
-                          <span class="wp-visually-hidden"
-                            >for Lady with an Ermine.jpg</span
-                          >
-                          <span class="wp-chevron"></span>
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr id="detail-ermine" data-wp-detail hidden>
-                    <td colspan="6">3,000 × 4,032 pixels · CC BY-SA 4.0</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="wp-loading-overlay">
-              <div class="wp-loading">
-                <span class="wp-spinner"></span>Loading photos...
-              </div>
-            </div>
+          <div
+            class="wp-table-scroll wp-table-card"
+            id="photo-table"
+            tabindex="0"
+            role="region"
+            aria-label="Highlights"
+            hidden
+          >
+            <table class="wp-table wp-table-middle">
+              <thead>
+                <tr>
+                  <th><span class="wp-visually-hidden">Photo</span></th>
+                  <th data-wp-sort>Subject</th>
+                  <th data-wp-sort>Location and date</th>
+                  <th>Source</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
           </div>
 
           <nav class="wp-pager" id="photo-pager" aria-label="Photo pages">
@@ -576,7 +479,7 @@
             >
               ← Previous
             </button>
-            <span class="wp-pager-info" role="status">Page 1 of 187</span>
+            <span class="wp-pager-info" role="status">Page 1 of 2</span>
             <button
               class="wp-button wp-button-sm"
               type="button"
@@ -585,280 +488,193 @@
               Next →
             </button>
           </nav>
+          <p class="wp-text-sm wp-subtle">
+            Public domain photographs from the
+            <a
+              href="https://www.loc.gov/collections/jazz-photography-of-william-p-gottlieb/about-this-collection/"
+              >Library of Congress</a
+            >.
+          </p>
         </div>
 
-        <div id="photographers" tabindex="0" hidden>
-          <div class="wp-section-head">
-            <h2>Photographers</h2>
-            <span class="wp-text-sm wp-subtle">3</span>
-            <button
-              class="wp-button wp-button-sm wp-push-end"
-              type="button"
-              data-wp-dialog="invite-dialog"
-            >
-              Invite by email
-            </button>
-          </div>
-
+        <div id="venues" tabindex="0" hidden>
           <div
             class="wp-grid"
             style="
               --wp-grid-columns: 2;
-              --wp-grid-min: 20rem;
+              --wp-grid-min: 18rem;
               --wp-grid-gap: var(--wp-space-xl);
             "
           >
             <div>
-              <ul class="wp-rows">
+              <div class="wp-section-head">
+                <h2>Venues</h2>
+                <span class="wp-text-sm wp-subtle">6 places</span>
+              </div>
+              <ul class="wp-rows" id="venue-list">
                 <li>
-                  <a
-                    href="sample.html"
-                    aria-current="true"
-                    data-details="details-lange"
+                  <button
+                    type="button"
+                    class="wp-row-select"
+                    aria-controls="venue-detail"
+                    aria-pressed="true"
+                    data-venue="Carnegie Hall"
+                    data-description="Concert hall · New York City"
+                    data-dates="1946–1948"
                   >
-                    <span class="wp-avatar wp-avatar-sm"
-                      ><img src="sample-pearl-earring.jpg" alt=""
-                    /></span>
-                    <span>
-                      <span class="wp-row-title">Dorothea Lange</span>
-                      <span class="wp-row-meta"
-                        >Lead photographer · 1,118 photos</span
-                      >
-                    </span>
-                    <span class="wp-chevron"></span>
-                  </a>
+                    <span
+                      ><span class="wp-row-title">Carnegie Hall</span
+                      ><span class="wp-row-meta"
+                        >Concert hall</span
+                      ></span
+                    ><span class="wp-chevron"></span>
+                  </button>
                 </li>
                 <li>
-                  <a href="sample.html" data-details="details-parks">
-                    <span class="wp-avatar wp-avatar-sm"
-                      ><img src="data:," alt="" data-wp-initials="GP"
-                    /></span>
-                    <span>
-                      <span class="wp-row-title">Gordon Parks</span>
-                      <span class="wp-row-meta">Photographer · 86 photos</span>
-                    </span>
-                    <span class="wp-chevron"></span>
-                  </a>
+                  <button
+                    type="button"
+                    class="wp-row-select"
+                    aria-controls="venue-detail"
+                    aria-pressed="false"
+                    data-venue="Minton's Playhouse"
+                    data-description="Jazz club · Harlem"
+                    data-dates="c. 1947"
+                  >
+                    <span
+                      ><span class="wp-row-title">Minton's Playhouse</span
+                      ><span class="wp-row-meta"
+                        >Jazz club</span
+                      ></span
+                    ><span class="wp-chevron"></span>
+                  </button>
                 </li>
                 <li>
-                  <div class="wp-media">
-                    <span class="wp-avatar wp-avatar-sm" aria-hidden="true"
-                      >BA</span
-                    >
-                    <div class="wp-media-body">
-                      <span class="wp-row-title">Berenice Abbott</span>
-                      <span class="wp-row-meta">Invited 2 October</span>
-                    </div>
-                    <div class="wp-actions">
-                      <span class="wp-badge wp-badge-warning">Pending</span>
-                      <button
-                        class="wp-button wp-button-sm"
-                        type="button"
-                        data-done="Invitation sent."
-                      >
-                        Resend
-                      </button>
-                    </div>
-                  </div>
+                  <button
+                    type="button"
+                    class="wp-row-select"
+                    aria-controls="venue-detail"
+                    aria-pressed="false"
+                    data-venue="CBS studio"
+                    data-description="Recording studio · New York City"
+                    data-dates="c. 1947"
+                  >
+                    <span
+                      ><span class="wp-row-title">CBS studio</span
+                      ><span class="wp-row-meta"
+                        >Recording studio</span
+                      ></span
+                    ><span class="wp-chevron"></span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    class="wp-row-select"
+                    aria-controls="venue-detail"
+                    aria-pressed="false"
+                    data-venue="Aquarium"
+                    data-description="Nightclub · New York City"
+                    data-dates="1946–1948"
+                  >
+                    <span
+                      ><span class="wp-row-title">Aquarium</span
+                      ><span class="wp-row-meta"
+                        >Nightclub</span
+                      ></span
+                    ><span class="wp-chevron"></span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    class="wp-row-select"
+                    aria-controls="venue-detail"
+                    aria-pressed="false"
+                    data-venue="Downbeat"
+                    data-description="Jazz club · New York City"
+                    data-dates="c. 1947"
+                  >
+                    <span
+                      ><span class="wp-row-title">Downbeat</span
+                      ><span class="wp-row-meta"
+                        >Jazz club</span
+                      ></span
+                    ><span class="wp-chevron"></span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    class="wp-row-select"
+                    aria-controls="venue-detail"
+                    aria-pressed="false"
+                    data-venue="New York City"
+                    data-description="Venue unlisted in caption"
+                    data-dates="1946–1948"
+                  >
+                    <span
+                      ><span class="wp-row-title">New York City</span
+                      ><span class="wp-row-meta"
+                        >Venue unlisted</span
+                      ></span
+                    ><span class="wp-chevron"></span>
+                  </button>
                 </li>
               </ul>
-
-              <div class="wp-field">
-                <label for="photographer-search">Add a photographer</label>
-                <div class="wp-combo">
-                  <input
-                    id="photographer-search"
-                    type="text"
-                    placeholder="Start typing a name"
-                  />
-                </div>
-              </div>
             </div>
-
-            <div class="wp-card" id="details-lange">
-              <div class="wp-media">
-                <span class="wp-avatar wp-avatar-lg"
-                  ><img src="sample-pearl-earring.jpg" alt=""
-                /></span>
-                <div class="wp-media-body">
-                  <h3>Dorothea Lange</h3>
-                  <p class="wp-subtle">Lead photographer · San Francisco</p>
-                  <ul class="wp-tags">
-                    <li>
-                      <span class="wp-badge wp-badge-success">Confirmed</span>
-                    </li>
-                    <li><span class="wp-badge">Press pass</span></li>
-                  </ul>
-                </div>
-              </div>
-              <!-- prettier-ignore -->
-              <p class="wp-user-text">Portrait and documentary photographer.&#10;Covers book and film events on both coasts.</p>
+            <div class="wp-card" id="venue-detail" aria-live="polite">
+              <h3>Carnegie Hall</h3>
+              <p class="wp-subtle">Concert hall · New York City</p>
               <dl class="wp-dl wp-dl-stacked">
                 <div>
-                  <dt>Email</dt>
-                  <dd>dorothea@example.com</dd>
+                  <dt>Photos</dt>
+                  <dd id="venue-count">3</dd>
                 </div>
                 <div>
-                  <dt>Joined</dt>
-                  <dd>12 September</dd>
+                  <dt>Photo dates</dt>
+                  <dd id="venue-dates">1946–1948</dd>
                 </div>
                 <div>
-                  <dt>Last upload</dt>
-                  <dd>18 October</dd>
+                  <dt>Subjects</dt>
+                  <dd id="venue-subjects">Billie Holiday, Louis Armstrong, Charlie Parker</dd>
                 </div>
               </dl>
-              <div class="wp-actions">
-                <button
-                  class="wp-button wp-button-full"
-                  type="button"
-                  data-done="Sent a reminder to Dorothea Lange."
-                >
-                  Send a reminder
-                </button>
-                <button
-                  class="wp-link-button wp-link-button-danger"
-                  type="button"
-                  data-wp-confirm="Remove Dorothea Lange from this event?"
-                  data-wp-confirm-body="The 1,118 photos stay in the library."
-                  data-wp-confirm-label="Remove"
-                  data-wp-confirm-danger
-                  data-done="Removed Dorothea Lange."
-                >
-                  Remove from event
-                </button>
-              </div>
+              <button
+                type="button"
+                class="wp-button wp-button-sm"
+                id="show-venue-photos"
+              >
+                View these photos
+              </button>
             </div>
-
-            <div class="wp-card" id="details-parks" hidden>
-              <div class="wp-media">
-                <span class="wp-avatar wp-avatar-lg" aria-hidden="true"
-                  >GP</span
-                >
-                <div class="wp-media-body">
-                  <h3>Gordon Parks</h3>
-                  <p class="wp-subtle">Photographer · Toronto</p>
-                  <ul class="wp-tags">
-                    <li>
-                      <span class="wp-badge wp-badge-success">Confirmed</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-              <!-- prettier-ignore -->
-              <p class="wp-user-text">Photojournalist and filmmaker.&#10;Joins for the ceremony and the group photo.</p>
-              <dl class="wp-dl wp-dl-stacked">
-                <div>
-                  <dt>Email</dt>
-                  <dd>gordon@example.com</dd>
-                </div>
-                <div>
-                  <dt>Joined</dt>
-                  <dd>20 September</dd>
-                </div>
-                <div>
-                  <dt>Last upload</dt>
-                  <dd>19 October</dd>
-                </div>
-              </dl>
-              <div class="wp-actions">
-                <button
-                  class="wp-button wp-button-full"
-                  type="button"
-                  data-done="Sent a reminder to Gordon Parks."
-                >
-                  Send a reminder
-                </button>
-                <button
-                  class="wp-link-button wp-link-button-danger"
-                  type="button"
-                  data-wp-confirm="Remove Gordon Parks from this event?"
-                  data-wp-confirm-body="The 86 photos stay in the library."
-                  data-wp-confirm-label="Remove"
-                  data-wp-confirm-danger
-                  data-done="Removed Gordon Parks."
-                >
-                  Remove from event
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="wp-section-head">
-            <h2>Coverage</h2>
-          </div>
-          <div
-            class="wp-table-scroll wp-table-card"
-            tabindex="0"
-            role="region"
-            aria-label="Coverage"
-          >
-            <table class="wp-table wp-table-wide wp-table-middle">
-              <thead>
-                <tr>
-                  <th data-wp-sort>Photographer</th>
-                  <th data-wp-sort>City</th>
-                  <th data-wp-sort="number" class="wp-num">Events</th>
-                  <th data-wp-sort="number" class="wp-num">Photos</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Dorothea Lange</td>
-                  <td>San Francisco</td>
-                  <td class="wp-num">12</td>
-                  <td class="wp-num">1,118</td>
-                  <td>
-                    <span class="wp-badge wp-badge-success">Confirmed</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>Gordon Parks</td>
-                  <td>Toronto</td>
-                  <td class="wp-num">3</td>
-                  <td class="wp-num">86</td>
-                  <td>
-                    <span class="wp-badge wp-badge-success">Confirmed</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>Berenice Abbott</td>
-                  <td>New York</td>
-                  <td class="wp-num">0</td>
-                  <td class="wp-num">0</td>
-                  <td>
-                    <span class="wp-badge wp-badge-warning">Pending</span>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
           </div>
         </div>
 
         <div id="uploads" hidden>
+          <p class="wp-subtle">Target review date: 31 May 1947.</p>
           <ol class="wp-steps">
             <li class="wp-step-done">
               <a href="sample.html"
                 >Choose photos <span class="wp-visually-hidden">(done)</span></a
               >
             </li>
-            <li aria-current="step"><span>Upload</span></li>
+            <li aria-current="step"><span>Add photos</span></li>
             <li><span>Captions</span></li>
             <li><span>Publish</span></li>
           </ol>
 
           <div class="wp-field">
-            <label for="upload-progress">Uploading 7 of 12</label>
-            <progress id="upload-progress" max="12" value="7">7 of 12</progress>
+            <label for="upload-progress">7 of 10 photos added</label>
+            <progress id="upload-progress" max="10" value="7">7 of 10</progress>
           </div>
           <p class="wp-text-sm">
             <span class="wp-text-success">7 saved</span> ·
             <span class="wp-text-danger">1 failed</span> ·
-            <span class="wp-subtle">4 waiting</span>
+            <span class="wp-subtle">2 waiting</span>
           </p>
 
           <div class="wp-notice wp-notice-error" role="alert">
-            <p>Couldn't upload Lady with an Ermine.jpg.</p>
+            <p>Couldn't upload Thelonious Monk.jpg.</p>
             <div class="wp-actions">
               <button
                 class="wp-button wp-button-sm"
@@ -874,12 +690,10 @@
             <li>
               <div class="wp-media">
                 <span class="wp-thumb"
-                  ><img src="sample-pearl-earring.jpg" alt=""
+                  ><img src="sample-jazz/03311.jpg" alt=""
                 /></span>
                 <div class="wp-media-body">
-                  <span class="wp-row-title"
-                    >Girl with a Pearl Earring.jpg</span
-                  >
+                  <span class="wp-row-title">Dizzy Gillespie.jpg</span>
                   <span class="wp-row-meta"
                     ><span class="wp-dot"></span>Saved · 4.1 MB</span
                   >
@@ -892,9 +706,7 @@
                     aria-expanded="false"
                   >
                     Edit
-                    <span class="wp-visually-hidden"
-                      >Girl with a Pearl Earring.jpg</span
-                    >
+                    <span class="wp-visually-hidden">Dizzy Gillespie.jpg</span>
                     <span class="wp-chevron"></span>
                   </button>
                 </div>
@@ -903,10 +715,10 @@
             <li>
               <div class="wp-media">
                 <span class="wp-thumb"
-                  ><img src="sample-mona-lisa.jpg" alt=""
+                  ><img src="sample-jazz/04261.jpg" alt=""
                 /></span>
                 <div class="wp-media-body">
-                  <span class="wp-row-title">Mona Lisa.jpg</span>
+                  <span class="wp-row-title">Billie Holiday.jpg</span>
                   <span class="wp-row-meta"
                     ><span class="wp-dot wp-dot-pending"></span>Uploading · 6.8
                     MB</span
@@ -916,9 +728,11 @@
             </li>
             <li>
               <div class="wp-media">
-                <span class="wp-thumb">No image</span>
+                <span class="wp-thumb"
+                  ><img src="sample-jazz/06241.jpg" alt=""
+                /></span>
                 <div class="wp-media-body">
-                  <span class="wp-row-title">Lady with an Ermine.jpg</span>
+                  <span class="wp-row-title">Thelonious Monk.jpg</span>
                   <span class="wp-row-meta"
                     ><span class="wp-dot wp-dot-error"></span>Failed · 3.2
                     MB</span
@@ -928,9 +742,11 @@
             </li>
             <li>
               <div class="wp-media">
-                <span class="wp-thumb">No image</span>
+                <span class="wp-thumb"
+                  ><img src="sample-jazz/11471.jpg" alt=""
+                /></span>
                 <div class="wp-media-body">
-                  <span class="wp-row-title">Portrait of a Man.jpg</span>
+                  <span class="wp-row-title">Ella Fitzgerald.jpg</span>
                   <span class="wp-row-meta"
                     ><span class="wp-dot wp-dot-off"></span>Waiting · 5.0
                     MB</span
@@ -948,11 +764,11 @@
           >
             <div class="wp-media">
               <span class="wp-thumb wp-thumb-lg"
-                ><img src="sample-pearl-earring.jpg" alt=""
+                ><img src="sample-jazz/03311.jpg" alt=""
               /></span>
               <div class="wp-media-body">
-                <h3>Girl with a Pearl Earring.jpg</h3>
-                <p class="wp-subtle">Uploaded 18 October · 4.1 MB</p>
+                <h3>Dizzy Gillespie.jpg</h3>
+                <p class="wp-subtle">Uploaded 17 May · 4.1 MB</p>
               </div>
             </div>
             <div class="wp-field">
@@ -961,7 +777,7 @@
                 <input
                   id="photo-file-name"
                   type="text"
-                  value="Girl with a Pearl Earring"
+                  value="Dizzy Gillespie"
                   aria-describedby="photo-file-ext"
                 />
                 <span class="wp-input-suffix" id="photo-file-ext">.jpg</span>
@@ -975,7 +791,7 @@
               <input
                 id="photo-caption"
                 type="text"
-                value="Girl with a Pearl Earring, around 1665"
+                value="Dizzy Gillespie, 1947"
               />
             </div>
             <div class="wp-field">
@@ -989,7 +805,7 @@
                 data-wp-dialog="event-dialog"
               >
                 <span class="wp-truncate" id="photo-event-value"
-                  >The WikiPortraits Awards</span
+                  >William P. Gottlieb Jazz Photo Catalog</span
                 >
                 <span class="wp-chevron"></span>
               </button>
@@ -1007,11 +823,11 @@
                 </button>
               </li>
               <li class="wp-tag">
-                Red carpet
+                Jazz
                 <button
                   class="wp-tag-remove"
                   type="button"
-                  aria-label="Remove Red carpet"
+                  aria-label="Remove Jazz"
                 >
                   &times;
                 </button>
@@ -1024,7 +840,7 @@
 
           <div class="wp-actions wp-actions-stacked">
             <span class="wp-text-sm wp-subtle wp-push-start"
-              >You can publish once all 12 photos have uploaded.</span
+              >You can publish the catalog once all 10 photos are ready.</span
             >
             <button
               class="wp-button wp-button-soft"
@@ -1034,12 +850,30 @@
               Save as draft
             </button>
             <button class="wp-button wp-button-brand" type="button" disabled>
-              Publish 12 photos
+              Publish 10 photos
             </button>
           </div>
         </div>
 
         <div id="about" tabindex="0" hidden>
+          <dl class="wp-stats">
+            <div>
+              <dt>Photos</dt>
+              <dd>10</dd>
+            </div>
+            <div>
+              <dt>Contributors</dt>
+              <dd>3</dd>
+            </div>
+            <div>
+              <dt>People pictured</dt>
+              <dd>8</dd>
+            </div>
+            <div>
+              <dt>Downloads</dt>
+              <dd>126</dd>
+            </div>
+          </dl>
           <div
             class="wp-grid"
             style="
@@ -1050,32 +884,22 @@
           >
             <div class="wp-prose">
               <p class="wp-text-lg wp-subtle">
-                This is a page about the event.
+                A sample page showing Halide components, with a catalog of
+                William P. Gottlieb's New York jazz portraits, sourced from the
+                Library of Congress.
               </p>
               <p class="wp-clamp" data-wp-clamp style="--wp-clamp-lines: 2">
-                This is a paragraph of text that is limited to two lines. Users
-                can click "Read more..." to expand the text and keep reading.
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-                eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
-                enim ad minim veniam, quis nostrud exercitation ullamco laboris
-                nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor
-                in reprehenderit in voluptate velit esse cillum dolore eu fugiat
-                nulla pariatur. Excepteur sint occaecat cupidatat non proident,
-                sunt in culpa qui officia deserunt mollit anim id est laborum.
+                These portraits come from the Library of Congress and date from
+                1946 to 1948.
               </p>
-              <h3>Shot list</h3>
-              <ul>
-                <li>Red carpet arrivals</li>
-                <li>Winners at the podium</li>
-              </ul>
               <blockquote>
-                <p>Photograph every finalist.</p>
+                <p>Photos are in the public domain.</p>
               </blockquote>
               <h3>Embed</h3>
               <div class="wp-code-wrap">
                 <pre
                   class="wp-code"
-                ><code id="embed-code">&lt;iframe src="https://halide.wikiportraits.org/sample" width="640" height="480" title="The WikiPortraits Awards photos"&gt;&lt;/iframe&gt;</code></pre>
+                ><code id="embed-code">&lt;iframe src="https://halide.wikiportraits.org/sample" width="640" height="480" title="William P. Gottlieb Jazz Photo Catalog photos"&gt;&lt;/iframe&gt;</code></pre>
                 <button
                   class="wp-button wp-button-sm"
                   type="button"
@@ -1090,25 +914,17 @@
               <div class="wp-card">
                 <dl class="wp-dl">
                   <div>
-                    <dt>Dates</dt>
-                    <dd>17 October 2026</dd>
-                  </div>
-                  <div>
-                    <dt>Organizer</dt>
-                    <dd>
-                      <a
-                        class="wp-new-tab"
-                        href="https://wikiportraits.org/"
-                        target="_blank"
-                        rel="noopener"
-                        >WikiPortraits</a
-                      >
-                    </dd>
+                    <dt>Photo dates</dt>
+                    <dd>1946–1948</dd>
                   </div>
                   <div>
                     <dt>License</dt>
                     <dd>
-                      <a class="wp-badge" href="sample.html">CC BY-SA 4.0</a>
+                      <a
+                        class="wp-badge"
+                        href="https://www.loc.gov/collections/jazz-photography-of-william-p-gottlieb/about-this-collection/"
+                        >Public domain</a
+                      >
                     </dd>
                   </div>
                   <div>
@@ -1123,36 +939,32 @@
               <ul class="wp-tags">
                 <li class="wp-tag">Portrait</li>
                 <li><a class="wp-tag" href="sample.html">New York</a></li>
-                <li class="wp-tag">Literature</li>
+                <li class="wp-tag">Jazz</li>
               </ul>
-              <a class="wp-card" href="sample.html">
-                <h3>Photographer guidelines</h3>
-                <p class="wp-subtle">Shooting, captions, and uploads.</p>
+              <a
+                class="wp-card"
+                href="https://www.loc.gov/collections/jazz-photography-of-william-p-gottlieb/about-this-collection/"
+              >
+                <h3>Library of Congress collection</h3>
+                <p class="wp-subtle">
+                  Browse William P. Gottlieb's jazz photographs.
+                </p>
               </a>
             </div>
           </div>
 
-          <details class="wp-details" open>
-            <summary>Reuse and credit</summary>
-            <div class="wp-details-body">
-              <ul>
-                <li>Credit the photographer.</li>
-                <li>Link to the license.</li>
-              </ul>
-            </div>
-          </details>
           <details class="wp-details">
-            <summary>Event data</summary>
+            <summary>Catalog data</summary>
             <div class="wp-details-body">
               <pre
                 class="wp-code"
-              ><code>{ "title": "The WikiPortraits Awards", "city": "New York", "photos": 1204 }</code></pre>
+              ><code>{ "title": "William P. Gottlieb Jazz Photo Catalog", "city": "New York", "date": "1947-05-01", "photos": 10 }</code></pre>
             </div>
           </details>
 
           <details>
             <summary class="wp-section-head">
-              <h2>Past years</h2>
+              <h2>Other catalog records</h2>
               <span class="wp-chevron"></span>
             </summary>
             <ul class="wp-rows">
@@ -1160,9 +972,9 @@
                 <a href="sample.html">
                   <span>
                     <span class="wp-row-title"
-                      >The WikiPortraits Awards 2025</span
+                      >Dizzy Gillespie at Downbeat</span
                     >
-                    <span class="wp-row-meta">986 photos</span>
+                    <span class="wp-row-meta">928 records</span>
                   </span>
                   <span class="wp-chevron"></span>
                 </a>
@@ -1171,9 +983,9 @@
                 <a href="sample.html">
                   <span>
                     <span class="wp-row-title"
-                      >The WikiPortraits Awards 2024</span
+                      >Billie Holiday at Carnegie Hall</span
                     >
-                    <span class="wp-row-meta">412 photos</span>
+                    <span class="wp-row-meta">18 photos · 1946</span>
                   </span>
                   <span class="wp-chevron"></span>
                 </a>
@@ -1185,8 +997,8 @@
             <h2>Notes</h2>
           </div>
           <div class="wp-empty">
-            <strong class="wp-empty-title">No notes yet</strong>Photographers
-            see notes here.
+            <strong class="wp-empty-title">No notes yet</strong>Contributors see
+            notes here.
           </div>
         </div>
 
@@ -1203,11 +1015,11 @@
               </button>
             </div>
             <div class="wp-field">
-              <label for="event-name">Event name</label>
+              <label for="event-name">Catalog name</label>
               <input
                 id="event-name"
                 type="text"
-                value="The WikiPortraits Awards"
+                value="William P. Gottlieb Jazz Photo Catalog"
               />
             </div>
             <div class="wp-field">
@@ -1259,7 +1071,11 @@
             <div class="wp-field">
               <label for="event-credit">Credit line</label>
               <div class="wp-input-wrap">
-                <input id="event-credit" type="text" value="WikiPortraits" />
+                <input
+                  id="event-credit"
+                  type="text"
+                  value="William P. Gottlieb/Ira and Leonore S. Gershwin Fund Collection, Music Division, Library of Congress"
+                />
                 <button
                   class="wp-input-button wp-input-clear"
                   type="button"
@@ -1270,7 +1086,7 @@
               </div>
             </div>
             <div class="wp-field">
-              <label for="event-notes">Notes for photographers</label>
+              <label for="event-notes">Notes for contributors</label>
               <textarea
                 id="event-notes"
                 aria-describedby="event-notes-hint"
@@ -1280,7 +1096,7 @@
               >
             </div>
             <div class="wp-field">
-              <label for="event-id">Event ID</label>
+              <label for="event-id">Catalog ID</label>
               <input id="event-id" type="text" value="event-12" disabled />
             </div>
             <fieldset class="wp-card">
@@ -1310,10 +1126,10 @@
               <legend>Who can upload</legend>
               <div class="wp-checks">
                 <label class="wp-check"
-                  ><input type="checkbox" checked /> Lead photographer</label
+                  ><input type="checkbox" checked /> Lead cataloger</label
                 >
                 <label class="wp-check"
-                  ><input type="checkbox" checked /> Photographers</label
+                  ><input type="checkbox" checked /> Contributors</label
                 >
                 <label class="wp-check"
                   ><input type="checkbox" /> Editors</label
@@ -1338,7 +1154,7 @@
                   <span
                     >Private
                     <span class="wp-hint"
-                      >Only the event's photographers.</span
+                      >Only this catalog's contributors.</span
                     ></span
                   ></label
                 >
@@ -1348,11 +1164,11 @@
               <button
                 class="wp-button wp-button-danger wp-push-start"
                 type="button"
-                data-wp-confirm="Delete this event?"
-                data-wp-confirm-body="Its 1,204 photos stay in the library."
+                data-wp-confirm="Delete this catalog?"
+                data-wp-confirm-body="Its 10 photos stay in the library."
                 data-wp-confirm-label="Delete"
                 data-wp-confirm-danger
-                data-done="Deleted the event."
+                data-done="Deleted the catalog."
               >
                 Delete
               </button>
@@ -1364,78 +1180,19 @@
           </form>
         </div>
       </div>
-
-      <section class="wp-section wp-section-alt">
-        <div class="wp-container">
-          <h2 class="wp-title-lg">More events</h2>
-          <ul class="wp-grid">
-            <li class="wp-card">
-              <h3>Toronto International Film Festival</h3>
-              <p class="wp-subtle">Toronto · 4–14 September</p>
-              <span class="wp-badge wp-badge-info">New</span>
-              <p class="wp-card-foot">
-                <a href="sample.html">Photos</a>
-              </p>
-            </li>
-            <li class="wp-card">
-              <h3>Comic-Con</h3>
-              <p class="wp-subtle">San Diego · 24–27 July</p>
-              <span class="wp-badge">Draft</span>
-              <p class="wp-card-foot">
-                <a href="sample.html">Photos</a>
-              </p>
-            </li>
-            <li class="wp-card">
-              <h3>City Photo Walk</h3>
-              <p class="wp-subtle">Chicago · 3 May</p>
-              <span class="wp-badge wp-badge-error">Canceled</span>
-              <p class="wp-card-foot">
-                <a href="sample.html">Photos</a>
-              </p>
-            </li>
-          </ul>
-          <div class="wp-actions">
-            <a class="wp-button wp-button-lg" href="sample.html"
-              >Browse all events</a
-            >
-          </div>
-        </div>
-      </section>
     </main>
 
     <footer class="wp-footer">
       <div class="wp-footer-inner">
-        <div class="wp-footer-columns">
-          <div>
-            <h2 class="wp-footer-heading">Halide UI</h2>
-            <p>Styles and scripts for WikiPortraits websites.</p>
-          </div>
-          <div>
-            <h2 class="wp-footer-heading">Documentation</h2>
-            <ul class="wp-footer-links">
-              <li><a href="setup.html">Setup</a></li>
-              <li><a href="components.html#tokens">Foundations</a></li>
-              <li><a href="components.html">Components</a></li>
-              <li><a href="components.html#script">JavaScript</a></li>
-              <li><a href="sample.html">Sample</a></li>
-            </ul>
-          </div>
-          <div>
-            <h2 class="wp-footer-heading">WikiPortraits</h2>
-            <ul class="wp-footer-links">
-              <li><a href="https://wikiportraits.org/">WikiPortraits</a></li>
-              <li>
-                <a href="https://photos.wikiportraits.org/">Photo collection</a>
-              </li>
-              <li>
-                <a href="https://hub.wikiportraits.org/">Event Coverage Hub</a>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <p class="wp-footer-divider">
-          The events, people, and numbers on this page are placeholders.
-        </p>
+        <ul class="wp-footer-links">
+          <li><a href="https://wikiportraits.org/">WikiPortraits</a></li>
+          <li>
+            <a href="https://photos.wikiportraits.org/">Photo collection</a>
+          </li>
+          <li>
+            <a href="https://hub.wikiportraits.org/">Event Coverage Hub</a>
+          </li>
+        </ul>
       </div>
     </footer>
 
@@ -1446,7 +1203,7 @@
     >
       <form method="dialog" id="invite-form">
         <div class="wp-dialog-head">
-          <h2 id="invite-dialog-title">Invite a photographer</h2>
+          <h2 id="invite-dialog-title">Invite a contributor</h2>
           <button
             class="wp-dialog-close"
             type="button"
@@ -1464,8 +1221,8 @@
           <div class="wp-field">
             <label for="invite-role">Role</label>
             <select id="invite-role">
-              <option>Photographer</option>
-              <option>Lead photographer</option>
+              <option>Cataloger</option>
+              <option>Lead cataloger</option>
               <option>Editor</option>
             </select>
           </div>
@@ -1494,7 +1251,7 @@
     >
       <form method="dialog" id="event-form">
         <div class="wp-dialog-head">
-          <h2 id="event-dialog-title">Choose an event</h2>
+          <h2 id="event-dialog-title">Choose a catalog</h2>
           <button
             class="wp-dialog-close"
             type="button"
@@ -1506,36 +1263,40 @@
         </div>
         <div class="wp-dialog-body">
           <fieldset class="wp-field">
-            <legend class="wp-visually-hidden">Event</legend>
+            <legend class="wp-visually-hidden">Catalog</legend>
             <div class="wp-choices">
               <label class="wp-choice"
                 ><input
                   type="radio"
                   name="event"
-                  value="The WikiPortraits Awards"
+                  value="William P. Gottlieb Jazz Photo Catalog"
                   checked
                 />
                 <span
-                  >The WikiPortraits Awards
-                  <span class="wp-hint">New York · 17 October</span></span
+                  >William P. Gottlieb Jazz Photo Catalog
+                  <span class="wp-hint">New York · 17 May</span></span
                 ></label
               >
               <label class="wp-choice"
                 ><input
                   type="radio"
                   name="event"
-                  value="Toronto International Film Festival"
+                  value="Dizzy Gillespie at Downbeat"
                 />
                 <span
-                  >Toronto International Film Festival
-                  <span class="wp-hint">Toronto · 4–14 September</span></span
+                  >Dizzy Gillespie at Downbeat
+                  <span class="wp-hint">New York · 1947</span></span
                 ></label
               >
               <label class="wp-choice"
-                ><input type="radio" name="event" value="Comic-Con" />
+                ><input
+                  type="radio"
+                  name="event"
+                  value="Billie Holiday at Carnegie Hall"
+                />
                 <span
-                  >Comic-Con
-                  <span class="wp-hint">San Diego · 24–27 July</span></span
+                  >Billie Holiday at Carnegie Hall
+                  <span class="wp-hint">New York · 1946</span></span
                 ></label
               >
             </div>

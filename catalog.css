@@ -45,9 +45,6 @@
   color: var(--wp-link-hover);
   background: var(--wp-link-soft);
 }
-.reader > .wp-page-head {
-  align-items: center;
-}
 @media (width > 960px) {
   .reader > .wp-back {
     display: none;

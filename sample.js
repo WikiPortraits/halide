@@ -1,14 +1,7 @@
-// Theme switch
-const themeButtons = document.querySelectorAll("[data-set-theme]");
-themeButtons.forEach(function (button) {
-  button.addEventListener("click", function () {
-    const theme = button.dataset.setTheme;
-    if (theme) document.documentElement.dataset.theme = theme;
-    else delete document.documentElement.dataset.theme;
-    themeButtons.forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b === button));
-    });
-  });
+const theme = document.getElementById("theme");
+theme.addEventListener("change", function () {
+  if (theme.value) document.documentElement.dataset.theme = theme.value;
+  else delete document.documentElement.dataset.theme;
 });
 
 // Links to pages that don't exist
@@ -43,151 +36,140 @@ document.querySelectorAll("form[data-done]").forEach(function (form) {
   });
 });
 
-// Failure fake uploads
+// Simulate a failed retry.
 const retryUpload = document.getElementById("retry-upload");
 retryUpload.addEventListener("click", function () {
   wpBusy(retryUpload, function () {
     return new Promise(function (resolve, reject) {
       setTimeout(function () {
-        reject(new Error("Couldn't upload Lady with an Ermine.jpg."));
+        reject(new Error("Couldn't upload Thelonious Monk.jpg."));
       }, 1200);
     });
   });
 });
 
-// Dims the photos while reloading
-const photoResults = document.getElementById("photo-results");
-const photoStatus = document.getElementById("photo-status");
-function reloadPhotos() {
-  photoResults.setAttribute("aria-busy", "true");
-  photoStatus.textContent = "Loading photos...";
-  setTimeout(function () {
-    photoResults.removeAttribute("aria-busy");
-    photoStatus.textContent = "Photos loaded.";
-  }, 800);
-}
-
-// Photo filters
-const photoFilters = document.getElementById("photo-filters");
-const filterBadge = document.getElementById("photo-filter-badge");
-function applyFilters() {
-  let inUse = 0;
-  photoFilters.querySelectorAll(".wp-field").forEach(function (field) {
-    const applied = field.querySelector("input, select").value !== "";
-    field.classList.toggle("wp-field-applied", applied);
-    if (applied) inUse++;
-  });
-  filterBadge.hidden = inUse === 0;
-  filterBadge.firstElementChild.textContent = inUse;
-  reloadPhotos();
-}
-photoFilters.addEventListener("submit", function (e) {
-  e.preventDefault();
-  applyFilters();
-});
-document
-  .getElementById("photo-filters-clear")
-  .addEventListener("click", function () {
-    photoFilters.querySelectorAll("input, select").forEach(function (control) {
-      control.value = "";
-    });
-    applyFilters();
-  });
-
-// Pager
-const lastPage = 187;
+const grid = document.getElementById("photo-grid");
+const table = document.getElementById("photo-table");
+const search = document.getElementById("photo-q");
+const venue = document.getElementById("photo-venue");
+const pager = document.getElementById("photo-pager");
+const [previousPage, nextPage] = pager.querySelectorAll("button");
+const pageSize = 6;
 let page = 1;
-const [previousPage, nextPage] = document.querySelectorAll(
-  "#photo-pager button",
-);
-function showPage(number) {
-  page = number;
-  document.querySelector("#photo-pager .wp-pager-info").textContent =
-    "Page " + page + " of " + lastPage;
-  previousPage.disabled = page === 1;
-  nextPage.disabled = page === lastPage;
-  document.getElementById("photos-heading").focus();
-  reloadPhotos();
-}
-previousPage.addEventListener("click", function () {
-  showPage(page - 1);
+
+// Build the table from the same captions and source links as the grid.
+const photos = Array.from(grid.children, function (tile) {
+  const name = tile.querySelector(".wp-photo-label > span").textContent;
+  const place = tile.querySelector(".photo-place").textContent;
+  const meta = tile.querySelector(".wp-photo-meta").textContent.trim().replace(/\s+/g, " ");
+  const row = table.querySelector("tbody").insertRow();
+  const thumb = document.createElement("span");
+  thumb.className = "wp-thumb wp-thumb-sm";
+  const image = tile.querySelector("img").cloneNode();
+  image.alt = "";
+  thumb.append(image);
+  row.insertCell().append(thumb);
+  row.insertCell().textContent = name;
+  row.insertCell().textContent = meta;
+  const source = document.createElement("a");
+  source.href = tile.querySelector("a").href;
+  source.textContent = "Library of Congress";
+  source.setAttribute("aria-label", "Library of Congress record for " + name);
+  row.insertCell().append(source);
+  const star = tile.querySelector(".wp-photo-toggle");
+  star.addEventListener("click", function () {
+    star.setAttribute("aria-pressed", star.getAttribute("aria-pressed") !== "true");
+  });
+  return { tile, row, name, place, text: (name + " " + meta).toLowerCase() };
 });
-nextPage.addEventListener("click", function () {
-  showPage(page + 1);
+const places = new Set(photos.map((photo) => photo.place));
+for (const place of [...places].sort()) venue.add(new Option(place, place));
+
+function showPhotos() {
+  const query = search.value.trim().toLowerCase();
+  const matches = photos.filter(function (photo) {
+    const match = (!venue.value || venue.value === photo.place) &&
+      photo.text.includes(query);
+    photo.row.hidden = !match;
+    return match;
+  });
+  const count = matches.length;
+  const pages = Math.ceil(count / pageSize);
+  const start = (page - 1) * pageSize;
+  const visible = matches.slice(start, start + pageSize);
+  grid.replaceChildren(...visible.map((photo) => photo.tile));
+  table.hidden = !grid.hidden || !count;
+  pager.hidden = grid.hidden || pages < 2;
+  pager.querySelector(".wp-pager-info").textContent =
+    "Page " + page + " of " + pages;
+  previousPage.disabled = page === 1;
+  nextPage.disabled = page >= pages;
+  document.getElementById("photo-empty").hidden = count > 0;
+  document.getElementById("photo-status").textContent =
+    count + (count === 1 ? " photo" : " photos");
+}
+
+function filterPhotos() {
+  page = 1;
+  showPhotos();
+}
+search.addEventListener("input", filterPhotos);
+venue.addEventListener("change", filterPhotos);
+pager.addEventListener("click", function (event) {
+  const button = event.target.closest("button");
+  if (!button) return;
+  page += button === previousPage ? -1 : 1;
+  showPhotos();
+  document.getElementById("photos-heading").focus();
 });
 
-// Grid and table views
 const viewButtons = document.querySelectorAll("[data-view]");
 viewButtons.forEach(function (button) {
   button.addEventListener("click", function () {
-    viewButtons.forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b === button));
-      document.getElementById(b.dataset.view).hidden = b !== button;
+    viewButtons.forEach(function (other) {
+      other.setAttribute("aria-pressed", other === button);
     });
+    grid.hidden = button.dataset.view !== grid.id;
+    showPhotos();
   });
 });
+showPhotos();
 
-// Star/select toggles and tag filters
-document
-  .querySelectorAll(".wp-photo-toggle, button.wp-tag")
-  .forEach(function (button) {
-    button.addEventListener("click", function () {
-      const pressed = button.getAttribute("aria-pressed") === "true";
-      button.setAttribute("aria-pressed", String(!pressed));
-    });
-  });
+const venueRows = document.querySelectorAll("#venue-list .wp-row-select");
+const venueDetail = document.getElementById("venue-detail");
+const showVenuePhotos = document.getElementById("show-venue-photos");
 
-// Photographer rows
-const photographerLinks = document.querySelectorAll("[data-details]");
-photographerLinks.forEach(function (link) {
-  link.addEventListener("click", function (e) {
-    e.preventDefault();
-    photographerLinks.forEach(function (l) {
-      if (l === link) l.setAttribute("aria-current", "true");
-      else l.removeAttribute("aria-current");
-      document.getElementById(l.dataset.details).hidden = l !== link;
-    });
+function selectVenue(button, matches) {
+  venueRows.forEach(function (row) {
+    row.setAttribute("aria-pressed", row === button);
   });
+  venueDetail.querySelector("h3").textContent = button.dataset.venue;
+  venueDetail.querySelector("p").textContent = button.dataset.description;
+  document.getElementById("venue-count").textContent = matches.length;
+  document.getElementById("venue-dates").textContent = button.dataset.dates;
+  document.getElementById("venue-subjects").textContent =
+    matches.map((photo) => photo.name).join(", ");
+  showVenuePhotos.value = button.dataset.venue;
+}
+
+venueRows.forEach(function (button) {
+  const matches = photos.filter((photo) => photo.place === button.dataset.venue);
+  button.querySelector(".wp-row-meta").append(
+    " · " + matches.length + (matches.length === 1 ? " photo" : " photos"),
+  );
+  if (button.getAttribute("aria-pressed") === "true") {
+    selectVenue(button, matches);
+  }
+  button.addEventListener("click", () => selectVenue(button, matches));
 });
 
-// Photographer search
-const photographers = [
-  {
-    group: "Photographers",
-    label: "Ansel Adams",
-    meta: "San Francisco",
-    description: "12 events",
-  },
-  { group: "Photographers", label: "Diane Arbus", meta: "New York" },
-  {
-    group: "Photographers",
-    label: "Walker Evans",
-    meta: "New York",
-    description: "3 events",
-  },
-  { group: "Photographers", label: "Vivian Maier", meta: "Chicago" },
-];
-const photographerSearch = document.getElementById("photographer-search");
-wpCombobox(photographerSearch, {
-  sources: [
-    async function (text) {
-      const lower = text.toLowerCase();
-      return photographers.filter(function (person) {
-        return person.label.toLowerCase().includes(lower);
-      });
-    },
-    async function (text) {
-      return [{ label: 'Invite "' + text + '" by email', action: true }];
-    },
-  ],
-  onPick: function (item) {
-    photographerSearch.value = "";
-    if (item.action) document.getElementById("invite-dialog").showModal();
-    else wpToast("Invitation sent to " + item.label + ".");
-  },
-  emptyText: function (text) {
-    return "No photographer named " + text;
-  },
+showVenuePhotos.addEventListener("click", function () {
+  venue.value = showVenuePhotos.value;
+  search.value = "";
+  filterPhotos();
+  const photosTab = document.querySelector('[aria-controls="photos"]');
+  photosTab.click();
+  photosTab.focus();
 });
 
 // Caption form
