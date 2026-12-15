@@ -50,3 +50,42 @@
   outline: 2px solid var(--wp-focus-color);
   outline-offset: -2px;
 }
+
+/* Inline stats (no boxes) */
+
+.wp-stats-inline {
+  gap: var(--wp-space-xs) var(--wp-space-2xl);
+  overflow: visible;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+.wp-stats-inline > div {
+  display: flex;
+  flex: initial;
+  flex-direction: row-reverse;
+  align-items: baseline;
+  gap: var(--wp-space-2xs);
+  padding: 0;
+  background: none;
+}
+
+.wp-stats-inline dt {
+  font-size: inherit;
+}
+
+.wp-stats-inline > div:has(> dt > :is(a, button):hover) {
+  background: none;
+}
+
+.wp-stats-inline dt > :is(a, button):focus-visible::before {
+  outline-offset: var(--wp-space-2xs);
+  border-radius: var(--wp-radius);
+}
+
+@media (pointer: coarse) {
+  .wp-stats-inline dt > :is(a, button)::before {
+    inset-block: min(0px, (100% - var(--wp-tap-size)) / 2);
+  }
+}

@@ -4657,7 +4657,8 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               Numbers with labels in a row of boxes. Write the row as a
               <code>dl</code> with each <code>dt</code> and <code>dd</code> pair
               in a <code>div</code>. To make a whole box clickable, put a link
-              or button in its <code>dt</code>.
+              or button in its <code>dt</code>. Add
+              <code>.wp-stats-inline</code> for a line of figures without boxes.
             </p>
             <div class="demo specimens">
               <figure class="specimen specimen-block">
@@ -4693,6 +4694,23 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   </div>
                 </dl>
                 <figcaption>A link in each <code>dt</code></figcaption>
+              </figure>
+              <figure class="specimen specimen-block">
+                <dl class="wp-stats wp-stats-inline" data-markup>
+                  <div>
+                    <dt><a href="#stats">events covered</a></dt>
+                    <dd>439</dd>
+                  </div>
+                  <div>
+                    <dt><a href="#stats">photos on Commons</a></dt>
+                    <dd>143,233</dd>
+                  </div>
+                  <div>
+                    <dt>photographers</dt>
+                    <dd>169</dd>
+                  </div>
+                </dl>
+                <figcaption><code>.wp-stats-inline</code></figcaption>
               </figure>
             </div>
           </section>
