@@ -58,7 +58,6 @@
 
   .wp-dialog .wp-combo-list {
     position: fixed;
-    inset: auto;
     top: anchor(bottom);
     left: anchor(left);
     right: anchor(right);

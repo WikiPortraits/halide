@@ -19,12 +19,6 @@
   font-size: var(--wp-font-size-sm);
   margin-bottom: var(--wp-space-xs);
 }
-.contents h3 {
-  margin-top: var(--wp-space-xl);
-  margin-bottom: var(--wp-space-2xs);
-  font-size: var(--wp-font-size-sm);
-  color: var(--wp-text-subtle);
-}
 .contents ol {
   margin: 0;
   padding: 0;
@@ -328,7 +322,6 @@ section > :last-child {
   }
   .spec th {
     width: auto;
-    padding-bottom: var(--wp-space-2xs);
     border-bottom: 0;
   }
 }

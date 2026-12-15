@@ -74,7 +74,8 @@ a.wp-card:hover {
   background: var(--wp-bg);
 }
 
-/* After the .wp-prose and .wp-clamp rules */
+/* Last child + last shown child
+   After the .wp-prose and .wp-clamp rules */
 :is(
     .wp-page,
     .wp-container,
@@ -86,23 +87,7 @@ a.wp-card:hover {
     .wp-band,
     .wp-trim
   )
-  > :last-child {
-  margin-bottom: 0;
-}
-
-/* Last shown child */
-:is(
-    .wp-page,
-    .wp-container,
-    .wp-card,
-    .wp-empty,
-    .wp-details-body,
-    .wp-dialog-body,
-    .wp-notice,
-    .wp-band,
-    .wp-trim
-  )
-  > :nth-last-child(1 of :not([hidden])) {
+  > :is(:last-child, :nth-last-child(1 of :not([hidden]))) {
   margin-bottom: 0;
 }
 

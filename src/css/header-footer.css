@@ -107,7 +107,6 @@
   }
 
   .wp-menu .wp-truncate {
-    min-width: 0;
     max-width: 14rem;
   }
 
