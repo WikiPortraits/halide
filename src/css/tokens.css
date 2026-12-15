@@ -7,6 +7,7 @@
     /* Page and panels */
     --wp-bg: #f5f5f5;
     --wp-card-bg: #ffffff;
+    --wp-band-bg: var(--wp-card-bg); /* darker in dark, apart from the bar */
     --wp-sunken-bg: #ececec;
     --wp-hover-bg: #ececec;
     --wp-text: #1a1a1a;
@@ -135,6 +136,7 @@
     :root:not([data-theme="light"]) {
       --wp-bg: #131518;
       --wp-card-bg: #1d2025;
+      --wp-band-bg: var(--wp-sunken-bg);
       --wp-sunken-bg: #0d0f11;
       --wp-hover-bg: #272b31;
       --wp-text: #eaecf0;
@@ -173,6 +175,7 @@
       color-scheme: dark;
       --wp-bg: #131518;
       --wp-card-bg: #1d2025;
+      --wp-band-bg: var(--wp-sunken-bg);
       --wp-sunken-bg: #0d0f11;
       --wp-hover-bg: #272b31;
       --wp-text: #eaecf0;

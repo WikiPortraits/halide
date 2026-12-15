@@ -4,6 +4,7 @@
   .wp-header {
     color: var(--wp-bar-text);
     background: var(--wp-bar-bg);
+    border-block-end: 1px solid var(--wp-bar-hover);
   }
 
   .wp-header-inner,
@@ -407,7 +408,7 @@
       scrollbar-width: thin;
       scrollbar-color: var(--wp-bar-text-subtle) var(--wp-bar-bg);
       border-inline-end: 1px solid var(--wp-bar-hover);
-      border-block-end: 0; /* drop the forced-colors bottom border */
+      border-block-end: 0;
     }
 
     .wp-sidebar > :where(main),

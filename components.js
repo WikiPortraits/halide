@@ -260,6 +260,7 @@ const swatches = document.getElementById("swatches");
 const colors = [
   "bg",
   "card-bg",
+  "band-bg",
   "sunken-bg",
   "hover-bg",
   "text",

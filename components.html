@@ -406,6 +406,12 @@
                     <td>Background of cards, fields, and dialogs</td>
                   </tr>
                   <tr>
+                    <th scope="row"><code>--wp-band-bg</code></th>
+                    <td><code>var(--wp-card-bg)</code></td>
+                    <td><code>var(--wp-sunken-bg)</code></td>
+                    <td>Background of <code>.wp-band</code></td>
+                  </tr>
+                  <tr>
                     <th scope="row"><code>--wp-sunken-bg</code></th>
                     <td><code>#ececec</code></td>
                     <td><code>#0d0f11</code></td>
@@ -1503,8 +1509,9 @@
                 <th scope="row"><code>.wp-band</code></th>
                 <td>
                   <p>
-                    A band across the window with a card background, such as a
-                    toolbar under the header. Its content lines up with
+                    A band across the window with a
+                    <code>--wp-band-bg</code> background, such as a toolbar
+                    under the header. Its content lines up with
                     <code>.wp-page</code>. Put it in a <code>main</code> without
                     <code>.wp-page</code>, and put the page's content after it
                     in a <code>div.wp-page</code>.
