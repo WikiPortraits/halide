@@ -22,7 +22,10 @@
   }
 
   function headingId(text) {
-    return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    return text
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
   }
 
   function indexSection(section) {
@@ -35,7 +38,8 @@
       const sub = heading.matches("h4");
       const next = document.createElement(sub ? "h3" : "h2");
       next.textContent = heading.textContent;
-      next.id = section.id + (sub ? "-ref-" : "-") + headingId(next.textContent);
+      next.id =
+        section.id + (sub ? "-ref-" : "-") + headingId(next.textContent);
       heading.replaceWith(next);
       if (!sub) jumps.append(link(next.id, next.textContent));
     }
@@ -57,8 +61,9 @@
       }
       terms.set(term, row.id);
     }
-    const keywords = [...section.querySelectorAll("code:not(pre code), figcaption")]
-      .map((el) => el.textContent.toLowerCase());
+    const keywords = [
+      ...section.querySelectorAll("code:not(pre code), figcaption"),
+    ].map((el) => el.textContent.toLowerCase());
     for (const el of section.querySelectorAll(".demo [class]")) {
       for (const cls of el.classList) {
         if (cls.startsWith("wp-")) keywords.push("." + cls);
@@ -113,7 +118,11 @@
     id: el.id,
     name: el.textContent,
   }));
-  addGroup("JavaScript", [{ id: "script", name: "Overview" }, ...topics], "script");
+  addGroup(
+    "JavaScript",
+    [{ id: "script", name: "Overview" }, ...topics],
+    "script",
+  );
 
   const matches = document.createElement("div");
   matches.className = "search-matches";
@@ -132,9 +141,15 @@
     const references = [];
     const examples = [];
     for (const { id, name, terms, keywords, group } of searchOrder) {
-      const hits = [...terms].filter(([term]) => term.toLowerCase().includes(key));
+      const hits = [...terms].filter(([term]) =>
+        term.toLowerCase().includes(key),
+      );
       const named = name.toLowerCase().includes(key) || group === key;
-      if (!named && !hits.length && !keywords.some((word) => word.includes(key)))
+      if (
+        !named &&
+        !hits.length &&
+        !keywords.some((word) => word.includes(key))
+      )
         continue;
       const row = document.createElement("div");
       row.append(link(id, name));
@@ -194,7 +209,8 @@
     for (const section of sections) section.hidden = page !== section;
     catalog.hidden = page !== catalog;
     back.hidden = page === catalog && !query;
-    title.textContent = page === catalog ? "Components" : entries.get(page.id).name;
+    title.textContent =
+      page === catalog ? "Components" : entries.get(page.id).name;
     if (query) title.textContent = "Search results";
     document.title = title.textContent + " - Halide UI";
     filter(query);
@@ -208,9 +224,10 @@
       focus.tabIndex = -1;
       focus.scrollIntoView();
     } else if (page === catalog && history.state?.catalogItem) {
-      focus = [...catalog.querySelectorAll("a")].find(
-        (a) => a.hash === history.state.catalogItem,
-      ) || title;
+      focus =
+        [...catalog.querySelectorAll("a")].find(
+          (a) => a.hash === history.state.catalogItem,
+        ) || title;
       focus.scrollIntoView({ block: "center" });
     } else {
       window.scrollTo(0, 0);
@@ -225,7 +242,8 @@
     const url = search.value
       ? "#search=" + encodeURIComponent(search.value)
       : "#catalog";
-    if (location.hash.startsWith("#search=")) history.replaceState(null, "", url);
+    if (location.hash.startsWith("#search="))
+      history.replaceState(null, "", url);
     else history.pushState(null, "", url);
     showPage(false);
   });
@@ -234,10 +252,12 @@
       matches.querySelector("a")?.click();
     }
   });
-  document.querySelector(".wp-skip-link").addEventListener("click", function (event) {
-    event.preventDefault();
-    title.focus();
-  });
+  document
+    .querySelector(".wp-skip-link")
+    .addEventListener("click", function (event) {
+      event.preventDefault();
+      title.focus();
+    });
   reader.addEventListener("click", function (event) {
     const item = event.target.closest("#catalog a");
     if (item) history.replaceState({ catalogItem: item.hash }, "");

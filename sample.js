@@ -61,7 +61,10 @@ let page = 1;
 const photos = Array.from(grid.children, function (tile) {
   const name = tile.querySelector(".wp-photo-label > span").textContent;
   const place = tile.querySelector(".photo-place").textContent;
-  const meta = tile.querySelector(".wp-photo-meta").textContent.trim().replace(/\s+/g, " ");
+  const meta = tile
+    .querySelector(".wp-photo-meta")
+    .textContent.trim()
+    .replace(/\s+/g, " ");
   const row = table.querySelector("tbody").insertRow();
   const thumb = document.createElement("span");
   thumb.className = "wp-thumb wp-thumb-sm";
@@ -78,7 +81,10 @@ const photos = Array.from(grid.children, function (tile) {
   row.insertCell().append(source);
   const star = tile.querySelector(".wp-photo-toggle");
   star.addEventListener("click", function () {
-    star.setAttribute("aria-pressed", star.getAttribute("aria-pressed") !== "true");
+    star.setAttribute(
+      "aria-pressed",
+      star.getAttribute("aria-pressed") !== "true",
+    );
   });
   return { tile, row, name, place, text: (name + " " + meta).toLowerCase() };
 });
@@ -88,7 +94,8 @@ for (const place of [...places].sort()) venue.add(new Option(place, place));
 function showPhotos() {
   const query = search.value.trim().toLowerCase();
   const matches = photos.filter(function (photo) {
-    const match = (!venue.value || venue.value === photo.place) &&
+    const match =
+      (!venue.value || venue.value === photo.place) &&
       photo.text.includes(query);
     photo.row.hidden = !match;
     return match;
@@ -147,16 +154,21 @@ function selectVenue(button, matches) {
   venueDetail.querySelector("p").textContent = button.dataset.description;
   document.getElementById("venue-count").textContent = matches.length;
   document.getElementById("venue-dates").textContent = button.dataset.dates;
-  document.getElementById("venue-subjects").textContent =
-    matches.map((photo) => photo.name).join(", ");
+  document.getElementById("venue-subjects").textContent = matches
+    .map((photo) => photo.name)
+    .join(", ");
   showVenuePhotos.value = button.dataset.venue;
 }
 
 venueRows.forEach(function (button) {
-  const matches = photos.filter((photo) => photo.place === button.dataset.venue);
-  button.querySelector(".wp-row-meta").append(
-    " · " + matches.length + (matches.length === 1 ? " photo" : " photos"),
+  const matches = photos.filter(
+    (photo) => photo.place === button.dataset.venue,
   );
+  button
+    .querySelector(".wp-row-meta")
+    .append(
+      " · " + matches.length + (matches.length === 1 ? " photo" : " photos"),
+    );
   if (button.getAttribute("aria-pressed") === "true") {
     selectVenue(button, matches);
   }

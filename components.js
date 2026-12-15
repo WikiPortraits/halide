@@ -191,7 +191,9 @@ venueRows.forEach(function (button, index) {
       row.setAttribute("aria-pressed", row === button);
     });
     document.getElementById("venue-subjects").textContent =
-      index === 0 ? "Billie Holiday, Louis Armstrong, Charlie Parker" : "Thelonious Monk";
+      index === 0
+        ? "Billie Holiday, Louis Armstrong, Charlie Parker"
+        : "Thelonious Monk";
   });
 });
 

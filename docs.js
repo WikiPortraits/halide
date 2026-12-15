@@ -11,7 +11,9 @@ themeButtons.forEach(function (button) {
   });
 });
 
-const samples = document.querySelectorAll("section > pre.wp-code, .markup > pre.wp-code");
+const samples = document.querySelectorAll(
+  "section > pre.wp-code, .markup > pre.wp-code",
+);
 samples.forEach(function (pre, i) {
   const code = pre.querySelector("code");
   if (!code.id) code.id = "example-" + i;

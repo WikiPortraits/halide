@@ -920,8 +920,7 @@
       const row = list.getBoundingClientRect();
       const box = chosen.getBoundingClientRect();
       if (box.left < row.left) list.scrollLeft -= row.left - box.left;
-      else if (box.right > row.right)
-        list.scrollLeft += box.right - row.right;
+      else if (box.right > row.right) list.scrollLeft += box.right - row.right;
       list.dispatchEvent(
         new CustomEvent("wp-tab", {
           bubbles: true,
