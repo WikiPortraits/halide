@@ -155,6 +155,13 @@ th[aria-sort="descending"] .wp-sort::after {
   margin-bottom: 0;
 }
 
+.wp-table-scroll:has(
+  > .wp-table-flush > * > tr > :last-child .wp-button-flush-end
+) {
+  margin-inline-end: calc(-1 * (var(--wp-space-xs) + 1px));
+  padding-inline-end: calc(var(--wp-space-xs) + 1px);
+}
+
 .wp-table-scroll:focus-visible,
 .wp-tabs [role="tab"]:focus-visible {
   outline: 2px solid var(--wp-focus-color);
