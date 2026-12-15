@@ -106,6 +106,10 @@ button.wp-tag:disabled {
   box-shadow: none;
 }
 
+.wp-tag-input > .wp-tags:has(> :not([hidden])) ~ input::placeholder {
+  opacity: 0;
+}
+
 .wp-tag-input:has(> input[aria-invalid="true"]) {
   border-color: var(--wp-danger);
 }

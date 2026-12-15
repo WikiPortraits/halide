@@ -178,7 +178,7 @@ summary.wp-section-head::-webkit-details-marker {
 
 .wp-back {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--wp-space-2xs);
   font-size: var(--wp-font-size-base);
   overflow-wrap: anywhere;
@@ -201,7 +201,8 @@ summary.wp-section-head::-webkit-details-marker {
   content: "";
   flex: none;
   width: 1em;
-  height: 1em;
+  height: 1.5em;
+  height: 1lh;
   background: currentColor;
   -webkit-mask: var(--wp-back-icon) center / contain no-repeat;
   mask: var(--wp-back-icon) center / contain no-repeat;

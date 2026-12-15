@@ -13,7 +13,6 @@
 
 .wp-lightbox-toggle:disabled,
 .wp-photo-toggle:disabled {
-  background: var(--wp-overlay);
   cursor: not-allowed;
 }
 
