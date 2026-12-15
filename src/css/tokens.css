@@ -7,7 +7,7 @@
     /* Page and panels */
     --wp-bg: #f5f5f5;
     --wp-card-bg: #ffffff;
-    --wp-band-bg: var(--wp-card-bg); /* darker in dark, apart from the bar */
+    --wp-band-bg: var(--wp-card-bg);
     --wp-sunken-bg: #ececec;
     --wp-hover-bg: #ececec;
     --wp-text: #1a1a1a;
@@ -134,22 +134,21 @@
   /* Repeated in the [data-theme="dark"] block below */
   @media screen and (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --wp-bg: #131518;
-      --wp-card-bg: #1d2025;
-      --wp-band-bg: var(--wp-sunken-bg);
-      --wp-sunken-bg: #0d0f11;
-      --wp-hover-bg: #272b31;
-      --wp-text: #eaecf0;
-      --wp-text-subtle: #a7adb5;
-      --wp-border: #383d45;
-      --wp-border-strong: #6b727c;
+      --wp-bg: #121212;
+      --wp-card-bg: #1d1d1d;
+      --wp-sunken-bg: #0b0b0b;
+      --wp-hover-bg: #292929;
+      --wp-text: #ececec;
+      --wp-text-subtle: #ababab;
+      --wp-border: #3a3a3a;
+      --wp-border-strong: #707070;
       --wp-link: #7ba6f7;
       --wp-link-hover: #a6c3fa;
       --wp-link-soft: #1d2a45;
-      --wp-on-link: #131518;
+      --wp-on-link: #121212;
       --wp-brand-hover: #d81b3a;
       --wp-black-hover: #ffffff;
-      --wp-on-black: #131518;
+      --wp-on-black: #121212;
       --wp-danger: #f28b80;
       --wp-danger-soft: #3b1e1b;
       --wp-success: #62d1b2;
@@ -173,22 +172,21 @@
   @media screen {
     :root[data-theme="dark"] {
       color-scheme: dark;
-      --wp-bg: #131518;
-      --wp-card-bg: #1d2025;
-      --wp-band-bg: var(--wp-sunken-bg);
-      --wp-sunken-bg: #0d0f11;
-      --wp-hover-bg: #272b31;
-      --wp-text: #eaecf0;
-      --wp-text-subtle: #a7adb5;
-      --wp-border: #383d45;
-      --wp-border-strong: #6b727c;
+      --wp-bg: #121212;
+      --wp-card-bg: #1d1d1d;
+      --wp-sunken-bg: #0b0b0b;
+      --wp-hover-bg: #292929;
+      --wp-text: #ececec;
+      --wp-text-subtle: #ababab;
+      --wp-border: #3a3a3a;
+      --wp-border-strong: #707070;
       --wp-link: #7ba6f7;
       --wp-link-hover: #a6c3fa;
       --wp-link-soft: #1d2a45;
-      --wp-on-link: #131518;
+      --wp-on-link: #121212;
       --wp-brand-hover: #d81b3a;
       --wp-black-hover: #ffffff;
-      --wp-on-black: #131518;
+      --wp-on-black: #121212;
       --wp-danger: #f28b80;
       --wp-danger-soft: #3b1e1b;
       --wp-success: #62d1b2;

@@ -1,3 +1,8 @@
+.wp-band > .wp-toolbar {
+  align-items: flex-start;
+  margin-bottom: var(--wp-space-2xs);
+}
+
 #photo-q {
   width: 15rem;
 }

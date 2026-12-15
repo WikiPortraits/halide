@@ -16,3 +16,8 @@
   border-width: 0 0 1px;
   border-radius: 0;
 }
+
+/* More room around a page title */
+.wp-band:has(> .wp-page-head) {
+  padding-block: var(--wp-space-xl);
+}

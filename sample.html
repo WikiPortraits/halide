@@ -59,7 +59,7 @@
     </header>
 
     <main id="main">
-      <div class="wp-page">
+      <div class="wp-band">
         <div class="wp-toolbar">
           <a
             class="wp-back wp-push-start"
@@ -93,7 +93,9 @@
             >
           </div>
         </div>
+      </div>
 
+      <div class="wp-page">
         <div
           class="wp-tabs"
           role="tablist"
@@ -502,6 +504,10 @@
         </div>
 
         <div id="venues" tabindex="0" hidden>
+          <div class="wp-section-head">
+            <h2>Venues</h2>
+            <span class="wp-text-sm wp-subtle">6 places</span>
+          </div>
           <div
             class="wp-grid"
             style="
@@ -510,110 +516,104 @@
               --wp-grid-gap: var(--wp-space-xl);
             "
           >
-            <div>
-              <div class="wp-section-head">
-                <h2>Venues</h2>
-                <span class="wp-text-sm wp-subtle">6 places</span>
-              </div>
-              <ul class="wp-rows" id="venue-list">
-                <li>
-                  <button
-                    type="button"
-                    class="wp-row-select"
-                    aria-controls="venue-detail"
-                    aria-pressed="true"
-                    data-venue="Carnegie Hall"
-                    data-description="Concert hall · New York City"
-                    data-dates="1946–1948"
-                  >
-                    <span
-                      ><span class="wp-row-title">Carnegie Hall</span
-                      ><span class="wp-row-meta">Concert hall</span></span
-                    ><span class="wp-chevron"></span>
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    class="wp-row-select"
-                    aria-controls="venue-detail"
-                    aria-pressed="false"
-                    data-venue="Minton's Playhouse"
-                    data-description="Jazz club · Harlem"
-                    data-dates="c. 1947"
-                  >
-                    <span
-                      ><span class="wp-row-title">Minton's Playhouse</span
-                      ><span class="wp-row-meta">Jazz club</span></span
-                    ><span class="wp-chevron"></span>
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    class="wp-row-select"
-                    aria-controls="venue-detail"
-                    aria-pressed="false"
-                    data-venue="CBS studio"
-                    data-description="Recording studio · New York City"
-                    data-dates="c. 1947"
-                  >
-                    <span
-                      ><span class="wp-row-title">CBS studio</span
-                      ><span class="wp-row-meta">Recording studio</span></span
-                    ><span class="wp-chevron"></span>
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    class="wp-row-select"
-                    aria-controls="venue-detail"
-                    aria-pressed="false"
-                    data-venue="Aquarium"
-                    data-description="Nightclub · New York City"
-                    data-dates="1946–1948"
-                  >
-                    <span
-                      ><span class="wp-row-title">Aquarium</span
-                      ><span class="wp-row-meta">Nightclub</span></span
-                    ><span class="wp-chevron"></span>
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    class="wp-row-select"
-                    aria-controls="venue-detail"
-                    aria-pressed="false"
-                    data-venue="Downbeat"
-                    data-description="Jazz club · New York City"
-                    data-dates="c. 1947"
-                  >
-                    <span
-                      ><span class="wp-row-title">Downbeat</span
-                      ><span class="wp-row-meta">Jazz club</span></span
-                    ><span class="wp-chevron"></span>
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    class="wp-row-select"
-                    aria-controls="venue-detail"
-                    aria-pressed="false"
-                    data-venue="New York City"
-                    data-description="Venue unlisted in caption"
-                    data-dates="1946–1948"
-                  >
-                    <span
-                      ><span class="wp-row-title">New York City</span
-                      ><span class="wp-row-meta">Venue unlisted</span></span
-                    ><span class="wp-chevron"></span>
-                  </button>
-                </li>
-              </ul>
-            </div>
+            <ul class="wp-rows" id="venue-list">
+              <li>
+                <button
+                  type="button"
+                  class="wp-row-select"
+                  aria-controls="venue-detail"
+                  aria-pressed="true"
+                  data-venue="Carnegie Hall"
+                  data-description="Concert hall · New York City"
+                  data-dates="1946–1948"
+                >
+                  <span
+                    ><span class="wp-row-title">Carnegie Hall</span
+                    ><span class="wp-row-meta">Concert hall</span></span
+                  ><span class="wp-chevron"></span>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="wp-row-select"
+                  aria-controls="venue-detail"
+                  aria-pressed="false"
+                  data-venue="Minton's Playhouse"
+                  data-description="Jazz club · Harlem"
+                  data-dates="c. 1947"
+                >
+                  <span
+                    ><span class="wp-row-title">Minton's Playhouse</span
+                    ><span class="wp-row-meta">Jazz club</span></span
+                  ><span class="wp-chevron"></span>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="wp-row-select"
+                  aria-controls="venue-detail"
+                  aria-pressed="false"
+                  data-venue="CBS studio"
+                  data-description="Recording studio · New York City"
+                  data-dates="c. 1947"
+                >
+                  <span
+                    ><span class="wp-row-title">CBS studio</span
+                    ><span class="wp-row-meta">Recording studio</span></span
+                  ><span class="wp-chevron"></span>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="wp-row-select"
+                  aria-controls="venue-detail"
+                  aria-pressed="false"
+                  data-venue="Aquarium"
+                  data-description="Nightclub · New York City"
+                  data-dates="1946–1948"
+                >
+                  <span
+                    ><span class="wp-row-title">Aquarium</span
+                    ><span class="wp-row-meta">Nightclub</span></span
+                  ><span class="wp-chevron"></span>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="wp-row-select"
+                  aria-controls="venue-detail"
+                  aria-pressed="false"
+                  data-venue="Downbeat"
+                  data-description="Jazz club · New York City"
+                  data-dates="c. 1947"
+                >
+                  <span
+                    ><span class="wp-row-title">Downbeat</span
+                    ><span class="wp-row-meta">Jazz club</span></span
+                  ><span class="wp-chevron"></span>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="wp-row-select"
+                  aria-controls="venue-detail"
+                  aria-pressed="false"
+                  data-venue="New York City"
+                  data-description="Venue unlisted in caption"
+                  data-dates="1946–1948"
+                >
+                  <span
+                    ><span class="wp-row-title">New York City</span
+                    ><span class="wp-row-meta">Venue unlisted</span></span
+                  ><span class="wp-chevron"></span>
+                </button>
+              </li>
+            </ul>
             <div class="wp-card" id="venue-detail" aria-live="polite">
               <h3>Carnegie Hall</h3>
               <p class="wp-subtle">Concert hall · New York City</p>
