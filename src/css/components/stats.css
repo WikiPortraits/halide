@@ -31,6 +31,12 @@
   font-variant-numeric: tabular-nums;
 }
 
+.wp-stats dt > :is(a, button),
+.wp-stats dt > :is(a, button):hover {
+  color: inherit;
+  text-decoration-line: none;
+}
+
 .wp-stats dt > :is(a, button)::before {
   content: "";
   position: absolute;
@@ -77,6 +83,10 @@
 
 .wp-stats-inline > div:has(> dt > :is(a, button):hover) {
   background: none;
+}
+
+.wp-stats-inline dt > :is(a, button):hover {
+  text-decoration-line: underline;
 }
 
 .wp-stats-inline dt > :is(a, button):focus-visible::before {
