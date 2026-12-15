@@ -2367,8 +2367,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <td>
                   Add to a <code>.wp-button-quiet</code> at the end of a row to
                   line up its text with the content's edge (such as the fields
-                  below a section head). Its hover background then extends past
-                  that edge.
+                  below a section head).
                 </td>
               </tr>
               <tr>
@@ -3146,11 +3145,9 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <th scope="row"><code>onClose(reason, count)</code></th>
                 <td>
                   <p>
-                    Called when the user closes a list that was showing.
-                    <code>count</code> is the number of rows they could pick, or
-                    0 if the list held only a message. Use it to tell a user who
-                    left the field that they still have to pick a match.
-                    <code>reason</code> is what the user did:
+                    Called when the user closes the list. <code>count</code> is
+                    the number of rows they could pick, or 0 if the list held
+                    only a message. <code>reason</code> is what the user did:
                   </p>
                   <ul>
                     <li><code>"pick"</code>: picked a row</li>
@@ -3163,8 +3160,8 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                     <li><code>"edit"</code>: changed the text</li>
                   </ul>
                   <p>
-                    Closing the list yourself with <code>close()</code> or
-                    <code>destroy()</code> doesn't call it.
+                    <code>close()</code> and <code>destroy()</code> don't call
+                    it.
                   </p>
                 </td>
               </tr>
@@ -4349,11 +4346,9 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   <code>.wp-tags</code> list first and the input after it. The
                   input's placeholder shows only while the box has no tags. To
                   add and remove tags, call <code>wpTagInput()</code> or use
-                  your own code. With the script, clicking empty space in the
-                  box focuses the input. For a combobox, add
-                  <code>.wp-combo</code> to the box. For a small box that
-                  matches small fields, put <code>.wp-input-sm</code> on the
-                  input.
+                  your own code. For a combobox, add <code>.wp-combo</code> to
+                  the box. For a small box that matches small fields, put
+                  <code>.wp-input-sm</code> on the input.
                 </td>
               </tr>
             </table>
@@ -4925,7 +4920,8 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                     A wrapper that scrolls a wide table sideways on narrow
                     screens. To let keyboard users scroll it, give it
                     <code>tabindex="0"</code>, <code>role="region"</code>, and
-                    an <code>aria-label</code>.
+                    an <code>aria-label</code>. With the script, it's a tab stop
+                    only while the table overflows.
                   </p>
                   <p>
                     Its side shadows use <code>--wp-scroll-bg</code>, which

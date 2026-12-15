@@ -1011,6 +1011,21 @@
     }
   });
 
+  // Take a .wp-table-scroll that fits out of the tab order
+  document.addEventListener(
+    "keydown",
+    function (e) {
+      if (e.key !== "Tab") return;
+      document
+        .querySelectorAll(".wp-table-scroll[tabindex]")
+        .forEach(function (wrapper) {
+          const overflows = wrapper.scrollWidth > wrapper.clientWidth;
+          wrapper.tabIndex = overflows ? 0 : -1;
+        });
+    },
+    true,
+  );
+
   // wpSortable(table) adds a sort button to each th[data-wp-sort]
   // data-wp-sort="number" compares numbers, otherwise text
   // A cell's data-wp-value stands in for its text
