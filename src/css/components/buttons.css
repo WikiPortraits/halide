@@ -98,6 +98,10 @@
   background: color-mix(in srgb, currentColor 12%, transparent);
 }
 
+.wp-button-flush-end {
+  margin-inline-end: calc(-1 * (var(--wp-space-xs) + 1px));
+}
+
 .wp-button:is([aria-pressed="true"], [aria-current="page"]),
 .wp-tag[aria-pressed="true"] {
   color: var(--wp-link-hover);

@@ -1384,8 +1384,9 @@
               To remove the last item's margin in a plain wrapper, add
               <code>.wp-trim</code> to the wrapper. Anything after a field gets
               a 16px top margin. A <code>.wp-rows</code>, <code>.wp-tags</code>,
-              <code>.wp-grid</code>, or <code>.wp-photos</code> list is hidden
-              when it's empty or all its items are hidden.
+              <code>.wp-grid</code>, or <code>.wp-photos</code> list, or a
+              <code>.wp-actions</code> group, is hidden when it's empty or all
+              its items are hidden.
             </p>
             <h3>Reference</h3>
             <h4>Main column</h4>
@@ -1407,7 +1408,8 @@
                 <th scope="row"><code>.wp-page-narrow</code></th>
                 <td>
                   A narrower main column (max 48rem wide), such as for a form.
-                  Use it with <code>.wp-page</code>.
+                  Use it with <code>.wp-page</code>. A <code>.wp-band</code>
+                  before it lines up with the narrow column.
                 </td>
               </tr>
             </table>
@@ -1920,7 +1922,9 @@
             <p>
               A bordered box built with <code>details.wp-details</code>, so it
               opens and closes without the script. Put the content after the
-              <code>summary</code> in a <code>.wp-details-body</code>.
+              <code>summary</code> in a <code>.wp-details-body</code>. If the
+              box needs a heading, put an <code>h2</code> to <code>h6</code> in
+              the <code>summary</code>.
             </p>
             <p>
               To collapse it only at 760px or less, add
@@ -2299,6 +2303,15 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <td>
                   Button for row actions and toolbars, with a background only on
                   hover
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-button-flush-end</code></th>
+                <td>
+                  Add to a <code>.wp-button-quiet</code> at the end of a row to
+                  line up its text with the content's edge (such as the fields
+                  below a section head). Its hover background then extends past
+                  that edge.
                 </td>
               </tr>
               <tr>

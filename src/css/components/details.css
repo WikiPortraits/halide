@@ -23,6 +23,11 @@
   border-radius: calc(var(--wp-radius) - 1px);
 }
 
+.wp-details > summary > :is(h2, h3, h4, h5, h6) {
+  margin: 0;
+  font: inherit;
+}
+
 /* Hide Safari's summary marker */
 .wp-details > summary::-webkit-details-marker {
   display: none;

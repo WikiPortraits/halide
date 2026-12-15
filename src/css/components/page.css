@@ -43,7 +43,9 @@
 }
 
 /* Hide a list with nothing shown */
-:is(.wp-rows, .wp-tags, .wp-grid, .wp-photos):not(:has(> :not([hidden]))) {
+:is(.wp-rows, .wp-tags, .wp-grid, .wp-photos, .wp-actions):not(
+  :has(> :not([hidden]))
+) {
   display: none;
 }
 
@@ -90,6 +92,10 @@
 
 .wp-page-narrow {
   max-width: 48rem;
+}
+
+.wp-band:has(~ .wp-page-narrow) {
+  --wp-page-width: 48rem;
 }
 
 .wp-page-head {
