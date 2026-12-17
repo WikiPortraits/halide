@@ -43,6 +43,7 @@
 /* Navigation */
 @import "components/tabs.css" layer(wp);
 @import "components/steps.css" layer(wp);
+@import "components/toc.css" layer(wp);
 
 /* Overlays */
 @import "components/dialogs.css" layer(wp);

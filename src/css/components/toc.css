@@ -1,0 +1,114 @@
+/* Table of contents */
+
+.wp-toc :is(ol, ul) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Rail for current link marker */
+.wp-toc > :is(ol, ul) {
+  border-inline-start: 2px solid var(--wp-border);
+}
+
+.wp-toc a {
+  display: flex;
+  gap: var(--wp-space-sm);
+  margin-inline-start: -2px;
+  padding: var(--wp-space-xs) var(--wp-space-md);
+  line-height: 1.3;
+  color: var(--wp-text-subtle);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  border-inline-start: 2px solid transparent;
+}
+
+.wp-toc li li > a {
+  padding-inline-start: var(--wp-space-2xl);
+}
+
+.wp-toc a:hover {
+  color: var(--wp-text);
+  border-inline-start-color: var(--wp-border-strong);
+}
+
+.wp-toc a[aria-current]:not([aria-current="false"]) {
+  font-weight: 600;
+  color: var(--wp-text);
+  border-inline-start-color: var(--wp-text);
+}
+
+/* Ring inside the link */
+.wp-toc a:focus-visible {
+  outline: 2px solid var(--wp-focus-color);
+  outline-offset: -2px;
+  box-shadow: none;
+}
+
+@media (pointer: coarse) {
+  .wp-toc a {
+    padding-block: calc((var(--wp-tap-size) - 1.3em) / 2);
+  }
+}
+
+@media (forced-colors: active) {
+  .wp-toc a:not([aria-current]),
+  .wp-toc a[aria-current="false"] {
+    border-inline-start-color: Canvas;
+  }
+}
+
+.wp-toc-numbered > :is(ol, ul) {
+  counter-reset: wp-toc;
+}
+
+.wp-toc-numbered > :is(ol, ul) > li {
+  counter-increment: wp-toc;
+}
+
+.wp-toc-numbered > :is(ol, ul) > li > a::before {
+  content: counter(wp-toc);
+  flex: none;
+  min-width: 1.25em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Line up with the numbered titles */
+.wp-toc-numbered li li > a {
+  padding-inline-start: calc(var(--wp-space-md) + 1.25em + var(--wp-space-sm));
+}
+
+/* Content with its table of contents beside it */
+.wp-toc-layout {
+  --wp-toc-width: 13rem;
+}
+
+.wp-toc-layout [id] {
+  scroll-margin-top: var(--wp-space-lg);
+}
+
+/* Same breakpoint as the sidebar */
+@media screen and (width > 960px) {
+  .wp-toc-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--wp-toc-width);
+    gap: var(--wp-space-2xl);
+    align-items: start;
+  }
+
+  .wp-toc-layout > * {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+
+  .wp-toc-layout > .wp-toc {
+    grid-area: 1 / 2;
+    position: sticky;
+    top: var(--wp-space-lg);
+    max-height: calc(100vh - 2 * var(--wp-space-lg));
+    max-height: calc(100dvh - 2 * var(--wp-space-lg));
+    margin-bottom: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}

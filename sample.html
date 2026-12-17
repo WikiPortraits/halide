@@ -997,181 +997,207 @@
         </div>
 
         <div id="settings" tabindex="0" hidden>
-          <form class="wp-page-narrow" data-done="Saved.">
-            <div class="wp-notice">
-              <p>Changes apply to future uploads.</p>
-              <button
-                class="wp-notice-close"
-                type="button"
-                aria-label="Dismiss"
-              >
-                &times;
-              </button>
-            </div>
-            <div class="wp-field">
-              <label for="event-name">Catalog name</label>
-              <input
-                id="event-name"
-                type="text"
-                value="William P. Gottlieb Jazz Photo Catalog"
-              />
-            </div>
-            <div class="wp-field">
-              <label for="event-email"
-                >Contact email <span class="wp-optional">optional</span></label
-              >
-              <input
-                id="event-email"
-                type="email"
-                aria-invalid="true"
-                aria-describedby="event-email-error"
-                value="press@"
-              />
-              <span class="wp-field-error" id="event-email-error"
-                >Enter a full email address.</span
-              >
-            </div>
-            <div class="wp-field-row">
-              <div class="wp-field">
-                <label for="event-country">Country</label>
-                <select id="event-country">
-                  <option>Canada</option>
-                  <option>United Kingdom</option>
-                  <option selected>United States</option>
-                </select>
-              </div>
-              <div class="wp-field">
-                <label for="event-city">City</label>
-                <input id="event-city" type="text" value="New York" />
-              </div>
-            </div>
-            <div class="wp-field-row-fit">
-              <div class="wp-field">
-                <label for="event-site">Website</label>
-                <input
-                  id="event-site"
-                  type="url"
-                  value="https://halide.wikiportraits.org/sample"
-                />
-              </div>
-              <button
-                class="wp-button"
-                type="button"
-                data-done="The website is reachable."
-              >
-                Check
-              </button>
-            </div>
-            <div class="wp-field">
-              <label for="event-credit">Credit line</label>
-              <div class="wp-input-wrap">
-                <input
-                  id="event-credit"
-                  type="text"
-                  value="William P. Gottlieb/Ira and Leonore S. Gershwin Fund Collection, Music Division, Library of Congress"
-                />
+          <div class="wp-toc-layout">
+            <nav
+              class="wp-toc"
+              aria-labelledby="settings-toc-label"
+              data-wp-toc
+            >
+              <p class="wp-label" id="settings-toc-label">Sections</p>
+              <ol>
+                <li><a href="#settings-details">Catalog details</a></li>
+                <li><a href="#settings-credits">Credit and notes</a></li>
+                <li><a href="#settings-notifications">Notifications</a></li>
+                <li><a href="#settings-uploads">Who can upload</a></li>
+                <li><a href="#settings-visibility">Visibility</a></li>
+              </ol>
+            </nav>
+            <form data-done="Saved.">
+              <div class="wp-notice">
+                <p>Changes apply to future uploads.</p>
                 <button
-                  class="wp-input-button wp-input-clear"
+                  class="wp-notice-close"
                   type="button"
-                  aria-label="Clear"
+                  aria-label="Dismiss"
                 >
                   &times;
                 </button>
               </div>
-            </div>
-            <div class="wp-field">
-              <label for="event-notes">Notes for contributors</label>
-              <textarea
-                id="event-notes"
-                aria-describedby="event-notes-hint"
-              ></textarea>
-              <span class="wp-hint" id="event-notes-hint"
-                >Up to 500 characters.</span
-              >
-            </div>
-            <div class="wp-field">
-              <label for="event-id">Catalog ID</label>
-              <input id="event-id" type="text" value="event-12" disabled />
-            </div>
-            <fieldset class="wp-card">
-              <legend>Notifications</legend>
-              <fieldset class="wp-field">
-                <legend>Email</legend>
-                <label class="wp-check"
-                  ><input type="checkbox" checked /> Email me when photos are
-                  published</label
-                >
+              <fieldset class="wp-card" id="settings-details" tabindex="-1">
+                <legend>Catalog details</legend>
+                <div class="wp-field">
+                  <label for="event-name">Catalog name</label>
+                  <input
+                    id="event-name"
+                    type="text"
+                    value="William P. Gottlieb Jazz Photo Catalog"
+                  />
+                </div>
+                <div class="wp-field">
+                  <label for="event-email"
+                    >Contact email <span class="wp-optional">optional</span></label
+                  >
+                  <input
+                    id="event-email"
+                    type="email"
+                    aria-invalid="true"
+                    aria-describedby="event-email-error"
+                    value="press@"
+                  />
+                  <span class="wp-field-error" id="event-email-error"
+                    >Enter a full email address.</span
+                  >
+                </div>
+                <div class="wp-field-row">
+                  <div class="wp-field">
+                    <label for="event-country">Country</label>
+                    <select id="event-country">
+                      <option>Canada</option>
+                      <option>United Kingdom</option>
+                      <option selected>United States</option>
+                    </select>
+                  </div>
+                  <div class="wp-field">
+                    <label for="event-city">City</label>
+                    <input id="event-city" type="text" value="New York" />
+                  </div>
+                </div>
+                <div class="wp-field-row-fit">
+                  <div class="wp-field">
+                    <label for="event-site">Website</label>
+                    <input
+                      id="event-site"
+                      type="url"
+                      value="https://halide.wikiportraits.org/sample"
+                    />
+                  </div>
+                  <button
+                    class="wp-button"
+                    type="button"
+                    data-done="The website is reachable."
+                  >
+                    Check
+                  </button>
+                </div>
               </fieldset>
-              <fieldset class="wp-field">
-                <legend>Reminders</legend>
-                <label class="wp-check"
-                  ><input type="radio" name="reminders" checked /> Email</label
-                >
-                <label class="wp-check"
-                  ><input type="radio" name="reminders" />
-                  <span
-                    >Text message
-                    <span class="wp-hint">Standard rates may apply.</span></span
-                  ></label
-                >
+              <fieldset class="wp-card" id="settings-credits" tabindex="-1">
+                <legend>Credit and notes</legend>
+                <div class="wp-field">
+                  <label for="event-credit">Credit line</label>
+                  <div class="wp-input-wrap">
+                    <input
+                      id="event-credit"
+                      type="text"
+                      value="William P. Gottlieb/Ira and Leonore S. Gershwin Fund Collection, Music Division, Library of Congress"
+                    />
+                    <button
+                      class="wp-input-button wp-input-clear"
+                      type="button"
+                      aria-label="Clear"
+                    >
+                      &times;
+                    </button>
+                  </div>
+                </div>
+                <div class="wp-field">
+                  <label for="event-notes">Notes for contributors</label>
+                  <textarea
+                    id="event-notes"
+                    aria-describedby="event-notes-hint"
+                  ></textarea>
+                  <span class="wp-hint" id="event-notes-hint"
+                    >Up to 500 characters.</span
+                  >
+                </div>
+                <div class="wp-field">
+                  <label for="event-id">Catalog ID</label>
+                  <input id="event-id" type="text" value="event-12" disabled />
+                </div>
               </fieldset>
-            </fieldset>
-            <fieldset class="wp-field">
-              <legend>Who can upload</legend>
-              <div class="wp-checks">
-                <label class="wp-check"
-                  ><input type="checkbox" checked /> Lead cataloger</label
-                >
-                <label class="wp-check"
-                  ><input type="checkbox" checked /> Contributors</label
-                >
-                <label class="wp-check"
-                  ><input type="checkbox" /> Editors</label
-                >
-                <label class="wp-check"><input type="checkbox" /> Guests</label>
-              </div>
-            </fieldset>
-            <fieldset class="wp-field">
-              <legend>Visibility</legend>
-              <div class="wp-choices">
-                <label class="wp-choice"
-                  ><input type="radio" name="visibility" checked />
-                  <span
-                    >Public
-                    <span class="wp-hint"
-                      >Anyone can see the photos.</span
-                    ></span
-                  ></label
-                >
-                <label class="wp-choice"
-                  ><input type="radio" name="visibility" />
-                  <span
-                    >Private
-                    <span class="wp-hint"
-                      >Only this catalog's contributors.</span
-                    ></span
-                  ></label
-                >
-              </div>
-            </fieldset>
-            <div class="wp-actions wp-actions-sticky">
-              <button
-                class="wp-button wp-button-danger wp-push-start"
-                type="button"
-                data-wp-confirm="Delete this catalog?"
-                data-wp-confirm-body="Its 10 photos stay in the library."
-                data-wp-confirm-label="Delete"
-                data-wp-confirm-danger
-                data-done="Deleted the catalog."
+              <fieldset
+                class="wp-card"
+                id="settings-notifications"
+                tabindex="-1"
               >
-                Delete
-              </button>
-              <button class="wp-button" type="reset">Cancel</button>
-              <button class="wp-button wp-button-brand" type="submit">
-                Save
-              </button>
-            </div>
-          </form>
+                <legend>Notifications</legend>
+                <fieldset class="wp-field">
+                  <legend>Email</legend>
+                  <label class="wp-check"
+                    ><input type="checkbox" checked /> Email me when photos are
+                    published</label
+                  >
+                </fieldset>
+                <fieldset class="wp-field">
+                  <legend>Reminders</legend>
+                  <label class="wp-check"
+                    ><input type="radio" name="reminders" checked /> Email</label
+                  >
+                  <label class="wp-check"
+                    ><input type="radio" name="reminders" />
+                    <span
+                      >Text message
+                      <span class="wp-hint">Standard rates may apply.</span></span
+                    ></label
+                  >
+                </fieldset>
+              </fieldset>
+              <fieldset class="wp-card" id="settings-uploads" tabindex="-1">
+                <legend>Who can upload</legend>
+                <div class="wp-checks">
+                  <label class="wp-check"
+                    ><input type="checkbox" checked /> Lead cataloger</label
+                  >
+                  <label class="wp-check"
+                    ><input type="checkbox" checked /> Contributors</label
+                  >
+                  <label class="wp-check"
+                    ><input type="checkbox" /> Editors</label
+                  >
+                  <label class="wp-check"><input type="checkbox" /> Guests</label>
+                </div>
+              </fieldset>
+              <fieldset class="wp-card" id="settings-visibility" tabindex="-1">
+                <legend>Visibility</legend>
+                <div class="wp-choices">
+                  <label class="wp-choice"
+                    ><input type="radio" name="visibility" checked />
+                    <span
+                      >Public
+                      <span class="wp-hint"
+                        >Anyone can see the photos.</span
+                      ></span
+                    ></label
+                  >
+                  <label class="wp-choice"
+                    ><input type="radio" name="visibility" />
+                    <span
+                      >Private
+                      <span class="wp-hint"
+                        >Only this catalog's contributors.</span
+                      ></span
+                    ></label
+                  >
+                </div>
+              </fieldset>
+              <div class="wp-actions wp-actions-sticky">
+                <button
+                  class="wp-button wp-button-danger wp-push-start"
+                  type="button"
+                  data-wp-confirm="Delete this catalog?"
+                  data-wp-confirm-body="Its 10 photos stay in the library."
+                  data-wp-confirm-label="Delete"
+                  data-wp-confirm-danger
+                  data-done="Deleted the catalog."
+                >
+                  Delete
+                </button>
+                <button class="wp-button" type="reset">Cancel</button>
+                <button class="wp-button wp-button-brand" type="submit">
+                  Save
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
       </div>
     </main>

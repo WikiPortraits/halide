@@ -37,10 +37,10 @@
 .contents a[aria-current] {
   font-weight: 600;
 }
-section {
+.docs > div > section {
   scroll-margin-top: var(--wp-space-xl);
 }
-section + section {
+.docs > div > section + section {
   margin-top: var(--wp-space-3xl);
   padding-top: var(--wp-space-3xl);
   border-top: 1px solid var(--wp-border-strong);
@@ -48,14 +48,14 @@ section + section {
 .wp-page-head h1 {
   font-size: var(--wp-font-size-3xl);
 }
-section > h2 {
+.docs > div > section > h2 {
   margin-bottom: var(--wp-space-md);
   font-size: var(--wp-font-size-2xl);
 }
-section > h3 {
+.docs > div > section > h3 {
   margin-top: var(--wp-space-xl);
 }
-section > :last-child {
+.docs > div > section > :last-child {
   margin-bottom: 0;
 }
 .demo {

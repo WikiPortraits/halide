@@ -184,7 +184,8 @@
   min-width: 0;
   max-width: min(100%, 18rem);
 }
-[data-doc] > :is(.wp-field, .wp-combo, .wp-details, .wp-rows, .wp-stats) {
+[data-doc]
+  > :is(.wp-field, .wp-combo, .wp-details, .wp-rows, .wp-stats, .wp-toc) {
   width: 100%;
 }
 [data-doc] .wp-combo-list {

@@ -999,6 +999,88 @@
     return api;
   };
 
+  // Table of contents
+  // wpToc(nav) follows the nav's links to IDs on the page (href="#id")
+  const tocs = new WeakSet();
+  window.wpToc = function (nav) {
+    if (tocs.has(nav)) return;
+    const targetOf = function (link) {
+      return document.getElementById(link.getAttribute("href").slice(1));
+    };
+    const links = [...nav.querySelectorAll('a[href^="#"]')].filter(targetOf);
+    if (!links.length) return;
+    tocs.add(nav);
+    let marked = null;
+
+    function isShown(link) {
+      return targetOf(link).getClientRects().length > 0;
+    }
+
+    function topOf(link) {
+      return targetOf(link).getBoundingClientRect().top;
+    }
+
+    function mark(current) {
+      if (current === marked) return;
+      marked = current;
+      links.forEach(function (link) {
+        if (link === current) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+      // Keep the link in view in a nav that scrolls
+      const box = nav.getBoundingClientRect();
+      const row = current.getBoundingClientRect();
+      if (row.top < box.top) nav.scrollTop -= box.top - row.top;
+      else if (row.bottom > box.bottom)
+        nav.scrollTop += row.bottom - box.bottom;
+    }
+
+    // Current section is the last one whose top has passed the line.
+    // Section named in URL wins if it's past the line and its top is
+    // on-screen.
+    // If the page can't scroll, it's the one named in URL, or the first.
+    function update() {
+      const shown = links.filter(isShown);
+      if (!shown.length) return;
+      const isNamed = function (link) {
+        return link.hash === location.hash;
+      };
+      const maxScroll = document.documentElement.scrollHeight - innerHeight;
+      if (maxScroll <= 2) {
+        mark(shown.find(isNamed) || shown[0]);
+        return;
+      }
+
+      const atFoot = scrollY >= maxScroll - 2;
+      const line = atFoot ? innerHeight : innerHeight / 3;
+
+      const passed = shown.filter(function (link) {
+        return topOf(link) <= line;
+      });
+      const named = passed.find(function (link) {
+        return isNamed(link) && topOf(link) > -1;
+      });
+      mark(named || passed.at(-1) || shown[0]);
+    }
+
+    function sync() {
+      links.forEach(function (link) {
+        link.parentElement.hidden = !isShown(link);
+      });
+      update();
+    }
+
+    addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    addEventListener("hashchange", update);
+    // Runs when the page shows or hides a section
+    const observer = new ResizeObserver(sync);
+    links.forEach(function (link) {
+      observer.observe(targetOf(link));
+    });
+    sync();
+  };
+
   // Tables
   // Keep the full focus ring visible in a scrolling table
   document.addEventListener("focusin", function (e) {
@@ -1805,6 +1887,9 @@
     });
     document.querySelectorAll("[data-wp-tabs]").forEach(function (list) {
       wpTabs(list);
+    });
+    document.querySelectorAll("[data-wp-toc]").forEach(function (nav) {
+      wpToc(nav);
     });
     const sortable = new Set();
     document.querySelectorAll("th[data-wp-sort]").forEach(function (th) {

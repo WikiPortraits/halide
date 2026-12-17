@@ -3,7 +3,7 @@ function markup(el) {
   const html = el.outerHTML
     .replace(' onsubmit="return false;"', "")
     .replace(
-      / (checked|disabled|hidden|open|selected|data-wp-confirm-danger|data-wp-dialog-close|data-wp-sort|data-wp-tabs)=""/g,
+      / (checked|disabled|hidden|open|selected|data-wp-confirm-danger|data-wp-dialog-close|data-wp-sort|data-wp-tabs|data-wp-toc)=""/g,
       " $1",
     )
     .replace(/ onclick="[^"]*"/g, "")
@@ -216,6 +216,13 @@ const dialogMarkup = markup(document.getElementById("demo-dialog"))
 document.getElementById("dialog-markup").textContent =
   '<button class="wp-button" type="button" data-wp-dialog="publish">Open</button>\n\n' +
   dialogMarkup;
+document.getElementById("toc-markup").textContent = markup(
+  document.getElementById("toc-demo"),
+)
+  .replace(' id="toc-demo"', "")
+  .replace(' aria-current="location"', "")
+  .replace(/href="\/section-/g, 'href="#section-')
+  .replace(/<(\/?)h3\b/g, "<$1h2");
 document.getElementById("photos-markup").textContent = markup(
   document.querySelector("#photos .wp-photos"),
 );
