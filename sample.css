@@ -3,6 +3,10 @@
   margin-bottom: var(--wp-space-2xs);
 }
 
+.gallery-tools .wp-button-group {
+  margin-inline-start: var(--wp-space-xs);
+}
+
 #photo-q {
   width: 15rem;
 }
@@ -18,7 +22,7 @@
     grid-template-columns: minmax(0, 1fr) auto;
   }
 
-  .gallery-tools .wp-actions {
+  .gallery-tools .wp-button-group {
     justify-self: end;
     margin-inline-end: 0;
   }

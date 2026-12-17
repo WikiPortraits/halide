@@ -77,7 +77,7 @@
             <div>
               <h1 tabindex="-1">Components</h1>
             </div>
-            <div class="wp-actions" role="group" aria-label="Theme">
+            <div class="wp-button-group" role="group" aria-label="Theme">
               <button
                 class="wp-button wp-button-sm"
                 type="button"
@@ -2309,12 +2309,16 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <figcaption><code>data-wp-copy-text</code></figcaption>
               </figure>
               <figure class="specimen">
-                <div class="specimen-row">
+                <div
+                  class="wp-button-group"
+                  role="group"
+                  aria-label="View"
+                  data-markup
+                >
                   <button
                     class="wp-button wp-button-sm"
                     type="button"
                     aria-pressed="true"
-                    data-markup
                   >
                     List
                   </button>
@@ -2322,12 +2326,14 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                     class="wp-button wp-button-sm"
                     type="button"
                     aria-pressed="false"
-                    data-markup
                   >
                     Map
                   </button>
                 </div>
-                <figcaption><code>aria-pressed="true"</code></figcaption>
+                <figcaption>
+                  <code>.wp-button-group</code>
+                  <code>aria-pressed="true"</code>
+                </figcaption>
               </figure>
             </div>
 
@@ -2536,6 +2542,14 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               <tr>
                 <th scope="row"><code>.wp-actions-equal</code></th>
                 <td>Stretches the buttons to fill the row at equal widths</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-button-group</code></th>
+                <td>
+                  Joins buttons that pick one option (e.g. a view toggle). Add
+                  <code>role="group"</code> and an <code>aria-label</code>, and
+                  set <code>aria-pressed</code> on each button.
+                </td>
               </tr>
             </table>
           </section>
@@ -5242,7 +5256,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   ><input type="checkbox" /> Show details</label
                 >
                 <div
-                  class="wp-actions wp-push-end"
+                  class="wp-button-group wp-push-end"
                   role="group"
                   aria-label="View"
                 >

@@ -269,6 +269,41 @@
   flex: 1 1 0;
 }
 
+/* Joined buttons */
+.wp-button-group {
+  display: inline-flex;
+  isolation: isolate;
+}
+
+.wp-button-group > .wp-button {
+  position: relative;
+  border-radius: 0;
+}
+
+.wp-button-group > .wp-button:first-child {
+  border-start-start-radius: var(--wp-radius);
+  border-end-start-radius: var(--wp-radius);
+}
+
+.wp-button-group > .wp-button:last-child {
+  border-start-end-radius: var(--wp-radius);
+  border-end-end-radius: var(--wp-radius);
+}
+
+/* Neighbors share a border */
+.wp-button-group > .wp-button + .wp-button {
+  margin-inline-start: -1px;
+}
+
+/* Keep the pressed border + focus ring above the neighbors */
+.wp-button-group > .wp-button[aria-pressed="true"] {
+  z-index: 1;
+}
+
+.wp-button-group > .wp-button:focus-visible {
+  z-index: 2;
+}
+
 .wp-actions-sticky {
   position: sticky;
   bottom: 0;
