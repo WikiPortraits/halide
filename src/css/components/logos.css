@@ -2,6 +2,7 @@
 
 .wp-logos {
   --wp-logos-height: 2rem;
+  --wp-logos-max-width: min(20rem, 70vw);
 }
 
 .wp-logos a {
@@ -23,8 +24,9 @@
 
 .wp-logos img {
   width: auto;
-  max-width: none;
+  max-width: var(--wp-logos-max-width);
   height: var(--wp-logos-height);
+  object-fit: contain;
   filter: var(--wp-logos-filter);
   opacity: 0.65;
   transition: opacity var(--wp-duration);

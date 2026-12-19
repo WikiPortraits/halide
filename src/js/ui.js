@@ -899,7 +899,6 @@
     const view = make("div", { class: "wp-marquee-view" });
     list.before(button, view);
     view.append(list);
-    marquee.style.setProperty("--wp-marquee-count", list.children.length);
 
     // Hide copies from the tab order and screen readers
     const copy = list.cloneNode(true);
@@ -908,14 +907,17 @@
       link.tabIndex = -1;
     });
 
-    // Add copies until one list more than fills the view
-    function addCopies() {
+    // From the list's width:
+    // * set the width that the scroll time comes from
+    // * add copies until one list more than fills the view
+    function fillLoop() {
       const width = list.offsetWidth;
       if (!width) return;
+      marquee.style.setProperty("--wp-marquee-width", width);
       const lists = Math.ceil(view.clientWidth / width) + 1;
       while (view.children.length < lists) view.append(copy.cloneNode(true));
     }
-    const observer = new ResizeObserver(addCopies);
+    const observer = new ResizeObserver(fillLoop);
     observer.observe(view);
     observer.observe(list);
 

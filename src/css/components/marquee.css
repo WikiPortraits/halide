@@ -2,24 +2,17 @@
 
 .wp-marquee {
   --wp-marquee-gap: var(--wp-space-xl);
-  --wp-marquee-time: 3.5s;
+  --wp-marquee-speed: 50; /* pixels per second */
   --wp-marquee-button-size: 1.5rem;
-  --wp-marquee-button-space: calc(
-    var(--wp-marquee-button-size) + var(--wp-space-xs)
-  );
   /* Fade both ends */
   --wp-marquee-fade: linear-gradient(
-    var(--wp-marquee-fade-to, to right),
+    to right,
     transparent,
     #000 var(--wp-space-2xl),
-    #000 calc(100% - var(--wp-marquee-button-space) - var(--wp-space-2xl)),
-    transparent calc(100% - var(--wp-marquee-button-space))
+    #000 calc(100% - var(--wp-space-2xl)),
+    transparent
   );
   position: relative;
-}
-
-.wp-marquee:dir(rtl) {
-  --wp-marquee-fade-to: to left;
 }
 
 .wp-marquee ul {
@@ -46,6 +39,7 @@
 
 /* The script:
    * wraps the list in .wp-marquee-view
+   * sets --wp-marquee-width to the list's width in pixels
    * adds copies of the list to fill the loop
    * adds the pause button */
 @media screen and (prefers-reduced-motion: no-preference) {
@@ -59,15 +53,16 @@
     display: flex;
     flex-wrap: nowrap;
     justify-content: flex-start;
+    position: relative;
     overflow: hidden;
     -webkit-mask-image: var(--wp-marquee-fade);
     mask-image: var(--wp-marquee-fade);
   }
 
-  /* Keep the copies from widening the page */
+  /* Keep the copies from widening the page, and end short of the button */
   .wp-marquee-view {
     contain: inline-size;
-    scroll-padding-inline-end: var(--wp-marquee-button-space);
+    margin-inline-end: calc(var(--wp-marquee-button-size) + var(--wp-space-xs));
   }
 
   /* Move each list its own width */
@@ -76,7 +71,8 @@
     flex-wrap: nowrap;
     padding-inline-end: var(--wp-marquee-gap);
     animation: wp-marquee-scroll
-      calc(var(--wp-marquee-count) * var(--wp-marquee-time)) linear infinite;
+      calc(var(--wp-marquee-width) / var(--wp-marquee-speed) * 1s) linear
+      infinite;
   }
 
   .wp-marquee-view > ul:dir(rtl) {
@@ -146,7 +142,7 @@
   padding: 0;
   font-size: 0;
   color: var(--wp-text-subtle);
-  background: var(--wp-surface-bg, var(--wp-bg));
+  background: none;
   border: 1px solid transparent;
   border-radius: var(--wp-radius-full);
   cursor: pointer;

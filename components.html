@@ -4556,8 +4556,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 accessibility purposes.
               </li>
               <li>
-                A loop takes 3.5 seconds per item, so every marquee moves at the
-                same speed.
+                Every marquee moves at the same speed, 50 pixels per second.
               </li>
               <li>
                 When the user is using reduced motion, print, or lacks the
@@ -4577,8 +4576,8 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                       by default
                     </li>
                     <li>
-                      <code>--wp-marquee-time</code>: scroll time per item, 3.5s
-                      by default
+                      <code>--wp-marquee-speed</code>: pixels per second, 50 by
+                      default
                     </li>
                   </ul>
                 </td>
@@ -4610,10 +4609,19 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               <tr>
                 <th scope="row"><code>.wp-logos</code></th>
                 <td>
-                  Add to <code>.wp-marquee</code> for linked logo images. To
-                  change their height (2rem by default), set
-                  <code>--wp-logos-height</code> on it. Text after an image
-                  shows as a caption under it.
+                  Add to <code>.wp-marquee</code> for linked logo images. Text
+                  after an image shows as a caption under it. Set these on it:
+                  <ul>
+                    <li>
+                      <code>--wp-logos-height</code>: height of each logo, 2rem
+                      by default
+                    </li>
+                    <li>
+                      <code>--wp-logos-max-width</code>: widest a logo gets,
+                      <code>min(20rem, 70vw)</code> by default. A wider logo
+                      shrinks to fit.
+                    </li>
+                  </ul>
                 </td>
               </tr>
               <tr>
