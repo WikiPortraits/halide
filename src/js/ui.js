@@ -883,6 +883,57 @@
     true,
   );
 
+  // Marquee
+  // .wp-marquee[data-wp-marquee] scrolls its list in a loop
+  // wpMarquee(marquee) sets up one added later
+  const marquees = new WeakSet();
+  window.wpMarquee = function (marquee) {
+    if (marquees.has(marquee)) return;
+    marquees.add(marquee);
+    const list = marquee.querySelector("ul");
+    const button = make(
+      "button",
+      { class: "wp-marquee-toggle", type: "button" },
+      "Pause animation",
+    );
+    const view = make("div", { class: "wp-marquee-view" });
+    list.before(button, view);
+    view.append(list);
+    marquee.style.setProperty("--wp-marquee-count", list.children.length);
+
+    // Hide copies from the tab order and screen readers
+    const copy = list.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    copy.querySelectorAll("a").forEach(function (link) {
+      link.tabIndex = -1;
+    });
+
+    // Add copies until one list more than fills the view
+    function addCopies() {
+      const width = list.offsetWidth;
+      if (!width) return;
+      const lists = Math.ceil(view.clientWidth / width) + 1;
+      while (view.children.length < lists) view.append(copy.cloneNode(true));
+    }
+    const observer = new ResizeObserver(addCopies);
+    observer.observe(view);
+    observer.observe(list);
+
+    button.addEventListener("click", function () {
+      const paused = marquee.classList.toggle("wp-paused");
+      button.textContent = paused ? "Play animation" : "Pause animation";
+    });
+
+    // Scroll to the focused link once the marquee stops at its start
+    view.addEventListener("focusin", function (e) {
+      if (e.target.matches(":focus-visible"))
+        e.target.scrollIntoView({ block: "nearest", inline: "nearest" });
+    });
+    view.addEventListener("focusout", function (e) {
+      if (!view.contains(e.relatedTarget)) view.scrollLeft = 0;
+    });
+  };
+
   // Tabs
   // wpTabs(list) returns { select }, the same object on repeat calls
   // list is a role="tablist" of role="tab" buttons with aria-controls
@@ -1890,6 +1941,9 @@
     });
     document.querySelectorAll("[data-wp-toc]").forEach(function (nav) {
       wpToc(nav);
+    });
+    document.querySelectorAll("[data-wp-marquee]").forEach(function (marquee) {
+      wpMarquee(marquee);
     });
     const sortable = new Set();
     document.querySelectorAll("th[data-wp-sort]").forEach(function (th) {

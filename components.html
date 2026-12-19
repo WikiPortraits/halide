@@ -242,6 +242,17 @@
                   <span class="wp-photo-toggle" aria-pressed="true">★</span>
                 </div>
               </div>
+              <div data-doc="marquee">
+                <div
+                  class="wp-marquee wp-logos"
+                  style="--wp-logos-height: 1.5rem"
+                >
+                  <ul>
+                    <li><img src="sample-logos/courier.svg" alt="" /></li>
+                    <li><img src="sample-logos/tribune.svg" alt="" /></li>
+                  </ul>
+                </div>
+              </div>
             </div>
             <h2>Lists</h2>
             <div class="wp-grid">
@@ -659,7 +670,7 @@
                     <th scope="row"><code>--wp-media-bg</code></th>
                     <td><code>#000000</code></td>
                     <td></td>
-                    <td>Lightbox background</td>
+                    <td>Lightbox background and caption text shadow</td>
                   </tr>
                   <tr>
                     <th scope="row"><code>--wp-photo-pressed</code></th>
@@ -667,6 +678,15 @@
                     <td></td>
                     <td>
                       Background of a pressed button in a photo tile or lightbox
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>--wp-logos-filter</code></th>
+                    <td><code>grayscale(1)</code></td>
+                    <td><code>grayscale(1) invert(1)</code></td>
+                    <td>
+                      Filter on
+                      <a href="#marquee"><code>.wp-logos</code></a> images
                     </td>
                   </tr>
                 </tbody>
@@ -1091,6 +1111,10 @@
                     In a footer with columns, the first column spans the page
                     width, and link lists appear three per row.
                   </li>
+                  <li>
+                    <code>.wp-photos-cols-5</code> grids have four columns, and
+                    <code>.wp-photos-cols-6</code> grids three.
+                  </li>
                 </ul>
               </li>
               <li>
@@ -1111,6 +1135,7 @@
                   </li>
                   <li>Media-row actions move to their own line.</li>
                   <li>Step lists show only the current step's name.</li>
+                  <li>Photo grids with a set column count have two columns.</li>
                 </ul>
               </li>
               <li>
@@ -1567,7 +1592,8 @@
                 <td>
                   Heading row for a section of a page. Other items sit beside
                   the heading. To move one to the far side, apply
-                  <code>.wp-push-end</code>.
+                  <code>.wp-push-end</code>. If it wraps onto its own line, it
+                  lines up with the heading.
                 </td>
               </tr>
               <tr>
@@ -1583,7 +1609,10 @@
 
           <section id="cards">
             <h2>Cards</h2>
-            <p>A panel with a thin border, on its own or in a grid.</p>
+            <p>
+              A panel with a thin border, on its own or in a grid. Its headings
+              wrap into lines of similar length.
+            </p>
             <div class="demo specimens">
               <figure class="specimen specimen-block">
                 <div class="wp-card" data-markup>
@@ -1845,14 +1874,15 @@
                 <th scope="row"><code>.wp-title-xl</code></th>
                 <td>
                   Largest title style, such as for a landing page's main
-                  heading. It scales from 28px to 48px as the screen widens.
+                  heading. It scales from 28px to 48px as the screen widens, and
+                  wraps into lines of similar length.
                 </td>
               </tr>
               <tr>
                 <th scope="row"><code>.wp-title-lg</code></th>
                 <td>
                   Larger title for a section. It scales from 20px to 28px as the
-                  screen widens.
+                  screen widens, and wraps into lines of similar length.
                 </td>
               </tr>
 
@@ -1873,6 +1903,12 @@
                     <a href="#dl"><code>.wp-dl</code></a
                     >.
                   </p>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-prose-lg</code></th>
+                <td>
+                  Add to <code>.wp-prose</code> for 16px text on long-form pages
                 </td>
               </tr>
             </table>
@@ -3940,6 +3976,178 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               Photos by William P. Gottlieb.
               <a href="sample.html">Browse the sample catalog</a>
             </p>
+            <h3>Set columns and full rows</h3>
+            <p>
+              For a fixed list, such as featured photos, add
+              <code>.wp-photos-cols-3</code> to
+              <code>.wp-photos-cols-6</code> to set the column count. Add
+              <code>.wp-photos-full-rows</code> to hide a short last row. The
+              seven photos below show as five, four, or six.
+            </p>
+            <div class="demo">
+              <ul
+                class="wp-photos wp-photos-cols-5 wp-photos-full-rows"
+                data-markup
+              >
+                <li>
+                  <a
+                    class="wp-photo"
+                    href="sample-jazz/03311.jpg"
+                    data-wp-lightbox="featured"
+                  >
+                    <img
+                      src="sample-jazz/03311.jpg"
+                      alt="Dizzy Gillespie playing trumpet against a patterned wall"
+                    />
+                    <span class="wp-photo-caption wp-photo-caption-always"
+                      >Dizzy Gillespie</span
+                    >
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="wp-photo"
+                    href="sample-jazz/06241.jpg"
+                    data-wp-lightbox="featured"
+                  >
+                    <img
+                      src="sample-jazz/06241.jpg"
+                      alt="Thelonious Monk looking over his shoulder at the piano"
+                    />
+                    <span class="wp-photo-caption wp-photo-caption-always"
+                      >Thelonious Monk</span
+                    >
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="wp-photo"
+                    href="sample-jazz/09241.jpg"
+                    data-wp-lightbox="featured"
+                  >
+                    <img
+                      src="sample-jazz/09241.jpg"
+                      alt="Mary Lou Williams smiling at the piano"
+                    />
+                    <span class="wp-photo-caption wp-photo-caption-always"
+                      >Mary Lou Williams</span
+                    >
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="wp-photo"
+                    href="sample-jazz/11471.jpg"
+                    data-wp-lightbox="featured"
+                  >
+                    <img
+                      src="sample-jazz/11471.jpg"
+                      alt="Ella Fitzgerald singing, seen from below"
+                    />
+                    <span class="wp-photo-caption wp-photo-caption-always"
+                      >Ella Fitzgerald</span
+                    >
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="wp-photo"
+                    href="sample-jazz/02511.jpg"
+                    data-wp-lightbox="featured"
+                  >
+                    <img
+                      src="sample-jazz/02511.jpg"
+                      alt="Duke Ellington leaning over the piano keys"
+                    />
+                    <span class="wp-photo-caption wp-photo-caption-always"
+                      >Duke Ellington</span
+                    >
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="wp-photo"
+                    href="sample-jazz/06901.jpg"
+                    data-wp-lightbox="featured"
+                  >
+                    <img
+                      src="sample-jazz/06901.jpg"
+                      alt="Charlie Parker holding his saxophone backstage"
+                    />
+                    <span class="wp-photo-caption wp-photo-caption-always"
+                      >Charlie Parker</span
+                    >
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="wp-photo"
+                    href="sample-jazz/04301.jpg"
+                    data-wp-lightbox="featured"
+                  >
+                    <img
+                      src="sample-jazz/04301.jpg"
+                      alt="Lena Horne holding sheet music beside Lennie Hayton"
+                    />
+                    <span class="wp-photo-caption wp-photo-caption-always"
+                      >Lena Horne</span
+                    >
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <p>Columns at each window width:</p>
+            <div
+              class="wp-table-scroll"
+              tabindex="0"
+              role="region"
+              aria-label="Column counts"
+            >
+              <table class="wp-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Class</th>
+                    <th scope="col" class="wp-num">Above 960px</th>
+                    <th scope="col" class="wp-num">761px to 960px</th>
+                    <th scope="col" class="wp-num">760px or less</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><code>.wp-photos-cols-3</code></th>
+                    <td class="wp-num">3</td>
+                    <td class="wp-num">3</td>
+                    <td class="wp-num">2</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>.wp-photos-cols-4</code></th>
+                    <td class="wp-num">4</td>
+                    <td class="wp-num">4</td>
+                    <td class="wp-num">2</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>.wp-photos-cols-5</code></th>
+                    <td class="wp-num">5</td>
+                    <td class="wp-num">4</td>
+                    <td class="wp-num">2</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>.wp-photos-cols-6</code></th>
+                    <td class="wp-num">6</td>
+                    <td class="wp-num">3</td>
+                    <td class="wp-num">2</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              A tile's width is the list's width minus the 12px gaps, divided by
+              the column count. For <code>.wp-photos-cols-5</code> in a
+              <code>.wp-page</code>, each image's <code>sizes</code> is:
+            </p>
+            <pre
+              class="wp-code"
+            ><code>sizes="(max-width: 760px) calc(50vw - 22px), (max-width: 960px) calc(25vw - 19px), (max-width: 1200px) calc(20vw - 18px), 223px"</code></pre>
             <h3>Reference</h3>
             <table class="wp-table spec">
               <tr>
@@ -3971,6 +4179,36 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   Add to <code>.wp-photos</code> for wider gaps and a minimum
                   tile width of 19rem where space allows. Tiles use a 5:4 ratio.
                   At 760px and below, they become square and the gaps shrink.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <code>.wp-photos-cols-3</code> <code>.wp-photos-cols-4</code>
+                  <code>.wp-photos-cols-5</code> <code>.wp-photos-cols-6</code>
+                </th>
+                <td>
+                  Add to <code>.wp-photos</code> to set the column count in
+                  place of <code>--wp-photo-min</code>. The count drops on
+                  narrower screens, as the table above shows.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-photos-full-rows</code></th>
+                <td>
+                  With a column class, hides a short last row. A list shorter
+                  than one row stays.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <code>.wp-photos-rows-1</code> <code>.wp-photos-rows-2</code>
+                  <code>.wp-photos-rows-3</code> <code>.wp-photos-rows-4</code>
+                </th>
+                <td>
+                  With a column class, shows at most that many rows. For
+                  example, <code>.wp-photos-rows-4</code> shows 8 of 15 photos
+                  in two columns. Tiles hidden by this class or
+                  <code>.wp-photos-full-rows</code> still open in the lightbox.
                 </td>
               </tr>
               <tr>
@@ -4172,6 +4410,230 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               <code>.wp-photo-toggle-end</code> to put it in the opposite
               corner. The lightbox shows only the tile's first toggle.
             </p>
+          </section>
+
+          <section id="marquee">
+            <h2>Marquee</h2>
+            <p>A list of logos that scroll in a loop.</p>
+            <h3>Photos</h3>
+            <p>
+              For photos, use <code>.wp-photo</code> tiles. Use
+              <code>.wp-photo-label</code> under it for captions.
+            </p>
+            <div class="demo">
+              <div class="wp-marquee" data-wp-marquee>
+                <ul>
+                  <li>
+                    <a class="wp-photo" href="https://example.com/photos/1">
+                      <img
+                        src="sample-pearl-earring.jpg"
+                        alt="Girl with a Pearl Earring"
+                        width="500"
+                        height="592"
+                      />
+                    </a>
+                    <span class="wp-photo-label"
+                      >Girl with a Pearl Earring</span
+                    >
+                  </li>
+                  <li>
+                    <a class="wp-photo" href="https://example.com/photos/2">
+                      <img
+                        src="sample-mona-lisa.jpg"
+                        alt="Mona Lisa"
+                        width="500"
+                        height="745"
+                        style="object-position: 50% 12%"
+                      />
+                    </a>
+                    <span class="wp-photo-label">Mona Lisa</span>
+                  </li>
+                  <li>
+                    <a class="wp-photo" href="https://example.com/photos/3">
+                      <img
+                        src="sample-ermine.jpg"
+                        alt="Lady with an Ermine"
+                        width="500"
+                        height="672"
+                      />
+                    </a>
+                    <span class="wp-photo-label">Lady with an Ermine</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <details class="markup">
+              <summary>Markup</summary>
+              <pre class="wp-code"><code></code></pre>
+            </details>
+            <h3>Logos</h3>
+            <p>
+              For linked logos, add
+              <code>.wp-logos</code>. This sets the logos to one height in
+              grayscale. On-hover, they show at full strength.
+            </p>
+            <div class="demo">
+              <div
+                class="wp-marquee wp-logos wp-marquee-reverse"
+                data-wp-marquee
+              >
+                <ul>
+                  <li>
+                    <a href="https://example.com/gazette"
+                      ><img
+                        src="sample-logos/gazette.svg"
+                        alt="The Gazette"
+                        width="190"
+                        height="40"
+                    /></a>
+                  </li>
+                  <li>
+                    <a href="https://example.com/herald"
+                      ><img
+                        src="sample-logos/herald.svg"
+                        alt="Herald"
+                        width="150"
+                        height="40"
+                    /></a>
+                  </li>
+                  <li>
+                    <a href="https://example.com/courier"
+                      ><img
+                        src="sample-logos/courier.svg"
+                        alt="Courier"
+                        width="130"
+                        height="40"
+                    /></a>
+                  </li>
+                  <li>
+                    <a href="https://example.com/tribune"
+                      ><img
+                        src="sample-logos/tribune.svg"
+                        alt="Tribune"
+                        width="130"
+                        height="40"
+                    /></a>
+                  </li>
+                  <li>
+                    <a href="https://example.com/chronicle"
+                      ><img
+                        src="sample-logos/chronicle.svg"
+                        alt="Chronicle"
+                        width="200"
+                        height="40"
+                    /></a>
+                  </li>
+                  <li>
+                    <a href="https://example.com/observer"
+                      ><img
+                        src="sample-logos/observer.svg"
+                        alt="Observer"
+                        width="140"
+                        height="40"
+                    /></a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <details class="markup">
+              <summary>Markup</summary>
+              <pre class="wp-code"><code></code></pre>
+            </details>
+            <h3>Usage</h3>
+            <ul>
+              <li>A mouse pointer over the marquee pauses it.</li>
+              <li>
+                Keyboard focus on a link stops the marquee and scrolls to that
+                link.
+              </li>
+              <li>
+                To scroll any marquee the other way, add
+                <code>.wp-marquee-reverse</code> (as the logos example above
+                does).
+              </li>
+              <li>
+                Each marquee has its own button to pause/play the animation, for
+                accessibility purposes.
+              </li>
+              <li>
+                A loop takes 3.5 seconds per item, so every marquee moves at the
+                same speed.
+              </li>
+              <li>
+                When the user is using reduced motion, print, or lacks the
+                script, the list wraps into rows and does not move.
+              </li>
+            </ul>
+            <h3>Reference</h3>
+            <table class="wp-table spec">
+              <tr>
+                <th scope="row"><code>.wp-marquee</code></th>
+                <td>
+                  A <code>div</code> around a <code>ul</code>, as wide as its
+                  container. Set these on it:
+                  <ul>
+                    <li>
+                      <code>--wp-marquee-gap</code>: space between items, 24px
+                      by default
+                    </li>
+                    <li>
+                      <code>--wp-marquee-time</code>: scroll time per item, 3.5s
+                      by default
+                    </li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <code>data-wp-marquee</code> <code>wpMarquee(marquee)</code>
+                </th>
+                <td>
+                  Scrolls the list in a loop and adds the pause button. For a
+                  marquee added later, call <code>wpMarquee(marquee)</code>. A
+                  second call on the same marquee leaves it as it is.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-marquee-reverse</code></th>
+                <td>Scrolls toward the end of the row</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <code>.wp-photo</code> <code>.wp-photo-label</code>
+                </th>
+                <td>
+                  <a href="#photos">Photo tiles</a> in a marquee are 10rem wide.
+                  To change the width, set <code>--wp-photo-min</code> on the
+                  marquee.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-logos</code></th>
+                <td>
+                  Add to <code>.wp-marquee</code> for linked logo images. To
+                  change their height (2rem by default), set
+                  <code>--wp-logos-height</code> on it. Text after an image
+                  shows as a caption under it.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>--wp-logos-filter</code></th>
+                <td>
+                  Filter on each logo. For artwork that suits both themes, set
+                  it to <code>none</code>.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <code>.wp-marquee-view</code> <code>.wp-marquee-toggle</code>
+                </th>
+                <td>
+                  The scrolling box and the pause button, added by the script.
+                  The marquee has <code>.wp-paused</code> while the button has
+                  paused it.
+                </td>
+              </tr>
+            </table>
           </section>
 
           <section id="tags">
@@ -5820,10 +6282,10 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
             <ul>
               <li>
                 On page load, the script marks the menu link for the current
-                page and sets up clamped text, tabs, tables of contents, and
-                sortable tables. For a header, clamped text, tabs, a table of
-                contents, or a sortable table added later, call the matching
-                function below.
+                page and sets up clamped text, marquees, tabs, tables of
+                contents, and sortable tables. For a header, clamped text, a
+                marquee, tabs, a table of contents, or a sortable table added
+                later, call the matching function below.
               </li>
               <li>
                 The following work on markup added at any time: menu buttons,
@@ -6139,6 +6601,17 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <th scope="row"><code>img[data-wp-initials]</code></th>
                 <td>
                   Initials that replace an avatar image when it fails to load
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <code>data-wp-marquee</code> <code>wpMarquee(marquee)</code>
+                </th>
+                <td>
+                  Scrolls a <a href="#marquee"><code>.wp-marquee</code></a> list
+                  in a loop, with a pause button. Sets up every
+                  <code>data-wp-marquee</code> list at load. For one added
+                  later, call <code>wpMarquee(marquee)</code>.
                 </td>
               </tr>
             </table>

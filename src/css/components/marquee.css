@@ -1,0 +1,196 @@
+/* Scrolling marquee */
+
+.wp-marquee {
+  --wp-marquee-gap: var(--wp-space-xl);
+  --wp-marquee-time: 3.5s;
+  --wp-marquee-button-size: 1.5rem;
+  --wp-marquee-button-space: calc(
+    var(--wp-marquee-button-size) + var(--wp-space-xs)
+  );
+  /* Fade both ends */
+  --wp-marquee-fade: linear-gradient(
+    var(--wp-marquee-fade-to, to right),
+    transparent,
+    #000 var(--wp-space-2xl),
+    #000 calc(100% - var(--wp-marquee-button-space) - var(--wp-space-2xl)),
+    transparent calc(100% - var(--wp-marquee-button-space))
+  );
+  position: relative;
+}
+
+.wp-marquee:dir(rtl) {
+  --wp-marquee-fade-to: to left;
+}
+
+.wp-marquee ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--wp-space-xs) var(--wp-marquee-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wp-marquee li {
+  flex: none;
+}
+
+/* Draw the ring inside the link */
+:where(.wp-marquee a):focus-visible {
+  outline: 2px solid var(--wp-focus-color);
+  outline-offset: -2px;
+  box-shadow: none;
+}
+
+/* The script:
+   * wraps the list in .wp-marquee-view
+   * adds copies of the list to fill the loop
+   * adds the pause button */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .wp-marquee[data-wp-marquee] {
+    width: 100%;
+  }
+
+  /* Keep the list to one row before the script runs */
+  .wp-marquee[data-wp-marquee] > ul,
+  .wp-marquee-view {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow: hidden;
+    -webkit-mask-image: var(--wp-marquee-fade);
+    mask-image: var(--wp-marquee-fade);
+  }
+
+  /* Keep the copies from widening the page */
+  .wp-marquee-view {
+    contain: inline-size;
+    scroll-padding-inline-end: var(--wp-marquee-button-space);
+  }
+
+  /* Move each list its own width */
+  .wp-marquee-view > ul {
+    flex: none;
+    flex-wrap: nowrap;
+    padding-inline-end: var(--wp-marquee-gap);
+    animation: wp-marquee-scroll
+      calc(var(--wp-marquee-count) * var(--wp-marquee-time)) linear infinite;
+  }
+
+  .wp-marquee-view > ul:dir(rtl) {
+    animation-name: wp-marquee-scroll-rtl;
+  }
+
+  .wp-marquee-reverse .wp-marquee-view > ul {
+    animation-direction: reverse;
+  }
+
+  @keyframes wp-marquee-scroll {
+    to {
+      translate: -100%;
+    }
+  }
+
+  @keyframes wp-marquee-scroll-rtl {
+    to {
+      translate: 100%;
+    }
+  }
+}
+
+.wp-paused > .wp-marquee-view > ul {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .wp-marquee:hover > .wp-marquee-view > ul {
+    animation-play-state: paused;
+  }
+}
+
+/* Return to start and drop the fade on-focus */
+.wp-marquee-view:has(:focus-visible) {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.wp-marquee-view:has(:focus-visible) > ul {
+  animation: none;
+}
+
+/* Wraps without JS */
+@media (scripting: none) {
+  .wp-marquee[data-wp-marquee] > ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* Pause and play button */
+.wp-marquee-toggle {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--wp-marquee-button-size);
+  height: var(--wp-marquee-button-size);
+  margin-block: auto;
+  padding: 0;
+  font-size: 0;
+  color: var(--wp-text-subtle);
+  background: var(--wp-surface-bg, var(--wp-bg));
+  border: 1px solid transparent;
+  border-radius: var(--wp-radius-full);
+  cursor: pointer;
+}
+
+.wp-marquee-toggle:hover {
+  color: var(--wp-text);
+  background: var(--wp-hover-bg);
+}
+
+.wp-marquee-toggle::before {
+  --wp-button-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 2h4v12H3zM9 2h4v12H9z'/%3E%3C/svg%3E");
+  content: "";
+  width: 0.625rem;
+  height: 0.625rem;
+  background: currentColor;
+  -webkit-mask: var(--wp-button-icon) center / contain no-repeat;
+  mask: var(--wp-button-icon) center / contain no-repeat;
+}
+
+.wp-paused > .wp-marquee-toggle::before {
+  --wp-button-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 2l10 6-10 6z'/%3E%3C/svg%3E");
+}
+
+@media (forced-colors: active) {
+  .wp-marquee-toggle::before {
+    forced-color-adjust: none;
+    background: ButtonText;
+  }
+}
+
+/* Extend taps to 44px */
+@media (pointer: coarse) {
+  .wp-marquee-toggle::after {
+    content: "";
+    position: absolute;
+    inset: calc((var(--wp-marquee-button-size) - var(--wp-tap-size)) / 2 - 1px);
+  }
+}
+
+/* Show one wrapped copy where nothing moves */
+@media print, (prefers-reduced-motion: reduce) {
+  .wp-marquee-view > [aria-hidden],
+  .wp-marquee-toggle {
+    display: none;
+  }
+}

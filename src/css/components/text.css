@@ -4,6 +4,7 @@
 .wp-title-lg {
   font-weight: 600;
   line-height: 1.2;
+  text-wrap: balance;
   overflow-wrap: anywhere;
 }
 
@@ -21,6 +22,11 @@
 
 .wp-prose {
   max-width: var(--wp-line-length);
+}
+
+/* Long-form pages: 16px */
+.wp-prose-lg {
+  font-size: 1rem;
 }
 
 .wp-prose :where(h2, h3) {

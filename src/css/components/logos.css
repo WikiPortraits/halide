@@ -1,0 +1,35 @@
+/* Logos in a .wp-marquee */
+
+.wp-logos {
+  --wp-logos-height: 2rem;
+}
+
+.wp-logos a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--wp-space-xs);
+  padding: var(--wp-space-xs);
+  font-size: var(--wp-font-size-sm);
+  color: var(--wp-text-subtle);
+  text-align: center;
+  text-decoration: none;
+  border-radius: var(--wp-radius);
+}
+
+.wp-logos a:is(:hover, :focus-visible) {
+  color: var(--wp-text);
+}
+
+.wp-logos img {
+  width: auto;
+  max-width: none;
+  height: var(--wp-logos-height);
+  filter: var(--wp-logos-filter);
+  opacity: 0.65;
+  transition: opacity var(--wp-duration);
+}
+
+.wp-logos a:is(:hover, :focus-visible) img {
+  opacity: 1;
+}

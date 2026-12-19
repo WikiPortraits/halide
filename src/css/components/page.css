@@ -5,6 +5,7 @@
   .wp-card,
   .wp-rows,
   .wp-photos,
+  .wp-marquee,
   .wp-grid,
   .wp-table,
   .wp-table-scroll,
@@ -147,7 +148,16 @@
   gap: var(--wp-space-xs) var(--wp-space-sm);
 }
 
-/* Collapsible section: <details><summary class="wp-section-head"> */
+/* Push from the item before */
+.wp-section-head > :not([hidden]):has(+ .wp-push-end) {
+  margin-inline-end: auto;
+}
+
+.wp-section-head > :not([hidden]):has(+ .wp-push-end) + .wp-push-end {
+  margin-inline-start: 0;
+}
+
+/* Collapsible section */
 summary.wp-section-head {
   list-style: none;
   cursor: pointer;

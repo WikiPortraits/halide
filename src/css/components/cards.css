@@ -8,6 +8,10 @@
   border-radius: var(--wp-radius);
 }
 
+.wp-card :where(h2, h3, h4) {
+  text-wrap: balance;
+}
+
 /* Less padding for a card inside a card */
 .wp-card .wp-card {
   padding: var(--wp-space-md);

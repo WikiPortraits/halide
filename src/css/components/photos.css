@@ -28,6 +28,127 @@
   }
 }
 
+/* Set column counts */
+.wp-photos-cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.wp-photos-cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.wp-photos-cols-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.wp-photos-cols-6 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+/* Hide tiles by column count, in each width range:
+   * .wp-photos-full-rows: a short last row, after the first
+   * .wp-photos-rows-N: tiles after N rows */
+@media (width > 960px) {
+  .wp-photos-cols-3.wp-photos-full-rows
+    > :nth-child(3n + 4):nth-last-child(-n + 2),
+  .wp-photos-cols-3.wp-photos-full-rows
+    > :nth-child(3n + 4):nth-last-child(-n + 2)
+    ~ *,
+  .wp-photos-cols-4.wp-photos-full-rows
+    > :nth-child(4n + 5):nth-last-child(-n + 3),
+  .wp-photos-cols-4.wp-photos-full-rows
+    > :nth-child(4n + 5):nth-last-child(-n + 3)
+    ~ *,
+  .wp-photos-cols-5.wp-photos-full-rows
+    > :nth-child(5n + 6):nth-last-child(-n + 4),
+  .wp-photos-cols-5.wp-photos-full-rows
+    > :nth-child(5n + 6):nth-last-child(-n + 4)
+    ~ *,
+  .wp-photos-cols-6.wp-photos-full-rows
+    > :nth-child(6n + 7):nth-last-child(-n + 5),
+  .wp-photos-cols-6.wp-photos-full-rows
+    > :nth-child(6n + 7):nth-last-child(-n + 5)
+    ~ *,
+  .wp-photos-cols-3.wp-photos-rows-1 > :nth-child(n + 4),
+  .wp-photos-cols-3.wp-photos-rows-2 > :nth-child(n + 7),
+  .wp-photos-cols-3.wp-photos-rows-3 > :nth-child(n + 10),
+  .wp-photos-cols-3.wp-photos-rows-4 > :nth-child(n + 13),
+  .wp-photos-cols-4.wp-photos-rows-1 > :nth-child(n + 5),
+  .wp-photos-cols-4.wp-photos-rows-2 > :nth-child(n + 9),
+  .wp-photos-cols-4.wp-photos-rows-3 > :nth-child(n + 13),
+  .wp-photos-cols-4.wp-photos-rows-4 > :nth-child(n + 17),
+  .wp-photos-cols-5.wp-photos-rows-1 > :nth-child(n + 6),
+  .wp-photos-cols-5.wp-photos-rows-2 > :nth-child(n + 11),
+  .wp-photos-cols-5.wp-photos-rows-3 > :nth-child(n + 16),
+  .wp-photos-cols-5.wp-photos-rows-4 > :nth-child(n + 21),
+  .wp-photos-cols-6.wp-photos-rows-1 > :nth-child(n + 7),
+  .wp-photos-cols-6.wp-photos-rows-2 > :nth-child(n + 13),
+  .wp-photos-cols-6.wp-photos-rows-3 > :nth-child(n + 19),
+  .wp-photos-cols-6.wp-photos-rows-4 > :nth-child(n + 25) {
+    display: none;
+  }
+}
+
+/* Sidebar breakpoint:
+  * 5 columns become 4
+  * 6 columns become 3 */
+@media (max-width: 960px) {
+  .wp-photos-cols-5 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .wp-photos-cols-6 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (760px < width <= 960px) {
+  :is(.wp-photos-cols-3, .wp-photos-cols-6).wp-photos-full-rows
+    > :nth-child(3n + 4):nth-last-child(-n + 2),
+  :is(.wp-photos-cols-3, .wp-photos-cols-6).wp-photos-full-rows
+    > :nth-child(3n + 4):nth-last-child(-n + 2)
+    ~ *,
+  :is(.wp-photos-cols-4, .wp-photos-cols-5).wp-photos-full-rows
+    > :nth-child(4n + 5):nth-last-child(-n + 3),
+  :is(.wp-photos-cols-4, .wp-photos-cols-5).wp-photos-full-rows
+    > :nth-child(4n + 5):nth-last-child(-n + 3)
+    ~ *,
+  :is(.wp-photos-cols-3, .wp-photos-cols-6).wp-photos-rows-1
+    > :nth-child(n + 4),
+  :is(.wp-photos-cols-3, .wp-photos-cols-6).wp-photos-rows-2
+    > :nth-child(n + 7),
+  :is(.wp-photos-cols-3, .wp-photos-cols-6).wp-photos-rows-3
+    > :nth-child(n + 10),
+  :is(.wp-photos-cols-3, .wp-photos-cols-6).wp-photos-rows-4
+    > :nth-child(n + 13),
+  :is(.wp-photos-cols-4, .wp-photos-cols-5).wp-photos-rows-1
+    > :nth-child(n + 5),
+  :is(.wp-photos-cols-4, .wp-photos-cols-5).wp-photos-rows-2
+    > :nth-child(n + 9),
+  :is(.wp-photos-cols-4, .wp-photos-cols-5).wp-photos-rows-3
+    > :nth-child(n + 13),
+  :is(.wp-photos-cols-4, .wp-photos-cols-5).wp-photos-rows-4
+    > :nth-child(n + 17) {
+    display: none;
+  }
+}
+
+/* Same breakpoint as header-footer.css */
+@media (max-width: 760px) {
+  [class*="wp-photos-cols-"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  [class*="wp-photos-cols-"].wp-photos-full-rows
+    > :nth-child(2n + 3):last-child,
+  [class*="wp-photos-cols-"].wp-photos-rows-1 > :nth-child(n + 3),
+  [class*="wp-photos-cols-"].wp-photos-rows-2 > :nth-child(n + 5),
+  [class*="wp-photos-cols-"].wp-photos-rows-3 > :nth-child(n + 7),
+  [class*="wp-photos-cols-"].wp-photos-rows-4 > :nth-child(n + 9) {
+    display: none;
+  }
+}
+
 .wp-photos > li {
   position: relative;
 }
@@ -107,6 +228,7 @@
   font-weight: 600;
   line-height: 1.35;
   overflow-wrap: anywhere;
+  text-shadow: 0 1px 3px var(--wp-media-bg);
   background: linear-gradient(
     to top,
     var(--wp-overlay) calc(100% - var(--wp-space-xl)),
@@ -124,7 +246,7 @@
 .wp-photo-meta {
   display: block;
   text-wrap: balance;
-  font-size: var(--wp-font-size-xs);
+  font-size: var(--wp-font-size-sm);
   font-weight: 400;
 }
 
@@ -135,9 +257,13 @@
   overflow-wrap: anywhere;
 }
 
+/* Set tile width in a marquee */
+.wp-marquee :is(.wp-photo, .wp-photo-label) {
+  width: var(--wp-photo-min, 10rem);
+}
+
 .wp-photo-label .wp-photo-meta {
   color: var(--wp-text-subtle);
-  font-size: var(--wp-font-size-sm);
 }
 
 /* Print the gradient behind the light text */

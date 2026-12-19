@@ -3,7 +3,7 @@ function markup(el) {
   const html = el.outerHTML
     .replace(' onsubmit="return false;"', "")
     .replace(
-      / (checked|disabled|hidden|open|selected|data-wp-confirm-danger|data-wp-dialog-close|data-wp-sort|data-wp-tabs|data-wp-toc)=""/g,
+      / (checked|disabled|hidden|open|selected|data-wp-confirm-danger|data-wp-dialog-close|data-wp-marquee|data-wp-sort|data-wp-tabs|data-wp-toc)=""/g,
       " $1",
     )
     .replace(/ onclick="[^"]*"/g, "")
@@ -229,6 +229,17 @@ document.getElementById("photos-markup").textContent = markup(
 document.getElementById("photos-toggle-markup").textContent = markup(
   document.querySelector("#toggles .wp-photos"),
 );
+document
+  .querySelectorAll("#marquee .demo > .wp-marquee")
+  .forEach(function (marquee) {
+    const sample = marquee.cloneNode(true);
+    sample.querySelector(".wp-marquee-toggle").remove();
+    sample
+      .querySelector(".wp-marquee-view")
+      .replaceWith(sample.querySelector("ul"));
+    const code = marquee.parentElement.nextElementSibling.querySelector("code");
+    code.textContent = markup(sample);
+  });
 const toastButtons = document.querySelectorAll("#toasts [onclick]");
 const toastCalls = [...toastButtons].map(function (button) {
   const call = dedent(button.getAttribute("onclick").trim());

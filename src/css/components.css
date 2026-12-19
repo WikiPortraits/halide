@@ -26,6 +26,8 @@
 @import "components/photos.css" layer(wp);
 @import "components/lightbox.css" layer(wp);
 @import "components/toggles.css" layer(wp);
+@import "components/marquee.css" layer(wp);
+@import "components/logos.css" layer(wp);
 
 /* Lists */
 @import "components/tags.css" layer(wp);
