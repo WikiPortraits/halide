@@ -1235,7 +1235,8 @@
   // a[data-wp-lightbox="group"] opens a dialog that steps through the group
   // Link attributes:
   // * href: fallback without the script
-  // * data-wp-large: image to show, href by default
+  // * data-wp-large: image to show, href by default. The caption then ends
+  //   with a "View on" link to href, unless both are the same address
   // * data-wp-caption: overrides the tile's caption or label
   // A tile's .wp-photo-toggle gets a copy that clicks the original
   let lightbox = null;
@@ -1396,7 +1397,7 @@
       tile?.querySelector(".wp-photo-label")?.innerText.replace(/\s+/g, " ") ||
       "";
     caption.replaceChildren(captionText);
-    if (link.dataset.wpLarge) {
+    if (link.dataset.wpLarge && img.src !== link.href) {
       if (captionText) caption.append(" · ");
       caption.append(
         make(

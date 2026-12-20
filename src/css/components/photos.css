@@ -28,7 +28,20 @@
   }
 }
 
+/* Tile shapes after .wp-photos-lg to override its ratio */
+.wp-photos-portrait {
+  --wp-photo-ratio: 4 / 5;
+}
+
+.wp-photos-landscape {
+  --wp-photo-ratio: 4 / 3;
+}
+
 /* Set column counts */
+.wp-photos-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .wp-photos-cols-3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
@@ -48,6 +61,16 @@
 /* Hide tiles by column count, in each width range:
    * .wp-photos-full-rows: a short last row, after the first
    * .wp-photos-rows-N: tiles after N rows */
+@media (width > 760px) {
+  .wp-photos-cols-2.wp-photos-full-rows > :nth-child(2n + 3):last-child,
+  .wp-photos-cols-2.wp-photos-rows-1 > :nth-child(n + 3),
+  .wp-photos-cols-2.wp-photos-rows-2 > :nth-child(n + 5),
+  .wp-photos-cols-2.wp-photos-rows-3 > :nth-child(n + 7),
+  .wp-photos-cols-2.wp-photos-rows-4 > :nth-child(n + 9) {
+    display: none;
+  }
+}
+
 @media (width > 960px) {
   .wp-photos-cols-3.wp-photos-full-rows
     > :nth-child(3n + 4):nth-last-child(-n + 2),
@@ -168,7 +191,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 30%;
+  object-position: var(--wp-photo-position, 50% 30%);
   color: var(--wp-text-subtle);
 }
 

@@ -3903,7 +3903,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                       alt="Mona Lisa"
                       width="500"
                       height="745"
-                      style="object-position: 50% 12%"
+                      style="--wp-photo-position: 50% 12%"
                     />
                     <span class="wp-photo-caption wp-photo-caption-always"
                       >Missing since 1911</span
@@ -3979,7 +3979,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
             <h3>Set columns and full rows</h3>
             <p>
               For a fixed list, such as featured photos, add
-              <code>.wp-photos-cols-3</code> to
+              <code>.wp-photos-cols-2</code> to
               <code>.wp-photos-cols-6</code> to set the column count. Add
               <code>.wp-photos-full-rows</code> to hide a short last row. The
               seven photos below show as five, four, or six.
@@ -4114,6 +4114,12 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </thead>
                 <tbody>
                   <tr>
+                    <th scope="row"><code>.wp-photos-cols-2</code></th>
+                    <td class="wp-num">2</td>
+                    <td class="wp-num">2</td>
+                    <td class="wp-num">2</td>
+                  </tr>
+                  <tr>
                     <th scope="row"><code>.wp-photos-cols-3</code></th>
                     <td class="wp-num">3</td>
                     <td class="wp-num">3</td>
@@ -4156,13 +4162,32 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </th>
                 <td>
                   Photo grid, and a tile. Each tile crops its picture toward the
-                  top. The grid always has at least two columns. To change the
-                  minimum tile width (10rem by default), set
-                  <code>--wp-photo-min</code> on the list. To change the tile's
-                  shape, set <code>--wp-photo-ratio</code> on the list or on a
-                  tile, as in <code>style="--wp-photo-ratio: 3 / 2"</code>. Set
-                  <code>--wp-photo-gap</code> on the list to change the column
-                  spacing and keep two columns on narrow screens.
+                  top. The grid always has at least two columns. Set these on
+                  the list:
+                  <ul>
+                    <li>
+                      <code>--wp-photo-min</code>: minimum tile width (10rem by
+                      default)
+                    </li>
+                    <li>
+                      <code>--wp-photo-gap</code>: column spacing. Set it
+                      instead of <code>gap</code> to keep two columns on narrow
+                      screens.
+                    </li>
+                    <li>
+                      <code>--wp-photo-ratio</code>: the tile's shape, square by
+                      default. It also works on one tile, as in
+                      <code>style="--wp-photo-ratio: 3 / 2"</code>.
+                    </li>
+                    <li>
+                      <code>--wp-photo-position</code>: the
+                      <code>object-position</code> of the cropped picture (<code
+                        >50% 30%</code
+                      >
+                      by default). It also works on one tile (as in
+                      <code>style="--wp-photo-position: 50% 15%"</code>).
+                    </li>
+                  </ul>
                   <p>
                     To match the tile corners on a standalone image, use
                     <code>border-radius: var(--wp-photo-radius)</code>. Halide
@@ -4183,8 +4208,20 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               </tr>
               <tr>
                 <th scope="row">
-                  <code>.wp-photos-cols-3</code> <code>.wp-photos-cols-4</code>
-                  <code>.wp-photos-cols-5</code> <code>.wp-photos-cols-6</code>
+                  <code>.wp-photos-portrait</code>
+                  <code>.wp-photos-landscape</code>
+                </th>
+                <td>
+                  Add to <code>.wp-photos</code> for 4:5 or 4:3 tiles in place
+                  of squares. With <code>.wp-photos-lg</code>, the tiles keep
+                  this shape at every width.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <code>.wp-photos-cols-2</code> <code>.wp-photos-cols-3</code>
+                  <code>.wp-photos-cols-4</code> <code>.wp-photos-cols-5</code>
+                  <code>.wp-photos-cols-6</code>
                 </th>
                 <td>
                   Add to <code>.wp-photos</code> to set the column count in
@@ -4261,7 +4298,9 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                     page about the photo, put the image URL in
                     <code>data-wp-large</code>. The caption then ends with a
                     "View on example.com" link to that page, which opens in a
-                    new tab. To use a different caption, set
+                    new tab. The link is left out when
+                    <code>data-wp-large</code> and <code>href</code> are the
+                    same address. To use a different caption, set
                     <code>data-wp-caption</code>.
                   </p>
                   <p>
@@ -4341,7 +4380,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                       alt="Mona Lisa"
                       width="500"
                       height="745"
-                      style="object-position: 50% 12%"
+                      style="--wp-photo-position: 50% 12%"
                     />
                     <span class="wp-photo-caption">Mona Lisa · Paris</span>
                   </a>
@@ -4443,7 +4482,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                         alt="Mona Lisa"
                         width="500"
                         height="745"
-                        style="object-position: 50% 12%"
+                        style="--wp-photo-position: 50% 12%"
                       />
                     </a>
                     <span class="wp-photo-label">Mona Lisa</span>
@@ -6744,7 +6783,8 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <td>
                   On a lightbox link, <code>data-wp-large</code> is the image to
                   show instead of the <code>href</code>, and the
-                  <code>href</code> becomes a "View on" link after the caption.
+                  <code>href</code> becomes a "View on" link after the caption,
+                  unless the two are the same address.
                   <code>data-wp-caption</code> overrides the text from
                   <code>.wp-photo-caption</code> or
                   <code>.wp-photo-label</code>.
