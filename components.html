@@ -596,6 +596,90 @@
                     <td>Background of warning notices, badges, and toasts</td>
                   </tr>
                   <tr>
+                    <th scope="row"><code>--wp-blue</code></th>
+                    <td><code>var(--wp-link-hover)</code></td>
+                    <td></td>
+                    <td>Text of <code>.wp-color-blue</code></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>--wp-blue-soft</code></th>
+                    <td><code>var(--wp-link-soft)</code></td>
+                    <td></td>
+                    <td>Background of <code>.wp-color-blue</code></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>--wp-green</code></th>
+                    <td><code>var(--wp-success)</code></td>
+                    <td></td>
+                    <td>Text of <code>.wp-color-green</code></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>--wp-green-soft</code></th>
+                    <td><code>var(--wp-success-soft)</code></td>
+                    <td></td>
+                    <td>Background of <code>.wp-color-green</code></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>--wp-amber</code></th>
+                    <td><code>var(--wp-warning)</code></td>
+                    <td></td>
+                    <td>Text of <code>.wp-color-amber</code></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>--wp-amber-soft</code></th>
+                    <td><code>var(--wp-warning-soft)</code></td>
+                    <td></td>
+                    <td>Background of <code>.wp-color-amber</code></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>--wp-red</code></th>
+                    <td><code>var(--wp-danger)</code></td>
+                    <td></td>
+                    <td>Text of <code>.wp-color-red</code></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>--wp-red-soft</code></th>
+                    <td><code>var(--wp-danger-soft)</code></td>
+                    <td></td>
+                    <td>Background of <code>.wp-color-red</code></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>--wp-purple</code></th>
+                    <td><code>#6b3fa0</code></td>
+                    <td><code>#c4a6f5</code></td>
+                    <td>Text of <code>.wp-color-purple</code></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>--wp-purple-soft</code></th>
+                    <td><code>#f1eafa</code></td>
+                    <td><code>#2c2145</code></td>
+                    <td>Background of <code>.wp-color-purple</code></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>--wp-teal</code></th>
+                    <td><code>#0b6470</code></td>
+                    <td><code>#6ccbdc</code></td>
+                    <td>Text of <code>.wp-color-teal</code></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>--wp-teal-soft</code></th>
+                    <td><code>#dff2f4</code></td>
+                    <td><code>#0f3138</code></td>
+                    <td>Background of <code>.wp-color-teal</code></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>--wp-pink</code></th>
+                    <td><code>#a0246a</code></td>
+                    <td><code>#f29bc8</code></td>
+                    <td>Text of <code>.wp-color-pink</code></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>--wp-pink-soft</code></th>
+                    <td><code>#fbe8f2</code></td>
+                    <td><code>#3d1b2d</code></td>
+                    <td>Background of <code>.wp-color-pink</code></td>
+                  </tr>
+                  <tr>
                     <th scope="row"><code>--wp-bar-bg</code></th>
                     <td><code>#1d1d1d</code></td>
                     <td></td>
@@ -1643,6 +1727,62 @@
                 <figcaption><code>.wp-card-alt</code></figcaption>
               </figure>
               <figure class="specimen specimen-block">
+                <section class="wp-card" data-markup>
+                  <h3 class="wp-card-head">Coverage details</h3>
+                  <p>Press credentials are approved.</p>
+                </section>
+                <figcaption><code>.wp-card-head</code></figcaption>
+              </figure>
+              <figure class="specimen specimen-block">
+                <div class="wp-grid" style="--wp-grid-min: 10rem" data-markup>
+                  <section class="wp-card">
+                    <h3 class="wp-card-head wp-color-blue">About</h3>
+                    <p>Toronto · 4–14 September</p>
+                  </section>
+                  <section class="wp-card">
+                    <h3 class="wp-card-head wp-color-green">Photographers</h3>
+                    <p>13 confirmed</p>
+                  </section>
+                  <section class="wp-card">
+                    <h3 class="wp-card-head wp-color-amber">Pending requests</h3>
+                    <p>2 to review</p>
+                  </section>
+                  <section class="wp-card">
+                    <h3 class="wp-card-head wp-color-red">Problems</h3>
+                    <p>1 upload failed</p>
+                  </section>
+                  <section class="wp-card">
+                    <h3 class="wp-card-head wp-color-purple">Management</h3>
+                    <p>Admins only</p>
+                  </section>
+                  <section class="wp-card">
+                    <h3 class="wp-card-head wp-color-teal">Equipment</h3>
+                    <p>2 cameras · 5 lenses</p>
+                  </section>
+                  <section class="wp-card">
+                    <h3 class="wp-card-head wp-color-pink">Highlights</h3>
+                    <p>8 photos</p>
+                  </section>
+                </div>
+                <figcaption>
+                  <code>.wp-card-head</code> <code>.wp-color-blue</code>
+                  <code>-green</code> <code>-amber</code> <code>-red</code>
+                  <code>-purple</code> <code>-teal</code> <code>-pink</code>
+                </figcaption>
+              </figure>
+              <figure class="specimen specimen-block">
+                <section class="wp-card" data-markup>
+                  <div class="wp-card-head wp-section-head">
+                    <h3>Coordinators</h3>
+                    <a class="wp-push-end" href="#cards">Add coordinator</a>
+                  </div>
+                  <p>No coordinators assigned.</p>
+                </section>
+                <figcaption>
+                  <code>.wp-card-head</code> <code>.wp-section-head</code>
+                </figcaption>
+              </figure>
+              <figure class="specimen specimen-block">
                 <ul class="wp-grid" style="--wp-grid-min: 14rem" data-markup>
                   <li class="wp-card">
                     <h3>National Book Awards</h3>
@@ -1687,6 +1827,28 @@
               <tr>
                 <th scope="row"><code>.wp-card-alt</code></th>
                 <td>Page background, for a quieter panel inside a card</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <code>.wp-card-head</code> <code>.wp-color-*</code>
+                </th>
+                <td>
+                  A heading band across the top of the card, gray by default.
+                  Put the class on the card's first element: the heading, or a
+                  <code>.wp-section-head</code> that holds the heading and a
+                  link, button, or badge. It takes a
+                  <a href="#colors">color class</a>, and
+                  <code>.wp-text-sm</code> or <code>.wp-caps</code> for smaller
+                  or uppercase text.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>--wp-card-padding</code></th>
+                <td>
+                  Space inside the card, 20px by default and 16px on narrow
+                  screens. Set it instead of <code>padding</code> so
+                  <code>.wp-card-head</code> reaches the card's edges.
+                </td>
               </tr>
               <tr>
                 <th scope="row">
@@ -3487,6 +3649,18 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <figcaption><code>.wp-badge-error</code></figcaption>
               </figure>
               <figure class="specimen">
+                <span class="wp-badge wp-color-purple" data-markup>Admin</span>
+                <figcaption><code>.wp-color-purple</code></figcaption>
+              </figure>
+              <figure class="specimen">
+                <span class="wp-badge wp-color-teal" data-markup>Sports</span>
+                <figcaption><code>.wp-color-teal</code></figcaption>
+              </figure>
+              <figure class="specimen">
+                <span class="wp-badge wp-color-pink" data-markup>Film</span>
+                <figcaption><code>.wp-color-pink</code></figcaption>
+              </figure>
+              <figure class="specimen">
                 <a class="wp-badge" href="#badges" data-markup>CC BY-SA 4.0</a>
                 <figcaption><code>a.wp-badge</code></figcaption>
               </figure>
@@ -3528,6 +3702,19 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <td>
                   A status label, gray by default, and the classes that make it
                   blue, green, amber, or red
+                </td>
+              </tr>
+              <tr id="colors">
+                <th scope="row">
+                  <code>.wp-color-blue</code> <code>-green</code>
+                  <code>-amber</code> <code>-red</code> <code>-purple</code>
+                  <code>-teal</code> <code>-pink</code>
+                </th>
+                <td>
+                  Colors for a role or category, on a badge or a
+                  <code>.wp-card-head</code>. Blue, green, amber, and red match
+                  <code>-info</code>, <code>-success</code>,
+                  <code>-warning</code>, and <code>-error</code>.
                 </td>
               </tr>
               <tr>

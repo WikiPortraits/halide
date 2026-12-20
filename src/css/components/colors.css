@@ -1,0 +1,30 @@
+/* Colors for badges and card headings */
+
+.wp-color-blue {
+  color: var(--wp-blue);
+  background: var(--wp-blue-soft);
+}
+.wp-color-green {
+  color: var(--wp-green);
+  background: var(--wp-green-soft);
+}
+.wp-color-amber {
+  color: var(--wp-amber);
+  background: var(--wp-amber-soft);
+}
+.wp-color-red {
+  color: var(--wp-red);
+  background: var(--wp-red-soft);
+}
+.wp-color-purple {
+  color: var(--wp-purple);
+  background: var(--wp-purple-soft);
+}
+.wp-color-teal {
+  color: var(--wp-teal);
+  background: var(--wp-teal-soft);
+}
+.wp-color-pink {
+  color: var(--wp-pink);
+  background: var(--wp-pink-soft);
+}

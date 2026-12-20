@@ -2,7 +2,8 @@
 
 .wp-card {
   --wp-surface-bg: var(--wp-card-bg);
-  padding: var(--wp-space-lg);
+  --wp-card-padding: var(--wp-space-lg);
+  padding: var(--wp-card-padding);
   background: var(--wp-card-bg);
   border: 1px solid var(--wp-border);
   border-radius: var(--wp-radius);
@@ -14,18 +15,37 @@
 
 /* Less padding for a card inside a card */
 .wp-card .wp-card {
-  padding: var(--wp-space-md);
+  --wp-card-padding: var(--wp-space-md);
 }
 
 /* Same breakpoint as header-footer.css */
 @media (max-width: 760px) {
   .wp-card {
-    padding: var(--wp-space-md);
+    --wp-card-padding: var(--wp-space-md);
   }
 
   .wp-card .wp-card {
-    padding: var(--wp-space-sm);
+    --wp-card-padding: var(--wp-space-sm);
   }
+}
+
+/* Heading band across the top of a card */
+.wp-card-head {
+  margin: calc(-1 * var(--wp-card-padding)) calc(-1 * var(--wp-card-padding))
+    var(--wp-card-padding);
+  padding: var(--wp-space-sm) var(--wp-card-padding);
+  background: var(--wp-bg);
+  border-bottom: 1px solid var(--wp-border);
+  border-radius: calc(var(--wp-radius) - 1px) calc(var(--wp-radius) - 1px) 0 0;
+}
+
+/* Let .wp-text-* set the size */
+:where(.wp-card-head) {
+  font-size: var(--wp-font-size-base);
+}
+
+.wp-card-head > :is(h2, h3, h4) {
+  font-size: inherit;
 }
 
 /* Bordered group of fields */

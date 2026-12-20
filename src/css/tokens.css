@@ -45,6 +45,22 @@
     --wp-warning: #a04a08;
     --wp-warning-soft: #faf2d9;
 
+    /* Named colors for .wp-color-* */
+    --wp-blue: var(--wp-link-hover);
+    --wp-blue-soft: var(--wp-link-soft);
+    --wp-green: var(--wp-success);
+    --wp-green-soft: var(--wp-success-soft);
+    --wp-amber: var(--wp-warning);
+    --wp-amber-soft: var(--wp-warning-soft);
+    --wp-red: var(--wp-danger);
+    --wp-red-soft: var(--wp-danger-soft);
+    --wp-purple: #6b3fa0;
+    --wp-purple-soft: #f1eafa;
+    --wp-teal: #0b6470;
+    --wp-teal-soft: #dff2f4;
+    --wp-pink: #a0246a;
+    --wp-pink-soft: #fbe8f2;
+
     /* Header and footer bar: same in both themes */
     --wp-bar-bg: #1d1d1d;
     --wp-bar-text: #ffffff;
@@ -158,6 +174,12 @@
       --wp-success-soft: #11332b;
       --wp-warning: #f0b45a;
       --wp-warning-soft: #372b10;
+      --wp-purple: #c4a6f5;
+      --wp-purple-soft: #2c2145;
+      --wp-teal: #6ccbdc;
+      --wp-teal-soft: #0f3138;
+      --wp-pink: #f29bc8;
+      --wp-pink-soft: #3d1b2d;
       --wp-shadow: 0 4px 16px rgb(0 0 0 / 0.5);
       --wp-logos-filter: grayscale(1) invert(1);
     }
@@ -197,6 +219,12 @@
       --wp-success-soft: #11332b;
       --wp-warning: #f0b45a;
       --wp-warning-soft: #372b10;
+      --wp-purple: #c4a6f5;
+      --wp-purple-soft: #2c2145;
+      --wp-teal: #6ccbdc;
+      --wp-teal-soft: #0f3138;
+      --wp-pink: #f29bc8;
+      --wp-pink-soft: #3d1b2d;
       --wp-shadow: 0 4px 16px rgb(0 0 0 / 0.5);
       --wp-logos-filter: grayscale(1) invert(1);
     }
