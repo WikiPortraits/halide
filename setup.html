@@ -158,8 +158,10 @@ await cp('node_modules/@wikiportraits/halide/dist', 'dist/halide', { recursive: 
 
           <section id="head">
             <h2>Page head</h2>
-            Link the four stylesheets in the order below, followed by your
-            site's own stylesheet.
+            <p>
+              Link the four stylesheets in the order below, followed by your
+              site's own stylesheet.
+            </p>
             <pre class="wp-code"><code>&lt;meta ...&gt;
 &lt;link rel="stylesheet" href="/halide/css/tokens.css"&gt;
 &lt;link rel="stylesheet" href="/halide/css/base.css"&gt;
@@ -170,7 +172,7 @@ await cp('node_modules/@wikiportraits/halide/dist', 'dist/halide', { recursive: 
 ...</code></pre>
             <p>
               Halide draws its icons with <code>data:</code> URLs. If your site
-              sends <code>Content-Security-Policy</code> header, add
+              sends a <code>Content-Security-Policy</code> header, add
               <code>img-src 'self' data:</code> to the allowlist.
             </p>
           </section>

@@ -201,7 +201,8 @@
 .wp-tag-remove,
 .wp-dialog-close,
 .wp-toast-close,
-.wp-notice-close {
+.wp-notice-close,
+.wp-details-toggle {
   padding: 0;
   font: inherit;
   background: none;
@@ -333,7 +334,8 @@
 
 /* Chevron, also the .wp-details marker */
 .wp-chevron,
-.wp-details > summary::before {
+.wp-details > summary::before,
+.wp-details-toggle::before {
   display: inline-block;
   flex: none;
   align-self: center;
@@ -346,12 +348,14 @@
 }
 
 .wp-chevron:dir(rtl),
-.wp-details:dir(rtl):not([open]) > summary::before {
+.wp-details:dir(rtl):not([open]) > summary::before,
+.wp-details-toggle:dir(rtl)::before {
   transform: rotate(135deg);
 }
 
 details[open] > summary .wp-chevron,
 [aria-expanded="true"] > .wp-chevron,
-.wp-details[open] > summary::before {
+.wp-details[open] > summary::before,
+.wp-details-toggle[aria-expanded="true"]::before {
   transform: translateY(-25%) rotate(45deg);
 }

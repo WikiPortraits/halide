@@ -23,7 +23,8 @@
   border-radius: calc(var(--wp-radius) - 1px);
 }
 
-.wp-details > summary > :is(h2, h3, h4, h5, h6) {
+.wp-details > summary > :is(h2, h3, h4, h5, h6),
+.wp-details-head > :is(h2, h3, h4, h5, h6) {
   margin: 0;
   font: inherit;
 }
@@ -38,7 +39,8 @@
 }
 
 /* Draw the marker with the .wp-chevron rules */
-.wp-details > summary::before {
+.wp-details > summary::before,
+.wp-details-toggle::before {
   content: "";
 }
 
@@ -49,6 +51,80 @@
 
 .wp-details-body {
   padding: var(--wp-space-md);
+}
+
+/* Details with controls at the end of its head */
+.wp-details-head {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--wp-space-2xs) var(--wp-space-sm);
+  padding: var(--wp-space-xs) var(--wp-space-md);
+  border-radius: calc(var(--wp-radius) - 1px);
+}
+
+/* Push the actions to the end of the row */
+.wp-details-head > :is(h2, h3, h4, h5, h6) {
+  flex: 1 1 auto;
+}
+
+.wp-details-toggle {
+  display: flex;
+  align-items: baseline;
+  gap: var(--wp-space-xs);
+  padding-block: var(--wp-space-2xs);
+  font-weight: 600;
+  color: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+/* Keep the badge whole beside a long title */
+.wp-details-toggle > .wp-badge {
+  flex: none;
+}
+
+/* Stretch the toggle over the whole head */
+.wp-details-toggle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.wp-details-head:has(.wp-details-toggle:hover) {
+  background: var(--wp-hover-bg);
+}
+
+.wp-details-head:has(.wp-details-toggle[aria-expanded="true"]) {
+  border-bottom: 1px solid var(--wp-border);
+  border-radius: calc(var(--wp-radius) - 1px) calc(var(--wp-radius) - 1px) 0 0;
+}
+
+/* Move the toggle's focus ring to the head */
+.wp-details-toggle:focus-visible {
+  outline: 0;
+  box-shadow: none;
+}
+
+.wp-details-head:has(.wp-details-toggle:focus-visible) {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: var(--wp-focus-ring);
+}
+
+/* Sit above the toggle */
+.wp-details-actions {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--wp-space-xs);
+  pointer-events: none;
+}
+
+.wp-details-actions > * {
+  pointer-events: auto;
 }
 
 /* Collapse on narrow screens only */

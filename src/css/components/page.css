@@ -86,7 +86,8 @@
     .wp-page-head,
     .wp-section-head,
     .wp-media,
-    .wp-actions
+    .wp-actions,
+    .wp-details-actions
   )
   > * {
   margin-block: 0;

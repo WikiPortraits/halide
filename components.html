@@ -2198,7 +2198,7 @@
           </section>
 
           <section id="details">
-            <h2>Details</h2>
+            <h2>Collapsible details</h2>
             <p>
               A bordered box built with <code>details.wp-details</code>, so it
               opens and closes without the script. Put the content after the
@@ -2254,6 +2254,120 @@
                   style="margin-top: 0.5rem"
                 ><code>{ "title": "National Book Awards" }</code></pre>
               </details>
+            </div>
+            <h3>Controls in the head</h3>
+            <p>
+              To show controls beside the heading, such as a button or a search
+              field, build the box from a <code>div</code> or
+              <code>section</code> instead of <code>details</code>. This box
+              needs the script.
+            </p>
+            <ol>
+              <li>
+                Start the box with a <code>.wp-details-head</code>. In it, put a
+                heading that holds a <code>.wp-details-toggle</code> button,
+                then the controls in a <code>.wp-details-actions</code>.
+              </li>
+              <li>
+                Give the button <code>data-wp-toggle="id"</code> and
+                <code>aria-expanded="false"</code>. A <code>.wp-badge</code> can
+                follow its text.
+              </li>
+              <li>
+                After the head, add a <code>div</code> with that
+                <code>id</code> and <code>hidden="until-found"</code>, and put
+                the <code>.wp-details-body</code> in it. To start open, leave
+                out <code>hidden</code> and set
+                <code>aria-expanded="true"</code>.
+              </li>
+            </ol>
+            <p>
+              The whole head opens and closes the box, except for the controls,
+              which stay in view while it is closed. Controls that don't fit
+              beside the heading wrap below it.
+            </p>
+            <p>
+              Find-in-page opens a closed box to show a match, in browsers that
+              support <code>hidden="until-found"</code>. Other browsers treat it
+              as <code>hidden</code>. Leave classes off that <code>div</code>,
+              since one that sets <code>display</code> would show it in those
+              browsers.
+            </p>
+            <div class="demo">
+              <section class="wp-details" data-markup="h2">
+                <div class="wp-details-head">
+                  <h3>
+                    <button
+                      class="wp-details-toggle"
+                      type="button"
+                      data-wp-toggle="details-organizations"
+                      aria-expanded="false"
+                    >
+                      Organizations <span class="wp-badge">12</span>
+                    </button>
+                  </h3>
+                  <div class="wp-details-actions">
+                    <button class="wp-button wp-button-sm" type="button">
+                      Add organization
+                    </button>
+                  </div>
+                </div>
+                <div id="details-organizations" hidden="until-found">
+                  <div class="wp-details-body">
+                    <p>The organizations go here.</p>
+                  </div>
+                </div>
+              </section>
+              <section class="wp-details" data-markup="h2">
+                <div class="wp-details-head">
+                  <h3>
+                    <button
+                      class="wp-details-toggle"
+                      type="button"
+                      data-wp-toggle="details-events"
+                      aria-expanded="true"
+                    >
+                      Events <span class="wp-badge">48</span>
+                    </button>
+                  </h3>
+                  <div class="wp-details-actions">
+                    <input
+                      class="wp-input-sm"
+                      type="search"
+                      placeholder="Search"
+                      aria-label="Search events"
+                    />
+                    <div class="wp-button-group" role="group" aria-label="Show">
+                      <button
+                        class="wp-button wp-button-sm"
+                        type="button"
+                        aria-pressed="true"
+                      >
+                        All
+                      </button>
+                      <button
+                        class="wp-button wp-button-sm"
+                        type="button"
+                        aria-pressed="false"
+                      >
+                        Upcoming
+                      </button>
+                      <button
+                        class="wp-button wp-button-sm"
+                        type="button"
+                        aria-pressed="false"
+                      >
+                        Past
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div id="details-events">
+                  <div class="wp-details-body">
+                    <p>The events go here.</p>
+                  </div>
+                </div>
+              </section>
             </div>
           </section>
 
@@ -5804,7 +5918,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               Add <code>.wp-field-applied</code> to mark an active filter. Put
               related inputs, such as a date range, in a
               <code>.wp-field-row</code>. To keep a control with its results or
-              status line, wrap them in a <code>.wp-field</code>;
+              status line, wrap them in a <code>.wp-field</code>, since
               <code>.wp-filters</code> lays out only its direct children.
             </p>
 
@@ -6340,7 +6454,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   <code>aria-labelledby</code> with its title's ID. The page
                   behind it can't scroll while it's open. With the script, a
                   click on the backdrop closes it. Focus starts on the first
-                  control, usually the close button; to start it on a field,
+                  control, usually the close button. To start it on a field,
                   give that field <code>autofocus</code>.
                 </td>
               </tr>
@@ -6752,16 +6866,20 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <th scope="row"><code>data-wp-toggle="id"</code></th>
                 <td>
                   Shows or hides that element and sets the button's
-                  <code>aria-expanded</code>
+                  <code>aria-expanded</code>. A
+                  <code>.wp-details-toggle</code> button hides it with
+                  <code>hidden="until-found"</code>, so find-in-page can open
+                  it.
                 </td>
               </tr>
               <tr>
                 <th scope="row"><code>wp-toggle</code> event</th>
                 <td>
                   Fires on an element after a
-                  <code>data-wp-toggle</code> button shows or hides it. Read
-                  <code>detail.open</code> to see whether the element is shown,
-                  and <code>detail.button</code> to get the button. The event
+                  <code>data-wp-toggle</code> button shows or hides it, or
+                  find-in-page opens it. Read <code>detail.open</code> to see
+                  whether the element is shown, and
+                  <code>detail.button</code> to get the button. The event
                   bubbles, so a listener on <code>document</code> hears every
                   toggle. Use it to load content the first time an element
                   opens.

@@ -600,15 +600,13 @@
 
   // Disclosure button
   // data-wp-toggle="id" shows or hides that element
+  // A .wp-details-toggle hides it with hidden="until-found"
   // Fires wp-toggle on the element, with detail.open and detail.button
-  document.addEventListener("click", function (e) {
-    const button = e.target.closest("[data-wp-toggle]");
-    if (!button) return;
-    const target = document.getElementById(button.dataset.wpToggle);
-    if (!target) return;
-    // Count hidden="until-found" as hidden
-    const open = Boolean(target.hidden);
-    target.hidden = !open;
+  function setToggled(button, target, open) {
+    if (open) target.hidden = false;
+    else if (button.matches(".wp-details-toggle"))
+      target.hidden = "until-found";
+    else target.hidden = true;
     button.setAttribute("aria-expanded", String(open));
     if (open) wpClamp(target);
     target.dispatchEvent(
@@ -617,6 +615,23 @@
         detail: { open, button },
       }),
     );
+  }
+
+  document.addEventListener("click", function (e) {
+    const button = e.target.closest("[data-wp-toggle]");
+    if (!button) return;
+    const target = document.getElementById(button.dataset.wpToggle);
+    if (!target) return;
+    // Count hidden="until-found" as hidden
+    setToggled(button, target, Boolean(target.hidden));
+  });
+
+  // Open the element when find-in-page finds a match in it
+  document.addEventListener("beforematch", function (e) {
+    const button = document.querySelector(
+      '[data-wp-toggle="' + CSS.escape(e.target.id) + '"]',
+    );
+    if (button) setToggled(button, e.target, true);
   });
 
   // Password reveal
@@ -1161,7 +1176,7 @@
   );
 
   // wpSortable(table) adds a sort button to each th[data-wp-sort]
-  // data-wp-sort="number" compares numbers, otherwise text
+  // Compares text (or numbers with data-wp-sort="number")
   // A cell's data-wp-value stands in for its text
   // A tr[data-wp-detail] stays under the row before it
   // A second call leaves the table as it is

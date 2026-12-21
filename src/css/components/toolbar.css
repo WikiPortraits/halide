@@ -15,6 +15,7 @@
   min-width: 0;
 }
 
-.wp-toolbar > .wp-check {
+.wp-toolbar > .wp-check,
+.wp-details-actions > .wp-check {
   padding-block: calc((var(--wp-control-height-sm) - 1.5em) / 2);
 }
