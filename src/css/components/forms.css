@@ -228,6 +228,33 @@
   margin-top: var(--wp-space-2xs);
 }
 
+/* Multiple rows in a field
+  e.g. addable/removable rows */
+.wp-field-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--wp-space-xs);
+}
+
+/* Place add button one row gap under list */
+.wp-field > .wp-field-list ~ .wp-actions {
+  margin-top: var(--wp-space-2xs);
+}
+
+/* Keep row's inputs closer than the rows */
+.wp-field-list .wp-field-row {
+  gap: var(--wp-space-2xs) var(--wp-space-xs);
+}
+
+/* X button for removing a row */
+.wp-field-remove {
+  width: var(--wp-control-height);
+  height: var(--wp-control-height);
+}
+.wp-field-list > .wp-field-row-fit {
+  align-items: center;
+}
+
 .wp-field > label:not(.wp-check),
 .wp-field-head > label,
 fieldset.wp-field > legend {
@@ -507,6 +534,7 @@ textarea.wp-input-sm {
 
 /* Extend taps to 44px */
 @media (pointer: coarse) {
+  .wp-field-remove::after,
   .wp-input-button::after {
     content: "";
     position: absolute;

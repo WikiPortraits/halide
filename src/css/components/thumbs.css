@@ -7,7 +7,7 @@
   text-align: center;
   color: var(--wp-text-subtle);
   background: var(--wp-sunken-bg);
-  border-radius: var(--wp-radius);
+  border-radius: var(--wp-photo-radius);
 }
 
 .wp-thumb-contain img {

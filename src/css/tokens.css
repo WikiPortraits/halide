@@ -26,6 +26,15 @@
     --wp-brand-hover: #a50d26;
     --wp-on-brand: #ffffff;
 
+    /* Brand blue and green
+       Green darker than logo's for proper contrast */
+    --wp-brand-blue: #006699;
+    --wp-brand-blue-hover: #00547e;
+    --wp-on-brand-blue: #ffffff;
+    --wp-brand-green: #28724a;
+    --wp-brand-green-hover: #215e3d;
+    --wp-on-brand-green: #ffffff;
+
     /* Header logo */
     --wp-logo-size: 40px;
     --wp-logo-bg: #ffffff;
@@ -36,6 +45,14 @@
     --wp-black: var(--wp-text);
     --wp-black-hover: #000000;
     --wp-on-black: #ffffff;
+
+    /* Pressed buttons and tags */
+    --wp-accent: var(--wp-black);
+    --wp-on-accent: var(--wp-on-black);
+    --wp-accent-soft: #e2e2e2;
+
+    /* Red mark on current tab, row, and contents link */
+    --wp-current: var(--wp-brand);
 
     /* Status */
     --wp-danger: #b3271e;
@@ -118,8 +135,8 @@
     --wp-tap-size: 2.75rem; /* 44px */
     --wp-avatar-size: 2.5rem; /* 40px */
     --wp-thumb-size: 4rem; /* 64px */
-    --wp-radius: 6px;
-    --wp-radius-lg: 10px; /* dialogs */
+    --wp-radius: 3px;
+    --wp-radius-lg: 6px; /* dialogs */
     --wp-radius-full: 999px;
     --wp-photo-radius: min(2px, var(--wp-radius));
     --wp-shadow: 0 4px 16px rgb(0 0 0 / 0.12);
@@ -166,8 +183,13 @@
       --wp-link-soft: #1d2a45;
       --wp-on-link: #121212;
       --wp-brand-hover: #d81b3a;
+      --wp-brand-blue-hover: #0077b3;
+      --wp-brand-green-hover: #2d8054;
+      --wp-current: var(--wp-bar-current);
       --wp-black-hover: #ffffff;
       --wp-on-black: #121212;
+      --wp-accent: #9e9e9e;
+      --wp-accent-soft: #343434;
       --wp-danger: #f28b80;
       --wp-danger-soft: #3b1e1b;
       --wp-success: #62d1b2;
@@ -211,8 +233,13 @@
       --wp-link-soft: #1d2a45;
       --wp-on-link: #121212;
       --wp-brand-hover: #d81b3a;
+      --wp-brand-blue-hover: #0077b3;
+      --wp-brand-green-hover: #2d8054;
+      --wp-current: var(--wp-bar-current);
       --wp-black-hover: #ffffff;
       --wp-on-black: #121212;
+      --wp-accent: #9e9e9e;
+      --wp-accent-soft: #343434;
       --wp-danger: #f28b80;
       --wp-danger-soft: #3b1e1b;
       --wp-success: #62d1b2;

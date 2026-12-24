@@ -57,7 +57,9 @@
 
 @media print {
   .wp-button-brand,
-  .wp-button-black {
+  .wp-button-black,
+  .wp-button:is([aria-pressed="true"], [aria-current="page"]),
+  .wp-tag[aria-pressed="true"] {
     print-color-adjust: exact;
   }
 }
@@ -104,17 +106,9 @@
 
 .wp-button:is([aria-pressed="true"], [aria-current="page"]),
 .wp-tag[aria-pressed="true"] {
-  color: var(--wp-link-hover);
-  background: var(--wp-link-soft);
-  border-color: var(--wp-link);
-  box-shadow: inset 0 0 0 1px var(--wp-link);
-}
-
-.wp-button:is([aria-pressed="true"], [aria-current="page"]):focus-visible,
-.wp-tag[aria-pressed="true"]:focus-visible {
-  box-shadow:
-    inset 0 0 0 1px var(--wp-link),
-    var(--wp-focus-ring);
+  color: var(--wp-on-accent);
+  background: var(--wp-accent);
+  border-color: var(--wp-accent);
 }
 
 /* Outline for forced colors */
@@ -186,6 +180,13 @@
   color: var(--wp-danger);
 }
 
+.wp-button:is(
+    [aria-pressed="true"],
+    [aria-current="page"]
+  )[aria-busy="true"]::before {
+  color: var(--wp-on-accent);
+}
+
 @media (forced-colors: active) {
   .wp-button[aria-busy="true"]::before {
     position: static;
@@ -198,6 +199,7 @@
 .wp-sort,
 .wp-steps :is(a, button),
 .wp-input-button,
+.wp-field-remove,
 .wp-tag-remove,
 .wp-dialog-close,
 .wp-toast-close,

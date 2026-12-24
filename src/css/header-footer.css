@@ -1,6 +1,24 @@
 /* Header bar, sidebar, and footer */
 
 @layer wp {
+  /* Accent colors */
+  .wp-header,
+  .wp-footer {
+    --wp-accent: var(--wp-bar-hover);
+    --wp-on-accent: var(--wp-bar-text);
+    --wp-current: var(--wp-bar-current);
+  }
+
+  /* Outline for pressed buttons */
+  :where(.wp-header, .wp-footer)
+    :is(
+      .wp-button:is([aria-pressed="true"], [aria-current="page"]),
+      .wp-tag[aria-pressed="true"]
+    ) {
+    border-color: var(--wp-bar-text);
+    box-shadow: inset 0 0 0 1px var(--wp-bar-text);
+  }
+
   .wp-header {
     color: var(--wp-bar-text);
     background: var(--wp-bar-bg);
@@ -521,7 +539,14 @@
     padding: var(--wp-space-2xl) 0;
     font-size: var(--wp-font-size-sm);
     color: var(--wp-bar-text-subtle);
-    background: var(--wp-bar-bg);
+    /* Three brand colors on top edge */
+    background: linear-gradient(
+        to right,
+        var(--wp-brand) 33.33%,
+        var(--wp-brand-green) 33.33% 66.67%,
+        var(--wp-brand-blue) 66.67%
+      )
+      top / 100% 3px no-repeat var(--wp-bar-bg);
   }
 
   .wp-footer a:not(.wp-button) {

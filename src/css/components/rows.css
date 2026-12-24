@@ -62,8 +62,9 @@
 
 .wp-rows > li > a[aria-current]:not([aria-current="false"]),
 .wp-rows > li > .wp-row-select[aria-pressed="true"] {
-  color: var(--wp-link-hover);
-  background: var(--wp-link-soft);
+  padding-inline-start: calc(var(--wp-space-md) - 3px);
+  background: var(--wp-accent-soft);
+  border-inline-start: 3px solid var(--wp-current);
 }
 
 .wp-rows > li > a[aria-current]:not([aria-current="false"]) .wp-row-title,
@@ -87,6 +88,7 @@
 .wp-rows > li > :is(a[aria-disabled="true"], .wp-row-select:disabled) {
   color: var(--wp-text-subtle);
   background: none;
+  border-inline-start-color: transparent;
   cursor: default;
 }
 

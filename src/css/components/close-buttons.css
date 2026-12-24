@@ -1,6 +1,7 @@
 /* Round × buttons
    Each component sets the size */
 
+.wp-field-remove,
 .wp-tag-remove,
 .wp-dialog-close,
 .wp-toast-close,
@@ -16,6 +17,7 @@
 }
 
 /* Draw × ‹ › as masked icons to center them */
+.wp-field-remove::before,
 .wp-tag-remove::before,
 .wp-dialog-close::before,
 .wp-toast-close::before,
@@ -33,6 +35,7 @@
 }
 
 @media (forced-colors: active) {
+  .wp-field-remove::before,
   .wp-tag-remove::before,
   .wp-dialog-close::before,
   .wp-toast-close::before,
@@ -44,6 +47,7 @@
   }
 }
 
+.wp-field-remove:hover,
 .wp-tag-remove:hover,
 .wp-dialog-close:hover,
 .wp-toast-close:hover,

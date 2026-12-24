@@ -30,8 +30,7 @@
   color: var(--wp-text);
   text-decoration: none;
 }
-.contents a:hover,
-.contents a[aria-current] {
+.contents a:hover {
   color: var(--wp-link);
 }
 .contents a[aria-current] {
@@ -71,10 +70,6 @@
 }
 .demo .wp-header {
   margin-bottom: var(--wp-space-md);
-  border-radius: var(--wp-radius);
-}
-.demo .wp-footer {
-  border-radius: var(--wp-radius);
 }
 .demo > :first-child {
   margin-top: 0;
@@ -271,11 +266,11 @@
   display: flex;
   flex: 1;
   align-items: center;
-  color: #f3f1ec;
+  color: #f1f1f1;
   background: radial-gradient(
     circle hypot(75vw, 50vh) at var(--light-x) var(--light-y),
     #000000,
-    #3d3b37
+    #3b3b3b
   );
 }
 /* Grain */
@@ -292,7 +287,26 @@
   padding-block: calc(2 * var(--wp-space-3xl));
 }
 .hero p {
-  color: #d9d6cf;
+  color: #d6d6d6;
+}
+/* Hero buttons in brand colors */
+.hero-green {
+  color: var(--wp-on-brand-green);
+  background: var(--wp-brand-green);
+  border-color: var(--wp-brand-green);
+}
+.hero-green:hover {
+  background: var(--wp-brand-green-hover);
+  border-color: var(--wp-brand-green-hover);
+}
+.hero-blue {
+  color: var(--wp-on-brand-blue);
+  background: var(--wp-brand-blue);
+  border-color: var(--wp-brand-blue);
+}
+.hero-blue:hover {
+  background: var(--wp-brand-blue-hover);
+  border-color: var(--wp-brand-blue-hover);
 }
 /* Sidebar breakpoint */
 @media (max-width: 960px) {

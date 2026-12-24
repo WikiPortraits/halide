@@ -106,7 +106,7 @@
 }
 
 th:is([aria-sort="ascending"], [aria-sort="descending"]) .wp-sort {
-  color: var(--wp-link-hover);
+  color: var(--wp-text);
 }
 
 th[aria-sort="ascending"] .wp-sort::after {

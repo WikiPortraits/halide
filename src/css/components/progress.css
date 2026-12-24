@@ -7,7 +7,7 @@
   overflow: hidden;
   background: var(--wp-border);
   border: 0;
-  border-radius: var(--wp-radius-full);
+  border-radius: var(--wp-radius);
 }
 
 :where(progress)::-webkit-progress-bar {

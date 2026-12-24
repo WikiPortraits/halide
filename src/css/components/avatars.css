@@ -22,8 +22,8 @@
   height: var(--wp-avatar-size);
   font-size: calc(var(--wp-avatar-size) * 0.4);
   font-weight: 600;
-  color: var(--wp-link-hover);
-  background: var(--wp-link-soft);
+  color: var(--wp-text);
+  background: var(--wp-accent-soft);
   border-radius: var(--wp-radius-full);
 }
 

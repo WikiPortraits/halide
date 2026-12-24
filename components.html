@@ -392,6 +392,15 @@
               Colors vary between the light and dark themes. You can switch
               between them using the buttons at the top of the page.
             </p>
+            <p>
+              Brand red (<code>--wp-brand</code>) is the primary color, for main
+              actions marking the current tab or row. Brand blue and green
+              (<code>--wp-brand-blue</code>,
+              <code>--wp-brand-green</code>) are secondary, for decoration or
+              coloring multiple buttons that serve as main actions. Links, focus
+              rings, and checked boxes use a lighter blue
+              (<code>--wp-link</code>).
+            </p>
             <div class="wp-grid" id="swatches"></div>
             <h3>Shared tokens</h3>
             <div
@@ -480,7 +489,10 @@
                     <th scope="row"><code>--wp-link</code></th>
                     <td><code>#3366cc</code></td>
                     <td><code>#7ba6f7</code></td>
-                    <td>Links, the focus ring, and the current step</td>
+                    <td>
+                      Links, the focus ring, checked boxes, progress bars, and
+                      the current step
+                    </td>
                   </tr>
                   <tr>
                     <th scope="row"><code>--wp-link-hover</code></th>
@@ -525,6 +537,45 @@
                     <td>Text on brand buttons</td>
                   </tr>
                   <tr>
+                    <th scope="row"><code>--wp-brand-blue</code></th>
+                    <td><code>#006699</code></td>
+                    <td></td>
+                    <td>The logo's blue</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>--wp-brand-blue-hover</code></th>
+                    <td><code>#00547e</code></td>
+                    <td><code>#0077b3</code></td>
+                    <td>Brand blue hover</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>--wp-on-brand-blue</code></th>
+                    <td><code>#ffffff</code></td>
+                    <td></td>
+                    <td>Text on brand blue</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>--wp-brand-green</code></th>
+                    <td><code>#28724a</code></td>
+                    <td></td>
+                    <td>
+                      The logo's green (darkened a bit for contrast with white
+                      text).
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>--wp-brand-green-hover</code></th>
+                    <td><code>#215e3d</code></td>
+                    <td><code>#2d8054</code></td>
+                    <td>Brand green hover</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>--wp-on-brand-green</code></th>
+                    <td><code>#ffffff</code></td>
+                    <td></td>
+                    <td>Text on brand green</td>
+                  </tr>
+                  <tr>
                     <th scope="row"><code>--wp-logo-bg</code></th>
                     <td><code>#ffffff</code></td>
                     <td></td>
@@ -558,6 +609,33 @@
                     <td><code>#ffffff</code></td>
                     <td><code>#121212</code></td>
                     <td>Text on black buttons</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>--wp-accent</code></th>
+                    <td><code>var(--wp-black)</code></td>
+                    <td><code>#9e9e9e</code></td>
+                    <td>Pressed buttons and tags.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>--wp-accent-soft</code></th>
+                    <td><code>#e2e2e2</code></td>
+                    <td><code>#343434</code></td>
+                    <td>
+                      Background of the current row, the highlighted combobox
+                      option, and avatars without a picture
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>--wp-on-accent</code></th>
+                    <td><code>var(--wp-on-black)</code></td>
+                    <td></td>
+                    <td>Text on pressed buttons and tags</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>--wp-current</code></th>
+                    <td><code>var(--wp-brand)</code></td>
+                    <td><code>var(--wp-bar-current)</code></td>
+                    <td>Mark on the current tab, row, and contents link</td>
                   </tr>
                   <tr>
                     <th scope="row"><code>--wp-danger</code></th>
@@ -696,7 +774,8 @@
                     <td><code>#ef4058</code></td>
                     <td></td>
                     <td>
-                      Line that marks the current page's link in the header
+                      Line that marks the current page's link in the header.
+                      <code>--wp-current</code> uses it in the dark theme.
                     </td>
                   </tr>
                   <tr>
@@ -1027,13 +1106,13 @@
                   </tr>
                   <tr>
                     <th scope="row"><code>--wp-radius</code></th>
-                    <td><code>6px</code></td>
+                    <td><code>3px</code></td>
                     <td></td>
-                    <td>Buttons, fields, and cards</td>
+                    <td>Buttons, fields, cards, badges, and progress bars</td>
                   </tr>
                   <tr>
                     <th scope="row"><code>--wp-radius-lg</code></th>
-                    <td><code>10px</code></td>
+                    <td><code>6px</code></td>
                     <td></td>
                     <td>Dialogs</td>
                   </tr>
@@ -1041,15 +1120,13 @@
                     <th scope="row"><code>--wp-radius-full</code></th>
                     <td><code>999px</code></td>
                     <td></td>
-                    <td>
-                      Badges, tags, avatars, and other fully rounded shapes
-                    </td>
+                    <td>Tags, avatars, and other fully rounded shapes</td>
                   </tr>
                   <tr>
                     <th scope="row"><code>--wp-photo-radius</code></th>
                     <td><code>min(2px, var(--wp-radius))</code></td>
                     <td></td>
-                    <td>Photo tile corners</td>
+                    <td>Photo tile and thumbnail corners</td>
                   </tr>
                   <tr>
                     <th scope="row"><code>--wp-shadow</code></th>
@@ -1106,6 +1183,13 @@
               The <code>--wp-on-*</code> tokens are text colors for a matching
               background, so change both together. For example, a light
               <code>--wp-brand</code> needs a dark <code>--wp-on-brand</code>.
+            </p>
+            <p>
+              Pressed buttons use <code>--wp-accent</code>, which follows
+              <code>--wp-black</code> in the light theme. The mark on the
+              current tab or row uses <code>--wp-current</code>, which follows
+              <code>--wp-brand</code> in the light theme and
+              <code>--wp-bar-current</code> in the dark theme.
             </p>
             <p>
               The following example changes the theme to green and makes
@@ -1744,7 +1828,9 @@
                     <p>13 confirmed</p>
                   </section>
                   <section class="wp-card">
-                    <h3 class="wp-card-head wp-color-amber">Pending requests</h3>
+                    <h3 class="wp-card-head wp-color-amber">
+                      Pending requests
+                    </h3>
                     <p>2 to review</p>
                   </section>
                   <section class="wp-card">
@@ -2823,7 +2909,9 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <th scope="row"><code>aria-pressed="true"</code></th>
                 <td>
                   Toggle button in its pressed state, such as the chosen view.
-                  Your click handler must update this attribute.
+                  Your click handler must update this attribute. A pressed
+                  button looks like <code>.wp-button-black</code>, so don't use
+                  that class on a toggle.
                 </td>
               </tr>
             </table>
@@ -3111,6 +3199,59 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <figcaption><code>.wp-field-button</code></figcaption>
               </figure>
             </div>
+            <h3>Field lists</h3>
+            <div class="demo specimens">
+              <figure class="specimen specimen-block">
+                <fieldset
+                  class="wp-field"
+                  aria-describedby="f-names-hint"
+                  data-markup
+                >
+                  <legend>Attribution names</legend>
+                  <span class="wp-hint" id="f-names-hint"
+                    >How your photos are credited. Up to 20.</span
+                  >
+                  <div class="wp-field-list">
+                    <div class="wp-field-row-fit">
+                      <input
+                        type="text"
+                        aria-label="Attribution name 1"
+                        value="Dorothea Lange"
+                      />
+                      <button
+                        class="wp-field-remove"
+                        type="button"
+                        aria-label="Remove attribution name 1"
+                      >
+                        &times;
+                      </button>
+                    </div>
+                    <div class="wp-field-row-fit">
+                      <input
+                        type="text"
+                        aria-label="Attribution name 2"
+                        value="D. Lange"
+                      />
+                      <button
+                        class="wp-field-remove"
+                        type="button"
+                        aria-label="Remove attribution name 2"
+                      >
+                        &times;
+                      </button>
+                    </div>
+                  </div>
+                  <div class="wp-actions">
+                    <button class="wp-button wp-button-sm" type="button">
+                      Add name
+                    </button>
+                  </div>
+                </fieldset>
+                <figcaption>
+                  <code>.wp-field-list</code> <code>.wp-field-remove</code>
+                </figcaption>
+              </figure>
+            </div>
             <h3>Labels and messages</h3>
             <div class="demo specimens">
               <figure class="specimen specimen-block">
@@ -3201,6 +3342,26 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   button, put the hint, warning, or error after the row, to keep
                   the button aligned with the input. Up to three of these
                   messages can follow a row.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-field-list</code></th>
+                <td>
+                  Rows that the user adds and removes, inside a
+                  <code>fieldset.wp-field</code>. Make each row a
+                  <code>.wp-field-row-fit</code>. When a row has several inputs,
+                  wrap them in a <code>.wp-field-row</code>. Put the add button
+                  in a <code>.wp-actions</code> after the list.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-field-remove</code></th>
+                <td>
+                  Button for removing a row in a
+                  <code>.wp-field-list</code>. Give it an
+                  <code>aria-label</code> that names the row. In your own code,
+                  remove the row and move focus to the next row or the add
+                  button.
                 </td>
               </tr>
               <tr>
@@ -3805,6 +3966,28 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <figcaption><code>.wp-dot-off</code></figcaption>
               </figure>
             </div>
+            <div class="demo specimens">
+              <figure class="specimen">
+                <p data-markup>
+                  <span class="wp-status"
+                    ><span class="wp-dot"></span>Published</span
+                  >
+                  <span class="wp-status"
+                    ><span class="wp-dot wp-dot-info"></span>Ready</span
+                  >
+                  <span class="wp-status"
+                    ><span class="wp-dot wp-dot-pending"></span>Uploading</span
+                  >
+                  <span class="wp-status"
+                    ><span class="wp-dot wp-dot-error"></span>Failed</span
+                  >
+                  <span class="wp-status"
+                    ><span class="wp-dot wp-dot-off"></span>Draft</span
+                  >
+                </p>
+                <figcaption><code>.wp-status</code></figcaption>
+              </figure>
+            </div>
             <h3>Reference</h3>
             <table class="wp-table spec">
               <tr>
@@ -3843,6 +4026,13 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <td>
                   A dot before a status word, green by default, and the classes
                   that make it blue, an amber ring, red, or gray
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-status</code></th>
+                <td>
+                  Wraps a dot and its status word, making the word semibold in
+                  the dot's color.
                 </td>
               </tr>
             </table>
@@ -5497,7 +5687,8 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               Numbers with labels in a row of boxes. Write the row as a
               <code>dl</code> with each <code>dt</code> and <code>dd</code> pair
               in a <code>div</code>. To make a whole box clickable, put a link
-              or button in its <code>dt</code>. Add
+              or button in its <code>dt</code>. For a line under a number, add a
+              second <code>dd</code> with <code>.wp-stat-note</code>. Add
               <code>.wp-stats-inline</code> for a line of figures without boxes.
             </p>
             <div class="demo specimens">
@@ -5521,6 +5712,31 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   </div>
                 </dl>
                 <figcaption><code>.wp-stats</code></figcaption>
+              </figure>
+              <figure class="specimen specimen-block">
+                <dl class="wp-stats" data-markup>
+                  <div>
+                    <dt>Photos</dt>
+                    <dd>12,480</dd>
+                    <dd class="wp-stat-note">312 added this month</dd>
+                  </div>
+                  <div>
+                    <dt>Photographers</dt>
+                    <dd>96</dd>
+                    <dd class="wp-stat-note">8 joined this year</dd>
+                  </div>
+                  <div>
+                    <dt>Events</dt>
+                    <dd>31</dd>
+                    <dd class="wp-stat-note">4 upcoming</dd>
+                  </div>
+                  <div>
+                    <dt>Downloads</dt>
+                    <dd>8,902</dd>
+                    <dd class="wp-stat-note">Since January</dd>
+                  </div>
+                </dl>
+                <figcaption><code>.wp-stat-note</code></figcaption>
               </figure>
               <figure class="specimen specimen-block">
                 <dl class="wp-stats" data-markup>

@@ -41,9 +41,10 @@
   background: var(--wp-hover-bg);
 }
 #doc-links a[aria-current] {
+  padding-inline-start: calc(var(--wp-space-sm) - 3px);
   font-weight: 600;
-  color: var(--wp-link-hover);
-  background: var(--wp-link-soft);
+  background: var(--wp-accent-soft);
+  border-inline-start: 3px solid var(--wp-current);
 }
 @media (width > 960px) {
   .reader > .wp-back {
@@ -217,7 +218,6 @@
   gap: var(--wp-space-xs);
   padding: var(--wp-space-sm);
   width: 100%;
-  border-radius: var(--wp-radius);
 }
 .reader .demo {
   --wp-surface-bg: var(--wp-card-bg);

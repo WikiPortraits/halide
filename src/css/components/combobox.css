@@ -94,7 +94,7 @@
 }
 
 .wp-combo-option[aria-selected="true"] {
-  background: var(--wp-link-soft);
+  background: var(--wp-accent-soft);
 }
 
 @media (forced-colors: active) {

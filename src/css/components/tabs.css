@@ -27,8 +27,8 @@
 }
 
 .wp-tabs [role="tab"][aria-selected="true"] {
-  color: var(--wp-link-hover);
-  border-bottom-color: var(--wp-link);
+  color: var(--wp-text);
+  border-bottom-color: var(--wp-current);
 }
 
 @media (pointer: coarse) {

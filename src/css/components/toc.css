@@ -35,7 +35,7 @@
 .wp-toc a[aria-current]:not([aria-current="false"]) {
   font-weight: 600;
   color: var(--wp-text);
-  border-inline-start-color: var(--wp-text);
+  border-inline-start-color: var(--wp-current);
 }
 
 /* Ring inside the link */

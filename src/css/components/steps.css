@@ -98,3 +98,10 @@
     forced-color-adjust: none;
   }
 }
+
+@media print {
+  .wp-steps
+    > li:is([aria-current="step"], :has([aria-current="step"]))::before {
+    print-color-adjust: exact;
+  }
+}

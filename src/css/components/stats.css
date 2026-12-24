@@ -31,6 +31,13 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Line under the number, in a second dd */
+.wp-stats .wp-stat-note {
+  font-size: var(--wp-font-size-sm);
+  font-weight: 400;
+  color: var(--wp-text-subtle);
+}
+
 .wp-stats dt > :is(a, button),
 .wp-stats dt > :is(a, button):hover {
   color: inherit;

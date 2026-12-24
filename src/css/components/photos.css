@@ -197,7 +197,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .wp-photo img {
-    transition: transform 0.25s;
+    transition: transform var(--wp-duration);
   }
 
   .wp-photo:hover img {

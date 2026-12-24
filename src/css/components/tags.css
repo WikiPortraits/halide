@@ -42,9 +42,13 @@ button.wp-tag {
   cursor: pointer;
 }
 
-:is(a, button).wp-tag:hover {
+a.wp-tag:hover {
   color: var(--wp-link-hover);
   border-color: var(--wp-link);
+}
+
+button.wp-tag:where(:not([aria-pressed="true"])):hover {
+  background: var(--wp-hover-bg);
 }
 
 button.wp-tag:disabled {
