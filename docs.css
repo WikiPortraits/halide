@@ -176,7 +176,12 @@
   margin-top: 0;
   padding-inline-start: 1.25em;
 }
-#swatches {
+#swatches > h3 {
+  margin: var(--wp-space-lg) 0 var(--wp-space-xs);
+  font-size: var(--wp-font-size-sm);
+  color: var(--wp-text-subtle);
+}
+#swatches > .wp-grid {
   --wp-grid-min: 8.5rem;
 }
 .swatch {

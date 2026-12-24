@@ -70,16 +70,13 @@
 .reader.ready > section > h2:nth-child(2) {
   margin-top: 0;
 }
-.reader.ready > section > h2 + h3 {
-  margin-top: var(--wp-space-md);
-}
 .reader .spec :is(th, td) {
   padding-block: var(--wp-space-sm);
 }
 .reader.ready > section > :is(p, ol, ul) {
   max-width: var(--wp-line-length);
 }
-.reader :is(h2, h3, tr)[id] {
+.reader :is(h2, tr)[id] {
   scroll-margin-top: var(--wp-space-xl);
 }
 .reader tr:target {
@@ -90,6 +87,68 @@
   flex-wrap: wrap;
   gap: var(--wp-space-xs) var(--wp-space-lg);
   margin-bottom: var(--wp-space-xl);
+}
+.script-index {
+  margin-bottom: var(--wp-space-xl);
+}
+.script-index > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wp-space-2xs) var(--wp-space-md);
+  padding-block: var(--wp-space-sm);
+  border-top: 1px solid var(--wp-border);
+}
+.script-index dt {
+  flex: 0 0 6rem;
+  font-weight: 600;
+}
+.script-index dd {
+  display: flex;
+  flex: 1 1 20rem;
+  flex-wrap: wrap;
+  gap: var(--wp-space-2xs) var(--wp-space-md);
+  margin: 0;
+}
+/* Link to a heading or reference row, shown on hover */
+.anchor {
+  margin-inline-start: var(--wp-space-xs);
+  font-family: var(--wp-font);
+  font-weight: 400;
+  color: var(--wp-text-subtle);
+  text-decoration: none;
+  opacity: 0;
+  user-select: none;
+}
+.anchor:hover {
+  color: var(--wp-link);
+}
+:is(h2, tr):hover .anchor {
+  opacity: 1;
+}
+.reader tr[id] > th {
+  position: relative;
+}
+th > .anchor {
+  position: absolute;
+  inset-inline-start: 0;
+  margin: 0;
+}
+@media (hover: none) {
+  h2 > .anchor {
+    opacity: 1;
+  }
+}
+@media (hover: none), (max-width: 600px) {
+  th > .anchor {
+    display: none;
+  }
+}
+.specimen > figcaption a {
+  color: inherit;
+  text-decoration-style: dotted;
+}
+.specimen > figcaption a:hover {
+  color: var(--wp-link);
 }
 #results:empty {
   margin: 0;
@@ -105,7 +164,7 @@
 .search-matches a:first-child {
   font-weight: 600;
 }
-.search-matches a + a {
+.search-matches .term {
   font-family: var(--wp-font-mono);
   font-size: var(--wp-font-size-sm);
   overflow-wrap: anywhere;
@@ -283,11 +342,16 @@
   .markup > summary {
     padding-block: var(--wp-space-sm);
   }
+  .script-index dd {
+    row-gap: var(--wp-space-sm);
+  }
 }
 @media print {
   .browse,
   .reader > .wp-back,
-  .jump-links {
+  .jump-links,
+  .script-index,
+  .anchor {
     display: none;
   }
   .library {

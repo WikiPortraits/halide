@@ -28,20 +28,44 @@
       .replace(/^-|-$/g, "");
   }
 
+  // Adds a number when another element has the id
+  function uniqueId(base) {
+    let id = base;
+    let count = 2;
+    while (document.getElementById(id)) {
+      id = base + "-" + count;
+      count++;
+    }
+    return id;
+  }
+
+  function jumpLinks(label) {
+    const nav = document.createElement("nav");
+    nav.className = "jump-links";
+    nav.setAttribute("aria-label", label);
+    return nav;
+  }
+
+  // Lowercase words for searching
+  function searchText(text) {
+    return " " + text.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  }
+
   function indexSection(section) {
     const name = section.querySelector("h2").textContent;
-    const headings = section.querySelectorAll(":scope > h3, :scope > h4");
-    const jumps = document.createElement("nav");
-    jumps.className = "jump-links";
-    jumps.setAttribute("aria-label", "On this page");
+    const headings = section.querySelectorAll(":scope > h3");
+    const parts = new Map();
+    const jumps = jumpLinks("On this page");
     for (const heading of headings) {
-      const sub = heading.matches("h4");
-      const next = document.createElement(sub ? "h3" : "h2");
+      const next = document.createElement("h2");
       next.textContent = heading.textContent;
-      next.id =
-        section.id + (sub ? "-ref-" : "-") + headingId(next.textContent);
+      next.id = section.id + "-" + headingId(next.textContent);
       heading.replaceWith(next);
-      if (!sub) jumps.append(link(next.id, next.textContent));
+      jumps.append(link(next.id, next.textContent));
+      // Leave out common headers from search
+      if (!["Reference", "Usage"].includes(next.textContent)) {
+        parts.set(next.textContent, next.id);
+      }
     }
     if (jumps.childElementCount > 1 && section.id !== "script") {
       const intro = section.children[1];
@@ -49,30 +73,93 @@
       else intro.before(jumps);
     }
 
+    // Link to a long table's row groups above it
+    const rowGroups = section.querySelectorAll(
+      ':scope > .wp-table-scroll th[scope="rowgroup"]',
+    );
+    if (rowGroups.length) {
+      const groupJumps = jumpLinks("In this table");
+      for (const th of rowGroups) {
+        const text = th.textContent.trim();
+        th.parentElement.id = uniqueId(section.id + "-" + headingId(text));
+        parts.set(text, th.parentElement.id);
+        groupJumps.append(link(th.parentElement.id, text));
+      }
+      rowGroups[0].closest(".wp-table-scroll").before(groupJumps);
+    }
+
     const terms = new Map();
     for (const code of section.querySelectorAll('th[scope="row"] code')) {
       const term = code.textContent.trim().split("(")[0];
       const row = code.closest("tr");
-      if (terms.has(term)) continue;
-      if (!row.id) {
-        const id = section.id + "-" + headingId(term);
-        if (document.getElementById(id)) continue;
-        row.id = id;
-      }
-      terms.set(term, row.id);
+      if (!row.id) row.id = uniqueId(section.id + "-" + headingId(term));
+      if (!terms.has(term)) terms.set(term, row.id);
     }
-    const keywords = [
-      ...section.querySelectorAll("code:not(pre code), figcaption"),
-    ].map((el) => el.textContent.toLowerCase());
+    // Rows headed by plain text, such as "Touch screens"
+    for (const th of section.querySelectorAll('th[scope="row"]')) {
+      const row = th.parentElement;
+      if (row.id || th.closest(".demo")) continue;
+      row.id = uniqueId(section.id + "-" + headingId(th.textContent));
+    }
+    const mentions = [...section.querySelectorAll("code, figcaption")]
+      .filter((el) => !el.closest(".markup"))
+      .map((el) => el.textContent.toLowerCase());
+    const demoClasses = [];
     for (const el of section.querySelectorAll(".demo [class]")) {
       for (const cls of el.classList) {
-        if (cls.startsWith("wp-")) keywords.push("." + cls);
+        if (cls.startsWith("wp-")) demoClasses.push("." + cls);
       }
     }
-    entries.set(section.id, { id: section.id, name, terms, keywords });
+    const prose = [...section.children]
+      .filter((el) => !el.matches("h2, .demo, .markup, .jump-links"))
+      .map((el) => el.textContent)
+      .join(" ");
+    entries.set(section.id, {
+      id: section.id,
+      href: "#" + section.id,
+      name,
+      terms,
+      parts,
+      mentions,
+      demoClasses,
+      prose: searchText(prose),
+      labels: searchText(name + " " + (section.dataset.keywords || "")),
+    });
     section.firstElementChild.hidden = true;
   }
   sections.forEach(indexSection);
+
+  // Link each demo label to its reference row on the same page
+  // Label matches a row's term as written, or without its ="value".
+  function withoutValue(term) {
+    return term.split("=")[0];
+  }
+  for (const section of sections) {
+    const rows = new Map(entries.get(section.id).terms);
+    for (const th of section.querySelectorAll('th[scope="row"]')) {
+      let base = "";
+      for (const code of th.querySelectorAll("code")) {
+        const term = withoutValue(code.textContent.trim().split("(")[0]);
+        let names = [term];
+        if (/^-[a-z]/.test(term)) {
+          names = [base + term, base.replace(/-[a-z0-9]+$/, term)];
+        } else {
+          base = term;
+        }
+        for (const name of names) {
+          if (!rows.has(name)) rows.set(name, th.parentElement.id);
+        }
+      }
+    }
+    for (const code of section.querySelectorAll("figcaption code")) {
+      const label = code.textContent.trim().split("(")[0];
+      const row = rows.get(label) || rows.get(withoutValue(label));
+      if (!row) continue;
+      const a = link(row, "");
+      code.replaceWith(a);
+      a.append(code);
+    }
+  }
 
   function addGroup(name, items, area = "catalog") {
     const group = document.createElement("div");
@@ -113,6 +200,18 @@
   }
   const guides = foundations.map((id) => entries.get(id));
   searchOrder.push(...guides, entries.get("script"));
+  for (const a of document.querySelectorAll("#wp-menu a[data-keywords]")) {
+    searchOrder.push({
+      href: a.getAttribute("href"),
+      name: a.textContent,
+      terms: new Map(),
+      parts: new Map(),
+      mentions: [],
+      demoClasses: [],
+      prose: "",
+      labels: searchText(a.textContent + " " + a.dataset.keywords),
+    });
+  }
   addGroup("Foundations", guides, "tokens");
   const topics = [...script.querySelectorAll(":scope > h2[id]")].map((el) => ({
     id: el.id,
@@ -123,6 +222,62 @@
     [{ id: "script", name: "Overview" }, ...topics],
     "script",
   );
+
+  // List the script's functions, attributes, events, and classes
+  // above its first table
+  const kinds = new Map([
+    ["Functions", []],
+    ["Attributes", []],
+    ["Events", []],
+    ["Classes", []],
+  ]);
+  for (const code of script.querySelectorAll('th[scope="row"] code')) {
+    const text = code.textContent.trim();
+    let kind = "Attributes";
+    if (/^wp[A-Z]/.test(text)) kind = "Functions";
+    else if (code.parentElement.textContent.trim().endsWith("event"))
+      kind = "Events";
+    else if (text.startsWith(".")) kind = "Classes";
+    const label = document.createElement("code");
+    label.textContent = kind === "Functions" ? text.split("(")[0] + "()" : text;
+    const a = link(code.closest("tr").id, "");
+    a.append(label);
+    kinds.get(kind).push(a);
+  }
+  const scriptIndex = document.createElement("dl");
+  scriptIndex.className = "script-index";
+  // Sort img[data-wp-initials] under data-wp-initials, and
+  // data-wp-copy="id" before data-wp-copy-text
+  const sortKey = (a) => a.textContent.replace(/^\w*\[/, "").split("=")[0];
+  for (const [kind, items] of kinds) {
+    items.sort((a, b) => sortKey(a).localeCompare(sortKey(b)));
+    const row = document.createElement("div");
+    const dt = document.createElement("dt");
+    dt.textContent = kind;
+    const dd = document.createElement("dd");
+    dd.append(...items);
+    row.append(dt, dd);
+    scriptIndex.append(row);
+  }
+  const indexNav = document.createElement("nav");
+  indexNav.setAttribute("aria-label", "Index");
+  indexNav.append(scriptIndex);
+  script.querySelector(":scope > h2[id]").before(indexNav);
+
+  // Add a link to each sub-heading and reference row
+  // Hidden from keyboard and screen readers
+  for (const el of reader.querySelectorAll(
+    "section > h2[id], section tr[id]",
+  )) {
+    if (el.closest(".demo")) continue;
+    const a = link(el.id, "#");
+    a.className = "anchor";
+    a.tabIndex = -1;
+    a.setAttribute("aria-hidden", "true");
+    const th = el.querySelector("th");
+    if (th) th.prepend(a);
+    else el.append(a);
+  }
 
   const matches = document.createElement("div");
   matches.className = "search-matches";
@@ -138,29 +293,54 @@
       results.textContent = "";
       return;
     }
+    // Rank pages by where they match:
+    // * name, group, or keyword
+    // * sub-heading or reference row
+    // * text or inline code
+    // * a class used only in demos, shown when nothing else matches
+    const phrases = key
+      .split(/\s+/)
+      .map(searchText)
+      .filter((phrase) => phrase !== " ");
+    const hasPhrases = (text) =>
+      phrases.length > 0 && phrases.every((phrase) => text.includes(phrase));
+    const matchesKey = ([text]) => text.toLowerCase().includes(key);
     const references = [];
+    const mentioned = [];
     const examples = [];
-    for (const { id, name, terms, keywords, group } of searchOrder) {
-      const hits = [...terms].filter(([term]) =>
-        term.toLowerCase().includes(key),
-      );
-      const named = name.toLowerCase().includes(key) || group === key;
-      if (
-        !named &&
-        !hits.length &&
-        !keywords.some((word) => word.includes(key))
-      )
-        continue;
+    for (const entry of searchOrder) {
+      const parts = [...entry.parts].filter(matchesKey);
+      const hits = [...entry.terms].filter(matchesKey);
+      const named =
+        entry.name.toLowerCase().includes(key) ||
+        entry.group === key ||
+        hasPhrases(entry.labels);
+      const inText =
+        hasPhrases(entry.prose) ||
+        entry.mentions.some((text) => text.includes(key));
+      const inDemo = entry.demoClasses.some((cls) => cls.includes(key));
+      const referenced = parts.length > 0 || hits.length > 0;
+      if (!named && !referenced && !inText && !inDemo) continue;
+
       const row = document.createElement("div");
-      row.append(link(id, name));
+      const page = document.createElement("a");
+      page.href = entry.href;
+      page.textContent = entry.name;
+      row.append(page);
+      for (const [text, target] of parts.slice(0, 3)) {
+        row.append(link(target, text));
+      }
       for (const [term, target] of hits.slice(0, 5)) {
-        row.append(link(target, term));
+        const a = link(target, term);
+        a.className = "term";
+        row.append(a);
       }
       if (named) matches.append(row);
-      else if (hits.length) references.push(row);
+      else if (referenced) references.push(row);
+      else if (inText) mentioned.push(row);
       else examples.push(row);
     }
-    matches.append(...references);
+    matches.append(...references, ...mentioned);
     if (!matches.childElementCount) matches.append(...examples);
     const count = matches.childElementCount;
     results.textContent = count
@@ -200,7 +380,10 @@
 
   function showPage(moveFocus) {
     const hash = location.hash.slice(1);
-    const target = document.getElementById(hash);
+    // Link to a sub-heading or row that no longer exists opens its page
+    const target =
+      document.getElementById(hash) ||
+      sections.find((section) => hash.startsWith(section.id + "-"));
     const page = target?.closest(".reader > section") || catalog;
     const query = hash.startsWith("search=")
       ? new URLSearchParams(hash).get("search")
@@ -221,7 +404,8 @@
     let focus = title;
     if (page !== catalog && page !== target) {
       focus = target;
-      focus.tabIndex = -1;
+      // Make headings and rows focusable
+      if (focus.tabIndex < 0) focus.tabIndex = -1;
       focus.scrollIntoView();
     } else if (page === catalog && history.state?.catalogItem) {
       focus =
@@ -232,19 +416,32 @@
     } else {
       window.scrollTo(0, 0);
     }
+    // "Back" returns to where the reader left the page
+    if (history.state?.scrollY) window.scrollTo(0, history.state.scrollY);
     if (moveFocus) focus.focus({ preventScroll: true });
   }
 
+  // Keep scroll position with the history entry
+  function saveScroll() {
+    history.replaceState({ ...history.state, scrollY }, "");
+  }
+  document.addEventListener("click", function (event) {
+    if (event.target.closest("a")) saveScroll();
+  });
   picker.addEventListener("change", function () {
+    saveScroll();
     location.hash = picker.value;
   });
   search.addEventListener("input", function () {
-    const url = search.value
+    const url = search.value.trim()
       ? "#search=" + encodeURIComponent(search.value)
       : "#catalog";
-    if (location.hash.startsWith("#search="))
+    if (location.hash.startsWith("#search=")) {
       history.replaceState(null, "", url);
-    else history.pushState(null, "", url);
+    } else {
+      saveScroll();
+      history.pushState(null, "", url);
+    }
     showPage(false);
   });
   search.addEventListener("keydown", function (event) {

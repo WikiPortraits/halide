@@ -275,65 +275,68 @@ document.querySelectorAll(".demo").forEach(function (demo) {
 });
 
 const swatches = document.getElementById("swatches");
-const colors = [
-  "bg",
-  "card-bg",
-  "band-bg",
-  "sunken-bg",
-  "hover-bg",
-  "text",
-  "text-subtle",
-  "border",
-  "border-strong",
-  "link",
-  "link-hover",
-  "link-soft",
-  "on-link",
-  "brand",
-  "brand-hover",
-  "on-brand",
-  "brand-blue",
-  "brand-blue-hover",
-  "on-brand-blue",
-  "brand-green",
-  "brand-green-hover",
-  "on-brand-green",
-  "logo-bg",
-  "black",
-  "black-hover",
-  "on-black",
-  "accent",
-  "accent-soft",
-  "on-accent",
-  "current",
-  "danger",
-  "danger-soft",
-  "success",
-  "success-soft",
-  "warning",
-  "warning-soft",
-  "bar-bg",
-  "bar-text",
-  "bar-current",
-  "bar-text-subtle",
-  "bar-hover",
-  "on-media",
-  "overlay",
-  "media-bg",
-  "photo-pressed",
-];
+const swatchGroups = {
+  Surfaces: ["bg", "card-bg", "band-bg", "sunken-bg", "hover-bg"],
+  "Text and borders": ["text", "text-subtle", "border", "border-strong"],
+  Links: ["link", "link-hover", "link-soft", "on-link"],
+  Brand: [
+    "brand",
+    "brand-hover",
+    "on-brand",
+    "brand-blue",
+    "brand-blue-hover",
+    "on-brand-blue",
+    "brand-green",
+    "brand-green-hover",
+    "on-brand-green",
+    "logo-bg",
+    "logo-color",
+  ],
+  "Black and accent": [
+    "black",
+    "black-hover",
+    "on-black",
+    "accent",
+    "accent-soft",
+    "on-accent",
+    "current",
+  ],
+  Status: [
+    "danger",
+    "danger-soft",
+    "success",
+    "success-soft",
+    "warning",
+    "warning-soft",
+  ],
+  "Header and footer": [
+    "bar-bg",
+    "bar-text",
+    "bar-current",
+    "bar-text-subtle",
+    "bar-hover",
+  ],
+  Media: ["on-media", "overlay", "media-bg", "photo-pressed"],
+};
 const barColors = ["bar-text", "bar-text-subtle", "bar-hover", "bar-current"];
-colors.forEach(function (name) {
-  const swatch = document.createElement("div");
-  swatch.className = "swatch";
-  if (barColors.includes(name)) swatch.classList.add("swatch-bar");
-  swatch.innerHTML =
-    '<i><span style="background: var(--wp-' +
-    name +
-    ')"></span></i><code>--wp-' +
-    name +
-    "</code>";
-  swatches.append(swatch);
+Object.entries(swatchGroups).forEach(function ([group, names]) {
+  const heading = document.createElement("h3");
+  heading.textContent = group;
+  const grid = document.createElement("div");
+  grid.className = "wp-grid";
+  names.forEach(function (name) {
+    const swatch = document.createElement("div");
+    swatch.className = "swatch";
+    if (barColors.includes(name)) swatch.classList.add("swatch-bar");
+    swatch.innerHTML =
+      '<i><span style="background: var(--wp-' +
+      name +
+      ')"></span></i><code>--wp-' +
+      name +
+      "</code>";
+    grid.append(swatch);
+  });
+  swatches.append(heading, grid);
 });
 
 // Parses computed rgb(), rgba(), or color(srgb ...) colors

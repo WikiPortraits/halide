@@ -20,7 +20,13 @@ function markSection() {
   }
   const atEnd =
     innerHeight + scrollY >= document.documentElement.scrollHeight - 1;
-  if (atEnd) current = sections[sections.length - 1];
+  if (atEnd) {
+    // At the end of a page, mark the section linked in the URL if in view
+    const linked = document.getElementById(location.hash.slice(1));
+    const linkedInView =
+      sections.includes(linked) && linked.getBoundingClientRect().top >= 0;
+    current = linkedInView ? linked : sections[sections.length - 1];
+  }
   if (current === marked) return;
   marked = current;
   contents.querySelectorAll("a").forEach(function (a) {
@@ -40,4 +46,5 @@ addEventListener(
   },
   { passive: true },
 );
+addEventListener("hashchange", markSection);
 markSection();

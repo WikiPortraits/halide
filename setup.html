@@ -98,38 +98,19 @@
         </nav>
 
         <div>
-          <section id="files">
-            <h2>Files</h2>
-            <p>The package's <code>dist</code> folder holds:</p>
-            <ul>
-              <li>
-                <code>css/tokens.css</code>: colors, type, spacing, and sizes
-              </li>
-              <li>
-                <code>css/base.css</code>: reset, element defaults, and helper
-                classes
-              </li>
-              <li><code>css/components.css</code>: element components</li>
-              <li>
-                <code>css/header-footer.css</code>: the header, sidebar layout,
-                and footer
-              </li>
-              <li>
-                <code>js/ui.js</code>: component behavior; see the
-                <a href="components.html#script">script reference</a>
-              </li>
-              <li>
-                <code>img/wikiportraits-logo.svg</code>: WikiPortraits logo
-              </li>
-            </ul>
-            <p>
-              Classes start with <code>wp-</code> and custom properties with
-              <code>--wp-</code>.
-            </p>
-          </section>
-
           <section id="install">
             <h2>Install</h2>
+            <p>
+              The Halide package is available as
+              <a href="https://www.npmjs.com/package/@wikiportraits/halide"
+                >@wikiportraits/halide on npm</a
+              >. The source code is hosted on
+              <a href="https://gitlab.wikimedia.org/repos/wikiportraits/halide"
+                >Wikimedia GitLab</a
+              >
+              and mirrored on
+              <a href="https://github.com/wikiportraits/halide">GitHub</a>.
+            </p>
             <pre
               class="wp-code"
             ><code>npm install --save-exact @wikiportraits/halide</code></pre>
@@ -175,6 +156,127 @@ await cp('node_modules/@wikiportraits/halide/dist', 'dist/halide', { recursive: 
               sends a <code>Content-Security-Policy</code> header, add
               <code>img-src 'self' data:</code> to the allowlist.
             </p>
+          </section>
+
+          <section id="starter">
+            <h2>Starter page</h2>
+            <p>
+              A complete page with the skip link, header, main column, and
+              footer:
+            </p>
+            <pre class="wp-code"><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Events&lt;/title&gt;
+    &lt;link rel="stylesheet" href="/halide/css/tokens.css"&gt;
+    &lt;link rel="stylesheet" href="/halide/css/base.css"&gt;
+    &lt;link rel="stylesheet" href="/halide/css/components.css"&gt;
+    &lt;link rel="stylesheet" href="/halide/css/header-footer.css"&gt;
+    &lt;link rel="stylesheet" href="/css/site.css"&gt;
+    &lt;script src="/halide/js/ui.js" defer&gt;&lt;/script&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;a class="wp-skip-link" href="#main"&gt;Skip to main content&lt;/a&gt;
+    &lt;header class="wp-header"&gt;
+      &lt;div class="wp-header-inner"&gt;
+        &lt;a class="wp-brand" href="/"&gt;
+          &lt;span class="wp-brand-logo"&gt;
+            &lt;img src="/halide/img/wikiportraits-logo.svg" alt="" width="40" height="40"&gt;
+          &lt;/span&gt;
+          &lt;span class="wp-brand-name"&gt;Photo Library&lt;/span&gt;
+        &lt;/a&gt;
+        &lt;button class="wp-menu-button" type="button" aria-expanded="false" aria-controls="wp-menu"&gt;
+          &lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;
+          &lt;span class="wp-visually-hidden"&gt;Menu&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;nav class="wp-menu" id="wp-menu" aria-label="Main"&gt;
+          &lt;div class="wp-menu-group"&gt;
+            &lt;a href="/events"&gt;Events&lt;/a&gt;
+            &lt;a href="/photos"&gt;Photos&lt;/a&gt;
+          &lt;/div&gt;
+        &lt;/nav&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+
+    &lt;main id="main" class="wp-page"&gt;
+      &lt;div class="wp-page-head"&gt;
+        &lt;div&gt;
+          &lt;h1&gt;Events&lt;/h1&gt;
+          &lt;p&gt;Upcoming events with a photographer.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/main&gt;
+
+    &lt;footer class="wp-footer"&gt;
+      &lt;div class="wp-footer-inner"&gt;
+        &lt;ul class="wp-footer-links"&gt;
+          &lt;li&gt;&lt;a href="/about"&gt;About&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="/privacy"&gt;Privacy&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/footer&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+          </section>
+
+          <section id="files">
+            <h2>Files</h2>
+            <p>The package's <code>dist</code> folder holds:</p>
+            <ul>
+              <li>
+                <code>css/tokens.css</code>: colors, type, spacing, and sizes
+              </li>
+              <li>
+                <code>css/base.css</code>: reset, element defaults, and helper
+                classes
+              </li>
+              <li><code>css/components.css</code>: element components</li>
+              <li>
+                <code>css/header-footer.css</code>: the header, sidebar layout,
+                and footer
+              </li>
+              <li>
+                <code>js/ui.js</code>: component behavior; see the
+                <a href="components.html#script">script reference</a>
+              </li>
+              <li>
+                <code>img/wikiportraits-logo.svg</code>: WikiPortraits logo
+              </li>
+            </ul>
+            <p>
+              Classes start with <code>wp-</code> and custom properties with
+              <code>--wp-</code>.
+            </p>
+          </section>
+
+          <section id="next">
+            <h2>Next steps</h2>
+            <ul>
+              <li>
+                <a href="components.html#page">Page</a>,
+                <a href="components.html#header">Header</a>, and
+                <a href="components.html#footer">Footer</a>: the parts of the
+                starter page
+              </li>
+              <li>
+                <a href="components.html#custom">Theming</a>: light and dark
+                themes, and your own colors
+              </li>
+              <li>
+                <a href="components.html">Components</a>: every component with
+                its markup
+              </li>
+              <li>
+                <a href="components.html#script">JavaScript</a>: what
+                <code>ui.js</code> does and the functions you can call
+              </li>
+              <li>
+                <a href="sample.html">Sample</a>: a full page built with the
+                components
+              </li>
+            </ul>
           </section>
         </div>
       </div>
