@@ -11,6 +11,7 @@
   const foundations = ["tokens", "custom", "breakpoints"];
   const groups = [...catalog.querySelectorAll(":scope > .wp-grid")];
   const entries = new Map();
+  const components = [];
   const searchOrder = [];
   const script = document.getElementById("script");
 
@@ -185,7 +186,7 @@
       const item = entries.get(preview.dataset.doc);
       item.group = grid.previousElementSibling.textContent.toLowerCase();
       items.push(item);
-      searchOrder.push(item);
+      components.push(item);
       const card = document.createElement("div");
       card.className = "wp-card";
       preview.inert = true;
@@ -199,7 +200,7 @@
     addGroup(grid.previousElementSibling.textContent, items);
   }
   const guides = foundations.map((id) => entries.get(id));
-  searchOrder.push(...guides, entries.get("script"));
+  searchOrder.push(...components, ...guides, entries.get("script"));
   for (const a of document.querySelectorAll("#wp-menu a[data-keywords]")) {
     searchOrder.push({
       href: a.getAttribute("href"),
@@ -213,7 +214,8 @@
     });
   }
   addGroup("Foundations", guides, "tokens");
-  const topics = [...script.querySelectorAll(":scope > h2[id]")].map((el) => ({
+  const topicHeadings = [...script.querySelectorAll(":scope > h2[id]")];
+  const topics = topicHeadings.map((el) => ({
     id: el.id,
     name: el.textContent,
   }));
@@ -364,9 +366,13 @@
       const part = target.closest("table")?.previousElementSibling || target;
       selected = part.id;
     }
-    picker.value = selected;
+    markLink(selected);
+  }
+
+  function markLink(id) {
+    picker.value = id;
     for (const a of links.querySelectorAll("a")) {
-      if (!search.value && a.hash === "#" + selected) {
+      if (!search.value && a.hash === "#" + id) {
         a.setAttribute("aria-current", "page");
         if (
           a.offsetTop < links.scrollTop ||
@@ -376,6 +382,56 @@
         }
       } else a.removeAttribute("aria-current");
     }
+  }
+
+  // In sidebar, highlight the topic in view
+  function markTopic() {
+    if (script.hidden) return;
+    let current = script;
+    for (const heading of topicHeadings) {
+      if (heading.getBoundingClientRect().top <= innerHeight / 5) {
+        current = heading;
+      }
+    }
+    const atEnd =
+      innerHeight + scrollY >= document.documentElement.scrollHeight - 1;
+    if (atEnd) {
+      // At the end of the page, mark the topic linked in the URL if in view
+      const linked = document.getElementById(location.hash.slice(1));
+      const linkedInView =
+        topicHeadings.includes(linked) &&
+        linked.getBoundingClientRect().top >= 0;
+      current = linkedInView ? linked : topicHeadings[topicHeadings.length - 1];
+    }
+    markLink(current.id);
+  }
+
+  const pageLinks = document.createElement("nav");
+  pageLinks.className = "page-links";
+  pageLinks.setAttribute("aria-label", "Previous and next pages");
+  reader.append(pageLinks);
+
+  // Link to the pages before and after this one in the sidebar
+  function showPageLinks(page) {
+    const pages = foundations.includes(page.id) ? guides : components;
+    const index = pages.indexOf(entries.get(page.id));
+    pageLinks.replaceChildren();
+    if (index >= 0) {
+      const neighbors = [
+        ["prev", "Previous", pages[index - 1]],
+        ["next", "Next", pages[index + 1]],
+      ];
+      for (const [rel, text, entry] of neighbors) {
+        if (!entry) continue;
+        const a = link(entry.id, entry.name);
+        a.rel = rel;
+        const label = document.createElement("span");
+        label.textContent = text;
+        a.prepend(label, " ");
+        pageLinks.append(a);
+      }
+    }
+    pageLinks.hidden = pageLinks.childElementCount === 0;
   }
 
   function showPage(moveFocus) {
@@ -398,6 +454,7 @@
     document.title = title.textContent + " - Halide UI";
     filter(query);
     markPage(page, target);
+    showPageLinks(page);
     if (page !== catalog) wpClamp(page);
     if (page.id === "header") showNarrowHeader();
     else if (document.body.classList.contains("wp-sidebar")) setSidebar(false);
@@ -462,6 +519,13 @@
     if (a && !document.getElementById(a.hash.slice(1))) event.preventDefault();
   });
   window.addEventListener("hashchange", () => showPage(true));
+  window.addEventListener(
+    "scroll",
+    function () {
+      requestAnimationFrame(markTopic);
+    },
+    { passive: true },
+  );
   document.querySelector(".browse").hidden = false;
   reader.classList.add("ready");
   showPage(false);

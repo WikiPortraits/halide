@@ -109,6 +109,28 @@
   gap: var(--wp-space-2xs) var(--wp-space-md);
   margin: 0;
 }
+/* Previous and next pages */
+.page-links {
+  display: flex;
+  gap: var(--wp-space-lg);
+  margin-top: var(--wp-space-3xl);
+  padding-top: var(--wp-space-lg);
+  border-top: 1px solid var(--wp-border);
+}
+.page-links a {
+  font-weight: 600;
+  text-decoration: none;
+}
+.page-links a[rel="next"] {
+  margin-inline-start: auto;
+  text-align: end;
+}
+.page-links span {
+  display: block;
+  font-size: var(--wp-font-size-sm);
+  font-weight: 400;
+  color: var(--wp-text-subtle);
+}
 /* Link to a heading or reference row, shown on hover */
 .anchor {
   margin-inline-start: var(--wp-space-xs);
@@ -351,6 +373,7 @@ th > .anchor {
   .reader > .wp-back,
   .jump-links,
   .script-index,
+  .page-links,
   .anchor {
     display: none;
   }
