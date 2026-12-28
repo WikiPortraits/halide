@@ -155,11 +155,11 @@ a.wp-card > .wp-chevron {
 
 /* Set on the grid:
    * --wp-grid-min: smallest column width
-   * --wp-grid-columns: most columns
+   * --wp-grid-max-columns: most columns
    * --wp-grid-gap: use instead of gap */
 .wp-grid {
   --wp-grid-min: 18rem;
-  --wp-grid-columns: 12;
+  --wp-grid-max-columns: 12;
   --wp-grid-gap: var(--wp-space-md);
   display: grid;
   grid-template-columns: repeat(
@@ -169,8 +169,8 @@ a.wp-card > .wp-chevron {
         100%,
         max(
           var(--wp-grid-min),
-          (100% - (var(--wp-grid-columns) - 1) * var(--wp-grid-gap)) /
-            var(--wp-grid-columns)
+          (100% - (var(--wp-grid-max-columns) - 1) * var(--wp-grid-gap)) /
+            var(--wp-grid-max-columns)
         )
       ),
       1fr

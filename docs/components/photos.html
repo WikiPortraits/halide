@@ -9,7 +9,7 @@
     script.
   </p>
   <div class="demo">
-    <ul class="wp-photos" style="--wp-photo-min: 8rem">
+    <ul class="wp-photos" style="--wp-photos-min: 8rem">
       <li>
         <a
           class="wp-photo"
@@ -117,12 +117,12 @@
   <h3>Set columns and full rows</h3>
   <p>
     For a fixed list, such as featured photos, add
-    <code>.wp-photos-cols-2</code> to <code>.wp-photos-cols-6</code> to set the
-    column count. Add <code>.wp-photos-full-rows</code> to hide a short last
-    row. The seven photos below show as five, four, or six.
+    <code>.wp-photos-columns-2</code> to <code>.wp-photos-columns-6</code> to
+    set the column count. Add <code>.wp-photos-full-rows</code> to hide a short
+    last row. The seven photos below show as five, four, or six.
   </p>
   <div class="demo">
-    <ul class="wp-photos wp-photos-cols-5 wp-photos-full-rows" data-markup>
+    <ul class="wp-photos wp-photos-columns-5 wp-photos-full-rows" data-markup>
       <li>
         <a
           class="wp-photo"
@@ -241,49 +241,49 @@
       <thead>
         <tr>
           <th scope="col">Class</th>
-          <th scope="col" class="wp-num">Above 960px</th>
-          <th scope="col" class="wp-num">761px to 960px</th>
-          <th scope="col" class="wp-num">760px or less</th>
+          <th scope="col" class="wp-table-number">Above 960px</th>
+          <th scope="col" class="wp-table-number">761px to 960px</th>
+          <th scope="col" class="wp-table-number">760px or less</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <th scope="row"><code>.wp-photos-cols-2</code></th>
-          <td class="wp-num">2</td>
-          <td class="wp-num">2</td>
-          <td class="wp-num">2</td>
+          <th scope="row"><code>.wp-photos-columns-2</code></th>
+          <td class="wp-table-number">2</td>
+          <td class="wp-table-number">2</td>
+          <td class="wp-table-number">2</td>
         </tr>
         <tr>
-          <th scope="row"><code>.wp-photos-cols-3</code></th>
-          <td class="wp-num">3</td>
-          <td class="wp-num">3</td>
-          <td class="wp-num">2</td>
+          <th scope="row"><code>.wp-photos-columns-3</code></th>
+          <td class="wp-table-number">3</td>
+          <td class="wp-table-number">3</td>
+          <td class="wp-table-number">2</td>
         </tr>
         <tr>
-          <th scope="row"><code>.wp-photos-cols-4</code></th>
-          <td class="wp-num">4</td>
-          <td class="wp-num">4</td>
-          <td class="wp-num">2</td>
+          <th scope="row"><code>.wp-photos-columns-4</code></th>
+          <td class="wp-table-number">4</td>
+          <td class="wp-table-number">4</td>
+          <td class="wp-table-number">2</td>
         </tr>
         <tr>
-          <th scope="row"><code>.wp-photos-cols-5</code></th>
-          <td class="wp-num">5</td>
-          <td class="wp-num">4</td>
-          <td class="wp-num">2</td>
+          <th scope="row"><code>.wp-photos-columns-5</code></th>
+          <td class="wp-table-number">5</td>
+          <td class="wp-table-number">4</td>
+          <td class="wp-table-number">2</td>
         </tr>
         <tr>
-          <th scope="row"><code>.wp-photos-cols-6</code></th>
-          <td class="wp-num">6</td>
-          <td class="wp-num">3</td>
-          <td class="wp-num">2</td>
+          <th scope="row"><code>.wp-photos-columns-6</code></th>
+          <td class="wp-table-number">6</td>
+          <td class="wp-table-number">3</td>
+          <td class="wp-table-number">2</td>
         </tr>
       </tbody>
     </table>
   </div>
   <p>
     A tile's width is the list's width minus the 12px gaps, divided by the
-    column count. For <code>.wp-photos-cols-5</code> in a <code>.wp-page</code>,
-    each image's <code>sizes</code> is:
+    column count. For <code>.wp-photos-columns-5</code> in a
+    <code>.wp-page</code>, each image's <code>sizes</code> is:
   </p>
   <pre
     class="wp-code"
@@ -297,10 +297,10 @@
         grid always has at least two columns. Set these on the list:
         <ul>
           <li>
-            <code>--wp-photo-min</code>: minimum tile width (10rem by default)
+            <code>--wp-photos-min</code>: minimum tile width (10rem by default)
           </li>
           <li>
-            <code>--wp-photo-gap</code>: space between tiles. Set it instead of
+            <code>--wp-photos-gap</code>: space between tiles. Set it instead of
             <code>gap</code> to keep two columns on narrow screens.
           </li>
           <li>
@@ -347,14 +347,14 @@
     </tr>
     <tr>
       <th scope="row">
-        <code>.wp-photos-cols-2</code> <code>.wp-photos-cols-3</code>
-        <code>.wp-photos-cols-4</code> <code>.wp-photos-cols-5</code>
-        <code>.wp-photos-cols-6</code>
+        <code>.wp-photos-columns-2</code> <code>.wp-photos-columns-3</code>
+        <code>.wp-photos-columns-4</code> <code>.wp-photos-columns-5</code>
+        <code>.wp-photos-columns-6</code>
       </th>
       <td>
         Add to <code>.wp-photos</code> to set the column count in place of
-        <code>--wp-photo-min</code>. The count drops on narrower screens, as the
-        table above shows.
+        <code>--wp-photos-min</code>. The count drops on narrower screens, as
+        the table above shows.
       </td>
     </tr>
     <tr>
@@ -366,12 +366,12 @@
     </tr>
     <tr>
       <th scope="row">
-        <code>.wp-photos-rows-1</code> <code>.wp-photos-rows-2</code>
-        <code>.wp-photos-rows-3</code> <code>.wp-photos-rows-4</code>
+        <code>.wp-photos-max-rows-1</code> <code>.wp-photos-max-rows-2</code>
+        <code>.wp-photos-max-rows-3</code> <code>.wp-photos-max-rows-4</code>
       </th>
       <td>
         With a column class, shows at most that many rows. For example,
-        <code>.wp-photos-rows-4</code> shows 8 of 15 photos in two columns.
+        <code>.wp-photos-max-rows-4</code> shows 8 of 15 photos in two columns.
         Tiles hidden by this class or <code>.wp-photos-full-rows</code> still
         open in the lightbox.
       </td>

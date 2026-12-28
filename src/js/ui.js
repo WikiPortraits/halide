@@ -374,7 +374,7 @@
   // Confirm dialog
   // wpConfirm({ title, body, confirmLabel, cancelLabel, danger, buttonClass })
   // resolves true on confirm
-  // <html data-wp-confirm-class="..."> sets the default buttonClass
+  // <html data-wp-confirm-button-class="..."> sets the default buttonClass
   // Queues behind any open question
   let confirmParts = null;
   let confirmQueue = Promise.resolve();
@@ -424,7 +424,7 @@
     confirm.textContent = options.confirmLabel || "OK";
     let variant =
       options.buttonClass ||
-      document.documentElement.dataset.wpConfirmClass ||
+      document.documentElement.dataset.wpConfirmButtonClass ||
       "wp-button-brand";
     if (options.danger) variant = "wp-button-danger";
     confirm.className = "wp-button " + variant;
@@ -473,9 +473,9 @@
         title: el.dataset.wpConfirm,
         body: el.dataset.wpConfirmBody,
         confirmLabel: el.dataset.wpConfirmLabel,
-        cancelLabel: el.dataset.wpConfirmCancel,
+        cancelLabel: el.dataset.wpConfirmCancelLabel,
         danger: el.hasAttribute("data-wp-confirm-danger"),
-        buttonClass: el.dataset.wpConfirmClass,
+        buttonClass: el.dataset.wpConfirmButtonClass,
       }).then(function (confirmed) {
         if (!confirmed) return;
         el.dataset.wpConfirmed = "";
@@ -663,7 +663,7 @@
     const button = e.target.closest(".wp-input-clear");
     if (!button || e.defaultPrevented) return;
     const input = button
-      .closest(".wp-input-wrap")
+      .closest(".wp-input-wrapper")
       .querySelector('input:not([type="hidden"])');
     input.value = "";
     // Tell listeners, such as a combobox, that the text changed
@@ -1191,10 +1191,13 @@
     [...headRow.cells].forEach(function (th) {
       const index = column;
       column += th.colSpan;
-      if (!th.hasAttribute("data-wp-sort") || th.querySelector(".wp-sort"))
+      if (
+        !th.hasAttribute("data-wp-sort") ||
+        th.querySelector(".wp-table-sort")
+      )
         return;
       const asNumber = th.dataset.wpSort === "number";
-      const button = make("button", { class: "wp-sort", type: "button" });
+      const button = make("button", { class: "wp-table-sort", type: "button" });
       while (th.firstChild) button.append(th.firstChild);
       th.append(button);
 
@@ -1476,7 +1479,7 @@
   });
 
   // Combobox
-  // wpCombobox(input, options) adds a suggestion list to an input in .wp-combo
+  // wpCombobox(input, options) adds a suggestion list to an input in .wp-combobox
   // Returns { close, destroy, search }, the same object on repeat calls
   // options:
   // - sources: functions (text, signal) returning a promise of items
@@ -1507,9 +1510,9 @@
     if (combos.has(input)) return combos.get(input);
     comboCount += 1;
     const list = make("ul", {
-      class: "wp-combo-list",
+      class: "wp-combobox-list",
       role: "listbox",
-      id: "wp-combo-" + comboCount,
+      id: "wp-combobox-" + comboCount,
       tabindex: "-1",
       hidden: true,
     });
@@ -1625,16 +1628,17 @@
       return make(
         "li",
         {
-          class: "wp-combo-option" + (item.action ? " wp-combo-action" : ""),
+          class:
+            "wp-combobox-option" + (item.action ? " wp-combobox-action" : ""),
           role: "option",
           id: list.id + "-" + index,
           "data-index": index,
           "aria-selected": "false",
         },
-        make("span", { class: "wp-combo-label" }, item.label),
-        item.meta && make("span", { class: "wp-combo-meta" }, item.meta),
+        make("span", { class: "wp-combobox-label" }, item.label),
+        item.meta && make("span", { class: "wp-combobox-meta" }, item.meta),
         item.description &&
-          make("span", { class: "wp-combo-description" }, item.description),
+          make("span", { class: "wp-combobox-description" }, item.description),
       );
     }
 
@@ -1661,7 +1665,7 @@
               make(
                 "li",
                 {
-                  class: "wp-combo-group",
+                  class: "wp-combobox-heading",
                   role: "presentation",
                   id: headingId,
                 },
@@ -1693,7 +1697,7 @@
         list.append(
           make(
             "li",
-            { class: "wp-combo-status", role: "presentation" },
+            { class: "wp-combobox-status", role: "presentation" },
             outstanding &&
               make("span", { class: "wp-spinner", "aria-hidden": "true" }),
             message,

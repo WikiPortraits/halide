@@ -20,7 +20,7 @@
             <th data-wp-sort>Event</th>
             <th data-wp-sort>City</th>
             <th>Photographer</th>
-            <th data-wp-sort="number" class="wp-num">Photos</th>
+            <th data-wp-sort="number" class="wp-table-number">Photos</th>
             <th>Status</th>
           </tr>
         </thead>
@@ -34,7 +34,7 @@
             <td>National Book Awards</td>
             <td>New York</td>
             <td>Dorothea Lange</td>
-            <td class="wp-num">1,204</td>
+            <td class="wp-table-number">1,204</td>
             <td>
               <span class="wp-badge wp-badge-success">Confirmed</span>
             </td>
@@ -44,7 +44,7 @@
             <td>Comic-Con</td>
             <td>San Diego</td>
             <td>—</td>
-            <td class="wp-num">0</td>
+            <td class="wp-table-number">0</td>
             <td>
               <span class="wp-badge wp-badge-warning">Pending</span>
             </td>
@@ -58,7 +58,7 @@
             <td>Toronto International Film Festival</td>
             <td>Toronto</td>
             <td>Gordon Parks</td>
-            <td class="wp-num">86</td>
+            <td class="wp-table-number">86</td>
             <td><span class="wp-badge">Draft</span></td>
           </tr>
         </tbody>
@@ -78,14 +78,14 @@
       <thead>
         <tr>
           <th data-wp-sort>Event</th>
-          <th data-wp-sort="number" class="wp-num">Photos</th>
+          <th data-wp-sort="number" class="wp-table-number">Photos</th>
           <th><span class="wp-visually-hidden">Actions</span></th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td>National Book Awards</td>
-          <td class="wp-num">1,204</td>
+          <td class="wp-table-number">1,204</td>
           <td>
             <div class="wp-actions">
               <button
@@ -106,7 +106,7 @@
         </tr>
         <tr>
           <td>Comic-Con</td>
-          <td class="wp-num">0</td>
+          <td class="wp-table-number">0</td>
           <td>
             <div class="wp-actions">
               <button
@@ -145,8 +145,8 @@
           <tr>
             <th>Photographer</th>
             <th>City</th>
-            <th class="wp-num">Events</th>
-            <th class="wp-num">Photos</th>
+            <th class="wp-table-number">Events</th>
+            <th class="wp-table-number">Photos</th>
             <th><span class="wp-visually-hidden">Actions</span></th>
           </tr>
         </thead>
@@ -154,8 +154,8 @@
           <tr>
             <td>Dorothea Lange</td>
             <td>New York</td>
-            <td class="wp-num">12</td>
-            <td class="wp-num">1,204</td>
+            <td class="wp-table-number">12</td>
+            <td class="wp-table-number">1,204</td>
             <td>
               <div class="wp-actions">
                 <button
@@ -177,8 +177,8 @@
           <tr>
             <td>Gordon Parks</td>
             <td>Toronto</td>
-            <td class="wp-num">3</td>
-            <td class="wp-num">86</td>
+            <td class="wp-table-number">3</td>
+            <td class="wp-table-number">86</td>
             <td>
               <div class="wp-actions">
                 <button
@@ -224,7 +224,7 @@
           the table overflows.
         </p>
         <p>
-          Its side shadows use <code>--wp-scroll-bg</code>, which should match
+          Its side shadows use <code>--wp-context-bg</code>, which should match
           the color behind the table. It's already set:
         </p>
         <ul>
@@ -237,8 +237,9 @@
           </li>
         </ul>
         <p>
-          On any other background, set <code>--wp-scroll-bg</code> on the
-          <code>.wp-table-scroll</code> to that color.
+          On any other background, set <code>--wp-context-bg</code> to that
+          color on the element that has it. Tab rows and sticky action rows read
+          it too.
         </p>
       </td>
     </tr>
@@ -265,7 +266,7 @@
       </td>
     </tr>
     <tr>
-      <th scope="row"><code>.wp-num</code></th>
+      <th scope="row"><code>.wp-table-number</code></th>
       <td>
         A cell in a column of numbers, aligned to the end, with digits of equal
         width
@@ -288,11 +289,13 @@
       </td>
     </tr>
     <tr>
-      <th scope="row"><code>th[data-wp-sort]</code> <code>.wp-sort</code></th>
+      <th scope="row">
+        <code>th[data-wp-sort]</code> <code>.wp-table-sort</code>
+      </th>
       <td>
         <p>
           A sortable column heading. The script wraps its text in a
-          <code>.wp-sort</code> button. For a table added later, call
+          <code>.wp-table-sort</code> button. For a table added later, call
           <code>wpSortable(table)</code>.
         </p>
         <ul>
@@ -315,8 +318,8 @@
         </ul>
         <p>
           When the server sorts, set <code>aria-sort</code> on the
-          <code>th</code> and put a <code>.wp-sort</code> link inside it for the
-          same look.
+          <code>th</code> and put a <code>.wp-table-sort</code> link inside it
+          for the same look.
         </p>
       </td>
     </tr>

@@ -123,11 +123,11 @@
 
 /* Larger stats */
 .wp-stats-lg {
-  --wp-stats-columns: 3;
+  --wp-stats-max-columns: 3;
   /* Just over 1/(columns + 1) */
   --wp-stats-min: max(
     min(10rem, 40%),
-    100% / (var(--wp-stats-columns) + 1) + 1px
+    100% / (var(--wp-stats-max-columns) + 1) + 1px
   );
 }
 

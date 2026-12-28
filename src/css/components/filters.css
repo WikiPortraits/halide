@@ -36,7 +36,7 @@
 }
 
 .wp-field-applied
-  :is(input, select, textarea, .wp-field-button):not([aria-invalid="true"]) {
+  :is(input, select, textarea, .wp-picker-button):not([aria-invalid="true"]) {
   border-color: var(--wp-link);
 }
 

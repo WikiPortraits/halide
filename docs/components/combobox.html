@@ -8,7 +8,7 @@
     <form onsubmit="return false;">
       <div class="wp-field">
         <label for="combo-demo">Painting</label>
-        <div class="wp-combo">
+        <div class="wp-combobox">
           <input
             id="combo-demo"
             type="text"
@@ -26,7 +26,7 @@
   <h3>Usage</h3>
   <ol>
     <li>
-      Wrap the input in <code>.wp-combo</code>. The input and list fill its
+      Wrap the input in <code>.wp-combobox</code>. The input and list fill its
       width, so place it in a <code>.wp-field</code> or give it a width.
     </li>
     <li>
@@ -288,31 +288,31 @@
   </p>
   <table class="wp-table spec">
     <tr>
-      <th scope="row"><code>.wp-combo-list</code></th>
-      <td>The <code>ul</code>, as wide as the <code>.wp-combo</code>.</td>
+      <th scope="row"><code>.wp-combobox-list</code></th>
+      <td>The <code>ul</code>, as wide as the <code>.wp-combobox</code>.</td>
     </tr>
     <tr>
-      <th scope="row"><code>.wp-combo-group</code></th>
+      <th scope="row"><code>.wp-combobox-heading</code></th>
       <td>A group heading</td>
     </tr>
     <tr>
       <th scope="row">
-        <code>.wp-combo-option</code> <code>.wp-combo-action</code>
+        <code>.wp-combobox-option</code> <code>.wp-combobox-action</code>
       </th>
       <td>
         A row. <code>aria-selected="true"</code> highlights it.
-        <code>.wp-combo-action</code> marks a command row.
+        <code>.wp-combobox-action</code> marks a command row.
       </td>
     </tr>
     <tr>
       <th scope="row">
-        <code>.wp-combo-label</code> <code>.wp-combo-meta</code>
-        <code>.wp-combo-description</code>
+        <code>.wp-combobox-label</code> <code>.wp-combobox-meta</code>
+        <code>.wp-combobox-description</code>
       </th>
       <td>A row's label, the short text beside it, and the line under it</td>
     </tr>
     <tr>
-      <th scope="row"><code>.wp-combo-status</code></th>
+      <th scope="row"><code>.wp-combobox-status</code></th>
       <td>A message row, such as "No matches"</td>
     </tr>
   </table>

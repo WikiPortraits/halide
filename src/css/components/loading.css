@@ -3,8 +3,8 @@
 .wp-spinner,
 .wp-button[aria-busy="true"]::before,
 .wp-lightbox-stage[aria-busy="true"]::after,
-.wp-input-wrap[aria-busy="true"]::after,
-.wp-field-button[aria-busy="true"]::after {
+.wp-input-wrapper[aria-busy="true"]::after,
+.wp-picker-button[aria-busy="true"]::after {
   display: inline-block;
   flex: none;
   width: 1em;
@@ -20,8 +20,8 @@
   .wp-spinner,
   .wp-button[aria-busy="true"]::before,
   .wp-lightbox-stage[aria-busy="true"]::after,
-  .wp-input-wrap[aria-busy="true"]::after,
-  .wp-field-button[aria-busy="true"]::after {
+  .wp-input-wrapper[aria-busy="true"]::after,
+  .wp-picker-button[aria-busy="true"]::after {
     border-right-color: Canvas;
   }
 }

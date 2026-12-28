@@ -17,7 +17,7 @@
       </div>
       <div class="wp-field">
         <label for="f-email"
-          >Email <span class="wp-optional">optional</span></label
+          >Email <span class="wp-field-optional">optional</span></label
         >
         <input
           id="f-email"
@@ -46,7 +46,9 @@
       <div class="wp-field">
         <label for="f-notes">Notes</label>
         <textarea id="f-notes" aria-describedby="f-notes-hint"></textarea>
-        <span class="wp-hint" id="f-notes-hint">Up to 500 characters.</span>
+        <span class="wp-field-hint" id="f-notes-hint"
+          >Up to 500 characters.</span
+        >
       </div>
       <div class="wp-field">
         <label for="f-off">Locked</label>
@@ -67,7 +69,7 @@
         <div class="wp-field wp-field-grow">
           <label for="f-street">Street</label>
           <input id="f-street" type="text" aria-describedby="f-street-hint" />
-          <span class="wp-hint" id="f-street-hint"
+          <span class="wp-field-hint" id="f-street-hint"
             >Leave out the flat or unit.</span
           >
         </div>
@@ -88,7 +90,7 @@
           ><input type="radio" name="r" />
           <span
             >Text message
-            <span class="wp-hint">Standard rates may apply.</span></span
+            <span class="wp-field-hint">Standard rates may apply.</span></span
           ></label
         >
       </fieldset>
@@ -107,13 +109,15 @@
           <label class="wp-choice"
             ><input type="radio" name="l" checked />
             <span
-              >Day first <span class="wp-hint">6 November 2026</span></span
+              >Day first
+              <span class="wp-field-hint">6 November 2026</span></span
             ></label
           >
           <label class="wp-choice"
             ><input type="radio" name="l" />
             <span
-              >Month first <span class="wp-hint">November 6, 2026</span></span
+              >Month first
+              <span class="wp-field-hint">November 6, 2026</span></span
             ></label
           >
         </div>
@@ -172,7 +176,7 @@
       <th scope="row"><code>.wp-input-sm</code></th>
       <td>
         Shrinks an input, select, textarea, or
-        <code>.wp-field-button</code> to match <code>.wp-button-sm</code> (e.g.
+        <code>.wp-picker-button</code> to match <code>.wp-button-sm</code> (e.g.
         in a table row)
       </td>
     </tr>
@@ -181,7 +185,7 @@
       <td>
         A checkbox or radio with its label beside it. For a hint under the
         label, put the label text and the
-        <code>.wp-hint</code> together in one <code>&lt;span&gt;</code>.
+        <code>.wp-field-hint</code> together in one <code>&lt;span&gt;</code>.
       </td>
     </tr>
     <tr>
@@ -213,7 +217,7 @@
     <figure class="specimen specimen-block">
       <div class="wp-field" data-markup>
         <label for="f-search">Search photos</label>
-        <div class="wp-input-wrap">
+        <div class="wp-input-wrapper">
           <input id="f-search" type="text" />
           <button class="wp-input-button" type="submit" aria-label="Search">
             &rarr;
@@ -221,13 +225,13 @@
         </div>
       </div>
       <figcaption>
-        <code>.wp-input-wrap</code> <code>.wp-input-button</code>
+        <code>.wp-input-wrapper</code> <code>.wp-input-button</code>
       </figcaption>
     </figure>
     <figure class="specimen specimen-block">
       <div class="wp-field" data-markup>
         <label for="f-filter">Filter by photographer</label>
-        <div class="wp-input-wrap">
+        <div class="wp-input-wrapper">
           <input id="f-filter" type="text" value="Dorothea Lange" />
           <button
             class="wp-input-button wp-input-clear"
@@ -243,7 +247,7 @@
     <figure class="specimen specimen-block">
       <div class="wp-field" data-markup>
         <label for="f-busy">Subject</label>
-        <div class="wp-input-wrap" aria-busy="true">
+        <div class="wp-input-wrapper" aria-busy="true">
           <input id="f-busy" type="text" />
           <button
             class="wp-input-button wp-input-clear"
@@ -255,13 +259,13 @@
         </div>
       </div>
       <figcaption>
-        <code>.wp-input-wrap[aria-busy="true"]</code>
+        <code>.wp-input-wrapper[aria-busy="true"]</code>
       </figcaption>
     </figure>
     <figure class="specimen specimen-block">
       <div class="wp-field" data-markup>
         <label for="f-file-name">File name</label>
-        <div class="wp-input-wrap">
+        <div class="wp-input-wrapper">
           <input
             id="f-file-name"
             type="text"
@@ -277,13 +281,14 @@
   <table class="wp-table spec">
     <tr>
       <th scope="row">
-        <code>.wp-input-wrap</code> <code>.wp-input-button</code>
+        <code>.wp-input-wrapper</code> <code>.wp-input-button</code>
       </th>
       <td>
         A button at the end of an input, such as search or clear. Wrap both in
-        <code>.wp-input-wrap</code>, give the button an <code>aria-label</code>,
-        and handle its click in your own code. For a combobox, put
-        <code>.wp-input-wrap</code> on the <code>.wp-combo</code>.
+        <code>.wp-input-wrapper</code>, give the button an
+        <code>aria-label</code>, and handle its click in your own code. For a
+        combobox, put <code>.wp-input-wrapper</code> on the
+        <code>.wp-combobox</code>.
       </td>
     </tr>
     <tr>
@@ -297,7 +302,7 @@
     <tr>
       <th scope="row"><code>aria-busy="true"</code></th>
       <td>
-        On the <code>.wp-input-wrap</code>, shows a spinner in place of the
+        On the <code>.wp-input-wrapper</code>, shows a spinner in place of the
         button while the field loads (e.g. a combobox fetching its options).
       </td>
     </tr>
@@ -305,7 +310,7 @@
       <th scope="row"><code>.wp-input-suffix</code></th>
       <td>
         Text appended to an input (e.g. a file extension). Put it after the
-        input in <code>.wp-input-wrap</code>. Give it an ID and point the
+        input in <code>.wp-input-wrapper</code>. Give it an ID and point the
         input's <code>aria-describedby</code> at it, so screen readers read it
         with the field.
       </td>
@@ -317,7 +322,7 @@
       <div class="wp-field" data-markup>
         <label id="f-event-label" for="f-event">Event</label>
         <button
-          class="wp-field-button"
+          class="wp-picker-button"
           id="f-event"
           type="button"
           aria-haspopup="dialog"
@@ -329,12 +334,12 @@
           <span class="wp-chevron"></span>
         </button>
       </div>
-      <figcaption><code>.wp-field-button</code></figcaption>
+      <figcaption><code>.wp-picker-button</code></figcaption>
     </figure>
   </div>
   <table class="wp-table spec">
     <tr>
-      <th scope="row"><code>.wp-field-button</code></th>
+      <th scope="row"><code>.wp-picker-button</code></th>
       <td>
         A button styled as a field, for opening a dialog or other picker. Put
         the value in a <code>.wp-truncate</code> span, followed by a
@@ -357,7 +362,7 @@
     <figure class="specimen specimen-block">
       <fieldset class="wp-field" aria-describedby="f-names-hint" data-markup>
         <legend>Attribution names</legend>
-        <span class="wp-hint" id="f-names-hint"
+        <span class="wp-field-hint" id="f-names-hint"
           >How your photos are credited. Up to 20.</span
         >
         <div class="wp-field-list">
@@ -472,11 +477,12 @@
     <figure class="specimen specimen-block">
       <div class="wp-field" data-markup>
         <label for="f-venue"
-          >Venue <span class="wp-required" aria-hidden="true">*</span></label
+          >Venue
+          <span class="wp-field-required" aria-hidden="true">*</span></label
         >
         <input id="f-venue" type="text" required />
       </div>
-      <figcaption><code>.wp-required</code></figcaption>
+      <figcaption><code>.wp-field-required</code></figcaption>
     </figure>
   </div>
   <table class="wp-table spec">
@@ -501,13 +507,13 @@
       </td>
     </tr>
     <tr>
-      <th scope="row"><code>.wp-optional</code></th>
+      <th scope="row"><code>.wp-field-optional</code></th>
       <td>
         Marks an optional field, for forms where most fields are required.
       </td>
     </tr>
     <tr>
-      <th scope="row"><code>.wp-required</code></th>
+      <th scope="row"><code>.wp-field-required</code></th>
       <td>
         The asterisk that marks a required field. Put it in a span with this
         class and <code>aria-hidden="true"</code>, inside the field's label or
@@ -518,7 +524,7 @@
       </td>
     </tr>
     <tr>
-      <th scope="row"><code>.wp-hint</code></th>
+      <th scope="row"><code>.wp-field-hint</code></th>
       <td>
         Help text under a field. To tie it to the field, use
         <code>aria-describedby</code>.

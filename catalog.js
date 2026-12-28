@@ -457,7 +457,8 @@
     showPageLinks(page);
     if (page !== catalog) wpClamp(page);
     if (page.id === "header") showNarrowHeader();
-    else if (document.body.classList.contains("wp-sidebar")) setSidebar(false);
+    else if (document.body.classList.contains("wp-sidebar-layout"))
+      setSidebar(false);
     let focus = title;
     if (page !== catalog && page !== target) {
       focus = target;

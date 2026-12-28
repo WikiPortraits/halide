@@ -48,7 +48,7 @@
   max-width: none;
 }
 
-.wp-table .wp-num {
+.wp-table .wp-table-number {
   text-align: end;
   font-variant-numeric: tabular-nums;
 }
@@ -83,7 +83,7 @@
 
 /* wpSortable() adds this button to th[data-wp-sort]
    Server-sorted tables use a link */
-.wp-sort {
+.wp-table-sort {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -94,44 +94,44 @@
 }
 
 /* Taller click area */
-.wp-sort::before {
+.wp-table-sort::before {
   content: "";
   position: absolute;
   inset: calc(-1 * var(--wp-space-xs)) 0;
 }
 
 @media (pointer: coarse) {
-  .wp-sort::before {
+  .wp-table-sort::before {
     inset-block: min(0px, (100% - var(--wp-tap-size)) / 2);
   }
 }
 
-.wp-sort:hover {
+.wp-table-sort:hover {
   color: var(--wp-text);
   text-decoration: underline;
 }
 
-.wp-num .wp-sort {
+.wp-table-number .wp-table-sort {
   flex-direction: row-reverse;
 }
 
-.wp-sort::after {
+.wp-table-sort::after {
   content: "↕";
   content: "↕" / "";
   font-size: var(--wp-font-size-md);
   line-height: 1;
 }
 
-th:is([aria-sort="ascending"], [aria-sort="descending"]) .wp-sort {
+th:is([aria-sort="ascending"], [aria-sort="descending"]) .wp-table-sort {
   color: var(--wp-text);
 }
 
-th[aria-sort="ascending"] .wp-sort::after {
+th[aria-sort="ascending"] .wp-table-sort::after {
   content: "↑";
   content: "↑" / "";
 }
 
-th[aria-sort="descending"] .wp-sort::after {
+th[aria-sort="descending"] .wp-table-sort::after {
   content: "↓";
   content: "↓" / "";
 }
@@ -140,14 +140,21 @@ th[aria-sort="descending"] .wp-sort::after {
    Shade overflowing sides, covered at the ends by the first two layers */
 .wp-table-scroll,
 .wp-tabs {
-  --wp-scroll-bg: var(--wp-context-bg, var(--wp-bg));
   position: relative;
   overflow-x: auto;
   background:
-    linear-gradient(to right, var(--wp-scroll-bg) 50%, transparent) left /
-      2.5rem 100%,
-    linear-gradient(to left, var(--wp-scroll-bg) 50%, transparent) right /
-      2.5rem 100%,
+    linear-gradient(
+        to right,
+        var(--wp-context-bg, var(--wp-bg)) 50%,
+        transparent
+      )
+      left / 2.5rem 100%,
+    linear-gradient(
+        to left,
+        var(--wp-context-bg, var(--wp-bg)) 50%,
+        transparent
+      )
+      right / 2.5rem 100%,
     radial-gradient(
         farthest-side at 0 50%,
         color-mix(in srgb, var(--wp-text) 18%, transparent),

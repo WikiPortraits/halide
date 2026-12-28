@@ -92,9 +92,9 @@
     --wp-bar-hover: color-mix(in srgb, var(--wp-bar-text) 12%, transparent);
 
     /* Over photos: captions and lightbox buttons */
-    --wp-on-media: #ffffff;
+    --wp-on-photo: #ffffff;
     --wp-overlay: rgb(0 0 0 / 0.6);
-    --wp-media-bg: #000000; /* behind a photo that doesn't fill its box */
+    --wp-lightbox-bg: #000000; /* behind a photo that doesn't fill its box */
     --wp-photo-pressed: #ffc83d; /* background of a pressed photo toggle */
 
     /* .wp-logos images (dark artwork, inverted in the dark theme) */
@@ -131,7 +131,7 @@
     --wp-control-height-sm: 1.875rem; /* 30px */
     --wp-bar-height: 3.75rem; /* 60px */
     --wp-page-width: 1200px;
-    --wp-sidebar-width: 15rem; /* 240px, body.wp-sidebar */
+    --wp-sidebar-width: 15rem; /* 240px, body.wp-sidebar-layout */
     --wp-line-length: 40em; /* reading text, ~75 characters per line */
     --wp-gutter: var(--wp-space-lg);
     --wp-tap-size: 2.75rem; /* 44px */

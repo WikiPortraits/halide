@@ -194,7 +194,7 @@ wpToast("Event created.", null, {
           <li>
             <code>buttonClass</code>: the confirm button's class,
             <code>wp-button-brand</code> by default. To change the default for
-            the whole site, set <code>data-wp-confirm-class</code> on
+            the whole site, set <code>data-wp-confirm-button-class</code> on
             <code>&lt;html&gt;</code>.
           </li>
         </ul>
@@ -218,7 +218,7 @@ wpToast("Event created.", null, {
       <th scope="row">
         <code>data-wp-confirm-body</code>
         <code>data-wp-confirm-label</code>
-        <code>data-wp-confirm-cancel</code>
+        <code>data-wp-confirm-cancel-label</code>
       </th>
       <td>
         Body text, the confirm button's label, and the cancel button's label.
@@ -229,7 +229,7 @@ wpToast("Event created.", null, {
     <tr>
       <th scope="row">
         <code>data-wp-confirm-danger</code>
-        <code>data-wp-confirm-class</code>
+        <code>data-wp-confirm-button-class</code>
       </th>
       <td>
         Make the confirm button a delete button, or give it another class, such
@@ -317,7 +317,7 @@ wpToast("Event created.", null, {
     <tr>
       <th scope="row"><code>.wp-input-clear</code></th>
       <td>
-        Empties the input in its <code>.wp-input-wrap</code>, fires an
+        Empties the input in its <code>.wp-input-wrapper</code>, fires an
         <code>input</code> event on it, and focuses it. To handle the click
         yourself, call <code>preventDefault()</code> in your own click handler.
         See <a href="#forms-buttons-in-a-field">Form fields</a>.
@@ -539,7 +539,7 @@ wpSortable(results.querySelector("table"));</code></pre>
       <th scope="row"><code>wpCombobox(input, options)</code></th>
       <td>
         Adds a list of suggestions under a text input in a
-        <code>.wp-combo</code> as the user types. The
+        <code>.wp-combobox</code> as the user types. The
         <code>options</code> argument is described under
         <a href="#combobox">Combobox</a>. Returns
         <code>{ close, destroy, search }</code>, the same object on each call

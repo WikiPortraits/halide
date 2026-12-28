@@ -9,7 +9,10 @@ function markup(el) {
     .replace(/ onclick="[^"]*"/g, "")
     .replace(/ style="[^"]*"/g, "")
     .replace(/ data-markup(="[^"]*")?/g, "")
-    .replace(/<button class="wp-sort" type="button">([^<]*)<\/button>/g, "$1")
+    .replace(
+      /<button class="wp-table-sort" type="button">([^<]*)<\/button>/g,
+      "$1",
+    )
     .replace(/ (id|aria-labelledby)="[\w-]+-tab"/g, "")
     .replace(/ role="tabpanel"/g, "")
     .replace(/ aria-selected="false"/g, "")
@@ -38,12 +41,12 @@ function dedent(text) {
 const sidebarButton = document.getElementById("sidebar-demo");
 sidebarButton.addEventListener("click", function () {
   const top = sidebarButton.getBoundingClientRect().top;
-  setSidebar(!document.body.classList.contains("wp-sidebar"));
+  setSidebar(!document.body.classList.contains("wp-sidebar-layout"));
   scrollBy(0, sidebarButton.getBoundingClientRect().top - top);
 });
 
 function setSidebar(on) {
-  document.body.classList.toggle("wp-sidebar", on);
+  document.body.classList.toggle("wp-sidebar-layout", on);
   sidebarButton.textContent = on
     ? "Back to the top bar"
     : "Try the sidebar layout";

@@ -127,11 +127,11 @@
     color: var(--wp-success);
   }
 
-  .wp-caps {
+  .wp-text-caps {
     text-transform: uppercase;
   }
 
-  .wp-semibold {
+  .wp-text-semibold {
     font-weight: 600;
   }
 
@@ -168,7 +168,7 @@
     margin-inline-start: auto;
   }
 
-  .wp-nowrap {
+  .wp-text-nowrap {
     white-space: nowrap;
   }
 

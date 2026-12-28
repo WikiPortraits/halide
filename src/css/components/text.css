@@ -101,7 +101,7 @@
   margin: 0 0 var(--wp-space-xs);
 }
 
-.wp-prose :where(.wp-notice, .wp-code, .wp-code-wrap) {
+.wp-prose :where(.wp-notice, .wp-code, .wp-code-wrapper) {
   margin-block: var(--wp-space-lg);
 }
 

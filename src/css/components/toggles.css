@@ -18,7 +18,7 @@
 
 .wp-lightbox-toggle[aria-pressed="true"],
 .wp-photo-toggle[aria-pressed="true"] {
-  color: var(--wp-media-bg);
+  color: var(--wp-lightbox-bg);
   background: var(--wp-photo-pressed);
 }
 

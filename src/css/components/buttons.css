@@ -228,7 +228,7 @@
 
 /* Buttons with no box */
 .wp-link-button,
-.wp-sort,
+.wp-table-sort,
 .wp-steps :is(a, button),
 .wp-input-button,
 .wp-field-remove,
@@ -281,7 +281,7 @@
 
 /* Extend taps 8px around text-sized buttons */
 .wp-tag-remove::after,
-.wp-sort::before {
+.wp-table-sort::before {
   content: "";
   position: absolute;
   inset: calc(-1 * var(--wp-space-xs));
@@ -363,7 +363,7 @@
 
 /* Same breakpoint as header-footer.css */
 @media (max-width: 760px) {
-  .wp-actions-stacked > .wp-button {
+  .wp-actions-stacked-narrow > .wp-button {
     flex: 1 1 100%;
   }
 
@@ -371,7 +371,7 @@
     width: auto;
   }
 
-  .wp-actions-sticky.wp-actions-stacked > .wp-button {
+  .wp-actions-sticky.wp-actions-stacked-narrow > .wp-button {
     flex: 1 1 0;
   }
 }

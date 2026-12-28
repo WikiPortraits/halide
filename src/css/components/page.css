@@ -18,7 +18,7 @@
   .wp-notice,
   .wp-details,
   .wp-code,
-  .wp-code-wrap,
+  .wp-code-wrapper,
   .wp-prose
 ) {
   margin-block: 0 var(--wp-space-md);
@@ -31,15 +31,17 @@
   :is(.wp-field, .wp-field-row, .wp-field-row-fit):not([hidden])
     ~ :is(.wp-field, .wp-field-row, .wp-field-row-fit)[hidden]
     + *,
-  .wp-field-row-fit + :is(.wp-hint, .wp-field-warning, .wp-field-error) + *,
   .wp-field-row-fit
-    + :is(.wp-hint, .wp-field-warning, .wp-field-error)
-    + :is(.wp-hint, .wp-field-warning, .wp-field-error)
+    + :is(.wp-field-hint, .wp-field-warning, .wp-field-error)
     + *,
   .wp-field-row-fit
-    + :is(.wp-hint, .wp-field-warning, .wp-field-error)
-    + :is(.wp-hint, .wp-field-warning, .wp-field-error)
-    + :is(.wp-hint, .wp-field-warning, .wp-field-error)
+    + :is(.wp-field-hint, .wp-field-warning, .wp-field-error)
+    + :is(.wp-field-hint, .wp-field-warning, .wp-field-error)
+    + *,
+  .wp-field-row-fit
+    + :is(.wp-field-hint, .wp-field-warning, .wp-field-error)
+    + :is(.wp-field-hint, .wp-field-warning, .wp-field-error)
+    + :is(.wp-field-hint, .wp-field-warning, .wp-field-error)
     + *
 ) {
   margin-top: var(--wp-space-md);

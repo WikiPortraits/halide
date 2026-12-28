@@ -18,7 +18,7 @@ samples.forEach(function (pre, i) {
   const code = pre.querySelector("code");
   if (!code.id) code.id = "example-" + i;
   const wrap = document.createElement("div");
-  wrap.className = "wp-code-wrap";
+  wrap.className = "wp-code-wrapper";
   const button = document.createElement("button");
   button.type = "button";
   button.className = "wp-button wp-button-sm";
