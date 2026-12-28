@@ -5,6 +5,15 @@
   --wp-logos-max-width: min(20rem, 70vw);
 }
 
+.wp-logos ul {
+  align-items: center;
+}
+
+/* Line up captions under logos of different heights */
+.wp-logos ul:has(a > span:not(.wp-visually-hidden)) {
+  align-items: flex-end;
+}
+
 .wp-logos a {
   display: flex;
   flex-direction: column;

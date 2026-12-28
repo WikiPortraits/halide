@@ -13,6 +13,7 @@
   .wp-tags,
   .wp-toolbar,
   .wp-media,
+  .wp-link-list,
   .wp-empty,
   .wp-notice,
   .wp-details,
@@ -88,7 +89,9 @@
     .wp-section-head,
     .wp-media,
     .wp-actions,
-    .wp-details-actions
+    .wp-details-actions,
+    .wp-split,
+    .wp-stack
   )
   > * {
   margin-block: 0;
@@ -187,6 +190,42 @@ summary.wp-section-head::-webkit-details-marker {
   border-block: 1px solid var(--wp-border);
 }
 
+/* No border under the header's own */
+main > .wp-section-alt:first-child {
+  border-block-start: 0;
+}
+
+/* Two columns */
+.wp-split {
+  --wp-split-columns: minmax(0, 1fr) minmax(0, 24rem);
+  display: grid;
+  grid-template-columns: var(--wp-split-columns);
+  gap: var(--wp-space-3xl);
+  align-items: start;
+}
+
+.wp-split-even {
+  --wp-split-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.wp-split-center {
+  align-items: center;
+}
+
+@media (max-width: 960px) {
+  .wp-split-early {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--wp-space-2xl);
+  }
+}
+
+/* Blocks in one column */
+.wp-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--wp-space-lg);
+}
+
 /* Same breakpoint as header-footer.css */
 @media (max-width: 760px) {
   :where(* + .wp-section-head, * + details:has(> summary.wp-section-head)) {
@@ -199,6 +238,11 @@ summary.wp-section-head::-webkit-details-marker {
 
   .wp-section {
     padding-block: var(--wp-space-2xl);
+  }
+
+  .wp-split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--wp-space-2xl);
   }
 }
 

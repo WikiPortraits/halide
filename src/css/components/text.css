@@ -165,6 +165,21 @@
   }
 }
 
+/* Row of links */
+.wp-link-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wp-space-2xs) var(--wp-space-md);
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+@media (pointer: coarse) {
+  .wp-link-list {
+    row-gap: var(--wp-space-xs);
+  }
+}
+
 /* Mask over a no-break space to wrap the icon with the last word */
 .wp-new-tab::after {
   --wp-new-tab-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M9 1h6v6h-2V4.4L7.4 10 6 8.6 11.6 3H9zM7 3H1v12h12V9h-2v4H3V5h4z'/%3E%3C/svg%3E");

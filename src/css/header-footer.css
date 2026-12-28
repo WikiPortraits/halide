@@ -590,6 +590,10 @@
     margin-bottom: var(--wp-space-xl);
   }
 
+  .wp-footer-columns .wp-brand {
+    margin-bottom: var(--wp-space-sm);
+  }
+
   .wp-footer-heading {
     margin: 0 0 var(--wp-space-sm);
     font-size: var(--wp-font-size-sm);
@@ -617,6 +621,17 @@
 
     .wp-footer-columns > :first-child {
       grid-column: 1 / -1;
+    }
+  }
+
+  /* Keep a single list beside the text */
+  @media (480px < width <= 960px) {
+    .wp-footer-columns:not(:has(> :nth-child(3))) {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+
+    .wp-footer-columns:not(:has(> :nth-child(3))) > :first-child {
+      grid-column: auto;
     }
   }
 

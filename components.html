@@ -1294,9 +1294,10 @@
                     above the content.
                   </li>
                   <li>
-                    In a footer with columns, the first column spans the page
-                    width, and link lists appear three per row.
+                    In a footer with two or more link lists, the first column
+                    spans the page width, and the lists appear three per row.
                   </li>
+                  <li>Columns in <code>.wp-split-early</code> stack.</li>
                   <li>
                     <code>.wp-photos-cols-5</code> grids have four columns, and
                     <code>.wp-photos-cols-6</code> grids three.
@@ -1312,8 +1313,10 @@
                   </li>
                   <li>
                     Buttons in <code>.wp-actions-stacked</code> stack
-                    vertically.
+                    vertically, and buttons in
+                    <code>.wp-actions-column</code> fill the width.
                   </li>
+                  <li>Columns in <code>.wp-split</code> stack.</li>
                   <li>Description list values move below their terms.</li>
                   <li>Filters use two columns.</li>
                   <li>
@@ -1617,7 +1620,7 @@
 
           <section
             id="page"
-            data-keywords="layout container band section spacing margin"
+            data-keywords="layout container band section columns split hero stack spacing margin"
           >
             <h2>Page</h2>
             <p>
@@ -1696,6 +1699,37 @@
                     <code>.wp-notice</code>.
                   </p>
                 </td>
+              </tr>
+            </table>
+            <h3>Columns</h3>
+            <table class="wp-table spec">
+              <tr>
+                <th scope="row"><code>.wp-split</code></th>
+                <td>
+                  <p>
+                    Two columns, the second up to 24rem wide. Also works on
+                    <code>.wp-page</code> or <code>.wp-container</code>. For
+                    other widths, set <code>--wp-split-columns</code> to a
+                    <code>grid-template-columns</code> value.
+                  </p>
+                  <ul>
+                    <li>
+                      <code>.wp-split-even</code>: columns of equal width.
+                    </li>
+                    <li>
+                      <code>.wp-split-center</code>: centers the columns
+                      vertically.
+                    </li>
+                    <li>
+                      <code>.wp-split-early</code>: stacks at 960px instead of
+                      760px.
+                    </li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-stack</code></th>
+                <td>Blocks in one column, such as cards beside an article</td>
               </tr>
             </table>
             <h3>Title rows</h3>
@@ -2205,6 +2239,13 @@
                 >
                 <figcaption><code>.wp-new-tab</code></figcaption>
               </figure>
+              <figure class="specimen">
+                <ul class="wp-link-list wp-text-sm" data-markup>
+                  <li><a href="#text">Portfolio</a></li>
+                  <li><a href="#text">Instagram</a></li>
+                </ul>
+                <figcaption><code>.wp-link-list</code></figcaption>
+              </figure>
             </div>
             <table class="wp-table spec">
               <tr>
@@ -2287,6 +2328,10 @@
                   row's end, and a <code>.wp-photo</code> shows no icon but
                   keeps the screen-reader text.
                 </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-link-list</code></th>
+                <td>A row of links, such as in a card's foot</td>
               </tr>
               <tr>
                 <th scope="row">
@@ -2581,9 +2626,9 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
           <section id="buttons" data-keywords="cta action">
             <h2>Buttons</h2>
             <p>
-              Use one filled button per screen, not counting the header, and
-              pick either brand or black for the whole site. Style and size
-              classes go with
+              Use one filled button per screen, not counting the header or a
+              short set of calls to action, and pick either brand or black for
+              the whole site. Style and size classes go with
               <code>.wp-button</code>, as in
               <code>class="wp-button wp-button-brand"</code>.
             </p>
@@ -2608,6 +2653,18 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   Save
                 </button>
                 <figcaption><code>.wp-button-black</code></figcaption>
+              </figure>
+              <figure class="specimen">
+                <a class="wp-button wp-button-blue" href="#buttons" data-markup
+                  >Save</a
+                >
+                <figcaption><code>.wp-button-blue</code></figcaption>
+              </figure>
+              <figure class="specimen">
+                <a class="wp-button wp-button-green" href="#buttons" data-markup
+                  >Save</a
+                >
+                <figcaption><code>.wp-button-green</code></figcaption>
               </figure>
               <figure class="specimen">
                 <button class="wp-button" type="button" data-markup>
@@ -2683,6 +2740,16 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <td>
                   Filled button for the main action, colored by
                   <code>--wp-brand</code> or <code>--wp-black</code>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <code>.wp-button-blue</code> <code>.wp-button-green</code>
+                </th>
+                <td>
+                  Filled buttons in <code>--wp-brand-blue</code> and
+                  <code>--wp-brand-green</code>, for calls to action beside a
+                  <code>.wp-button-brand</code>
                 </td>
               </tr>
               <tr>
@@ -3011,6 +3078,19 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </div>
                 <figcaption><code>.wp-actions-equal</code></figcaption>
               </figure>
+              <figure class="specimen specimen-block">
+                <div class="wp-actions wp-actions-column" data-markup>
+                  <a
+                    class="wp-button wp-button-lg wp-button-brand"
+                    href="#buttons"
+                    >Browse the collection</a
+                  >
+                  <a class="wp-button wp-button-lg" href="#buttons"
+                    >Volunteer</a
+                  >
+                </div>
+                <figcaption><code>.wp-actions-column</code></figcaption>
+              </figure>
             </div>
             <table class="wp-table spec">
               <tr>
@@ -3038,6 +3118,10 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               <tr>
                 <th scope="row"><code>.wp-actions-equal</code></th>
                 <td>Stretches the buttons to fill the row at equal widths</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-actions-column</code></th>
+                <td>Buttons in a column (each as wide as the longest)</td>
               </tr>
             </table>
           </section>
@@ -5284,8 +5368,9 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               <tr>
                 <th scope="row"><code>.wp-logos</code></th>
                 <td>
-                  Add to <code>.wp-marquee</code> for linked logo images. Text
-                  after an image shows as a caption under it. Set these on it:
+                  Add to <code>.wp-marquee</code> for linked logo images. A
+                  <code>span</code> after an image shows as a caption under it.
+                  Set these on it:
                   <ul>
                     <li>
                       <code>--wp-logos-height</code>: height of each logo, 2rem
@@ -5907,6 +5992,36 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </dl>
                 <figcaption><code>.wp-stats-inline</code></figcaption>
               </figure>
+              <figure class="specimen specimen-block">
+                <dl class="wp-stats wp-stats-lg" data-markup>
+                  <div>
+                    <dt>Photos uploaded since 2024</dt>
+                    <dd>130,000+</dd>
+                  </div>
+                  <div>
+                    <dt>Wikipedia articles illustrated</dt>
+                    <dd>10,000+</dd>
+                  </div>
+                  <div>
+                    <dt>Volunteer photographers</dt>
+                    <dd>200+</dd>
+                  </div>
+                </dl>
+                <figcaption><code>.wp-stats-lg</code></figcaption>
+              </figure>
+              <figure class="specimen specimen-block">
+                <dl class="wp-stats wp-stats-rows" data-markup>
+                  <div>
+                    <dt>Photos uploaded since 2024</dt>
+                    <dd>130,000+</dd>
+                  </div>
+                  <div>
+                    <dt>Wikipedia articles illustrated</dt>
+                    <dd>10,000+</dd>
+                  </div>
+                </dl>
+                <figcaption><code>.wp-stats-rows</code></figcaption>
+              </figure>
             </div>
             <h3>Reference</h3>
             <table class="wp-table spec">
@@ -5942,6 +6057,18 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   label. Add it to the <code>.wp-stats</code>. A link in a
                   <code>dt</code> covers the number too.
                 </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-stats-lg</code></th>
+                <td>
+                  Larger boxes with a number followed by its smaller label. Rows
+                  hold up to three boxes (set
+                  <code>--wp-stats-columns</code> to change that).
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-stats-rows</code></th>
+                <td>One stat per row, for a card or side column</td>
               </tr>
             </table>
           </section>

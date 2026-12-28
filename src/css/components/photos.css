@@ -28,6 +28,11 @@
   }
 }
 
+/* Keep each label closest to its own photo */
+.wp-photos:has(:where(.wp-photo-label)) {
+  row-gap: var(--wp-space-xl);
+}
+
 /* Tile shapes after .wp-photos-lg to override its ratio */
 .wp-photos-portrait {
   --wp-photo-ratio: 4 / 5;
