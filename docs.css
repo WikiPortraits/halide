@@ -226,29 +226,13 @@
 /* Same values as the overriding-tokens example */
 .theme-demo {
   --wp-brand: #1b6e3a;
-  --wp-brand-hover: #145229;
-  --wp-link: #1b6e3a;
-  --wp-link-hover: #145229;
+  --wp-brand-hover: light-dark(#145229, #23874a);
+  --wp-link: light-dark(#1b6e3a, #6fcf97);
+  --wp-link-hover: light-dark(#145229, #9de0b8);
   --wp-bar-current: #4caf6e;
-  --wp-border-strong: #6b8a74;
+  --wp-border-strong: light-dark(#6b8a74, #7a9a83);
   --wp-radius: 12px;
   --wp-focus-ring: 0 0 0 2px var(--wp-card-bg), 0 0 0 4px var(--wp-link);
-}
-@media screen and (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme-demo {
-    --wp-brand-hover: #23874a;
-    --wp-link: #6fcf97;
-    --wp-link-hover: #9de0b8;
-    --wp-border-strong: #7a9a83;
-  }
-}
-@media screen {
-  :root[data-theme="dark"] .theme-demo {
-    --wp-brand-hover: #23874a;
-    --wp-link: #6fcf97;
-    --wp-link-hover: #9de0b8;
-    --wp-border-strong: #7a9a83;
-  }
 }
 .theme-demo .wp-field {
   max-width: 20rem;

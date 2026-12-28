@@ -44,15 +44,15 @@
   border-color: var(--wp-brand-hover);
 }
 
-.wp-button-black {
-  color: var(--wp-on-black);
-  background: var(--wp-black);
-  border-color: var(--wp-black);
+.wp-button-contrast {
+  color: var(--wp-on-contrast);
+  background: var(--wp-contrast);
+  border-color: var(--wp-contrast);
 }
 
-.wp-button-black:hover {
-  background: var(--wp-black-hover);
-  border-color: var(--wp-black-hover);
+.wp-button-contrast:hover {
+  background: var(--wp-contrast-hover);
+  border-color: var(--wp-contrast-hover);
 }
 
 .wp-button-brand-blue {
@@ -79,7 +79,7 @@
 
 @media print {
   .wp-button-brand,
-  .wp-button-black,
+  .wp-button-contrast,
   .wp-button-brand-blue,
   .wp-button-brand-green,
   .wp-button:is([aria-pressed="true"], [aria-current="page"]),
@@ -196,8 +196,8 @@
   color: var(--wp-on-brand);
 }
 
-.wp-button-black[aria-busy="true"]::before {
-  color: var(--wp-on-black);
+.wp-button-contrast[aria-busy="true"]::before {
+  color: var(--wp-on-contrast);
 }
 
 .wp-button-brand-blue[aria-busy="true"]::before {

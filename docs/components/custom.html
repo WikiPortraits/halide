@@ -14,6 +14,8 @@
   <h3>Overriding tokens</h3>
   <p>
     To change a token, set it on <code>:root</code> in your site's stylesheet.
+    For a color that differs between the themes, give the light value and then
+    the dark value in <code>light-dark()</code>.
   </p>
   <p>
     The <code>--wp-on-*</code> tokens are text colors for a matching background,
@@ -22,9 +24,10 @@
   </p>
   <p>
     Pressed buttons use <code>--wp-accent</code>, which follows
-    <code>--wp-black</code> in the light theme. The mark on the current tab or
-    row uses <code>--wp-current</code>, which follows <code>--wp-brand</code> in
-    the light theme and <code>--wp-bar-current</code> in the dark theme.
+    <code>--wp-contrast</code> in the light theme. The mark on the current tab
+    or row uses <code>--wp-current</code>, which follows
+    <code>--wp-brand</code> in the light theme and
+    <code>--wp-bar-current</code> in the dark theme.
   </p>
   <p>
     The following example changes the theme to green and makes buttons, fields,
@@ -32,28 +35,12 @@
   </p>
   <pre class="wp-code"><code>:root {
   --wp-brand: #1b6e3a;
-  --wp-brand-hover: #145229;
-  --wp-link: #1b6e3a;
-  --wp-link-hover: #145229;
+  --wp-brand-hover: light-dark(#145229, #23874a);
+  --wp-link: light-dark(#1b6e3a, #6fcf97);
+  --wp-link-hover: light-dark(#145229, #9de0b8);
   --wp-bar-current: #4caf6e;
-  --wp-border-strong: #6b8a74;
+  --wp-border-strong: light-dark(#6b8a74, #7a9a83);
   --wp-radius: 12px;
-}
-@media screen and (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --wp-brand-hover: #23874a;
-    --wp-link: #6fcf97;
-    --wp-link-hover: #9de0b8;
-    --wp-border-strong: #7a9a83;
-  }
-}
-@media screen {
-  :root[data-theme="dark"] {
-    --wp-brand-hover: #23874a;
-    --wp-link: #6fcf97;
-    --wp-link-hover: #9de0b8;
-    --wp-border-strong: #7a9a83;
-  }
 }</code></pre>
   <div class="demo">
     <div class="theme-demo">
