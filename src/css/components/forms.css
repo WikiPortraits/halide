@@ -228,19 +228,6 @@
   align-items: flex-start;
 }
 
-/* Put up to three messages after the row */
-.wp-field-row-fit + :is(.wp-field-hint, .wp-field-warning, .wp-field-error),
-.wp-field-row-fit
-  + :is(.wp-field-hint, .wp-field-warning, .wp-field-error)
-  + :is(.wp-field-hint, .wp-field-warning, .wp-field-error),
-.wp-field-row-fit
-  + :is(.wp-field-hint, .wp-field-warning, .wp-field-error)
-  + :is(.wp-field-hint, .wp-field-warning, .wp-field-error)
-  + :is(.wp-field-hint, .wp-field-warning, .wp-field-error) {
-  display: block;
-  margin-top: var(--wp-space-2xs);
-}
-
 /* Multiple rows in a field
   e.g. addable/removable rows */
 .wp-field-list {

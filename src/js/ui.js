@@ -680,21 +680,11 @@
     else control.removeAttribute("aria-invalid");
 
     const field = control.closest(".wp-field");
-    // Beside a button, put the error after the row to keep the button level
-    const row = field.parentElement;
-    const afterRow = row.matches(".wp-field-row-fit:has(> :not(.wp-field))");
-    let error;
-    if (afterRow) {
-      const next = row.nextElementSibling;
-      if (next?.matches(".wp-field-error")) error = next;
-    } else {
-      error = field.querySelector(":scope > .wp-field-error");
-    }
+    let error = field.querySelector(":scope > .wp-field-error");
     if (!error) {
       if (!message) return;
       error = make("span", { class: "wp-field-error" });
-      if (afterRow) row.after(error);
-      else field.append(error);
+      field.append(error);
     }
     if (!error.id) {
       fieldErrorCount += 1;
@@ -712,8 +702,7 @@
 
     // Keep an error that another control still shows
     const shown = '[aria-describedby~="' + CSS.escape(error.id) + '"]';
-    const holder = afterRow ? row : field;
-    if (!message && holder.querySelector(shown)) return;
+    if (!message && field.querySelector(shown)) return;
     error.textContent = message || "";
     error.hidden = !message;
   };

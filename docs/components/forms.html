@@ -54,12 +54,12 @@
         <label for="f-off">Locked</label>
         <input id="f-off" type="text" value="Can't change this" disabled />
       </div>
-      <div class="wp-field-row-fit">
-        <div class="wp-field">
-          <label for="f-site">Website</label>
+      <div class="wp-field">
+        <label for="f-site">Website</label>
+        <div class="wp-field-row-fit">
           <input id="f-site" type="url" />
+          <button class="wp-button" type="button">Check</button>
         </div>
-        <button class="wp-button" type="button">Check</button>
       </div>
       <div class="wp-field-row-fit">
         <div class="wp-field">
@@ -152,10 +152,9 @@
     <tr>
       <th scope="row"><code>.wp-field-row-fit</code></th>
       <td>
-        The first field stretches to fill the row, and a short field or a button
-        beside it keeps its own width. When the row has a button, put the hint,
-        warning, or error after the row, to keep the button aligned with the
-        input. Up to three of these messages can follow a row.
+        The first item stretches to fill the row, and the others keep their own
+        width. Use it for a short field beside a wide one, or inside a
+        <code>.wp-field</code> for a button beside the input.
       </td>
     </tr>
     <tr>
