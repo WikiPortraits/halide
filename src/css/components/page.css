@@ -190,8 +190,8 @@ details:not([open]) > summary.wp-section-head {
 }
 
 .wp-section-alt {
-  --wp-surface-bg: var(--wp-card-bg);
-  background: var(--wp-card-bg);
+  --wp-context-bg: var(--wp-surface-bg);
+  background: var(--wp-surface-bg);
   border-block: 1px solid var(--wp-border);
 }
 
@@ -259,7 +259,7 @@ main > .wp-section-alt:first-child {
   display: inline-flex;
   align-items: flex-start;
   gap: var(--wp-space-2xs);
-  font-size: var(--wp-font-size-base);
+  font-size: var(--wp-font-size-md);
   overflow-wrap: anywhere;
 }
 

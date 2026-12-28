@@ -59,7 +59,7 @@
 
 .wp-prose :where(h4) {
   margin-top: var(--wp-space-lg);
-  font-size: var(--wp-font-size-base);
+  font-size: var(--wp-font-size-md);
 }
 
 .wp-prose :where(ol ol) {

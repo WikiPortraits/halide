@@ -4,7 +4,7 @@
   padding: 0;
   overflow-wrap: anywhere;
   list-style: none;
-  background: var(--wp-card-bg);
+  background: var(--wp-surface-bg);
   border: 1px solid var(--wp-border);
   border-radius: var(--wp-radius);
 }

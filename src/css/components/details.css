@@ -1,10 +1,10 @@
 /* Details */
 
 .wp-details {
-  --wp-surface-bg: var(--wp-card-bg);
+  --wp-context-bg: var(--wp-surface-bg);
   border: 1px solid var(--wp-border);
   border-radius: var(--wp-radius);
-  background: var(--wp-card-bg);
+  background: var(--wp-surface-bg);
 }
 
 .wp-details:has(+ .wp-details:not([hidden])) {

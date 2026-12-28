@@ -3,7 +3,7 @@
 .wp-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: var(--wp-font-size-base);
+  font-size: var(--wp-font-size-md);
 }
 
 .wp-table th,
@@ -118,7 +118,7 @@
 .wp-sort::after {
   content: "↕";
   content: "↕" / "";
-  font-size: var(--wp-font-size-base);
+  font-size: var(--wp-font-size-md);
   line-height: 1;
 }
 
@@ -140,7 +140,7 @@ th[aria-sort="descending"] .wp-sort::after {
    Shade overflowing sides, covered at the ends by the first two layers */
 .wp-table-scroll,
 .wp-tabs {
-  --wp-scroll-bg: var(--wp-surface-bg, var(--wp-bg));
+  --wp-scroll-bg: var(--wp-context-bg, var(--wp-bg));
   position: relative;
   overflow-x: auto;
   background:
@@ -191,8 +191,8 @@ th[aria-sort="descending"] .wp-sort::after {
 }
 
 .wp-table-card {
-  --wp-surface-bg: var(--wp-card-bg);
-  background-color: var(--wp-card-bg);
+  --wp-context-bg: var(--wp-surface-bg);
+  background-color: var(--wp-surface-bg);
   border: 1px solid var(--wp-border);
   border-radius: var(--wp-radius);
 }

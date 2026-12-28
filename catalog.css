@@ -301,8 +301,8 @@ th > .anchor {
   width: 100%;
 }
 .reader .demo {
-  --wp-surface-bg: var(--wp-card-bg);
-  background: var(--wp-card-bg);
+  --wp-context-bg: var(--wp-surface-bg);
+  background: var(--wp-surface-bg);
 }
 .markup .wp-code-wrap {
   margin: 0;

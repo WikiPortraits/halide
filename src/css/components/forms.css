@@ -21,7 +21,7 @@
   padding: var(--wp-space-2xs) var(--wp-space-sm);
   font: inherit;
   color: var(--wp-text);
-  background: var(--wp-card-bg);
+  background: var(--wp-surface-bg);
   border: 1px solid var(--wp-border-strong);
   border-radius: var(--wp-radius);
   transition:
@@ -72,7 +72,7 @@
   width: calc(1.5 * var(--wp-control-height));
   height: var(--wp-control-height);
   padding: var(--wp-space-3xs);
-  background: var(--wp-card-bg);
+  background: var(--wp-surface-bg);
   border: 1px solid var(--wp-border-strong);
   border-radius: var(--wp-radius);
   cursor: pointer;
@@ -87,10 +87,10 @@
   margin-inline-end: var(--wp-space-xs);
   padding: var(--wp-space-2xs) var(--wp-space-md);
   font: inherit;
-  font-size: var(--wp-font-size-base);
+  font-size: var(--wp-font-size-md);
   font-weight: 600;
   color: var(--wp-text);
-  background: var(--wp-card-bg);
+  background: var(--wp-surface-bg);
   border: 1px solid var(--wp-border-strong);
   border-radius: var(--wp-radius);
   cursor: pointer;
@@ -523,7 +523,7 @@ textarea.wp-input-sm {
 .wp-choice {
   padding: var(--wp-space-sm) var(--wp-space-md);
   font-weight: 600;
-  background: var(--wp-card-bg);
+  background: var(--wp-surface-bg);
   border: 1px solid var(--wp-border-strong);
   border-radius: var(--wp-radius);
   transition:

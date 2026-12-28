@@ -8,14 +8,14 @@
   min-height: var(--wp-control-height);
   padding: var(--wp-space-2xs) var(--wp-space-md);
   font: inherit;
-  font-size: var(--wp-font-size-base);
+  font-size: var(--wp-font-size-md);
   font-weight: 600;
   line-height: 1.2;
   color: var(--wp-text);
   text-align: center;
   text-decoration: none;
   vertical-align: middle;
-  background: var(--wp-card-bg);
+  background: var(--wp-surface-bg);
   border: 1px solid var(--wp-border-strong);
   border-radius: var(--wp-radius);
   cursor: pointer;
@@ -350,7 +350,7 @@
   bottom: 0;
   z-index: 1;
   padding-block: var(--wp-space-sm);
-  background: var(--wp-surface-bg, var(--wp-bg));
+  background: var(--wp-context-bg, var(--wp-bg));
   border-top: 1px solid var(--wp-border);
 }
 

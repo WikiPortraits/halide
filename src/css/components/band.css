@@ -1,7 +1,7 @@
 /* Band across the window, with content in line with .wp-page */
 
 :where(.wp-band) {
-  --wp-surface-bg: var(--wp-band-bg);
+  --wp-context-bg: var(--wp-band-bg);
   padding-block: var(--wp-space-sm);
   background: var(--wp-band-bg);
   border: solid var(--wp-border);

@@ -102,7 +102,7 @@
     max-width: 100%;
     padding: var(--wp-space-xs) 0;
     font: inherit;
-    font-size: var(--wp-font-size-base);
+    font-size: var(--wp-font-size-md);
     font-weight: 600;
     color: var(--wp-bar-text-subtle);
     text-align: start;
@@ -215,7 +215,7 @@
     }
 
     .wp-brand-name {
-      font-size: var(--wp-font-size-base);
+      font-size: var(--wp-font-size-md);
     }
 
     .wp-menu-button ~ .wp-menu,
@@ -315,7 +315,7 @@
     }
 
     .wp-sidebar .wp-brand-name {
-      font-size: var(--wp-font-size-base);
+      font-size: var(--wp-font-size-md);
     }
 
     .wp-sidebar .wp-menu-button ~ .wp-menu,

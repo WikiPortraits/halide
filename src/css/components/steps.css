@@ -14,7 +14,7 @@
   display: flex;
   align-items: center;
   gap: var(--wp-space-xs);
-  font-size: var(--wp-font-size-base);
+  font-size: var(--wp-font-size-md);
   overflow-wrap: anywhere;
   color: var(--wp-text-subtle);
   counter-increment: wp-step;

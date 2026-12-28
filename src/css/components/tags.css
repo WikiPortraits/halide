@@ -19,7 +19,7 @@
   color: var(--wp-text);
   text-decoration: none;
   overflow-wrap: anywhere;
-  background: var(--wp-card-bg);
+  background: var(--wp-surface-bg);
   border: 1px solid var(--wp-border);
   border-radius: var(--wp-radius-full);
 }
@@ -79,7 +79,7 @@ button.wp-tag:disabled {
   gap: var(--wp-space-2xs);
   min-height: var(--wp-control-height);
   padding: var(--wp-space-2xs);
-  background: var(--wp-card-bg);
+  background: var(--wp-surface-bg);
   border: 1px solid var(--wp-border-strong);
   border-radius: var(--wp-radius);
   cursor: text;

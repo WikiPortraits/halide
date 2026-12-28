@@ -232,7 +232,7 @@
   --wp-bar-current: #4caf6e;
   --wp-border-strong: light-dark(#6b8a74, #7a9a83);
   --wp-radius: 12px;
-  --wp-focus-ring: 0 0 0 2px var(--wp-card-bg), 0 0 0 4px var(--wp-link);
+  --wp-focus-ring: 0 0 0 2px var(--wp-surface-bg), 0 0 0 4px var(--wp-link);
 }
 .theme-demo .wp-field {
   max-width: 20rem;

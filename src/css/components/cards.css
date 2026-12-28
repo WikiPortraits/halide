@@ -1,10 +1,10 @@
 /* Cards */
 
 .wp-card {
-  --wp-surface-bg: var(--wp-card-bg);
+  --wp-context-bg: var(--wp-surface-bg);
   --wp-card-padding: var(--wp-space-lg);
   padding: var(--wp-card-padding);
-  background: var(--wp-card-bg);
+  background: var(--wp-surface-bg);
   border: 1px solid var(--wp-border);
   border-radius: var(--wp-radius);
 }
@@ -45,7 +45,7 @@
 
 /* Let .wp-text-* set the size */
 :where(.wp-card-head) {
-  font-size: var(--wp-font-size-base);
+  font-size: var(--wp-font-size-md);
 }
 
 .wp-card-head > :is(h2, h3, h4) {
@@ -115,7 +115,7 @@ a.wp-card > .wp-chevron {
 
 /* Page background, for a panel inside another card */
 .wp-card-alt {
-  --wp-surface-bg: var(--wp-bg);
+  --wp-context-bg: var(--wp-bg);
   background: var(--wp-bg);
 }
 

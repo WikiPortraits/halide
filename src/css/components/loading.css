@@ -94,7 +94,7 @@
   margin: var(--wp-space-2xl) auto;
   padding: var(--wp-space-sm) var(--wp-space-md);
   color: var(--wp-text);
-  background: var(--wp-card-bg);
+  background: var(--wp-surface-bg);
   border: 1px solid var(--wp-border);
   border-radius: var(--wp-radius);
   box-shadow: var(--wp-shadow);

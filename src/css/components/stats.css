@@ -78,7 +78,7 @@
 .wp-stats-boxed > div {
   flex: 1 1 var(--wp-stats-min);
   padding: var(--wp-space-sm) var(--wp-space-md);
-  background: var(--wp-card-bg);
+  background: var(--wp-surface-bg);
   outline: 1px solid transparent;
 }
 
@@ -142,7 +142,7 @@
 }
 
 .wp-stats-lg dt {
-  font-size: var(--wp-font-size-base);
+  font-size: var(--wp-font-size-md);
 }
 
 .wp-stats-lg dd:not(.wp-stat-note) {

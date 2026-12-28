@@ -20,7 +20,7 @@
     min-height: 100dvh;
     margin: 0;
     font-family: var(--wp-font);
-    font-size: var(--wp-font-size-base);
+    font-size: var(--wp-font-size-md);
     line-height: 1.5;
     color: var(--wp-text);
     overflow-wrap: break-word;
@@ -202,7 +202,7 @@
     z-index: 1001; /* above a site's fixed header */
     padding: var(--wp-space-xs) var(--wp-space-md);
     color: var(--wp-link);
-    background: var(--wp-card-bg);
+    background: var(--wp-surface-bg);
     border-end-end-radius: var(--wp-radius);
   }
 
