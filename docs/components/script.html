@@ -1,0 +1,567 @@
+<section id="script" data-keywords="js api functions events">
+  <h2>JavaScript</h2>
+  <p>
+    Load <code>ui.js</code> with <code>defer</code>. Put your setup code in
+    another deferred script after it, or run it on
+    <code>DOMContentLoaded</code>. If your own scripts aren't deferred and call
+    its functions as they load (e.g. <code>wpToast()</code> or
+    <code>wpCombobox()</code>), load <code>ui.js</code> in the head without
+    <code>defer</code>.
+  </p>
+  <ul>
+    <li>
+      On page load, the script marks the menu link for the current page and sets
+      up clamped text, marquees, tabs, tables of contents, and sortable tables.
+      For a header, clamped text, a marquee, tabs, a table of contents, or a
+      sortable table added later, call the matching function below.
+    </li>
+    <li>
+      The following work on markup added at any time: menu buttons, dialogs,
+      confirms, notices, avatar fallbacks, lightbox links, and the copy, toggle,
+      clear, and reveal buttons.
+    </li>
+    <li>
+      Comboboxes and tag inputs are set up only when you call
+      <code>wpCombobox()</code> or <code>wpTagInput()</code>.
+    </li>
+  </ul>
+  <h3>Menu</h3>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>.wp-menu-button</code></th>
+      <td>
+        Opens and closes the menu on narrow screens. See
+        <a href="#header">Header</a>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>wpMarkCurrentPage()</code></th>
+      <td>
+        <p>
+          Sets <code>aria-current="page"</code> on the menu link for this page,
+          unless a menu link has it already, and scrolls that link into view in
+          the sidebar layout. Runs at load. After adding a header, call it
+          again.
+        </p>
+        <ul>
+          <li>
+            When several links match, the longest path wins: on
+            <code>/events/mine</code>, a link to <code>/events/mine</code> beats
+            one to <code>/events</code>.
+          </li>
+          <li>
+            The home page is the path of the
+            <code>.wp-brand</code> link, or <code>/</code> without one. A link
+            to it, or to a path above it, matches only its own page.
+          </li>
+          <li>
+            A link with a query string matches only the same query, and links
+            with <code>.wp-button</code> stay unmarked.
+          </li>
+        </ul>
+        <pre class="wp-code"><code>document.body.prepend(header);
+wpMarkCurrentPage();</code></pre>
+      </td>
+    </tr>
+  </table>
+  <h3>Dialogs and toasts</h3>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row">
+        <code>data-wp-dialog="id"</code>
+        <code>data-wp-dialog-close</code>
+        <code>data-wp-dialog-static</code>
+        <code>data-wp-dialog-locked</code>
+      </th>
+      <td>
+        <ul>
+          <li>
+            <code>data-wp-dialog="id"</code>: on a button, opens the dialog with
+            that ID
+          </li>
+          <li>
+            <code>data-wp-dialog-close</code>: on a button, closes the dialog
+            it's in
+          </li>
+          <li>
+            <code>data-wp-dialog-static</code>: on a dialog, blocks backdrop
+            clicks and Escape. Set it to <code>"backdrop"</code> to block only
+            backdrop clicks.
+          </li>
+          <li>
+            <code>data-wp-dialog-locked</code>: on a dialog, also blocks the
+            close button and <code>dialog.close()</code>. Remove the attribute
+            before closing it.
+          </li>
+        </ul>
+        <p>
+          A click on the backdrop closes a <code>.wp-dialog</code>. To stop a
+          close, listen for the <code>wp-dialog-close</code> event, described
+          below.
+        </p>
+        <p>
+          Pressing Escape repeatedly doesn't close a dialog that blocks Escape,
+          or one whose
+          <code>wp-dialog-close</code> listener calls
+          <code>preventDefault()</code>. A dialog that stays open doesn't fire a
+          <code>close</code> event.
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>wp-dialog-close</code> event</th>
+      <td>
+        Fires on the dialog before a
+        <code>data-wp-dialog-close</code> button, a backdrop click, or Escape
+        closes it. <code>detail.trigger</code> is <code>"button"</code>,
+        <code>"backdrop"</code>, or <code>"escape"</code>. To keep the dialog
+        open, call <code>preventDefault()</code>, then close it yourself with
+        <code>dialog.close()</code>. It doesn't fire on a locked dialog or when
+        your code calls <code>dialog.close()</code>. The event bubbles. See
+        <a href="#dialogs">Dialogs</a>.
+        <pre
+          class="wp-code"
+        ><code>dialog.addEventListener("wp-dialog-close", async function (e) {
+  if (!hasUnsavedChanges()) return;
+  e.preventDefault();
+  const leave = await wpConfirm({ title: "Discard changes?" });
+  if (leave) dialog.close();
+});</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>wpToast(message, kind, { link })</code>
+      </th>
+      <td>
+        <p>
+          Shows a toast in the page's <code>.wp-toasts</code> holder, or in the
+          open dialog's own holder. If the page or a dialog has no holder, the
+          script adds one on load. Errors and toasts with a link stay until
+          dismissed. When its dialog closes, a toast with a link moves to the
+          dialog beneath, or to the page. Every toast shown during a
+          <code>wpConfirm()</code> question moves the same way. See
+          <a href="#toasts">Toasts</a>.
+        </p>
+        <ul>
+          <li>
+            <code>message</code>: text or an element, such as a
+            <code>&lt;span&gt;</code> with a link inside
+          </li>
+          <li>
+            <code>kind</code>: <code>'error'</code>, <code>'warning'</code>, or
+            <code>'info'</code>. For green, leave it out, or pass
+            <code>null</code> when a <code>link</code> follows.
+          </li>
+          <li>
+            <code>link</code>: <code>{ href, text }</code> for a link after the
+            message. Add <code>newTab: true</code> to open it in a new tab.
+          </li>
+        </ul>
+        <pre class="wp-code"><code>wpToast("Saved.");
+wpToast("Couldn't upload 2 photos.", "error");
+wpToast("Event created.", null, {
+  link: { href: "/events/12", text: "View event" },
+});</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code
+          >wpConfirm({ title, body, confirmLabel, cancelLabel, danger,
+          buttonClass })</code
+        >
+        <code>data-wp-confirm</code>
+      </th>
+      <td>
+        <p>
+          Asks a question in a dialog with two buttons and returns a promise of
+          <code>true</code> for confirm or <code>false</code> for cancel. Escape
+          or a click outside answers <code>false</code>. A question asked while
+          another is open waits until the first is answered.
+        </p>
+        <ul>
+          <li><code>title</code>: the question</li>
+          <li><code>body</code>: optional text under it</li>
+          <li>
+            <code>confirmLabel</code> and <code>cancelLabel</code>: button
+            labels, OK and Cancel by default
+          </li>
+          <li>
+            <code>danger</code>: <code>true</code> makes the confirm button a
+            delete button
+          </li>
+          <li>
+            <code>buttonClass</code>: the confirm button's class,
+            <code>wp-button-brand</code> by default. To change the default for
+            the whole site, set <code>data-wp-confirm-class</code> on
+            <code>&lt;html&gt;</code>.
+          </li>
+        </ul>
+        <pre
+          class="wp-code"
+        ><code>deleteButton.addEventListener("click", async function () {
+  const confirmed = await wpConfirm({
+    title: "Delete this event?",
+    danger: true,
+  });
+  if (confirmed) await deleteEvent(12);
+});</code></pre>
+        <p>
+          On a button or link, <code>data-wp-confirm</code> holds the question
+          and lets the click through once confirmed. See
+          <a href="#buttons-states-and-behaviors">Buttons</a>.
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>data-wp-confirm-body</code>
+        <code>data-wp-confirm-label</code>
+        <code>data-wp-confirm-cancel</code>
+      </th>
+      <td>
+        Body text, the confirm button's label, and the cancel button's label.
+        See
+        <a href="#buttons-states-and-behaviors">Buttons</a>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>data-wp-confirm-danger</code>
+        <code>data-wp-confirm-class</code>
+      </th>
+      <td>
+        Make the confirm button a delete button, or give it another class, such
+        as <code>wp-button-black</code>. See
+        <a href="#buttons-states-and-behaviors">Buttons</a>.
+      </td>
+    </tr>
+  </table>
+  <h3>Buttons</h3>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>wpBusy(button, task)</code></th>
+      <td>
+        <p>
+          Shows a spinner on the button while <code>task</code> runs.
+          <code>task</code> is a function that returns a promise, as in
+          <code>wpBusy(button, () => save())</code>. See
+          <a href="#buttons-states-and-behaviors">Buttons</a>.
+        </p>
+        <ul>
+          <li>
+            While the task runs, repeat calls for that button are ignored. Other
+            click handlers still run.
+          </li>
+          <li>If the task fails, a toast shows the error's message.</li>
+          <li>
+            Returns a promise that resolves to the task's value, or to
+            <code>undefined</code> after an error or when the button is already
+            busy.
+          </li>
+        </ul>
+        <pre
+          class="wp-code"
+        ><code>button.addEventListener("click", async function () {
+  const photo = await wpBusy(button, () => uploadPhoto(file));
+  if (photo) wpToast("Uploaded " + photo.title + ".");
+});</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>data-wp-copy="id"</code></th>
+      <td>
+        Copies the text of the element with that ID, or its value when it is an
+        input or textarea, and confirms with a toast. The ID may start with
+        <code>#</code>. See <a href="#code">Code</a>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>data-wp-copy-text="text"</code></th>
+      <td>
+        Copies the attribute's text (e.g. a link that isn't on the page) and
+        confirms with a toast. Takes priority over
+        <code>data-wp-copy</code>. See
+        <a href="#buttons-states-and-behaviors">Buttons</a>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>data-wp-toggle="id"</code></th>
+      <td>
+        Shows or hides that element and sets the button's
+        <code>aria-expanded</code>. A <code>.wp-details-toggle</code> button
+        hides it with <code>hidden="until-found"</code>, so find-in-page can
+        open it. See <a href="#buttons-states-and-behaviors">Buttons</a>
+        and
+        <a href="#details-controls-in-the-head">Collapsible details</a>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>wp-toggle</code> event</th>
+      <td>
+        Fires on an element after a
+        <code>data-wp-toggle</code> button shows or hides it, or find-in-page
+        opens it. Read <code>detail.open</code> to see whether the element is
+        shown, and <code>detail.button</code> to get the button. The event
+        bubbles, so a listener on <code>document</code> hears every toggle. Use
+        it to load content the first time an element opens.
+        <pre
+          class="wp-code"
+        ><code>photos.addEventListener("wp-toggle", function (e) {
+  const empty = photos.childElementCount === 0;
+  if (e.detail.open &amp;&amp; empty) loadPhotos(photos);
+});</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-input-clear</code></th>
+      <td>
+        Empties the input in its <code>.wp-input-wrap</code>, fires an
+        <code>input</code> event on it, and focuses it. To handle the click
+        yourself, call <code>preventDefault()</code> in your own click handler.
+        See <a href="#forms-buttons-in-a-field">Form fields</a>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>data-wp-reveal="id"</code></th>
+      <td>
+        Makes a button show or hide the password in the field with that ID, and
+        switches the button's text between "Show" and "Hide". See
+        <a href="#forms-labels-and-messages">Form fields</a>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>wpFieldError(control, message)</code>
+      </th>
+      <td>
+        <p>
+          Shows <code>message</code> in the control's
+          <code>.wp-field-error</code>, adding one if needed, and sets
+          <code>aria-invalid</code> and <code>aria-describedby</code> on the
+          control. Call it with no message to clear the error. An error shared
+          by several controls stays until cleared on each one. For a field
+          beside a button in a <code>.wp-field-row-fit</code>, the error goes
+          after the row. To announce errors while the user types, put your own
+          hidden <code>.wp-field-error[role="alert"]</code> in the field, or
+          after the row. See
+          <a href="#forms-labels-and-messages">Form fields</a>.
+        </p>
+        <pre
+          class="wp-code"
+        ><code>wpFieldError(emailInput, "Enter a full email address.");
+wpFieldError(emailInput); // Clears the error</code></pre>
+      </td>
+    </tr>
+  </table>
+  <h3>Content</h3>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>data-wp-clamp</code> <code>wpClamp(root)</code></th>
+      <td>
+        On <code>.wp-clamp</code> text, adds a Read more button when the text is
+        cut off. The text is checked when a tab, a
+        <code>data-wp-toggle</code> button, or a
+        <code>data-wp-dialog</code> button shows it. For other clamped text
+        added or shown after load, call <code>wpClamp(root)</code> on the text
+        or an element that contains it. See
+        <a href="#text-user-written-text">Text and helpers</a>.
+        <pre class="wp-code"><code>bio.hidden = false;
+wpClamp(bio);</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>.wp-notice-close</code>
+        <code>data-wp-notice-keep</code>
+      </th>
+      <td>
+        Removes the notice it is in, or hides it with
+        <code>data-wp-notice-keep</code>. See <a href="#notices">Notices</a>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>img[data-wp-initials]</code></th>
+      <td>
+        Initials that replace an avatar image when it fails to load. See
+        <a href="#avatars">Avatars</a>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>data-wp-marquee</code> <code>wpMarquee(marquee)</code>
+      </th>
+      <td>
+        Scrolls a <a href="#marquee"><code>.wp-marquee</code></a> list in a
+        loop, with a pause button. Sets up every <code>.wp-marquee</code> that
+        has <code>data-wp-marquee</code> at load. For one added later, call
+        <code>wpMarquee(marquee)</code>.
+        <pre class="wp-code"><code>footer.append(sponsors);
+wpMarquee(sponsors);</code></pre>
+      </td>
+    </tr>
+  </table>
+  <h3>Navigation and tables</h3>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>data-wp-tabs</code> <code>wpTabs(list)</code></th>
+      <td>
+        <p>
+          Sets up every <code>data-wp-tabs</code> tab row at load. For a tab row
+          added later, call <code>wpTabs(list)</code>. It returns:
+        </p>
+        <ul>
+          <li>
+            <code>{ select(panelId) }</code>, where <code>select</code> opens
+            the tab for that panel
+          </li>
+          <li>
+            <code>null</code> when no tab's <code>aria-controls</code> matches
+            an element on the page
+          </li>
+          <li>The same object on a second call for the same tab row</li>
+        </ul>
+        <pre
+          class="wp-code"
+        ><code>const tabs = wpTabs(document.getElementById("event-tabs"));
+tabs?.select("tab-people");</code></pre>
+        <p>See <a href="#tabs">Tabs</a>.</p>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>data-wp-tabs="hash"</code></th>
+      <td>Keeps the chosen panel's ID in the URL</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>wp-tab</code> event</th>
+      <td>
+        Fires on the tab row when a tab is selected.
+        <code>detail.tab</code> is the tab and <code>detail.panel</code> is its
+        panel. The event bubbles. To catch the initial event, listen on
+        <code>document</code> in a script placed before <code>ui.js</code>.
+        <pre
+          class="wp-code"
+        ><code>document.addEventListener("wp-tab", function (e) {
+  if (e.detail.panel.id === "tab-people") loadPhotographers();
+});</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>data-wp-toc</code> <code>wpToc(nav)</code></th>
+      <td>
+        <p>
+          Sets up every <code>data-wp-toc</code> table of contents at load. For
+          one added later, call <code>wpToc(nav)</code>. A second call on the
+          same <code>nav</code> leaves it as it is. See
+          <a href="#toc">Table of contents</a>.
+        </p>
+        <ul>
+          <li>
+            The link to the section on screen gets
+            <code>aria-current="location"</code>: the last section whose top has
+            passed a third of the way down the window, or the last section at
+            the foot of the page.
+          </li>
+          <li>
+            The link named in the URL stays current while its section's top is
+            on screen above that line, so a short section keeps the mark after a
+            user picks it.
+          </li>
+          <li>The <code>li</code> of a link is hidden while its section is.</li>
+          <li>Links to IDs that aren't on the page are left alone.</li>
+        </ul>
+        <pre class="wp-code"><code>article.prepend(toc);
+wpToc(toc);</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>th[data-wp-sort]</code> <code>wpSortable(table)</code>
+      </th>
+      <td>
+        <p>
+          Makes a column sortable. Put the attribute on a
+          <code>th</code> in the first row of the <code>thead</code>. For a
+          table added later, call <code>wpSortable(table)</code>. A second call
+          on the same table leaves it as it is. See
+          <a href="#tables">Tables</a>.
+        </p>
+        <ul>
+          <li>Each <code>tbody</code> sorts separately.</li>
+          <li>
+            To compare the first number in each cell, set
+            <code>data-wp-sort="number"</code>. The sort ignores thousands
+            commas, and a cell with no number sorts as 0.
+          </li>
+        </ul>
+        <pre class="wp-code"><code>results.innerHTML = tableHtml;
+wpSortable(results.querySelector("table"));</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>td[data-wp-value]</code></th>
+      <td>Value a cell sorts by, instead of its text</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>tr[data-wp-detail]</code></th>
+      <td>
+        Row that stays under the row before it when the table sorts. See
+        <a href="#tables">Tables</a>.
+      </td>
+    </tr>
+  </table>
+  <h3>Lightbox, combobox, and tag input</h3>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>a[data-wp-lightbox="group"]</code></th>
+      <td>
+        Opens the linked photo in a large dialog, with Previous and Next buttons
+        for the other links in the same group. See
+        <a href="#photos">Photos / Lightboxes</a>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>data-wp-large</code> <code>data-wp-caption</code>
+      </th>
+      <td>
+        On a lightbox link, <code>data-wp-large</code> is the image to show
+        instead of the <code>href</code>, and the <code>href</code> becomes a
+        "View on" link after the caption, unless the two are the same address.
+        <code>data-wp-caption</code> overrides the text from
+        <code>.wp-photo-caption</code> or <code>.wp-photo-label</code>. See
+        <a href="#photos">Photos / Lightboxes</a>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>wpCombobox(input, options)</code></th>
+      <td>
+        Adds a list of suggestions under a text input in a
+        <code>.wp-combo</code> as the user types. The
+        <code>options</code> argument is described under
+        <a href="#combobox">Combobox</a>. Returns
+        <code>{ close, destroy, search }</code>, the same object on each call
+        for that input.
+        <pre class="wp-code"><code>wpCombobox(input, {
+  sources: [searchPhotographers],
+  onPick: (item) => addPhotographer(item.label),
+});</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>wpTagInput(input, options)</code></th>
+      <td>
+        Adds and removes tags in a <code>.wp-tag-input</code>. The
+        <code>options</code> argument is described under
+        <a href="#tags">Tags</a>. Returns
+        <code>{ add, commit, get, set }</code>, the same object on each call for
+        that input.
+        <pre
+          class="wp-code"
+        ><code>const subjects = wpTagInput(input, { onChange: saveSubjects });
+subjects.set(["Dorothea Lange", "Gordon Parks"]);</code></pre>
+      </td>
+    </tr>
+  </table>
+</section>

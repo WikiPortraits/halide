@@ -1,0 +1,196 @@
+<section
+  id="page"
+  data-keywords="layout container band section columns split hero stack spacing margin"
+>
+  <h2>Page</h2>
+  <p>Layouts for the main column, full-width sections, and title rows.</p>
+  <h3>Main column</h3>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>.wp-page</code></th>
+      <td>
+        Centers <code>&lt;main&gt;</code> and limits its width to
+        <code>--wp-page-width</code>. To give one page another width, set that
+        token on its <code>main</code>: <code>none</code> for full width, or
+        about <code>28rem</code> for something like a login form. When set on
+        <code>:root</code>, the token also sets the width of the header, footer,
+        and full-width sections. To move focus to <code>main</code> from a
+        script, give it <code>tabindex="-1"</code>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-page-narrow</code></th>
+      <td>
+        A narrower main column (max 48rem wide), such as for a form. Use it with
+        <code>.wp-page</code>. A <code>.wp-band</code>
+        before it lines up with the narrow column.
+      </td>
+    </tr>
+  </table>
+  <h3>Full-width sections</h3>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row">
+        <code>.wp-container</code> <code>.wp-section</code>
+        <code>.wp-section-alt</code>
+      </th>
+      <td>
+        <p>
+          A section that spans the window's width, written as
+          <code
+            >&lt;section class="wp-section"&gt;&lt;div
+            class="wp-container"&gt;</code
+          >. Put it in a <code>main</code> without <code>.wp-page</code>.
+        </p>
+        <ul>
+          <li><code>.wp-section</code>: padding above and below.</li>
+          <li>
+            <code>.wp-container</code>: content as wide as
+            <code>.wp-page</code>.
+          </li>
+          <li>
+            <code>.wp-section-alt</code>: card background with borders above and
+            below.
+          </li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-band</code></th>
+      <td>
+        <p>
+          A band across the window with a
+          <code>--wp-band-bg</code> background, such as a toolbar under the
+          header. Its content lines up with <code>.wp-page</code>. Put it in a
+          <code>main</code> without <code>.wp-page</code>, and put the page's
+          content after it in a <code>div.wp-page</code>.
+        </p>
+        <p>
+          It also works as a class on <code>.wp-filters</code>,
+          <code>.wp-notice</code>, or <code>.wp-card</code>, which keep their
+          own colors. For a colored banner, add it to a <code>.wp-notice</code>.
+        </p>
+      </td>
+    </tr>
+  </table>
+  <h3>Columns</h3>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>.wp-split</code></th>
+      <td>
+        <p>
+          Two columns, the second up to 24rem wide. Also works on
+          <code>.wp-page</code> or <code>.wp-container</code>. For other widths,
+          set <code>--wp-split-columns</code> to a
+          <code>grid-template-columns</code> value.
+        </p>
+        <ul>
+          <li><code>.wp-split-even</code>: columns of equal width.</li>
+          <li>
+            <code>.wp-split-center</code>: centers the columns vertically.
+          </li>
+          <li>
+            <code>.wp-split-early</code>: stacks at 960px instead of 760px.
+          </li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-stack</code></th>
+      <td>Blocks in one column, such as cards beside an article</td>
+    </tr>
+  </table>
+  <h3>Title rows</h3>
+  <div class="demo specimens">
+    <figure class="specimen">
+      <a class="wp-back" href="#page" data-markup>All events</a>
+      <figcaption><code>.wp-back</code></figcaption>
+    </figure>
+    <figure class="specimen specimen-block">
+      <div class="wp-page-head" data-markup="h1">
+        <div>
+          <h3>Events</h3>
+          <p>Upcoming events with a photographer.</p>
+        </div>
+        <div class="wp-actions">
+          <button class="wp-button wp-button-brand" type="button">
+            New event
+          </button>
+        </div>
+      </div>
+      <figcaption>
+        <code>.wp-page-head</code> <code>.wp-actions</code>
+      </figcaption>
+    </figure>
+    <figure class="specimen specimen-block">
+      <div class="wp-section-head" data-markup="h2">
+        <h3>Photographers</h3>
+        <span class="wp-text-sm wp-subtle">12</span>
+        <a class="wp-push-end" href="#page">See all</a>
+      </div>
+      <figcaption>
+        <code>.wp-section-head</code> <code>.wp-push-end</code>
+      </figcaption>
+    </figure>
+    <figure class="specimen specimen-block">
+      <details data-markup="h2">
+        <summary class="wp-section-head">
+          <h3>Past events</h3>
+          <span class="wp-chevron"></span>
+        </summary>
+        <p>Events from earlier years.</p>
+      </details>
+      <figcaption>
+        <code>summary.wp-section-head</code>
+      </figcaption>
+    </figure>
+  </div>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>.wp-back</code></th>
+      <td>
+        A link back to the parent page or the page the user came from. Sits
+        above the page title.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-page-head</code></th>
+      <td>
+        Wrap the <code>h1</code> and intro paragraph in a <code>div</code>. The
+        actions go after it. Use <code>.wp-title-xl</code> for a wider title
+        area and a larger intro on wide screens.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-section-head</code></th>
+      <td>
+        Heading row for a section of a page. Other items sit beside the heading.
+        To move one to the far side, apply
+        <code>.wp-push-end</code>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>summary.wp-section-head</code></th>
+      <td>
+        Collapsible section heading. Put the class on the
+        <code>summary</code> of a <code>details</code>, with the heading and a
+        <code>.wp-chevron</code> inside it.
+      </td>
+    </tr>
+  </table>
+  <h3>Spacing</h3>
+  <p>
+    Most block components have a 16px bottom margin. Page heads, tabs, steps,
+    stats, filters, and pagers have 24px. The margin is removed from the last
+    item in a page, card, etc. If you're using your own flex or grid layout, set
+    <code>margin: 0</code> on its items.
+  </p>
+  <p>
+    To remove the last item's margin in a plain wrapper, add
+    <code>.wp-trim</code> to the wrapper. Anything after a field gets a 16px top
+    margin. A <code>.wp-rows</code>, <code>.wp-tags</code>,
+    <code>.wp-grid</code>, or <code>.wp-photos</code> list, or a
+    <code>.wp-actions</code> group, is hidden when it's empty or all its items
+    are hidden.
+  </p>
+</section>

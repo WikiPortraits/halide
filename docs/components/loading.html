@@ -1,0 +1,96 @@
+<section id="loading" data-keywords="spinner skeleton placeholder busy">
+  <h2>Loading</h2>
+  <p>
+    If content loads after the page, give it a placeholder that takes up its
+    space. To dim content while it reloads, wrap it in a
+    <code>.wp-busy-region</code> and set <code>aria-busy="true"</code>
+    on the region. Wait about 150 ms before showing a placeholder or dimming the
+    content, so fast responses don't cause a flash. If loading fails, replace
+    the placeholder with an error notice and a Retry button.
+  </p>
+  <div class="demo specimens">
+    <figure class="specimen specimen-block">
+      <div class="wp-loading" style="padding: 0.5rem" data-markup>
+        <span class="wp-spinner"></span>Loading events...
+      </div>
+      <figcaption><code>.wp-loading</code></figcaption>
+    </figure>
+    <figure class="specimen specimen-block">
+      <div class="wp-busy-region" aria-busy="true" data-markup>
+        <p>A list, dimmed while the next page loads.</p>
+      </div>
+      <figcaption>
+        <code>.wp-busy-region[aria-busy="true"]</code>
+      </figcaption>
+    </figure>
+    <figure class="specimen specimen-block">
+      <div
+        class="wp-busy-region"
+        aria-busy="true"
+        style="min-height: 7rem"
+        data-markup
+      >
+        <p>The photos.</p>
+        <div class="wp-loading-overlay">
+          <div class="wp-loading">
+            <span class="wp-spinner"></span>Loading photos...
+          </div>
+        </div>
+      </div>
+      <figcaption><code>.wp-loading-overlay</code></figcaption>
+    </figure>
+    <figure class="specimen specimen-block">
+      <div class="wp-notice wp-notice-error" role="alert" data-markup>
+        <p>Couldn't load the events.</p>
+        <div class="wp-actions">
+          <button class="wp-button wp-button-sm" type="button">Retry</button>
+        </div>
+      </div>
+      <figcaption>A load error</figcaption>
+    </figure>
+  </div>
+  <h3>Usage</h3>
+  <p>
+    Loading can start after the page loads, such as when a filter changes. To
+    have screen readers announce it, also write a loading message into an
+    element with <code>role="status"</code> that is already on the page and
+    outside the busy region. That element can be
+    <code>.wp-visually-hidden</code>. Inside an element with
+    <code>aria-busy="true"</code>, screen readers may hold back changes until it
+    is no longer busy.
+  </p>
+  <h3>Reference</h3>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row">
+        <code>.wp-loading</code> <code>-list</code> <code>-page</code>
+      </th>
+      <td>
+        A centered placeholder that holds a
+        <code>.wp-spinner</code> and a message. For one at least 24rem tall, add
+        <code>-list</code>. For one that fills most of the window, add
+        <code>-page</code>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-spinner</code></th>
+      <td>A spinning ring the size of the text around it</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-busy-region</code></th>
+      <td>
+        Dims its content while it has
+        <code>aria-busy="true"</code>. With a
+        <code>.wp-loading-overlay</code> directly inside, it shows the overlay
+        and leaves the content at full strength.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-loading-overlay</code></th>
+      <td>
+        Holder for a <code>.wp-loading</code> message. Put it directly inside a
+        <code>.wp-busy-region</code>. It appears only while the region is busy.
+      </td>
+    </tr>
+  </table>
+</section>

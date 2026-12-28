@@ -1,0 +1,758 @@
+<section
+  id="tokens"
+  data-keywords="variables colors font typography spacing radius shadow"
+>
+  <h2>Tokens</h2>
+  <p>
+    The tokens below are custom properties set on
+    <code>:root</code> in <code>tokens.css</code>. Tokens for individual
+    components are listed in each component's section.
+  </p>
+  <h3>Color tokens</h3>
+  <p>
+    Colors vary between the light and dark themes. You can switch between them
+    using the buttons at the top of the page.
+  </p>
+  <p>
+    Brand red (<code>--wp-brand</code>) is the primary color, for main actions
+    and for marking the current tab or row. Brand blue and green
+    (<code>--wp-brand-blue</code>,
+    <code>--wp-brand-green</code>) are secondary, for decoration or coloring
+    multiple buttons that serve as main actions. Links, focus rings, and checked
+    boxes use a lighter blue (<code>--wp-link</code>).
+  </p>
+  <div id="swatches"></div>
+  <h3>Shared tokens</h3>
+  <div class="wp-table-scroll" tabindex="0" role="region" aria-label="Tokens">
+    <table class="wp-table wp-table-wide wp-table-middle">
+      <thead>
+        <tr>
+          <th scope="col">Token</th>
+          <th scope="col">Value</th>
+          <th scope="col">Dark</th>
+          <th scope="col">Use</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th colspan="4" scope="rowgroup">Colors</th>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-bg</code></th>
+          <td><code>#f5f5f5</code></td>
+          <td><code>#121212</code></td>
+          <td>Page background</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-card-bg</code></th>
+          <td><code>#ffffff</code></td>
+          <td><code>#1d1d1d</code></td>
+          <td>Background of cards, fields, and dialogs</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-band-bg</code></th>
+          <td><code>var(--wp-card-bg)</code></td>
+          <td></td>
+          <td>Background of <code>.wp-band</code></td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-sunken-bg</code></th>
+          <td><code>#ececec</code></td>
+          <td><code>#0b0b0b</code></td>
+          <td>
+            Background of code blocks, thumbnails, photo tiles, and table detail
+            rows
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-hover-bg</code></th>
+          <td><code>#ececec</code></td>
+          <td><code>#292929</code></td>
+          <td>
+            Background of hovered buttons, rows, and choice tiles. A step darker
+            than cards, or a step lighter in dark mode.
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-text</code></th>
+          <td><code>#1a1a1a</code></td>
+          <td><code>#ececec</code></td>
+          <td>Body text</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-text-subtle</code></th>
+          <td><code>#595959</code></td>
+          <td><code>#ababab</code></td>
+          <td>Hints, secondary details such as dates, and table headings</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-border</code></th>
+          <td><code>#e0e0e0</code></td>
+          <td><code>#3a3a3a</code></td>
+          <td>Lines around cards and rows</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-border-strong</code></th>
+          <td><code>#8a8a8a</code></td>
+          <td><code>#707070</code></td>
+          <td>Borders of buttons, fields, and other controls</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-link</code></th>
+          <td><code>#3366cc</code></td>
+          <td><code>#7ba6f7</code></td>
+          <td>
+            Links, the focus ring, checked boxes, progress bars, and the current
+            step
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-link-hover</code></th>
+          <td><code>#2a4b8d</code></td>
+          <td><code>#a6c3fa</code></td>
+          <td>Hovered links and the text of info badges</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-link-soft</code></th>
+          <td><code>#eaf0fb</code></td>
+          <td><code>#1d2a45</code></td>
+          <td>Background of selected items, info notices, and info badges</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-on-link</code></th>
+          <td><code>#ffffff</code></td>
+          <td><code>#121212</code></td>
+          <td>
+            Text on a link-color background, such as the current step's number
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-brand</code></th>
+          <td><code>#c8102e</code></td>
+          <td></td>
+          <td>Filled brand buttons</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-brand-hover</code></th>
+          <td><code>#a50d26</code></td>
+          <td><code>#d81b3a</code></td>
+          <td>Brand button hover</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-on-brand</code></th>
+          <td><code>#ffffff</code></td>
+          <td></td>
+          <td>Text on brand buttons</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-brand-blue</code></th>
+          <td><code>#006699</code></td>
+          <td></td>
+          <td>The logo's blue</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-brand-blue-hover</code></th>
+          <td><code>#00547e</code></td>
+          <td><code>#0077b3</code></td>
+          <td>Brand blue hover</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-on-brand-blue</code></th>
+          <td><code>#ffffff</code></td>
+          <td></td>
+          <td>Text on brand blue</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-brand-green</code></th>
+          <td><code>#28724a</code></td>
+          <td></td>
+          <td>
+            The logo's green (darkened a bit for contrast with white text).
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-brand-green-hover</code></th>
+          <td><code>#215e3d</code></td>
+          <td><code>#2d8054</code></td>
+          <td>Brand green hover</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-on-brand-green</code></th>
+          <td><code>#ffffff</code></td>
+          <td></td>
+          <td>Text on brand green</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-logo-bg</code></th>
+          <td><code>#ffffff</code></td>
+          <td></td>
+          <td>Circle behind the header logo</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-logo-color</code></th>
+          <td><code>#000000</code></td>
+          <td></td>
+          <td>
+            Color of the W when the logo is an SVG added with
+            <code>&lt;use&gt;</code>. To remove the circle, set this to
+            <code>currentColor</code> and <code>--wp-logo-bg</code> to
+            <code>transparent</code>.
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-black</code></th>
+          <td><code>var(--wp-text)</code></td>
+          <td></td>
+          <td>Black buttons. They turn light in dark mode.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-black-hover</code></th>
+          <td><code>#000000</code></td>
+          <td><code>#ffffff</code></td>
+          <td>Black button hover</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-on-black</code></th>
+          <td><code>#ffffff</code></td>
+          <td><code>#121212</code></td>
+          <td>Text on black buttons</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-accent</code></th>
+          <td><code>var(--wp-black)</code></td>
+          <td><code>#9e9e9e</code></td>
+          <td>Pressed buttons and tags.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-accent-soft</code></th>
+          <td><code>#e2e2e2</code></td>
+          <td><code>#343434</code></td>
+          <td>
+            Background of the current row, the highlighted combobox option, and
+            avatars without a picture
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-on-accent</code></th>
+          <td><code>var(--wp-on-black)</code></td>
+          <td></td>
+          <td>Text on pressed buttons and tags</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-current</code></th>
+          <td><code>var(--wp-brand)</code></td>
+          <td><code>var(--wp-bar-current)</code></td>
+          <td>Mark on the current tab, row, and contents link</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-danger</code></th>
+          <td><code>#b3271e</code></td>
+          <td><code>#f28b80</code></td>
+          <td>Errors and delete buttons</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-danger-soft</code></th>
+          <td><code>#fae9e6</code></td>
+          <td><code>#3b1e1b</code></td>
+          <td>Background of error notices, badges, and toasts</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-success</code></th>
+          <td><code>#28724a</code></td>
+          <td><code>#62d1b2</code></td>
+          <td>Success text and finished steps</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-success-soft</code></th>
+          <td><code>#e2f2e7</code></td>
+          <td><code>#11332b</code></td>
+          <td>Background of success notices, badges, and toasts</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-warning</code></th>
+          <td><code>#a04a08</code></td>
+          <td><code>#f0b45a</code></td>
+          <td>Warning text</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-warning-soft</code></th>
+          <td><code>#faf2d9</code></td>
+          <td><code>#372b10</code></td>
+          <td>Background of warning notices, badges, and toasts</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-blue</code></th>
+          <td><code>var(--wp-link-hover)</code></td>
+          <td></td>
+          <td>Text of <code>.wp-color-blue</code></td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-blue-soft</code></th>
+          <td><code>var(--wp-link-soft)</code></td>
+          <td></td>
+          <td>Background of <code>.wp-color-blue</code></td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-green</code></th>
+          <td><code>var(--wp-success)</code></td>
+          <td></td>
+          <td>Text of <code>.wp-color-green</code></td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-green-soft</code></th>
+          <td><code>var(--wp-success-soft)</code></td>
+          <td></td>
+          <td>Background of <code>.wp-color-green</code></td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-amber</code></th>
+          <td><code>var(--wp-warning)</code></td>
+          <td></td>
+          <td>Text of <code>.wp-color-amber</code></td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-amber-soft</code></th>
+          <td><code>var(--wp-warning-soft)</code></td>
+          <td></td>
+          <td>Background of <code>.wp-color-amber</code></td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-red</code></th>
+          <td><code>var(--wp-danger)</code></td>
+          <td></td>
+          <td>Text of <code>.wp-color-red</code></td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-red-soft</code></th>
+          <td><code>var(--wp-danger-soft)</code></td>
+          <td></td>
+          <td>Background of <code>.wp-color-red</code></td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-purple</code></th>
+          <td><code>#6b3fa0</code></td>
+          <td><code>#c4a6f5</code></td>
+          <td>Text of <code>.wp-color-purple</code></td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-purple-soft</code></th>
+          <td><code>#f1eafa</code></td>
+          <td><code>#2c2145</code></td>
+          <td>Background of <code>.wp-color-purple</code></td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-teal</code></th>
+          <td><code>#0b6470</code></td>
+          <td><code>#6ccbdc</code></td>
+          <td>Text of <code>.wp-color-teal</code></td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-teal-soft</code></th>
+          <td><code>#dff2f4</code></td>
+          <td><code>#0f3138</code></td>
+          <td>Background of <code>.wp-color-teal</code></td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-pink</code></th>
+          <td><code>#a0246a</code></td>
+          <td><code>#f29bc8</code></td>
+          <td>Text of <code>.wp-color-pink</code></td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-pink-soft</code></th>
+          <td><code>#fbe8f2</code></td>
+          <td><code>#3d1b2d</code></td>
+          <td>Background of <code>.wp-color-pink</code></td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-bar-bg</code></th>
+          <td><code>#1d1d1d</code></td>
+          <td></td>
+          <td>Header and footer background</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-bar-text</code></th>
+          <td><code>#ffffff</code></td>
+          <td></td>
+          <td>Text in the header and footer</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-bar-current</code></th>
+          <td><code>#ef4058</code></td>
+          <td></td>
+          <td>
+            Line that marks the current page's link in the header.
+            <code>--wp-current</code> uses it in the dark theme.
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-bar-text-subtle</code></th>
+          <td>
+            <code>color-mix(in srgb, var(--wp-bar-text) 72%, transparent)</code>
+          </td>
+          <td></td>
+          <td>
+            Dimmer text in the header and footer. It's computed once on
+            <code>:root</code>, so if you set <code>--wp-bar-text</code> on
+            <code>.wp-header</code> or <code>.wp-footer</code>, set this there
+            too.
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-bar-hover</code></th>
+          <td>
+            <code>color-mix(in srgb, var(--wp-bar-text) 12%, transparent)</code>
+          </td>
+          <td></td>
+          <td>
+            Hover background and divider lines in the header and footer. It's
+            computed once on <code>:root</code>, so if you set
+            <code>--wp-bar-text</code> on <code>.wp-header</code> or
+            <code>.wp-footer</code>, set this there too.
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-on-media</code></th>
+          <td><code>#ffffff</code></td>
+          <td></td>
+          <td>
+            Caption text, and the icons on round buttons (e.g. star/bookmark)
+            over photos
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-overlay</code></th>
+          <td><code>rgb(0 0 0 / 0.6)</code></td>
+          <td></td>
+          <td>
+            Background of captions and round buttons over photos, and the layer
+            over the page behind an open dialog
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-media-bg</code></th>
+          <td><code>#000000</code></td>
+          <td></td>
+          <td>Lightbox background and caption text shadow</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-photo-pressed</code></th>
+          <td><code>#ffc83d</code></td>
+          <td></td>
+          <td>Background of a pressed button in a photo tile or lightbox</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-logos-filter</code></th>
+          <td><code>grayscale(1)</code></td>
+          <td><code>grayscale(1) invert(1)</code></td>
+          <td>
+            Filter on
+            <a href="#marquee"><code>.wp-logos</code></a> images
+          </td>
+        </tr>
+      </tbody>
+      <tbody>
+        <tr>
+          <th colspan="4" scope="rowgroup">Type</th>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-font</code></th>
+          <td>
+            <code
+              >-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica
+              Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif</code
+            >
+          </td>
+          <td></td>
+          <td>Most text</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-font-mono</code></th>
+          <td>
+            <code
+              >ui-monospace, SFMono-Regular, Menlo, Consolas, monospace</code
+            >
+          </td>
+          <td></td>
+          <td>Monospaced text, used in code blocks</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-font-size-xs</code></th>
+          <td><code>0.6875rem</code> (11px)</td>
+          <td></td>
+          <td>Fine print</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-font-size-sm</code></th>
+          <td><code>0.8125rem</code> (13px)</td>
+          <td></td>
+          <td>
+            Small print (hints, badges, captions, table headings, and the
+            footer)
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-font-size-base</code></th>
+          <td><code>0.9375rem</code> (15px)</td>
+          <td></td>
+          <td>Body text, buttons, tables, and menus</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-font-size-lg</code></th>
+          <td><code>1.1rem</code> (17.6px)</td>
+          <td></td>
+          <td><code>h3</code>, intro paragraphs, and the site name</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-font-size-xl</code></th>
+          <td><code>1.25rem</code> (20px)</td>
+          <td></td>
+          <td><code>h2</code> and the numbers in stats</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-font-size-2xl</code></th>
+          <td><code>1.75rem</code> (28px)</td>
+          <td></td>
+          <td><code>h1</code></td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-font-size-3xl</code></th>
+          <td><code>2.25rem</code> (36px)</td>
+          <td></td>
+          <td>Large page titles</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-font-size-4xl</code></th>
+          <td><code>3rem</code> (48px)</td>
+          <td></td>
+          <td>
+            The largest titles (<code>.wp-title-xl</code>) and error codes such
+            as 404
+          </td>
+        </tr>
+      </tbody>
+      <tbody>
+        <tr>
+          <th colspan="4" scope="rowgroup">Spacing</th>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-space-3xs</code></th>
+          <td><code>0.125rem</code> (2px)</td>
+          <td></td>
+          <td>Badge and tag padding</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-space-2xs</code></th>
+          <td><code>0.25rem</code> (4px)</td>
+          <td></td>
+          <td>Between a label and its field, and between tabs</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-space-xs</code></th>
+          <td><code>0.5rem</code> (8px)</td>
+          <td></td>
+          <td>Between buttons in a row and between choice tiles</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-space-sm</code></th>
+          <td><code>0.75rem</code> (12px)</td>
+          <td></td>
+          <td>Notice and table cell padding</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-space-md</code></th>
+          <td><code>1rem</code> (16px)</td>
+          <td></td>
+          <td>Button padding and between fields</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-space-lg</code></th>
+          <td><code>1.25rem</code> (20px)</td>
+          <td></td>
+          <td>Card padding</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-space-xl</code></th>
+          <td><code>1.5rem</code> (24px)</td>
+          <td></td>
+          <td>Under a page title row and around the pager</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-space-2xl</code></th>
+          <td><code>2rem</code> (32px)</td>
+          <td></td>
+          <td>Page and footer padding</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-space-3xl</code></th>
+          <td><code>2.5rem</code> (40px)</td>
+          <td></td>
+          <td>Around an empty state</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-space-4xl</code></th>
+          <td><code>3.5rem</code> (56px)</td>
+          <td></td>
+          <td>Padding above and below a full-width section</td>
+        </tr>
+      </tbody>
+      <tbody>
+        <tr>
+          <th colspan="4" scope="rowgroup">Sizes</th>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-control-height</code></th>
+          <td><code>2.25rem</code> (36px)</td>
+          <td></td>
+          <td>Buttons and fields</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-control-height-sm</code></th>
+          <td><code>1.875rem</code> (30px)</td>
+          <td></td>
+          <td>Small buttons, 36px on touch screens</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-line-length</code></th>
+          <td><code>40em</code></td>
+          <td></td>
+          <td>
+            Longest line in <code>.wp-prose</code>, <code>.wp-user-text</code>,
+            and the intro line under a page title
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-bar-height</code></th>
+          <td><code>3.75rem</code> (60px)</td>
+          <td></td>
+          <td>Header bar</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-page-width</code></th>
+          <td><code>1200px</code></td>
+          <td></td>
+          <td>Maximum width of the page content</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-sidebar-width</code></th>
+          <td><code>15rem</code> (240px)</td>
+          <td></td>
+          <td>
+            Width of the header in the sidebar layout,
+            <code>body.wp-sidebar</code>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-gutter</code></th>
+          <td><code>var(--wp-space-lg)</code></td>
+          <td></td>
+          <td>
+            Space at the page's sides,
+            <code>var(--wp-space-md)</code> at 760px wide or less
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-tap-size</code></th>
+          <td><code>2.75rem</code> (44px)</td>
+          <td></td>
+          <td>Smallest touch target</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-avatar-size</code></th>
+          <td><code>2.5rem</code> (40px)</td>
+          <td></td>
+          <td>Avatars</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-thumb-size</code></th>
+          <td><code>4rem</code> (64px)</td>
+          <td></td>
+          <td>Thumbnails</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-logo-size</code></th>
+          <td><code>40px</code></td>
+          <td></td>
+          <td>Header logo</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-logo-padding</code></th>
+          <td><code>3px</code></td>
+          <td></td>
+          <td>Padding between the logo and the edge of its circle</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-logo-radius</code></th>
+          <td><code>50%</code></td>
+          <td></td>
+          <td>
+            Corner radius of the logo's background. For a square logo, set it to
+            <code>0</code>.
+          </td>
+        </tr>
+      </tbody>
+      <tbody>
+        <tr>
+          <th colspan="4" scope="rowgroup">
+            Radius, shadow, focus, and duration
+          </th>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-radius</code></th>
+          <td><code>3px</code></td>
+          <td></td>
+          <td>Buttons, fields, cards, badges, and progress bars</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-radius-lg</code></th>
+          <td><code>6px</code></td>
+          <td></td>
+          <td>Dialogs</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-radius-full</code></th>
+          <td><code>999px</code></td>
+          <td></td>
+          <td>Tags, avatars, and other fully rounded shapes</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-photo-radius</code></th>
+          <td><code>min(2px, var(--wp-radius))</code></td>
+          <td></td>
+          <td>Photo tile and thumbnail corners</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-shadow</code></th>
+          <td><code>0 4px 16px rgb(0 0 0 / 0.12)</code></td>
+          <td><code>0 4px 16px rgb(0 0 0 / 0.5)</code></td>
+          <td>Toasts, the combobox list, and loading messages</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-focus-color</code></th>
+          <td><code>var(--wp-link)</code></td>
+          <td></td>
+          <td>Focus ring color</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-focus-ring</code></th>
+          <td>
+            <code
+              >0 0 0 2px var(--wp-card-bg), 0 0 0 4px
+              var(--wp-focus-color)</code
+            >
+          </td>
+          <td></td>
+          <td>Keyboard focus ring</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-duration</code></th>
+          <td><code>0.15s</code></td>
+          <td></td>
+          <td>
+            Length of hover effects and short animations (e.g. toast sliding in)
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

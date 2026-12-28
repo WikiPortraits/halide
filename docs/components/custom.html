@@ -1,0 +1,100 @@
+<section id="custom" data-keywords="theme dark light mode colors">
+  <h2>Theming</h2>
+  <p>
+    Halide has a light and a dark theme. To give your site its own look,
+    override the <a href="#tokens">tokens</a>.
+  </p>
+  <h3>Choosing a theme</h3>
+  <p>
+    By default, the theme follows the operating system or browser's light/dark
+    settings. To set it manually, add
+    <code>data-theme="light"</code> or <code>"dark"</code> on
+    <code>&lt;html&gt;</code>.
+  </p>
+  <h3>Overriding tokens</h3>
+  <p>
+    To change a token, set it on <code>:root</code> in your site's stylesheet.
+  </p>
+  <p>
+    The <code>--wp-on-*</code> tokens are text colors for a matching background,
+    so change both together. For example, a light <code>--wp-brand</code> needs
+    a dark <code>--wp-on-brand</code>.
+  </p>
+  <p>
+    Pressed buttons use <code>--wp-accent</code>, which follows
+    <code>--wp-black</code> in the light theme. The mark on the current tab or
+    row uses <code>--wp-current</code>, which follows <code>--wp-brand</code> in
+    the light theme and <code>--wp-bar-current</code> in the dark theme.
+  </p>
+  <p>
+    The following example changes the theme to green and makes buttons, fields,
+    and cards more rounded.
+  </p>
+  <pre class="wp-code"><code>:root {
+  --wp-brand: #1b6e3a;
+  --wp-brand-hover: #145229;
+  --wp-link: #1b6e3a;
+  --wp-link-hover: #145229;
+  --wp-bar-current: #4caf6e;
+  --wp-border-strong: #6b8a74;
+  --wp-radius: 12px;
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --wp-brand-hover: #23874a;
+    --wp-link: #6fcf97;
+    --wp-link-hover: #9de0b8;
+    --wp-border-strong: #7a9a83;
+  }
+}
+@media screen {
+  :root[data-theme="dark"] {
+    --wp-brand-hover: #23874a;
+    --wp-link: #6fcf97;
+    --wp-link-hover: #9de0b8;
+    --wp-border-strong: #7a9a83;
+  }
+}</code></pre>
+  <div class="demo">
+    <div class="theme-demo">
+      <header class="wp-header">
+        <div class="wp-header-inner">
+          <a class="wp-brand" href="#custom">
+            <span class="wp-brand-logo"
+              ><img
+                src="dist/img/wikiportraits-logo.svg"
+                alt=""
+                width="40"
+                height="40"
+            /></span>
+            <span class="wp-brand-name">Halide UI</span>
+          </a>
+          <nav class="wp-menu" aria-label="Theming example">
+            <div class="wp-menu-group">
+              <a href="#custom" aria-current="page">Events</a>
+            </div>
+          </nav>
+        </div>
+      </header>
+      <p>
+        This is an example using the
+        <a href="#custom">above customizations</a>.
+      </p>
+      <div class="wp-field">
+        <label for="theme-demo-name">Event name</label>
+        <input id="theme-demo-name" type="text" />
+      </div>
+      <div class="wp-field">
+        <label class="wp-check"
+          ><input type="checkbox" checked /> Send reminders</label
+        >
+      </div>
+      <div class="wp-actions">
+        <button class="wp-button wp-button-brand" type="button">
+          New event
+        </button>
+        <button class="wp-button" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+</section>

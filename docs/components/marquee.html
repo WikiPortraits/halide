@@ -1,0 +1,218 @@
+<section id="marquee" data-keywords="carousel ticker slider logos">
+  <h2>Marquee</h2>
+  <p>A list of photos or logos that scrolls in a loop.</p>
+  <h3>Photos</h3>
+  <p>
+    For photos, use <code>.wp-photo</code> tiles. Use
+    <code>.wp-photo-label</code> under it for captions.
+  </p>
+  <div class="demo">
+    <div class="wp-marquee" data-wp-marquee>
+      <ul>
+        <li>
+          <a class="wp-photo" href="https://example.com/photos/1">
+            <img
+              src="sample-pearl-earring.jpg"
+              alt="Girl with a Pearl Earring"
+              width="500"
+              height="592"
+            />
+          </a>
+          <span class="wp-photo-label">Girl with a Pearl Earring</span>
+        </li>
+        <li>
+          <a class="wp-photo" href="https://example.com/photos/2">
+            <img
+              src="sample-mona-lisa.jpg"
+              alt="Mona Lisa"
+              width="500"
+              height="745"
+              style="--wp-photo-position: 50% 12%"
+            />
+          </a>
+          <span class="wp-photo-label">Mona Lisa</span>
+        </li>
+        <li>
+          <a class="wp-photo" href="https://example.com/photos/3">
+            <img
+              src="sample-ermine.jpg"
+              alt="Lady with an Ermine"
+              width="500"
+              height="672"
+            />
+          </a>
+          <span class="wp-photo-label">Lady with an Ermine</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <details class="markup">
+    <summary>Markup</summary>
+    <pre class="wp-code"><code></code></pre>
+  </details>
+  <h3>Logos</h3>
+  <p>
+    For linked logos, add
+    <code>.wp-logos</code>. This sets the logos to one height in grayscale.
+  </p>
+  <div class="demo">
+    <div class="wp-marquee wp-logos wp-marquee-reverse" data-wp-marquee>
+      <ul>
+        <li>
+          <a href="https://example.com/gazette"
+            ><img
+              src="sample-logos/gazette.svg"
+              alt="The Gazette"
+              width="190"
+              height="40"
+          /></a>
+        </li>
+        <li>
+          <a href="https://example.com/herald"
+            ><img
+              src="sample-logos/herald.svg"
+              alt="Herald"
+              width="150"
+              height="40"
+          /></a>
+        </li>
+        <li>
+          <a href="https://example.com/courier"
+            ><img
+              src="sample-logos/courier.svg"
+              alt="Courier"
+              width="130"
+              height="40"
+          /></a>
+        </li>
+        <li>
+          <a href="https://example.com/tribune"
+            ><img
+              src="sample-logos/tribune.svg"
+              alt="Tribune"
+              width="130"
+              height="40"
+          /></a>
+        </li>
+        <li>
+          <a href="https://example.com/chronicle"
+            ><img
+              src="sample-logos/chronicle.svg"
+              alt="Chronicle"
+              width="200"
+              height="40"
+          /></a>
+        </li>
+        <li>
+          <a href="https://example.com/observer"
+            ><img
+              src="sample-logos/observer.svg"
+              alt="Observer"
+              width="140"
+              height="40"
+          /></a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <details class="markup">
+    <summary>Markup</summary>
+    <pre class="wp-code"><code></code></pre>
+  </details>
+  <h3>Usage</h3>
+  <ul>
+    <li>A mouse pointer over the marquee pauses it.</li>
+    <li>
+      Keyboard focus on a link stops the marquee and scrolls to that link.
+    </li>
+    <li>
+      To scroll any marquee the other way, add
+      <code>.wp-marquee-reverse</code> (as the logos example above does).
+    </li>
+    <li>
+      Each marquee has its own button to pause/play the animation, for
+      accessibility purposes.
+    </li>
+    <li>
+      Every marquee moves at the same speed whatever its length, 50 pixels per
+      second by default.
+    </li>
+    <li>
+      When the user is using reduced motion, print, or lacks the script, the
+      list wraps into rows and does not move.
+    </li>
+  </ul>
+  <h3>Reference</h3>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>.wp-marquee</code></th>
+      <td>
+        A <code>div</code> around a <code>ul</code>, as wide as its container.
+        Set these on it:
+        <ul>
+          <li>
+            <code>--wp-marquee-gap</code>: space between items, 24px by default
+          </li>
+          <li>
+            <code>--wp-marquee-speed</code>: pixels per second, 50 by default
+          </li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>data-wp-marquee</code> <code>wpMarquee(marquee)</code>
+      </th>
+      <td>
+        On the <code>.wp-marquee</code>, scrolls its list in a loop and adds the
+        pause button. For a marquee added later, call
+        <code>wpMarquee(marquee)</code>. A second call on the same marquee
+        leaves it as it is.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-marquee-reverse</code></th>
+      <td>Scrolls toward the end of the row</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-photo</code> <code>.wp-photo-label</code></th>
+      <td>
+        <a href="#photos">Photo tiles</a> in a marquee are 10rem wide. To change
+        the width, set <code>--wp-photo-min</code> on the marquee.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-logos</code></th>
+      <td>
+        Add to <code>.wp-marquee</code> for linked logo images. A
+        <code>span</code> after an image shows as a caption under it. Set these
+        on it:
+        <ul>
+          <li>
+            <code>--wp-logos-height</code>: height of each logo, 2rem by default
+          </li>
+          <li>
+            <code>--wp-logos-max-width</code>: widest a logo gets,
+            <code>min(20rem, 70vw)</code> by default
+          </li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>--wp-logos-filter</code></th>
+      <td>
+        Filter on each logo. For artwork that suits both themes, set it to
+        <code>none</code>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>.wp-marquee-view</code> <code>.wp-marquee-toggle</code>
+      </th>
+      <td>
+        The scrolling box and the pause button, added by the script. The marquee
+        has <code>.wp-paused</code> while the button has paused it.
+      </td>
+    </tr>
+  </table>
+</section>

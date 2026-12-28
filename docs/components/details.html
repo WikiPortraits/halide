@@ -1,0 +1,202 @@
+<section id="details" data-keywords="accordion collapse disclosure expand">
+  <h2>Collapsible details</h2>
+  <p>
+    A bordered box that opens and closes. Build it from
+    <code>details.wp-details</code>, with the content after the
+    <code>summary</code> in a <code>.wp-details-body</code>, so it works without
+    the script.
+  </p>
+  <div class="demo">
+    <details class="wp-details" data-markup>
+      <summary>Example 1</summary>
+      <div class="wp-details-body">
+        <p>Content goes here!</p>
+      </div>
+    </details>
+    <details class="wp-details" open data-markup>
+      <summary>Example 2</summary>
+      <div class="wp-details-body">
+        <p>To start open, add the <code>open</code> attribute.</p>
+      </div>
+    </details>
+    <details class="wp-details wp-details-narrow" data-markup>
+      <summary>Example 3</summary>
+      <div class="wp-details-body">
+        <p>
+          With <code>.wp-details-narrow</code>, this collapses on narrow screens
+          only.
+        </p>
+      </div>
+    </details>
+  </div>
+  <p>
+    For a simpler show/hide control with a small arrow, put a
+    <code>.wp-chevron</code> in the summary of an unstyled <code>details</code>,
+    or use a button with <code>data-wp-toggle</code>. To hide the browser's own
+    triangle, set <code>list-style: none</code> on the summary. Safari also
+    needs <code>summary::-webkit-details-marker { display: none }</code>.
+  </p>
+  <div class="demo">
+    <details>
+      <summary style="cursor: pointer; list-style: none">
+        Example 4 <span class="wp-chevron"></span>
+      </summary>
+      <pre
+        class="wp-code"
+        style="margin-top: 0.5rem"
+      ><code>{ "title": "National Book Awards" }</code></pre>
+    </details>
+  </div>
+  <h3>Controls in the head</h3>
+  <p>
+    To show controls beside the heading, such as a button or a search field,
+    build the box from a <code>div</code> or <code>section</code> instead of
+    <code>details</code>. This box needs the script.
+  </p>
+  <ol>
+    <li>
+      Start the box with a <code>.wp-details-head</code>. In it, put a heading
+      that holds a <code>.wp-details-toggle</code> button, then the controls in
+      a <code>.wp-details-actions</code>.
+    </li>
+    <li>
+      Give the button <code>data-wp-toggle="id"</code> and
+      <code>aria-expanded="false"</code>. A <code>.wp-badge</code> can follow
+      its text.
+    </li>
+    <li>
+      After the head, add a <code>div</code> with that <code>id</code> and
+      <code>hidden="until-found"</code>, and put the
+      <code>.wp-details-body</code> in it. To start open, leave out
+      <code>hidden</code> and set <code>aria-expanded="true"</code>.
+    </li>
+  </ol>
+  <div class="demo">
+    <section class="wp-details" data-markup="h2">
+      <div class="wp-details-head">
+        <h3>
+          <button
+            class="wp-details-toggle"
+            type="button"
+            data-wp-toggle="details-organizations"
+            aria-expanded="false"
+          >
+            Organizations <span class="wp-badge">12</span>
+          </button>
+        </h3>
+        <div class="wp-details-actions">
+          <button class="wp-button wp-button-sm" type="button">
+            Add organization
+          </button>
+        </div>
+      </div>
+      <div id="details-organizations" hidden="until-found">
+        <div class="wp-details-body">
+          <p>The organizations go here.</p>
+        </div>
+      </div>
+    </section>
+    <section class="wp-details" data-markup="h2">
+      <div class="wp-details-head">
+        <h3>
+          <button
+            class="wp-details-toggle"
+            type="button"
+            data-wp-toggle="details-events"
+            aria-expanded="true"
+          >
+            Events <span class="wp-badge">48</span>
+          </button>
+        </h3>
+        <div class="wp-details-actions">
+          <input
+            class="wp-input-sm"
+            type="search"
+            placeholder="Search"
+            aria-label="Search events"
+          />
+          <div class="wp-button-group" role="group" aria-label="Show">
+            <button
+              class="wp-button wp-button-sm"
+              type="button"
+              aria-pressed="true"
+            >
+              All
+            </button>
+            <button
+              class="wp-button wp-button-sm"
+              type="button"
+              aria-pressed="false"
+            >
+              Upcoming
+            </button>
+            <button
+              class="wp-button wp-button-sm"
+              type="button"
+              aria-pressed="false"
+            >
+              Past
+            </button>
+          </div>
+        </div>
+      </div>
+      <div id="details-events">
+        <div class="wp-details-body">
+          <p>The events go here.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <h3>Reference</h3>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>.wp-details</code></th>
+      <td>
+        Bordered box. On a <code>details</code>, it opens and closes from its
+        <code>summary</code>. To start open, add <code>open</code>. If the box
+        needs a heading, put an <code>h2</code> to <code>h6</code> in the
+        <code>summary</code>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-details-body</code></th>
+      <td>Padded content area under the summary or head</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-details-narrow</code></th>
+      <td>
+        Collapses the box only at 760px or less. Wider screens hide the summary
+        and always show the content, though older browsers keep the summary at
+        every width.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>.wp-details-head</code> <code>.wp-details-actions</code>
+      </th>
+      <td>
+        Head of a box built from a <code>div</code> or <code>section</code>, and
+        the controls in it. The whole head opens and closes the box, except for
+        the controls, which stay in view while it is closed.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-details-toggle</code></th>
+      <td>
+        Button in the head's heading. Give it
+        <code>data-wp-toggle="id"</code> and <code>aria-expanded</code>, and
+        load the script. When it closes the box, the script hides the target
+        with <code>hidden="until-found"</code>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>hidden="until-found"</code></th>
+      <td>
+        On the closed target <code>div</code>. Find-in-page opens the box to
+        show a match, in browsers that support it. Other browsers treat it as
+        <code>hidden</code>. Leave classes off that <code>div</code>, since one
+        that sets <code>display</code> would show it in those browsers.
+      </td>
+    </tr>
+  </table>
+</section>

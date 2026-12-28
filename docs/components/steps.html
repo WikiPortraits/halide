@@ -1,0 +1,50 @@
+<section id="steps" data-keywords="stepper wizard">
+  <h2>Steps</h2>
+  <p>
+    An <code>ol.wp-steps</code> that shows where a user is in a multi-step
+    process. Put each step's name in a link or a <code>span</code> in its
+    <code>li</code>.
+  </p>
+  <div class="demo">
+    <ol class="wp-steps" data-markup>
+      <li class="wp-step-done">
+        <a href="#account"
+          >Account <span class="wp-visually-hidden">(done)</span></a
+        >
+      </li>
+      <li class="wp-step-done">
+        <a href="#upload"
+          >Upload <span class="wp-visually-hidden">(done)</span></a
+        >
+      </li>
+      <li aria-current="step"><span>Captions</span></li>
+      <li><span>Publish</span></li>
+    </ol>
+  </div>
+  <h3>Reference</h3>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>.wp-steps</code></th>
+      <td>
+        Put this class on an <code>ol</code> to show its items as numbered steps
+        in a row. Make a step's name a link if the user can go back to that
+        step. If going to a step doesn't load a new page, use a
+        <code>button</code> in place of the link. On narrow screens, only the
+        current step shows its name, and the others show just their number.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>aria-current="step"</code></th>
+      <td>
+        Marks the current step, on its <code>li</code> or on the link inside it.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-step-done</code></th>
+      <td>
+        On the <code>li</code> of a finished step, replaces its number with a
+        green check. Put "(done)" in a <code>.wp-visually-hidden</code> span.
+      </td>
+    </tr>
+  </table>
+</section>

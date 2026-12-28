@@ -1,0 +1,270 @@
+<section id="tags" data-keywords="chips pills">
+  <h2>Tags</h2>
+  <p>Short labels in a row, such as a photo's subjects.</p>
+  <h3>Tag classes</h3>
+  <div class="demo specimens">
+    <figure class="specimen">
+      <ul class="wp-tags" data-markup>
+        <li class="wp-tag">Portrait</li>
+        <li><a class="wp-tag" href="#tags">New York</a></li>
+        <li class="wp-tag">Daguerreotype</li>
+      </ul>
+      <figcaption><code>.wp-tags</code> <code>.wp-tag</code></figcaption>
+    </figure>
+    <figure class="specimen">
+      <ul class="wp-tags" data-markup>
+        <li>
+          <button class="wp-tag" type="button" aria-pressed="true">
+            Portraits
+          </button>
+        </li>
+        <li>
+          <button class="wp-tag" type="button" aria-pressed="false">
+            Events
+          </button>
+        </li>
+        <li>
+          <button class="wp-tag" type="button" aria-pressed="false">
+            Group photos
+          </button>
+        </li>
+      </ul>
+      <figcaption>
+        <code>button.wp-tag</code> <code>aria-pressed</code>
+      </figcaption>
+    </figure>
+    <figure class="specimen">
+      <ul class="wp-tags" data-markup>
+        <li class="wp-tag">
+          New York
+          <button
+            class="wp-tag-remove"
+            type="button"
+            aria-label="Remove New York"
+          >
+            &times;
+          </button>
+        </li>
+        <li class="wp-tag">
+          Toronto
+          <button
+            class="wp-tag-remove"
+            type="button"
+            aria-label="Remove Toronto"
+          >
+            &times;
+          </button>
+        </li>
+      </ul>
+      <figcaption><code>.wp-tag-remove</code></figcaption>
+    </figure>
+    <figure class="specimen specimen-block">
+      <div class="wp-field" data-markup>
+        <label for="t-subjects">Subjects</label>
+        <div class="wp-tag-input">
+          <ul class="wp-tags" aria-label="Subjects">
+            <li class="wp-tag">
+              Dorothea Lange
+              <button
+                class="wp-tag-remove"
+                type="button"
+                aria-label="Remove Dorothea Lange"
+              >
+                &times;
+              </button>
+            </li>
+            <li class="wp-tag">
+              Gordon Parks
+              <button
+                class="wp-tag-remove"
+                type="button"
+                aria-label="Remove Gordon Parks"
+              >
+                &times;
+              </button>
+            </li>
+          </ul>
+          <input id="t-subjects" type="text" />
+        </div>
+      </div>
+      <figcaption><code>.wp-tag-input</code></figcaption>
+    </figure>
+    <figure class="specimen specimen-block">
+      <div class="wp-field" data-markup>
+        <label for="t-places">Places</label>
+        <div class="wp-tag-input">
+          <ul class="wp-tags" aria-label="Places">
+            <li class="wp-tag">
+              New York
+              <button
+                class="wp-tag-remove"
+                type="button"
+                aria-label="Remove New York"
+              >
+                &times;
+              </button>
+            </li>
+          </ul>
+          <input class="wp-input-sm" id="t-places" type="text" />
+        </div>
+      </div>
+      <figcaption>
+        <code>.wp-tag-input</code> <code>.wp-input-sm</code>
+      </figcaption>
+    </figure>
+    <figure class="specimen">
+      <ul class="wp-tags" data-markup>
+        <li>
+          <a class="wp-badge wp-badge-info" href="#tags">Dorothea Lange</a>
+        </li>
+        <li>
+          <a class="wp-badge wp-badge-info" href="#tags">Gordon Parks</a>
+        </li>
+      </ul>
+      <figcaption><code>.wp-tags</code> <code>.wp-badge</code></figcaption>
+    </figure>
+  </div>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>.wp-tags</code> <code>.wp-tag</code></th>
+      <td>
+        A row of tags, and a tag. Put <code>.wp-tag</code> on the
+        <code>li</code>, or on a link or button inside it.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-badge</code></th>
+      <td>
+        For tags in a solid color, use
+        <a href="#badges">badges</a> in the list.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>button.wp-tag</code> <code>aria-pressed</code></th>
+      <td>
+        A tag as a toggle button, such as a filter. Your click handler must
+        update <code>aria-pressed</code> and apply the filter.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-tag-remove</code></th>
+      <td>
+        Round × button for removing a tag. Give it an
+        <code>aria-label</code> that names the tag, and handle removal in your
+        own code.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-tag-input</code></th>
+      <td>
+        A field that holds tags and a text input in one box. Put the
+        <code>.wp-tags</code> list first and the input after it. To add and
+        remove tags, call <code>wpTagInput()</code> or use your own code. For a
+        combobox, add <code>.wp-combo</code> to the box. For a small box that
+        matches small fields, put <code>.wp-input-sm</code> on the input.
+      </td>
+    </tr>
+  </table>
+  <h3>Tag input script</h3>
+  <p>
+    Call <code>wpTagInput(input, options)</code> after the input and
+    <code>ui.js</code> have loaded. It starts with the tags already in the list.
+  </p>
+  <div class="demo">
+    <form id="tag-form">
+      <div class="wp-field">
+        <label for="tag-demo">Subjects</label>
+        <div class="wp-tag-input">
+          <ul class="wp-tags" aria-label="Subjects">
+            <li class="wp-tag">
+              Dorothea Lange
+              <button
+                class="wp-tag-remove"
+                type="button"
+                aria-label="Remove Dorothea Lange"
+              >
+                &times;
+              </button>
+            </li>
+          </ul>
+          <input id="tag-demo" type="text" />
+        </div>
+      </div>
+      <div class="wp-actions">
+        <button class="wp-button wp-button-brand" type="submit">Save</button>
+      </div>
+    </form>
+  </div>
+  <details class="markup">
+    <summary>Markup and script</summary>
+    <pre class="wp-code"><code id="tag-markup"></code></pre>
+  </details>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row">Adding</th>
+      <td>
+        Enter adds the typed text as a tag without submitting the form. A tag
+        that's already in the list isn't added again.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Removing</th>
+      <td>
+        A tag's × button removes it. Focus moves to a neighboring tag's button,
+        or to the input when no tags are left.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>clean(text)</code></th>
+      <td>
+        Called with the trimmed text. Return the tag to add, or nothing to
+        refuse it. Refused text stays in the input.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>onChange(tags)</code></th>
+      <td>
+        Called with the tags after one is added or removed, whether by the user
+        or by <code>add()</code>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>add(text)</code> <code>commit()</code> <code>get()</code>
+        <code>set(tags)</code>
+      </th>
+      <td>
+        <p>Methods of the returned object:</p>
+        <ul>
+          <li><code>add(text)</code> adds a tag.</li>
+          <li>
+            <code>commit()</code> adds the text still in the input. Call it
+            before saving.
+          </li>
+          <li><code>get()</code> returns the tags as an array of strings.</li>
+          <li>
+            <code>set(tags)</code> replaces the tags, without calling
+            <code>onChange</code>.
+          </li>
+        </ul>
+        <p>Each call for an input returns the same object.</p>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">With a combobox</th>
+      <td>
+        Add <code>.wp-combo</code> to the box, call <code>wpCombobox()</code> on
+        the same input, and pass the picked item's label to
+        <code>add()</code> in <code>onPick</code>. Enter picks the highlighted
+        row, or adds the typed text if there is none.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Screen readers</th>
+      <td>
+        Screen readers announce each tag that's added or removed. Give the
+        <code>.wp-tags</code> list an <code>aria-label</code>.
+      </td>
+    </tr>
+  </table>
+</section>

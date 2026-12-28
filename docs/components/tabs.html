@@ -1,0 +1,87 @@
+<section id="tabs" data-keywords="tablist panels">
+  <h2>Tabs</h2>
+  <p>
+    A row of tabs that switch between panels. The tabs are
+    <code>role="tab"</code> buttons in a <code>.wp-tabs</code> element with
+    <code>role="tablist"</code> and <code>data-wp-tabs</code>, and each button's
+    <code>aria-controls</code> is its panel's ID. Leave out any tab the user
+    can't open.
+  </p>
+  <div class="demo">
+    <div
+      class="wp-tabs"
+      role="tablist"
+      aria-label="Event"
+      data-wp-tabs
+      data-markup
+    >
+      <button
+        role="tab"
+        type="button"
+        aria-selected="true"
+        aria-controls="tab-photos"
+      >
+        Photos
+      </button>
+      <button role="tab" type="button" aria-controls="tab-people">
+        Photographers <span class="wp-tab-note">3</span>
+      </button>
+      <button role="tab" type="button" aria-controls="tab-notes">Notes</button>
+    </div>
+    <div id="tab-photos" tabindex="0" data-markup>
+      <p>The event's photos.</p>
+    </div>
+    <div id="tab-people" tabindex="0" hidden data-markup>
+      <p>Who is covering it.</p>
+    </div>
+    <div id="tab-notes" tabindex="0" hidden data-markup>
+      <p>Notes for the team.</p>
+    </div>
+  </div>
+  <h3>Usage</h3>
+  <p>
+    The script shows the panel for the tab with
+    <code>aria-selected="true"</code>, or the first tab if none is selected, and
+    lets users move between tabs with Left, Right, Home, and End. Give each
+    panel <code>tabindex="0"</code> if it starts with plain text so users can
+    press Tab to reach it. Wide tab rows scroll sideways and use the same
+    shadows and <code>--wp-scroll-bg</code> as <code>.wp-table-scroll</code>.
+  </p>
+  <h3>Reference</h3>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>data-wp-tabs="hash"</code></th>
+      <td>
+        Keeps the chosen panel's ID in the URL, so a link can open a tab and a
+        reload keeps it. A link to an element inside a panel also opens that
+        panel. Choosing the default tab removes the ID from the URL, and a tab
+        change replaces the current history entry. Use it on one tab row per
+        page, since the URL holds one ID.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-tab-note</code></th>
+      <td>A count or a word of status after a tab's name</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>wp-tab</code> event</th>
+      <td>
+        Fires on the tab row each time a tab is selected, with
+        <code>detail.tab</code> and <code>detail.panel</code>. The event
+        bubbles. To catch the initial event, listen on <code>document</code> in
+        a script placed before <code>ui.js</code>. Code that runs later can
+        check which tab has <code>aria-selected="true"</code>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>wpTabs(list)</code></th>
+      <td>
+        Sets up tabs added later and returns
+        <code>{ select(panelId) }</code>, which opens the tab for that panel.
+        When no tab's <code>aria-controls</code> matches an element on the page,
+        it returns <code>null</code>. A second call on the same tab row returns
+        the same object.
+      </td>
+    </tr>
+  </table>
+</section>

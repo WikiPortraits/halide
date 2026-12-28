@@ -1,0 +1,179 @@
+<section id="cards" data-keywords="panel grid">
+  <h2>Cards</h2>
+  <p>A panel with a thin border, on its own or in a grid.</p>
+  <div class="demo specimens">
+    <figure class="specimen specimen-block">
+      <div class="wp-card" data-markup>
+        <p>Uploads are open until 30 November.</p>
+      </div>
+      <figcaption><code>.wp-card</code></figcaption>
+    </figure>
+    <figure class="specimen specimen-block">
+      <a class="wp-card" href="#cards" data-markup>
+        <h3>Comic-Con</h3>
+        <p class="wp-subtle">San Diego · 24–27 July</p>
+        <span class="wp-chevron"></span>
+      </a>
+      <figcaption><code>a.wp-card</code></figcaption>
+    </figure>
+    <figure class="specimen specimen-block">
+      <div class="wp-card wp-card-selected" data-markup>
+        <p>Girl with a Pearl Earring.jpg</p>
+      </div>
+      <figcaption><code>.wp-card-selected</code></figcaption>
+    </figure>
+    <figure class="specimen specimen-block">
+      <div class="wp-card" data-markup>
+        <p>Uploads are open until 30 November.</p>
+        <div class="wp-card wp-card-alt">
+          <p class="wp-subtle">12 photos so far.</p>
+        </div>
+      </div>
+      <figcaption><code>.wp-card-alt</code></figcaption>
+    </figure>
+    <figure class="specimen specimen-block">
+      <section class="wp-card" data-markup>
+        <h3 class="wp-card-head">Coverage details</h3>
+        <p>Press credentials are approved.</p>
+      </section>
+      <figcaption><code>.wp-card-head</code></figcaption>
+    </figure>
+    <figure class="specimen specimen-block">
+      <div class="wp-grid" style="--wp-grid-min: 10rem" data-markup>
+        <section class="wp-card">
+          <h3 class="wp-card-head wp-color-blue">About</h3>
+          <p>Toronto · 4–14 September</p>
+        </section>
+        <section class="wp-card">
+          <h3 class="wp-card-head wp-color-green">Photographers</h3>
+          <p>13 confirmed</p>
+        </section>
+        <section class="wp-card">
+          <h3 class="wp-card-head wp-color-amber">Pending requests</h3>
+          <p>2 to review</p>
+        </section>
+        <section class="wp-card">
+          <h3 class="wp-card-head wp-color-red">Problems</h3>
+          <p>1 upload failed</p>
+        </section>
+        <section class="wp-card">
+          <h3 class="wp-card-head wp-color-purple">Management</h3>
+          <p>Admins only</p>
+        </section>
+        <section class="wp-card">
+          <h3 class="wp-card-head wp-color-teal">Equipment</h3>
+          <p>2 cameras · 5 lenses</p>
+        </section>
+        <section class="wp-card">
+          <h3 class="wp-card-head wp-color-pink">Highlights</h3>
+          <p>8 photos</p>
+        </section>
+      </div>
+      <figcaption>
+        <code>.wp-card-head</code> <code>.wp-color-blue</code>
+        <code>-green</code> <code>-amber</code> <code>-red</code>
+        <code>-purple</code> <code>-teal</code> <code>-pink</code>
+      </figcaption>
+    </figure>
+    <figure class="specimen specimen-block">
+      <section class="wp-card" data-markup>
+        <div class="wp-card-head wp-section-head">
+          <h3>Coordinators</h3>
+          <a class="wp-push-end" href="#cards">Add coordinator</a>
+        </div>
+        <p>No coordinators assigned.</p>
+      </section>
+      <figcaption>
+        <code>.wp-card-head</code> <code>.wp-section-head</code>
+      </figcaption>
+    </figure>
+    <figure class="specimen specimen-block">
+      <ul class="wp-grid" style="--wp-grid-min: 14rem" data-markup>
+        <li class="wp-card">
+          <h3>National Book Awards</h3>
+          <p class="wp-subtle">New York · 19 November</p>
+          <p class="wp-card-foot">
+            <a href="#cards">Photos</a>
+          </p>
+        </li>
+        <li class="wp-card">
+          <h3>Toronto International Film Festival</h3>
+          <p class="wp-subtle">Toronto · 4–14 September</p>
+          <p class="wp-card-foot">
+            <a href="#cards">Photos</a>
+          </p>
+        </li>
+        <li class="wp-card">
+          <h3>Comic-Con</h3>
+          <p class="wp-subtle">San Diego · 24–27 July</p>
+          <p class="wp-card-foot">
+            <a href="#cards">Photos</a>
+          </p>
+        </li>
+      </ul>
+      <figcaption><code>.wp-grid</code> <code>.wp-card-foot</code></figcaption>
+    </figure>
+  </div>
+  <h3>Reference</h3>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>a.wp-card</code></th>
+      <td>
+        A card as a link. To show that it's clickable, end it with a
+        <code>.wp-chevron</code>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-card-selected</code></th>
+      <td>Marks a selected card. Toggle the class in your own code.</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-card-alt</code></th>
+      <td>Page background, for a quieter panel inside a card</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-card-head</code> <code>.wp-color-*</code></th>
+      <td>
+        A heading band across the top of the card, gray by default. Put the
+        class on the card's first element: the heading, or a
+        <code>.wp-section-head</code> that holds the heading and a link, button,
+        or badge. It takes a <a href="#colors">color class</a>, and
+        <code>.wp-text-sm</code> or <code>.wp-caps</code> for smaller or
+        uppercase text.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>--wp-card-padding</code></th>
+      <td>
+        Space inside the card, 20px by default and 16px on narrow screens. Set
+        it instead of <code>padding</code> so <code>.wp-card-head</code> reaches
+        the card's edges.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-grid</code> <code>.wp-card-foot</code></th>
+      <td>
+        A grid of cards with as many columns as fit. To adjust it, set these on
+        the grid:
+        <ul>
+          <li>
+            <code>--wp-grid-min</code>: smallest column width, 18rem by default
+          </li>
+          <li>
+            <code>--wp-grid-columns</code>: most columns to show, 12 by default
+          </li>
+          <li>
+            <code>--wp-grid-gap</code>: space between cards, 16px by default.
+            The column widths take it into account, so set it instead of
+            <code>gap</code>.
+          </li>
+        </ul>
+        <p>
+          <code>.wp-card-foot</code> stays at the bottom of each card. For a
+          link card in a list, put the card inside a plain
+          <code>&lt;li&gt;</code>.
+        </p>
+      </td>
+    </tr>
+  </table>
+</section>

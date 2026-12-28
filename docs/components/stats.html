@@ -1,0 +1,196 @@
+<section id="stats" data-keywords="metrics numbers counters">
+  <h2>Stats</h2>
+  <p>
+    Numbers with labels. Write them as a <code>dl</code> with each
+    <code>dt</code> and <code>dd</code> pair in a <code>div</code>.
+  </p>
+  <div class="demo specimens">
+    <figure class="specimen specimen-block">
+      <dl class="wp-stats" data-markup>
+        <div>
+          <dt>Photos</dt>
+          <dd>12,480</dd>
+        </div>
+        <div>
+          <dt>Photographers</dt>
+          <dd>96</dd>
+        </div>
+        <div>
+          <dt>Events</dt>
+          <dd>31</dd>
+        </div>
+        <div>
+          <dt>Downloads</dt>
+          <dd>8,902</dd>
+        </div>
+      </dl>
+      <figcaption><code>.wp-stats</code></figcaption>
+    </figure>
+    <figure class="specimen specimen-block">
+      <dl class="wp-stats wp-stats-boxed" data-markup>
+        <div>
+          <dt>Photos</dt>
+          <dd>12,480</dd>
+        </div>
+        <div>
+          <dt>Photographers</dt>
+          <dd>96</dd>
+        </div>
+        <div>
+          <dt>Events</dt>
+          <dd>31</dd>
+        </div>
+        <div>
+          <dt>Downloads</dt>
+          <dd>8,902</dd>
+        </div>
+      </dl>
+      <figcaption><code>.wp-stats-boxed</code></figcaption>
+    </figure>
+    <figure class="specimen specimen-block">
+      <dl class="wp-stats" data-markup>
+        <div>
+          <dt>Photos</dt>
+          <dd>12,480</dd>
+          <dd class="wp-stat-note">312 added this month</dd>
+        </div>
+        <div>
+          <dt>Photographers</dt>
+          <dd>96</dd>
+          <dd class="wp-stat-note">8 joined this year</dd>
+        </div>
+        <div>
+          <dt>Events</dt>
+          <dd>31</dd>
+          <dd class="wp-stat-note">4 upcoming</dd>
+        </div>
+        <div>
+          <dt>Downloads</dt>
+          <dd>8,902</dd>
+          <dd class="wp-stat-note">Since January</dd>
+        </div>
+      </dl>
+      <figcaption><code>.wp-stat-note</code></figcaption>
+    </figure>
+    <figure class="specimen specimen-block">
+      <dl class="wp-stats wp-stats-boxed" data-markup>
+        <div>
+          <dt>
+            <a href="#stats"
+              >Awaiting review <span class="wp-chevron"></span
+            ></a>
+          </dt>
+          <dd>14</dd>
+        </div>
+        <div>
+          <dt>
+            <a href="#stats">Failed uploads <span class="wp-chevron"></span></a>
+          </dt>
+          <dd>3</dd>
+        </div>
+      </dl>
+      <figcaption>A link in each <code>dt</code></figcaption>
+    </figure>
+    <figure class="specimen specimen-block">
+      <dl class="wp-stats wp-stats-inline" data-markup>
+        <div>
+          <dt><a href="#stats">events covered</a></dt>
+          <dd>439</dd>
+        </div>
+        <div>
+          <dt><a href="#stats">photos on Commons</a></dt>
+          <dd>143,233</dd>
+        </div>
+        <div>
+          <dt>photographers</dt>
+          <dd>169</dd>
+        </div>
+      </dl>
+      <figcaption><code>.wp-stats-inline</code></figcaption>
+    </figure>
+    <figure class="specimen specimen-block">
+      <dl class="wp-stats wp-stats-lg" data-markup>
+        <div>
+          <dt>Photos uploaded since 2024</dt>
+          <dd>130,000+</dd>
+        </div>
+        <div>
+          <dt>Wikipedia articles illustrated</dt>
+          <dd>10,000+</dd>
+        </div>
+        <div>
+          <dt>Volunteer photographers</dt>
+          <dd>200+</dd>
+        </div>
+      </dl>
+      <figcaption><code>.wp-stats-lg</code></figcaption>
+    </figure>
+    <figure class="specimen specimen-block">
+      <dl class="wp-stats wp-stats-rows" data-markup>
+        <div>
+          <dt>Photos uploaded since 2024</dt>
+          <dd>130,000+</dd>
+        </div>
+        <div>
+          <dt>Wikipedia articles illustrated</dt>
+          <dd>10,000+</dd>
+        </div>
+      </dl>
+      <figcaption><code>.wp-stats-rows</code></figcaption>
+    </figure>
+  </div>
+  <h3>Reference</h3>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>.wp-stats</code></th>
+      <td>
+        On a <code>dl</code>, a row of stats, one for each <code>div</code>,
+        with the <code>dt</code> as a small label above a large number in the
+        <code>dd</code>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-stats-boxed</code></th>
+      <td>
+        Puts each stat in a box. Add it to the <code>.wp-stats</code>, with or
+        without <code>.wp-stats-lg</code>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-stat-note</code></th>
+      <td>
+        A line under the number, in a second <code>dd</code> (e.g. 312 added
+        this month). Leave it out of <code>.wp-stats-inline</code>, which puts
+        everything on one line.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Links and buttons</th>
+      <td>
+        To make a whole stat clickable, put a link or button in its
+        <code>dt</code>. To show that it's clickable, end the link with a
+        <code>.wp-chevron</code>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-stats-inline</code></th>
+      <td>
+        A line of figures, each number followed by its label. Add it to the
+        <code>.wp-stats</code>. A link in a <code>dt</code> covers the number
+        too.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-stats-lg</code></th>
+      <td>
+        Larger stats, with the number above its label. Rows hold up to three
+        (set
+        <code>--wp-stats-columns</code> to change that).
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-stats-rows</code></th>
+      <td>One stat per row, for a card or side column</td>
+    </tr>
+  </table>
+</section>

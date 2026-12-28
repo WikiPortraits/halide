@@ -1,0 +1,103 @@
+<section id="pager" data-keywords="pagination paging">
+  <h2>Pager</h2>
+  <p>
+    Links to the pages of a long list. Page links are small buttons inside
+    <code>nav.wp-pager</code>.
+  </p>
+  <div class="demo">
+    <nav class="wp-pager" aria-label="Pages" data-markup>
+      <a
+        class="wp-button wp-button-sm"
+        href="?page=4#pager"
+        aria-label="Previous page"
+        >← <span class="wp-pager-label">Previous</span></a
+      >
+      <a class="wp-button wp-button-sm" href="?page=1#pager">1</a>
+      <span class="wp-pager-gap" aria-hidden="true">…</span>
+      <a class="wp-button wp-button-sm" href="?page=4#pager">4</a>
+      <a class="wp-button wp-button-sm" href="?page=5#pager" aria-current="page"
+        >5</a
+      >
+      <a class="wp-button wp-button-sm" href="?page=6#pager">6</a>
+      <span class="wp-pager-gap" aria-hidden="true">…</span>
+      <a class="wp-button wp-button-sm" href="?page=12#pager">12</a>
+      <a
+        class="wp-button wp-button-sm"
+        href="?page=6#pager"
+        aria-label="Next page"
+        ><span class="wp-pager-label">Next</span> →</a
+      >
+    </nav>
+    <nav class="wp-pager" aria-label="Event pages" data-markup>
+      <button
+        class="wp-button wp-button-sm"
+        type="button"
+        aria-label="Previous page"
+        disabled
+      >
+        ← Previous
+      </button>
+      <span class="wp-pager-info" role="status">Page 1 of 7 (134 events)</span>
+      <button
+        class="wp-button wp-button-sm"
+        type="button"
+        aria-label="Next page"
+      >
+        Next →
+      </button>
+    </nav>
+  </div>
+  <h3>Usage</h3>
+  <p>
+    Show the first and last pages and the pages next to the current one, using
+    <code>.wp-pager-gap</code> for skipped pages. If just one page is skipped,
+    show its number instead. On the first page, leave out Previous or disable
+    it: a button with <code>disabled</code>, or a link with
+    <code>aria-disabled="true"</code> and no <code>href</code>.
+  </p>
+  <p>
+    For a list that updates without reloading, add a
+    <code>.wp-pager-info</code> status line. After each update, give the list
+    heading <code>tabindex="-1"</code> and move focus to it, since the button
+    the user pressed may disappear or become disabled.
+  </p>
+  <h3>Reference</h3>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>.wp-pager</code></th>
+      <td>
+        On a <code>nav</code>, a centered row of page links. Make each one a
+        link or button with <code>.wp-button</code> and
+        <code>.wp-button-sm</code>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>aria-current="page"</code></th>
+      <td>Marks the current page</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-pager-gap</code></th>
+      <td>
+        Ellipsis for skipped pages. Give it
+        <code>aria-hidden="true"</code>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-pager-label</code></th>
+      <td>
+        To show only arrows at 480px or less, wrap the words Previous and Next
+        in <code>.wp-pager-label</code>. Keep the full name in the link's
+        <code>aria-label</code>. The words hide only when the link has one.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-pager-info</code></th>
+      <td>
+        Status line between the buttons (e.g. Page 1 of 7). For a list that
+        updates without reloading, give it
+        <code>role="status"</code>. At 480px or less it moves to its own line
+        above the buttons.
+      </td>
+    </tr>
+  </table>
+</section>

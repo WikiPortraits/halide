@@ -1,0 +1,72 @@
+<section id="footer" data-keywords="copyright">
+  <h2>Footer</h2>
+  <p>The footer bar at the bottom of each page.</p>
+  <div class="demo">
+    <footer class="wp-footer" data-markup>
+      <div class="wp-footer-inner">
+        <ul class="wp-footer-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#privacy">Privacy</a></li>
+          <li><a href="#terms">Terms of use</a></li>
+        </ul>
+        <p>Photos licensed under CC BY-SA 4.0.</p>
+      </div>
+    </footer>
+  </div>
+  <div class="demo">
+    <footer class="wp-footer" data-markup="h2">
+      <div class="wp-footer-inner">
+        <div class="wp-footer-columns">
+          <div>
+            <h3 class="wp-footer-heading">Photo Library</h3>
+            <p>Brought to you by WikiPortraits.</p>
+          </div>
+          <div>
+            <h3 class="wp-footer-heading">Browse</h3>
+            <ul class="wp-footer-links">
+              <li><a href="#photos">Photos</a></li>
+              <li><a href="#events">Events</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="wp-footer-heading">About</h3>
+            <ul class="wp-footer-links">
+              <li><a href="#about">About</a></li>
+              <li><a href="#privacy">Privacy</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="wp-footer-divider">Photos licensed under CC BY-SA 4.0.</p>
+      </div>
+    </footer>
+  </div>
+  <h3>Reference</h3>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>.wp-footer</code> <code>.wp-footer-inner</code></th>
+      <td>
+        Footer container with the same width and side padding as
+        <code>.wp-page</code>. On a short page, the footer sits at the bottom of
+        the window when it's a direct child of <code>&lt;body&gt;</code>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-footer-links</code></th>
+      <td>A row of links</td>
+    </tr>
+
+    <tr>
+      <th scope="row">
+        <code>.wp-footer-columns</code>
+        <code>.wp-footer-heading</code>
+        <code>.wp-footer-divider</code>
+      </th>
+      <td>
+        A larger footer: a column of text followed by any number of link lists,
+        each under an
+        <code>h2.wp-footer-heading</code>. For a divider above the small print,
+        add <code>.wp-footer-divider</code>.
+      </td>
+    </tr>
+  </table>
+</section>

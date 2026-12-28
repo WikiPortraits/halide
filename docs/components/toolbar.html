@@ -1,0 +1,66 @@
+<section id="toolbar" data-keywords="actions bar">
+  <h2>Toolbar</h2>
+  <p>
+    A row of display options above a list, such as checkboxes and a view switch.
+    Put the controls directly in a
+    <code>.wp-toolbar</code>.
+  </p>
+  <div class="demo">
+    <div class="wp-toolbar" data-markup>
+      <label class="wp-check"
+        ><input type="checkbox" checked /> Upcoming only</label
+      >
+      <label class="wp-check"><input type="checkbox" /> Show details</label>
+      <div class="wp-button-group wp-push-end" role="group" aria-label="View">
+        <button
+          class="wp-button wp-button-sm"
+          type="button"
+          aria-pressed="true"
+        >
+          Cards
+        </button>
+        <button
+          class="wp-button wp-button-sm"
+          type="button"
+          aria-pressed="false"
+        >
+          Table
+        </button>
+      </div>
+    </div>
+    <p class="wp-subtle">The list goes here.</p>
+  </div>
+  <h3>Compact toolbar</h3>
+  <p>
+    Add <code>.wp-toolbar-compact</code> to halve the horizontal gap between
+    related controls.
+  </p>
+  <div class="demo">
+    <div class="wp-toolbar wp-toolbar-compact" data-markup>
+      <label class="wp-check"><input type="checkbox" checked /> Captions</label>
+      <label class="wp-check"><input type="checkbox" /> Dates</label>
+      <label class="wp-check"><input type="checkbox" /> Credits</label>
+    </div>
+  </div>
+  <h3>Reference</h3>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>.wp-toolbar</code></th>
+      <td>
+        Row of controls. Search fields and selects placed directly inside can
+        shrink to fit.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-push-end</code></th>
+      <td>
+        On the item that starts the far end. It and the items after it move to
+        the end of the row.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-toolbar-compact</code></th>
+      <td>Halves the horizontal gap, for related controls</td>
+    </tr>
+  </table>
+</section>

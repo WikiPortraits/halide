@@ -1,0 +1,93 @@
+<section id="notices" data-keywords="alert banner callout message">
+  <h2>Notices</h2>
+  <p>
+    A message in a colored box. To have screen readers announce a notice that
+    appears after an action, add it inside an element with
+    <code>role="status"</code> that is already on the page. For an error notice,
+    put <code>role="alert"</code> on the notice itself.
+  </p>
+  <div class="demo specimens">
+    <figure class="specimen specimen-block">
+      <div class="wp-notice" data-markup>
+        <p>The event list updates every hour.</p>
+      </div>
+      <figcaption><code>.wp-notice</code></figcaption>
+    </figure>
+    <figure class="specimen specimen-block">
+      <div class="wp-notice wp-notice-success" data-markup>
+        <p>Saved your profile.</p>
+        <button class="wp-notice-close" type="button" aria-label="Dismiss">
+          &times;
+        </button>
+      </div>
+      <figcaption>
+        <code>.wp-notice-success</code>
+        <code>.wp-notice-close</code>
+      </figcaption>
+    </figure>
+    <figure class="specimen specimen-block">
+      <div class="wp-notice wp-notice-warning" data-markup>
+        <strong class="wp-notice-title">Email not confirmed</strong>
+        <p>Confirm it to receive updates.</p>
+        <div class="wp-actions">
+          <a class="wp-button wp-button-sm" href="#notices">Resend email</a>
+        </div>
+      </div>
+      <figcaption>
+        <code>.wp-notice-warning</code>
+        <code>.wp-notice-title</code>
+        <code>.wp-actions</code>
+      </figcaption>
+    </figure>
+    <figure class="specimen specimen-block">
+      <div class="wp-notice wp-notice-error" data-markup>
+        <p>Couldn't reach the server. Try again in a minute.</p>
+      </div>
+      <figcaption><code>.wp-notice-error</code></figcaption>
+    </figure>
+  </div>
+  <h3>Reference</h3>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row">
+        <code>.wp-notice</code> <code>-success</code> <code>-warning</code>
+        <code>-error</code>
+      </th>
+      <td>
+        A notice, blue by default, and the classes that make it green, amber, or
+        red
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>.wp-notice-title</code> <code>.wp-actions</code>
+      </th>
+      <td>A bold heading, and a row of buttons under the text</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-toolbar</code> <code>.wp-push-start</code></th>
+      <td>
+        To put a link at the far end of a one-line notice, add
+        <code>.wp-toolbar</code> to the notice and wrap the text in a
+        <code>span</code> with <code>.wp-push-start</code>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-notice-close</code></th>
+      <td>
+        To let the user close the notice, end it with a
+        <code>.wp-notice-close</code> button, and give the button an
+        <code>aria-label</code>. The script removes the notice when the button
+        is pressed.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>data-wp-notice-keep</code></th>
+      <td>
+        On the notice, makes the close button hide it with
+        <code>hidden</code> instead of removing it, so your code can show it
+        again.
+      </td>
+    </tr>
+  </table>
+</section>

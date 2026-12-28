@@ -1,0 +1,263 @@
+<div id="catalog" hidden>
+  <p id="results" role="status"></p>
+  <h2>Layout</h2>
+  <div class="wp-grid">
+    <div data-doc="page">
+      <div class="wp-page-head">
+        <div>
+          <strong class="wp-text-lg">Events</strong>
+          <p>Upcoming events</p>
+        </div>
+      </div>
+    </div>
+    <div data-doc="header">
+      <div class="wp-header">
+        <span class="wp-brand-logo"
+          ><img src="dist/img/wikiportraits-logo.svg" alt=""
+        /></span>
+        <span class="wp-brand-name">Halide UI</span>
+      </div>
+    </div>
+    <div data-doc="footer">
+      <div class="wp-footer">About &nbsp; Help &nbsp; Privacy</div>
+    </div>
+  </div>
+  <h2>Navigation</h2>
+  <div class="wp-grid">
+    <div data-doc="tabs">
+      <div class="wp-tabs">
+        <span role="tab" aria-selected="true">Photos</span>
+        <span role="tab">Uploads</span>
+      </div>
+    </div>
+    <div data-doc="steps">
+      <ol class="wp-steps">
+        <li class="wp-step-done"></li>
+        <li aria-current="step">Upload</li>
+        <li></li>
+      </ol>
+    </div>
+    <div data-doc="pager">
+      <span class="wp-button wp-button-sm">1</span>
+      <span class="wp-button wp-button-sm" aria-current="page">2</span>
+      <span class="wp-button wp-button-sm">3</span>
+    </div>
+    <div data-doc="toc">
+      <div class="wp-toc">
+        <ol>
+          <li><a aria-current="location">The event</a></li>
+          <li><a>Where</a></li>
+          <li><a>Links</a></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <h2>Controls</h2>
+  <div class="wp-grid">
+    <div data-doc="buttons">
+      <span class="wp-button">Cancel</span>
+      <span class="wp-button wp-button-brand">Save</span>
+    </div>
+    <div data-doc="forms">
+      <div class="wp-field">
+        <span class="wp-semibold">Event name</span>
+        <input type="text" value="City Photo Walk" readonly />
+      </div>
+    </div>
+    <div data-doc="combobox">
+      <div class="wp-combo">
+        <input type="text" value="Mona" readonly />
+        <div class="wp-combo-list">
+          <div class="wp-combo-option" aria-selected="true">
+            <span class="wp-combo-label">Mona Lisa</span>
+            <span class="wp-combo-meta">Paris</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-doc="tags">
+      <span class="wp-tag">New York</span>
+      <span class="wp-tag">Portraits</span>
+    </div>
+  </div>
+  <h2>Content</h2>
+  <div class="wp-grid">
+    <div data-doc="text">
+      <span class="wp-title-lg">Aa</span>
+      <span class="wp-text-lg">Aa</span>
+      <span class="wp-subtle">Aa</span>
+    </div>
+    <div data-doc="cards">
+      <div class="wp-card">
+        <strong>Comic-Con</strong>
+        <div class="wp-subtle">San Diego</div>
+      </div>
+    </div>
+    <div data-doc="details">
+      <details class="wp-details">
+        <summary>Photo credits</summary>
+      </details>
+    </div>
+    <div data-doc="code">
+      <pre class="wp-code"><code>npm run build</code></pre>
+    </div>
+  </div>
+  <h2>Pictures</h2>
+  <div class="wp-grid">
+    <div data-doc="avatars">
+      <span class="wp-avatar wp-avatar-sm">GP</span>
+      <span class="wp-avatar"><img src="sample-ermine.jpg" alt="" /></span>
+      <span class="wp-avatar wp-avatar-lg">DL</span>
+    </div>
+    <div data-doc="thumbs">
+      <span class="wp-thumb wp-thumb-sm"
+        ><img src="sample-ermine.jpg" alt=""
+      /></span>
+      <span class="wp-thumb"
+        ><img src="sample-pearl-earring.jpg" alt=""
+      /></span>
+    </div>
+    <div data-doc="photos">
+      <div class="wp-photo">
+        <img src="sample-pearl-earring.jpg" alt="" />
+      </div>
+      <div class="wp-photo">
+        <img src="sample-mona-lisa.jpg" alt="" />
+      </div>
+    </div>
+    <div data-doc="toggles">
+      <div class="wp-photo">
+        <img src="sample-ermine.jpg" alt="" />
+        <span class="wp-photo-toggle" aria-pressed="true">★</span>
+      </div>
+    </div>
+    <div data-doc="marquee">
+      <div class="wp-marquee wp-logos" style="--wp-logos-height: 1.5rem">
+        <ul>
+          <li><img src="sample-logos/courier.svg" alt="" /></li>
+          <li><img src="sample-logos/tribune.svg" alt="" /></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <h2>Lists</h2>
+  <div class="wp-grid">
+    <div data-doc="rows">
+      <ul class="wp-rows">
+        <li>
+          <div class="wp-media">
+            Past events <span class="wp-chevron"></span>
+          </div>
+        </li>
+        <li>
+          <div class="wp-media">
+            All events <span class="wp-chevron"></span>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div data-doc="media">
+      <div class="wp-media wp-media-nowrap">
+        <span class="wp-thumb"><img src="sample-mona-lisa.jpg" alt="" /></span>
+        <div class="wp-media-body">
+          <strong>Mona Lisa</strong>
+          <p>Paris</p>
+        </div>
+      </div>
+    </div>
+    <div data-doc="dl">
+      <dl class="wp-dl">
+        <dt>Artist</dt>
+        <dd>Vermeer</dd>
+        <dt>Year</dt>
+        <dd>1665</dd>
+      </dl>
+    </div>
+    <div data-doc="stats">
+      <dl class="wp-stats">
+        <div>
+          <dt>Photos</dt>
+          <dd>1,204</dd>
+        </div>
+        <div>
+          <dt>Events</dt>
+          <dd>31</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+  <h2>Tables</h2>
+  <div class="wp-grid">
+    <div data-doc="tables">
+      <table class="wp-table">
+        <thead>
+          <tr>
+            <th>Event</th>
+            <th class="wp-num">Photos</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Film Festival</td>
+            <td class="wp-num">86</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-doc="filters">
+      <div class="wp-field wp-field-applied">
+        <label>Year</label
+        ><select>
+          <option>2026</option>
+        </select>
+      </div>
+    </div>
+    <div data-doc="toolbar">
+      <div class="wp-toolbar">
+        <label class="wp-check"
+          ><input type="checkbox" checked /> Show drafts</label
+        >
+        <span class="wp-button wp-button-sm">Export</span>
+      </div>
+    </div>
+  </div>
+  <h2>Status</h2>
+  <div class="wp-grid">
+    <div data-doc="badges">
+      <span class="wp-badge wp-badge-success">Confirmed</span>
+      <span class="wp-badge wp-badge-warning">Pending</span>
+    </div>
+    <div data-doc="empty">
+      <div class="wp-empty">
+        <div class="wp-empty-title">No photos yet</div>
+      </div>
+    </div>
+    <div data-doc="loading">
+      <span class="wp-spinner"></span> Loading photos…
+    </div>
+    <div data-doc="progress">
+      <div class="wp-field">
+        <span>Uploading 7 of 12</span>
+        <progress max="12" value="7"></progress>
+      </div>
+    </div>
+  </div>
+  <h2>Messages</h2>
+  <div class="wp-grid">
+    <div data-doc="notices">
+      <div class="wp-notice">An upload is in progress.</div>
+    </div>
+    <div data-doc="toasts">
+      <div class="wp-toast">Changes saved.</div>
+    </div>
+    <div data-doc="dialogs">
+      <div class="wp-card">
+        <strong>Publish photos?</strong>
+        <div class="wp-actions">
+          <span class="wp-button wp-button-sm">Cancel</span>
+          <span class="wp-button wp-button-sm wp-button-brand">Publish</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

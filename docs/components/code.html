@@ -1,0 +1,53 @@
+<section id="code" data-keywords="pre snippet">
+  <h2>Code</h2>
+  <p>
+    Inline <code>code</code> needs no class. For a block of preformatted text,
+    such as commands, code, or output, use <code>.wp-code</code>, with an
+    optional copy button.
+  </p>
+  <div class="demo">
+    <div class="wp-code-wrap" data-markup>
+      <pre
+        class="wp-code"
+      ><code id="code-demo">git clone https://example.com/photo-library.git
+cd photo-library
+npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --minify</code></pre>
+      <button
+        class="wp-button wp-button-sm"
+        type="button"
+        data-wp-copy="code-demo"
+      >
+        Copy
+      </button>
+    </div>
+  </div>
+  <h3>Reference</h3>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>code</code></th>
+      <td>Inline code</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-code</code></th>
+      <td>Block of preformatted text, usually a <code>pre</code></td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-code-wrap</code></th>
+      <td>
+        To add a copy button in the block's corner, put the block and a
+        <code>.wp-button</code> with a short label, such as Copy, in a
+        <code>.wp-code-wrap</code>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>data-wp-copy="id"</code></th>
+      <td>
+        On the button, copies the text of the element with that ID, or the value
+        of an <code>input</code> or <code>textarea</code>. Load the script. It
+        confirms the copy with a toast. To copy text that isn't on the page, use
+        <a href="#buttons"><code>data-wp-copy-text</code></a
+        >.
+      </td>
+    </tr>
+  </table>
+</section>

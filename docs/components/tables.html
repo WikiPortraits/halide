@@ -1,0 +1,331 @@
+<section id="tables" data-keywords="sort data">
+  <h2>Tables</h2>
+  <p>
+    A <code>table.wp-table</code> spans the full width. To make a column
+    sortable, put <code>data-wp-sort</code> on its <code>th</code> in the first
+    row of the <code>thead</code> and load the script.
+  </p>
+  <div class="demo">
+    <div
+      class="wp-table-scroll"
+      tabindex="0"
+      role="region"
+      aria-label="Events"
+      data-markup
+    >
+      <table class="wp-table wp-table-wide wp-table-middle">
+        <thead>
+          <tr>
+            <th><span class="wp-visually-hidden">Photo</span></th>
+            <th data-wp-sort>Event</th>
+            <th data-wp-sort>City</th>
+            <th>Photographer</th>
+            <th data-wp-sort="number" class="wp-num">Photos</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="wp-thumb wp-thumb-sm"
+                ><img src="sample-pearl-earring.jpg" alt=""
+              /></span>
+            </td>
+            <td>National Book Awards</td>
+            <td>New York</td>
+            <td>Dorothea Lange</td>
+            <td class="wp-num">1,204</td>
+            <td>
+              <span class="wp-badge wp-badge-success">Confirmed</span>
+            </td>
+          </tr>
+          <tr>
+            <td><span class="wp-thumb wp-thumb-sm">—</span></td>
+            <td>Comic-Con</td>
+            <td>San Diego</td>
+            <td>—</td>
+            <td class="wp-num">0</td>
+            <td>
+              <span class="wp-badge wp-badge-warning">Pending</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="wp-thumb wp-thumb-sm"
+                ><img src="sample-ermine.jpg" alt=""
+              /></span>
+            </td>
+            <td>Toronto International Film Festival</td>
+            <td>Toronto</td>
+            <td>Gordon Parks</td>
+            <td class="wp-num">86</td>
+            <td><span class="wp-badge">Draft</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p>
+    Put a cell's buttons in <code>.wp-actions</code>. Give a row
+    <code>data-wp-detail</code> to mark it as the details of the row before it.
+    It gets a shaded background and stays under that row when the table sorts.
+    To make it expandable, add <code>hidden</code> to it and put a
+    <code>data-wp-toggle</code> button with its <code>id</code> in the row
+    before it.
+  </p>
+  <div class="demo">
+    <table class="wp-table wp-table-middle" data-markup>
+      <thead>
+        <tr>
+          <th data-wp-sort>Event</th>
+          <th data-wp-sort="number" class="wp-num">Photos</th>
+          <th><span class="wp-visually-hidden">Actions</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>National Book Awards</td>
+          <td class="wp-num">1,204</td>
+          <td>
+            <div class="wp-actions">
+              <button
+                class="wp-button wp-button-sm"
+                type="button"
+                data-wp-toggle="detail-awards"
+                aria-expanded="false"
+              >
+                Details
+                <span class="wp-visually-hidden">for National Book Awards</span>
+                <span class="wp-chevron"></span>
+              </button>
+            </div>
+          </td>
+        </tr>
+        <tr id="detail-awards" data-wp-detail hidden>
+          <td colspan="3">Photographed by Dorothea Lange in New York.</td>
+        </tr>
+        <tr>
+          <td>Comic-Con</td>
+          <td class="wp-num">0</td>
+          <td>
+            <div class="wp-actions">
+              <button
+                class="wp-button wp-button-sm"
+                type="button"
+                data-wp-toggle="detail-comic-con"
+                aria-expanded="false"
+              >
+                Details
+                <span class="wp-visually-hidden">for Comic-Con</span>
+                <span class="wp-chevron"></span>
+              </button>
+            </div>
+          </td>
+        </tr>
+        <tr id="detail-comic-con" data-wp-detail hidden>
+          <td colspan="3">No photographer yet.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    For a table on the page background, add
+    <code>.wp-table-card</code> to the <code>.wp-table-scroll</code>.
+  </p>
+  <div class="demo">
+    <div
+      class="wp-table-scroll wp-table-card"
+      tabindex="0"
+      role="region"
+      aria-label="Photographers"
+      data-markup
+    >
+      <table class="wp-table wp-table-wide wp-table-middle">
+        <thead>
+          <tr>
+            <th>Photographer</th>
+            <th>City</th>
+            <th class="wp-num">Events</th>
+            <th class="wp-num">Photos</th>
+            <th><span class="wp-visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Dorothea Lange</td>
+            <td>New York</td>
+            <td class="wp-num">12</td>
+            <td class="wp-num">1,204</td>
+            <td>
+              <div class="wp-actions">
+                <button
+                  class="wp-button wp-button-sm"
+                  type="button"
+                  data-wp-toggle="detail-lange"
+                  aria-expanded="false"
+                >
+                  Details
+                  <span class="wp-visually-hidden">for Dorothea Lange</span>
+                  <span class="wp-chevron"></span>
+                </button>
+              </div>
+            </td>
+          </tr>
+          <tr id="detail-lange" data-wp-detail hidden>
+            <td colspan="5">Last event: National Book Awards.</td>
+          </tr>
+          <tr>
+            <td>Gordon Parks</td>
+            <td>Toronto</td>
+            <td class="wp-num">3</td>
+            <td class="wp-num">86</td>
+            <td>
+              <div class="wp-actions">
+                <button
+                  class="wp-button wp-button-sm"
+                  type="button"
+                  data-wp-toggle="detail-parks"
+                  aria-expanded="false"
+                >
+                  Details
+                  <span class="wp-visually-hidden">for Gordon Parks</span>
+                  <span class="wp-chevron"></span>
+                </button>
+              </div>
+            </td>
+          </tr>
+          <tr id="detail-parks" data-wp-detail hidden>
+            <td colspan="5">
+              Last event: Toronto International Film Festival.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <h3>Reference</h3>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>caption</code></th>
+      <td>
+        The table's title. To hide it from view and keep it for screen readers,
+        add
+        <code>.wp-visually-hidden</code>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-table-scroll</code></th>
+      <td>
+        <p>
+          A wrapper that scrolls a wide table sideways on narrow screens. To let
+          keyboard users scroll it, give it
+          <code>tabindex="0"</code>, <code>role="region"</code>, and an
+          <code>aria-label</code>. With the script, it's a tab stop only while
+          the table overflows.
+        </p>
+        <p>
+          Its side shadows use <code>--wp-scroll-bg</code>, which should match
+          the color behind the table. It's already set:
+        </p>
+        <ul>
+          <li>On the page: the page background</li>
+          <li>
+            Inside <code>.wp-card</code>, <code>.wp-dialog</code>,
+            <code>.wp-details</code>, <code>.wp-section-alt</code>, and
+            <code>.wp-band</code>, or with <code>.wp-table-card</code>: the card
+            background
+          </li>
+        </ul>
+        <p>
+          On any other background, set <code>--wp-scroll-bg</code> on the
+          <code>.wp-table-scroll</code> to that color.
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-table-card</code></th>
+      <td>
+        Gives the <code>.wp-table-scroll</code> a card's background, border, and
+        corners, without the padding
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-table-flush</code></th>
+      <td>
+        Drops the table's side padding, so its outer columns line up with the
+        text around it (e.g. in a <code>.wp-card</code>)
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-table-wide</code></th>
+      <td>
+        Sets a 44rem minimum width, so the wrapper scrolls. To keep one column
+        from shrinking, set a <code>min-width</code> on its
+        <code>th</code> (e.g. <code>&lt;th style="min-width: 12rem"&gt;</code>).
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-num</code></th>
+      <td>
+        A cell in a column of numbers, aligned to the end, with digits of equal
+        width
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-actions</code></th>
+      <td>
+        Buttons in a cell. Put it directly inside the
+        <code>td</code>, and the buttons stay on one line. To let many buttons
+        wrap, add <code>.wp-actions-wrap</code>. To align them to the end of the
+        cell, add <code>.wp-push-end</code> to the first button.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-table-middle</code></th>
+      <td>
+        Centers every cell vertically, for rows with thumbnails, avatars, or
+        buttons
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>th[data-wp-sort]</code> <code>.wp-sort</code></th>
+      <td>
+        <p>
+          A sortable column heading. The script wraps its text in a
+          <code>.wp-sort</code> button. For a table added later, call
+          <code>wpSortable(table)</code>.
+        </p>
+        <ul>
+          <li>
+            By default, cells compare as text, and numbers inside the text sort
+            in numeric order, so "Room 9" comes before "Room 10".
+          </li>
+          <li>
+            To compare as numbers, set
+            <code>data-wp-sort="number"</code>.
+          </li>
+          <li>
+            To sort a cell by a value instead of its text, give the cell
+            <code>data-wp-value</code>.
+          </li>
+          <li>
+            To keep a row under the one before it (such as an expandable details
+            row), give the <code>tr</code> <code>data-wp-detail</code>.
+          </li>
+        </ul>
+        <p>
+          When the server sorts, set <code>aria-sort</code> on the
+          <code>th</code> and put a <code>.wp-sort</code> link inside it for the
+          same look.
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-table-empty</code></th>
+      <td>
+        A message for a table with no rows: one <code>td</code> whose
+        <code>colspan</code> spans every column
+      </td>
+    </tr>
+  </table>
+</section>

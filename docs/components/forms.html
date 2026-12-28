@@ -1,0 +1,548 @@
+<section
+  id="forms"
+  data-keywords="input select dropdown checkbox radio textarea label validation password"
+>
+  <h2>Form fields</h2>
+  <p>
+    Text inputs, selects, textareas, file pickers, and color pickers need no
+    class. Wrap each label and control in
+    <code>.wp-field</code>.
+  </p>
+  <h3>Layout</h3>
+  <div class="demo">
+    <form class="wp-page-narrow" onsubmit="return false;">
+      <div class="wp-field">
+        <label for="f-name">Name</label>
+        <input id="f-name" type="text" placeholder="Jimbo Wales" />
+      </div>
+      <div class="wp-field">
+        <label for="f-email"
+          >Email <span class="wp-optional">optional</span></label
+        >
+        <input
+          id="f-email"
+          type="email"
+          aria-invalid="true"
+          aria-describedby="f-email-error"
+          value="alex@"
+        />
+        <span class="wp-field-error" id="f-email-error"
+          >Enter a full email address.</span
+        >
+      </div>
+      <div class="wp-field-row">
+        <div class="wp-field">
+          <label for="f-country">Country</label>
+          <select id="f-country">
+            <option>United Kingdom</option>
+            <option>United States</option>
+          </select>
+        </div>
+        <div class="wp-field">
+          <label for="f-city">City</label>
+          <input id="f-city" type="text" />
+        </div>
+      </div>
+      <div class="wp-field">
+        <label for="f-notes">Notes</label>
+        <textarea id="f-notes" aria-describedby="f-notes-hint"></textarea>
+        <span class="wp-hint" id="f-notes-hint">Up to 500 characters.</span>
+      </div>
+      <div class="wp-field">
+        <label for="f-off">Locked</label>
+        <input id="f-off" type="text" value="Can't change this" disabled />
+      </div>
+      <div class="wp-field-row-fit">
+        <div class="wp-field">
+          <label for="f-site">Website</label>
+          <input id="f-site" type="url" />
+        </div>
+        <button class="wp-button" type="button">Check</button>
+      </div>
+      <div class="wp-field-row-fit">
+        <div class="wp-field">
+          <label for="f-number">Number</label>
+          <input id="f-number" type="text" size="6" />
+        </div>
+        <div class="wp-field wp-field-grow">
+          <label for="f-street">Street</label>
+          <input id="f-street" type="text" aria-describedby="f-street-hint" />
+          <span class="wp-hint" id="f-street-hint"
+            >Leave out the flat or unit.</span
+          >
+        </div>
+      </div>
+      <fieldset class="wp-field">
+        <legend>Newsletter</legend>
+        <label class="wp-check"
+          ><input type="checkbox" checked /> Send me the monthly
+          newsletter</label
+        >
+      </fieldset>
+      <fieldset class="wp-field">
+        <legend>Reminders</legend>
+        <label class="wp-check"
+          ><input type="radio" name="r" checked /> Email</label
+        >
+        <label class="wp-check"
+          ><input type="radio" name="r" />
+          <span
+            >Text message
+            <span class="wp-hint">Standard rates may apply.</span></span
+          ></label
+        >
+      </fieldset>
+      <fieldset class="wp-field">
+        <legend>Available on</legend>
+        <div class="wp-checks">
+          <label class="wp-check"><input type="checkbox" /> Monday</label>
+          <label class="wp-check"><input type="checkbox" /> Tuesday</label>
+          <label class="wp-check"><input type="checkbox" /> Wednesday</label>
+          <label class="wp-check"><input type="checkbox" /> Thursday</label>
+        </div>
+      </fieldset>
+      <fieldset class="wp-field">
+        <legend>Date format</legend>
+        <div class="wp-choices">
+          <label class="wp-choice"
+            ><input type="radio" name="l" checked />
+            <span
+              >Day first <span class="wp-hint">6 November 2026</span></span
+            ></label
+          >
+          <label class="wp-choice"
+            ><input type="radio" name="l" />
+            <span
+              >Month first <span class="wp-hint">November 6, 2026</span></span
+            ></label
+          >
+        </div>
+      </fieldset>
+      <div class="wp-actions">
+        <button class="wp-button" type="button">Cancel</button>
+        <button class="wp-button wp-button-brand" type="submit">Save</button>
+      </div>
+    </form>
+  </div>
+  <details class="markup">
+    <summary>Markup</summary>
+    <pre class="wp-code"><code id="form-markup"></code></pre>
+  </details>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>.wp-field</code></th>
+      <td>
+        Stacks a label above its control and makes the control full width. To
+        group checkboxes or radios, use a
+        <code>fieldset.wp-field</code> with a <code>legend</code>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-field-row</code></th>
+      <td>
+        Fields side by side, sharing the width evenly. Each field is at least
+        10rem wide. To change that minimum, set
+        <code>--wp-field-min</code> on the row.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-field-row-fit</code></th>
+      <td>
+        The first field stretches to fill the row, and a short field or a button
+        beside it keeps its own width. When the row has a button, put the hint,
+        warning, or error after the row, to keep the button aligned with the
+        input. Up to three of these messages can follow a row.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-field-grow</code></th>
+      <td>
+        In a <code>.wp-field-row-fit</code>, the field that stretches instead of
+        the first (such as a wide field after a short one)
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>fieldset.wp-card</code></th>
+      <td>
+        A bordered group of fields, with its
+        <code>legend</code> on the top border
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-input-sm</code></th>
+      <td>
+        Shrinks an input, select, textarea, or
+        <code>.wp-field-button</code> to match <code>.wp-button-sm</code> (e.g.
+        in a table row)
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-check</code></th>
+      <td>
+        A checkbox or radio with its label beside it. For a hint under the
+        label, put the label text and the
+        <code>.wp-hint</code> together in one <code>&lt;span&gt;</code>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-checks</code></th>
+      <td>
+        Lays out many <code>.wp-check</code> items in columns. Put it inside a
+        <code>fieldset.wp-field</code>. Anything else in it (such as a loading
+        or error line) spans the columns.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-choices</code> <code>.wp-choice</code></th>
+      <td>
+        A few large options as bordered tiles. Each
+        <code>.wp-choice</code> is a <code>&lt;label&gt;</code> wrapped around a
+        radio or checkbox.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Touch screens</th>
+      <td>
+        Checkbox and radio rows and small buttons grow to 36px tall. Field text
+        is at least 16px.
+      </td>
+    </tr>
+  </table>
+  <h3>Buttons in a field</h3>
+  <div class="demo specimens">
+    <figure class="specimen specimen-block">
+      <div class="wp-field" data-markup>
+        <label for="f-search">Search photos</label>
+        <div class="wp-input-wrap">
+          <input id="f-search" type="text" />
+          <button class="wp-input-button" type="submit" aria-label="Search">
+            &rarr;
+          </button>
+        </div>
+      </div>
+      <figcaption>
+        <code>.wp-input-wrap</code> <code>.wp-input-button</code>
+      </figcaption>
+    </figure>
+    <figure class="specimen specimen-block">
+      <div class="wp-field" data-markup>
+        <label for="f-filter">Filter by photographer</label>
+        <div class="wp-input-wrap">
+          <input id="f-filter" type="text" value="Dorothea Lange" />
+          <button
+            class="wp-input-button wp-input-clear"
+            type="button"
+            aria-label="Clear"
+          >
+            &times;
+          </button>
+        </div>
+      </div>
+      <figcaption><code>.wp-input-clear</code></figcaption>
+    </figure>
+    <figure class="specimen specimen-block">
+      <div class="wp-field" data-markup>
+        <label for="f-busy">Subject</label>
+        <div class="wp-input-wrap" aria-busy="true">
+          <input id="f-busy" type="text" />
+          <button
+            class="wp-input-button wp-input-clear"
+            type="button"
+            aria-label="Clear"
+          >
+            &times;
+          </button>
+        </div>
+      </div>
+      <figcaption>
+        <code>.wp-input-wrap[aria-busy="true"]</code>
+      </figcaption>
+    </figure>
+    <figure class="specimen specimen-block">
+      <div class="wp-field" data-markup>
+        <label for="f-file-name">File name</label>
+        <div class="wp-input-wrap">
+          <input
+            id="f-file-name"
+            type="text"
+            value="Mona Lisa"
+            aria-describedby="f-file-ext"
+          />
+          <span class="wp-input-suffix" id="f-file-ext">.jpg</span>
+        </div>
+      </div>
+      <figcaption><code>.wp-input-suffix</code></figcaption>
+    </figure>
+  </div>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row">
+        <code>.wp-input-wrap</code> <code>.wp-input-button</code>
+      </th>
+      <td>
+        A button at the end of an input, such as search or clear. Wrap both in
+        <code>.wp-input-wrap</code>, give the button an <code>aria-label</code>,
+        and handle its click in your own code. For a combobox, put
+        <code>.wp-input-wrap</code> on the <code>.wp-combo</code>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-input-clear</code></th>
+      <td>
+        Draws the button as an ×. With the script, pressing it empties the input
+        and moves focus to it. To handle the click yourself, call
+        <code>preventDefault()</code> in your own click handler.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>aria-busy="true"</code></th>
+      <td>
+        On the <code>.wp-input-wrap</code>, shows a spinner in place of the
+        button while the field loads (e.g. a combobox fetching its options).
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-input-suffix</code></th>
+      <td>
+        Text appended to an input (e.g. a file extension). Put it after the
+        input in <code>.wp-input-wrap</code>. Give it an ID and point the
+        input's <code>aria-describedby</code> at it, so screen readers read it
+        with the field.
+      </td>
+    </tr>
+  </table>
+  <h3>Field buttons</h3>
+  <div class="demo specimens">
+    <figure class="specimen specimen-block">
+      <div class="wp-field" data-markup>
+        <label id="f-event-label" for="f-event">Event</label>
+        <button
+          class="wp-field-button"
+          id="f-event"
+          type="button"
+          aria-haspopup="dialog"
+          aria-labelledby="f-event-label f-event-value"
+        >
+          <span class="wp-truncate" id="f-event-value"
+            >Sundance Film Festival 2026</span
+          >
+          <span class="wp-chevron"></span>
+        </button>
+      </div>
+      <figcaption><code>.wp-field-button</code></figcaption>
+    </figure>
+  </div>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>.wp-field-button</code></th>
+      <td>
+        A button styled as a field, for opening a dialog or other picker. Put
+        the value in a <code>.wp-truncate</code> span, followed by a
+        <code>.wp-chevron</code>. For placeholder text, add
+        <code>.wp-subtle</code> to the span. Point
+        <code>aria-labelledby</code> at the label and the span so screen readers
+        read both.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>aria-busy="true"</code></th>
+      <td>
+        On the button, shows a spinner in place of the chevron while its options
+        load.
+      </td>
+    </tr>
+  </table>
+  <h3>Field lists</h3>
+  <div class="demo specimens">
+    <figure class="specimen specimen-block">
+      <fieldset class="wp-field" aria-describedby="f-names-hint" data-markup>
+        <legend>Attribution names</legend>
+        <span class="wp-hint" id="f-names-hint"
+          >How your photos are credited. Up to 20.</span
+        >
+        <div class="wp-field-list">
+          <div class="wp-field-row-fit">
+            <input
+              type="text"
+              aria-label="Attribution name 1"
+              value="Dorothea Lange"
+            />
+            <button
+              class="wp-field-remove"
+              type="button"
+              aria-label="Remove attribution name 1"
+            >
+              &times;
+            </button>
+          </div>
+          <div class="wp-field-row-fit">
+            <input
+              type="text"
+              aria-label="Attribution name 2"
+              value="D. Lange"
+            />
+            <button
+              class="wp-field-remove"
+              type="button"
+              aria-label="Remove attribution name 2"
+            >
+              &times;
+            </button>
+          </div>
+        </div>
+        <div class="wp-actions">
+          <button class="wp-button wp-button-sm" type="button">Add name</button>
+        </div>
+      </fieldset>
+      <figcaption>
+        <code>.wp-field-list</code> <code>.wp-field-remove</code>
+      </figcaption>
+    </figure>
+  </div>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>.wp-field-list</code></th>
+      <td>
+        Rows that the user adds and removes, inside a
+        <code>fieldset.wp-field</code>. Make each row a
+        <code>.wp-field-row-fit</code>. When a row has several inputs, wrap them
+        in a <code>.wp-field-row</code>. Put the add button in a
+        <code>.wp-actions</code> after the list.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-field-remove</code></th>
+      <td>
+        Button for removing a row in a
+        <code>.wp-field-list</code>. Give it an <code>aria-label</code> that
+        names the row. In your own code, remove the row and move focus to the
+        next row or the add button.
+      </td>
+    </tr>
+  </table>
+  <h3>Labels and messages</h3>
+  <div class="demo specimens">
+    <figure class="specimen specimen-block">
+      <div class="wp-field" data-markup>
+        <div class="wp-field-head">
+          <label for="f-caption">Caption</label>
+          <button class="wp-link-button" type="button">Reset</button>
+        </div>
+        <input id="f-caption" type="text" value="Mona Lisa, 1503" />
+      </div>
+      <figcaption><code>.wp-field-head</code></figcaption>
+    </figure>
+    <figure class="specimen specimen-block">
+      <div class="wp-field" data-markup>
+        <div class="wp-field-head">
+          <label id="f-password-label" for="f-password">Password</label>
+          <button
+            class="wp-link-button"
+            type="button"
+            id="f-password-reveal"
+            data-wp-reveal="f-password"
+            aria-labelledby="f-password-reveal f-password-label"
+          >
+            Show
+          </button>
+        </div>
+        <input
+          id="f-password"
+          type="password"
+          autocomplete="current-password"
+        />
+      </div>
+      <figcaption><code>data-wp-reveal</code></figcaption>
+    </figure>
+    <figure class="specimen specimen-block">
+      <div class="wp-field" data-markup>
+        <label for="f-category">Category</label>
+        <input
+          id="f-category"
+          type="text"
+          value="Portraits by year"
+          aria-describedby="f-category-warning"
+        />
+        <span class="wp-field-warning" id="f-category-warning"
+          >This category has no parent category.</span
+        >
+      </div>
+      <figcaption><code>.wp-field-warning</code></figcaption>
+    </figure>
+    <figure class="specimen specimen-block">
+      <div class="wp-field" data-markup>
+        <label for="f-venue"
+          >Venue <span class="wp-required" aria-hidden="true">*</span></label
+        >
+        <input id="f-venue" type="text" required />
+      </div>
+      <figcaption><code>.wp-required</code></figcaption>
+    </figure>
+  </div>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>.wp-field-head</code></th>
+      <td>
+        Puts a button, link, or count on the same line as a field's label. Wrap
+        the label and the item in it inside the
+        <code>.wp-field</code>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>data-wp-reveal="id"</code></th>
+      <td>
+        Makes a button show or hide the password in the field with that ID. The
+        script switches the button's text between "Show" and "Hide". Point the
+        button's <code>aria-labelledby</code> at the button itself and the
+        field's label, so screen readers read "Show Password". The script hides
+        the password again on-submit. To submit through your own code, call
+        <code>form.requestSubmit()</code>, since
+        <code>form.submit()</code> skips that step.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-optional</code></th>
+      <td>
+        Marks an optional field, for forms where most fields are required.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-required</code></th>
+      <td>
+        The asterisk that marks a required field. Put it in a span with this
+        class and <code>aria-hidden="true"</code>, inside the field's label or
+        legend. Set <code>required</code> on the control so screen readers
+        announce the field as required. A group of checkboxes has no
+        <code>required</code> attribute, so add "required" to its legend in a
+        <code>.wp-visually-hidden</code> span.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-hint</code></th>
+      <td>
+        Help text under a field. To tie it to the field, use
+        <code>aria-describedby</code>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-field-error</code></th>
+      <td>
+        Error message under a field. Set
+        <code>aria-invalid="true"</code>
+        on the control, and tie the two together with
+        <code>aria-describedby</code>. <code>wpFieldError()</code>, listed under
+        <a href="#script">JavaScript</a>, does all three.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-field-warning</code></th>
+      <td>
+        A warning under a field that doesn't block the form (e.g. a name that
+        already exists but may be intentional). Tie the warning to its control
+        with
+        <code>aria-describedby</code>, and leave <code>aria-invalid</code> off
+        the control.
+      </td>
+    </tr>
+  </table>
+</section>

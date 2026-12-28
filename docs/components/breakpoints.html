@@ -1,0 +1,77 @@
+<section id="breakpoints" data-keywords="responsive mobile touch media queries">
+  <h2>Breakpoints</h2>
+  <p>
+    Components change layout at 960px, 760px, and 480px, and on touch screens.
+  </p>
+  <ul>
+    <li>
+      At <code>960px</code> or less:
+      <ul>
+        <li>The sidebar becomes a top bar.</li>
+        <li>
+          A table of contents in <code>.wp-toc-layout</code> sits above the
+          content.
+        </li>
+        <li>
+          In a footer with two or more link lists, the first column spans the
+          page width, and the lists appear three per row.
+        </li>
+        <li>Columns in <code>.wp-split-early</code> stack.</li>
+        <li>
+          <code>.wp-photos-cols-5</code> grids have four columns, and
+          <code>.wp-photos-cols-6</code> grids three.
+        </li>
+      </ul>
+    </li>
+    <li>
+      At <code>760px</code> or less:
+      <ul>
+        <li>Header links stack in a column behind a menu button.</li>
+        <li>Page, section, card, dialog, and footer padding shrinks.</li>
+        <li>
+          Buttons in <code>.wp-actions-stacked</code> stack vertically, and
+          buttons in <code>.wp-actions-column</code> fill the width.
+        </li>
+        <li>Columns in <code>.wp-split</code> stack.</li>
+        <li>Description list values move below their terms.</li>
+        <li>Filters use two columns.</li>
+        <li>Details with <code>.wp-details-narrow</code> can collapse.</li>
+        <li>Media-row actions move to their own line.</li>
+        <li>Step lists show only the current step's name.</li>
+        <li>Photo grids with a set column count have two columns.</li>
+      </ul>
+    </li>
+    <li>
+      At <code>480px</code> or less:
+      <ul>
+        <li>Toasts take up the page width.</li>
+        <li>Footer link lists switch to two per row.</li>
+        <li>The pager's status line moves to its own row.</li>
+        <li>
+          Pager links with <code>aria-label</code> hide the text in
+          <code>.wp-pager-label</code>.
+        </li>
+      </ul>
+    </li>
+    <li>
+      On touch screens, <code>(pointer: coarse)</code>:
+      <ul>
+        <li>Small buttons and checkbox or radio rows grow to 36px.</li>
+        <li>
+          Small controls get 44px touch areas (e.g. photo toggles, tag-remove
+          buttons, and the dialog close button).
+        </li>
+        <li>Field text is at least 16px.</li>
+        <li>
+          Tabs, pager buttons, and table of contents links are at least 44px
+          tall.
+        </li>
+      </ul>
+    </li>
+    <li>
+      Photo captions stay visible on screens without hover (<code
+        >(hover: none)</code
+      >).
+    </li>
+  </ul>
+</section>

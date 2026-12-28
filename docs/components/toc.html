@@ -1,0 +1,92 @@
+<section id="toc" data-keywords="contents scrollspy">
+  <h2>Table of contents</h2>
+  <p>A <code>nav.wp-toc</code> lists links to sections on the page.</p>
+  <p>
+    With <code>data-wp-toc</code> applied, the script marks the link to the
+    section on screen.
+  </p>
+  <div class="demo">
+    <div class="wp-toc-layout" id="toc-demo">
+      <nav class="wp-toc" aria-labelledby="toc-label" data-wp-toc>
+        <p class="wp-label" id="toc-label">Sections</p>
+        <ol>
+          <li><a href="#section-1">Section 1</a></li>
+          <li><a href="#section-2">Section 2</a></li>
+          <li><a href="#section-3">Section 3</a></li>
+        </ol>
+      </nav>
+      <div>
+        <section
+          class="wp-card"
+          id="section-1"
+          tabindex="-1"
+          style="min-height: 16rem"
+        >
+          <h3>Section 1</h3>
+        </section>
+        <section
+          class="wp-card"
+          id="section-2"
+          tabindex="-1"
+          style="min-height: 16rem"
+        >
+          <h3>Section 2</h3>
+        </section>
+        <section
+          class="wp-card"
+          id="section-3"
+          tabindex="-1"
+          style="min-height: 16rem"
+        >
+          <h3>Section 3</h3>
+        </section>
+      </div>
+    </div>
+  </div>
+  <details class="markup">
+    <summary>Markup</summary>
+    <pre class="wp-code"><code id="toc-markup"></code></pre>
+  </details>
+  <h3>Usage</h3>
+  <p>
+    Link each item to the ID of a section or a heading with
+    <code>href="#id"</code>, and name the <code>nav</code> with
+    <code>aria-labelledby</code> or <code>aria-label</code>. Give each target
+    <code>tabindex="-1"</code> so that focus moves to the section a keyboard or
+    screen reader user picks.
+  </p>
+  <p>
+    The script sets <code>aria-current="location"</code> on the link to the
+    section on screen, and hides the link to a section while the page hides that
+    section. Without <code>data-wp-toc</code> the list is plain links, and you
+    can mark one yourself with <code>aria-current</code>.
+  </p>
+  <h3>Reference</h3>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>.wp-toc-numbered</code></th>
+      <td>On the <code>nav</code>, numbers the links</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-toc-layout</code></th>
+      <td>
+        Puts the table of contents beside the content and keeps it in view while
+        the page scrolls. Put the <code>nav</code> first, then one element that
+        holds the content. At 960px or less, the table of contents sits above
+        the content. To change its width, set <code>--wp-toc-width</code> on the
+        layout, 13rem by default.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">A list inside an <code>li</code></th>
+      <td>Links to subsections, one level deep</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>wpToc(nav)</code></th>
+      <td>
+        Sets up a table of contents added later. A second call on the same
+        <code>nav</code> leaves it as it is.
+      </td>
+    </tr>
+  </table>
+</section>

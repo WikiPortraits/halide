@@ -1,0 +1,319 @@
+<section
+  id="combobox"
+  data-keywords="autocomplete typeahead dropdown suggestions"
+>
+  <h2>Combobox</h2>
+  <p>A text input with a list of suggestions.</p>
+  <div class="demo">
+    <form onsubmit="return false;">
+      <div class="wp-field">
+        <label for="combo-demo">Painting</label>
+        <div class="wp-combo">
+          <input
+            id="combo-demo"
+            type="text"
+            placeholder="Start typing a title"
+          />
+        </div>
+      </div>
+      <p class="wp-subtle" id="combo-picked" role="status"></p>
+    </form>
+  </div>
+  <details class="markup">
+    <summary>Markup and script</summary>
+    <pre class="wp-code"><code id="combo-markup"></code></pre>
+  </details>
+  <h3>Usage</h3>
+  <ol>
+    <li>
+      Wrap the input in <code>.wp-combo</code>. The input and list fill its
+      width, so place it in a <code>.wp-field</code> or give it a width.
+    </li>
+    <li>
+      Give the input a <code>&lt;label&gt;</code>. Screen readers use it to name
+      the suggestions list.
+    </li>
+    <li>
+      Call <code>wpCombobox(input, options)</code> after the input and
+      <code>ui.js</code> have loaded.
+    </li>
+  </ol>
+  <h3>Options and behavior</h3>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>sources</code></th>
+      <td>
+        <p>
+          Required. An array of functions that each take the typed text and an
+          <code>AbortSignal</code> and return a promise of an array of items.
+          They're called 150ms after typing stops, and each source's items show
+          as soon as they arrive.
+        </p>
+        <p>
+          The signal aborts when a newer search starts or the list closes. If a
+          source fails, the list shows an error. Set its text with
+          <code>errorText</code>.
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Item fields</th>
+      <td>
+        <ul>
+          <li><code>label</code>: the item's text</li>
+          <li><code>meta</code>: short text beside the label</li>
+          <li><code>description</code>: a line under the label</li>
+          <li>
+            <code>group</code>: a heading above neighboring items with the same
+            <code>group</code>
+          </li>
+          <li>
+            <code>action</code>: <code>true</code> for a command row, such as
+            "Create an item for ..."
+          </li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>onPick(item)</code></th>
+      <td>
+        Required. Called with the chosen item, the same object the source
+        returned. The input keeps the typed text, so to show the choice, set
+        <code>input.value</code>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>onEnter(text)</code></th>
+      <td>
+        Called with the trimmed text when the user presses Enter in a field that
+        has text and no highlighted row. In
+        <code>manual</code> mode, Enter searches when the field has text. If the
+        field is empty or you leave out <code>onEnter</code>, Enter submits the
+        form unless <code>submitOnEnter</code> is <code>false</code>. With
+        <code>restore</code>, return <code>false</code> if you set no value, to
+        restore the previous text.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>onClose(reason, count)</code></th>
+      <td>
+        <p>
+          Called when the user closes the list. <code>count</code> is the number
+          of rows they could pick, or 0 if the list held only a message.
+          <code>reason</code> is what the user did:
+        </p>
+        <ul>
+          <li><code>"pick"</code>: picked a row</li>
+          <li><code>"escape"</code>: pressed Escape</li>
+          <li><code>"blur"</code>: left the field</li>
+          <li>
+            <code>"enter"</code>: pressed Enter on text that went to
+            <code>onEnter</code>
+          </li>
+          <li><code>"edit"</code>: changed the text</li>
+        </ul>
+        <p><code>close()</code> and <code>destroy()</code> don't call it.</p>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>submitOnEnter</code></th>
+      <td>
+        If <code>false</code>, Enter in the field doesn't submit the form.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>emptyText(text)</code></th>
+      <td>
+        Returns the message to show instead of "No matches". Command rows don't
+        count as matches. Pass <code>false</code> to show and announce nothing
+        (e.g. for a field that takes any text).
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>errorText(error)</code></th>
+      <td>
+        Returns the message to show instead of "Couldn't search." Takes the
+        failed source's error.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>noteText(text, items)</code></th>
+      <td>Returns a message to show under the results</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>showOnFocus</code></th>
+      <td>
+        If <code>true</code>, the list opens when the empty field gets focus,
+        and each source is called with empty text.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>showOnArrow</code></th>
+      <td>
+        If <code>true</code>, Up or Down opens the list on the empty field, and
+        each source is called with empty text.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>manual</code></th>
+      <td>
+        <p>
+          Typing doesn't start searches. Use this for search APIs that limit
+          requests or don't allow a query per keystroke.
+        </p>
+        <ul>
+          <li>
+            A search can be triggered by pressing Enter in a field with text or
+            calling <code>search()</code>.
+          </li>
+          <li>
+            While a search is running, a repeat for the same text is ignored.
+          </li>
+          <li>
+            A search keeps running when the field loses focus, but results that
+            arrive while it has no focus are dropped.
+          </li>
+          <li>
+            The script leaves the input's
+            <code>autocomplete</code> attribute alone. Without
+            <code>manual</code>, it sets the attribute to <code>off</code>.
+          </li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>preselectFirst</code></th>
+      <td>
+        If <code>true</code>, the first result is highlighted so that Enter
+        picks it. Left, Right, Home, or End clears the highlight.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>restore</code></th>
+      <td>
+        <p>
+          Set to <code>true</code> for a field that only takes values from the
+          suggestions. If the user leaves the field or presses Escape without
+          picking one, the field goes back to the text it had before they
+          started typing.
+        </p>
+        <ul>
+          <li>
+            The user can still clear the field. If an
+            <code>input</code>
+            event leaves the field empty, clear your stored value as well.
+          </li>
+          <li>
+            Set to <code>"always"</code> to also restore a field the user
+            cleared. Use it where a pick applies right away (such as a filter).
+            Add a <code>.wp-input-clear</code> button, and clear your stored
+            value when it is clicked.
+          </li>
+          <li>
+            Nothing is restored after the user picks an item, or after
+            <code>onEnter</code> returns anything other than <code>false</code>.
+            The field keeps the text it has then.
+          </li>
+          <li>
+            Don't combine <code>restore</code> with <code>manual</code>, because
+            clicking a Find button takes focus from the field, which restores
+            the earlier text before the search runs.
+          </li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Keys</th>
+      <td>
+        <ul>
+          <li>
+            Up or Down opens the list on a field with text, and moves through
+            it.
+          </li>
+          <li>Enter picks the highlighted row.</li>
+          <li>
+            Escape cancels a pending search or closes the list. It leaves the
+            surrounding dialog open.
+          </li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Screen readers</th>
+      <td>
+        Screen readers announce the highlighted row, the number of results, and
+        any message. The list takes its name from the input's label when it
+        first opens, so you can add the label after calling
+        <code>wpCombobox</code>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">In a dialog</th>
+      <td>
+        In browsers with CSS anchor positioning, the list can extend past the
+        dialog's edges, and opens above the field when there's no room below. In
+        other browsers it stays inside the dialog's body.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>close()</code> <code>destroy()</code>
+        <code>search()</code>
+      </th>
+      <td>
+        <p>Methods of the returned object:</p>
+        <ul>
+          <li><code>close()</code> closes the list.</li>
+          <li>
+            <code>search()</code> moves focus to the field and searches for its
+            text. Use it for a Find button beside a
+            <code>manual</code> combobox.
+          </li>
+          <li>
+            <code>destroy()</code> removes the list, and the event listeners and
+            attributes that the script added to the input.
+          </li>
+        </ul>
+        <p>
+          Calling <code>wpCombobox()</code> again on the same input keeps the
+          first options, so to change them, call <code>destroy()</code> first.
+        </p>
+      </td>
+    </tr>
+  </table>
+  <h3>List classes</h3>
+  <p>
+    The script builds the list with these classes. Use them to restyle it, or to
+    style a list of your own.
+  </p>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>.wp-combo-list</code></th>
+      <td>The <code>ul</code>, as wide as the <code>.wp-combo</code>.</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-combo-group</code></th>
+      <td>A group heading</td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>.wp-combo-option</code> <code>.wp-combo-action</code>
+      </th>
+      <td>
+        A row. <code>aria-selected="true"</code> highlights it.
+        <code>.wp-combo-action</code> marks a command row.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>.wp-combo-label</code> <code>.wp-combo-meta</code>
+        <code>.wp-combo-description</code>
+      </th>
+      <td>A row's label, the short text beside it, and the line under it</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-combo-status</code></th>
+      <td>A message row, such as "No matches"</td>
+    </tr>
+  </table>
+</section>

@@ -1,0 +1,154 @@
+<section id="header" data-keywords="navbar navigation menu logo sidebar">
+  <h2>Header</h2>
+  <p>
+    A horizontal nav bar with the logo, site name, links, and other controls. At
+    760px or less, the links collapse behind the menu button.
+  </p>
+  <div class="demo">
+    <header class="wp-header" id="header-demo">
+      <div class="wp-header-inner">
+        <a class="wp-brand" href="./">
+          <span class="wp-brand-logo"
+            ><img
+              src="dist/img/wikiportraits-logo.svg"
+              alt=""
+              width="40"
+              height="40"
+          /></span>
+          <span class="wp-brand-name">Halide UI</span>
+        </a>
+        <button
+          class="wp-menu-button"
+          type="button"
+          aria-expanded="false"
+          aria-controls="demo-menu"
+        >
+          <span></span><span></span><span></span>
+          <span class="wp-visually-hidden">Menu</span>
+        </button>
+        <nav class="wp-menu" id="demo-menu" aria-label="Example">
+          <div class="wp-menu-group">
+            <a href="#components" aria-current="page">Components</a>
+            <a href="#components">More Components</a>
+            <a class="wp-button wp-button-brand wp-button-sm" href="#upload"
+              >Upload</a
+            >
+          </div>
+        </nav>
+      </div>
+    </header>
+  </div>
+  <details class="markup">
+    <summary>Markup</summary>
+    <pre class="wp-code"><code id="header-markup"></code></pre>
+  </details>
+  <p>
+    To mark the current page's link, set
+    <code>aria-current="page"</code> on it. If no menu link has it, the script
+    marks the closest match on page load.
+  </p>
+  <h3>Top bar</h3>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>.wp-header</code> <code>.wp-header-inner</code></th>
+      <td>
+        Header bar, and an inner div with the same width and side padding as
+        <code>.wp-page</code>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>.wp-brand</code> <code>.wp-brand-logo</code>
+        <code>.wp-brand-name</code>
+      </th>
+      <td>
+        Home link with the site's logo and name. For a logo with no circle,
+        replace the <code>img</code> with
+        <code
+          >&lt;svg aria-hidden="true"&gt;&lt;use
+          href="/halide/img/wikiportraits-logo.svg#logo" /&gt;&lt;/svg&gt;</code
+        >, and set <code>--wp-logo-bg</code> and <code>--wp-logo-color</code> as
+        the Tokens table describes.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-menu</code> <code>.wp-menu-group</code></th>
+      <td>One or more link groups. Links need no class.</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-menu-link</code></th>
+      <td>A button styled like a menu link</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-menu-text</code></th>
+      <td>Plain text styled like a menu link</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-button</code></th>
+      <td>A link or button that keeps its button look</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-truncate</code></th>
+      <td>
+        Cuts off long text in the menu, such as a user's name, with an ellipsis.
+        Put it on a <code>&lt;span&gt;</code> inside the link, as in
+        <code
+          >&lt;a href="/account"&gt;&lt;span class="wp-truncate"&gt;Dorothea
+          Lange&lt;/span&gt;&lt;/a&gt;</code
+        >. See <a href="#text-helpers">Helpers</a>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-menu-button</code></th>
+      <td>
+        Button that shows and hides the links on narrow screens. It needs the
+        script. Put it before <code>.wp-menu</code> in the same
+        <code>.wp-header-inner</code>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-skip-link</code></th>
+      <td>
+        A "Skip to main content" link, hidden until it has keyboard focus. To
+        see it, press Tab at the top of this page.
+      </td>
+    </tr>
+  </table>
+  <h3>Sidebar layout</h3>
+  <p>The header can also be a sidebar on wide screens.</p>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row">
+        <code>body.wp-sidebar</code>
+      </th>
+      <td>
+        <p>
+          Makes the header a full-height sidebar on the left (right in RTL
+          languages). The last link group sits at the bottom. At 960px or less,
+          it becomes a top bar with a menu button.
+        </p>
+        <div class="demo narrow-demo">
+          <iframe
+            class="narrow-header"
+            id="narrow-header"
+            title="The header on a narrow screen, with the menu open"
+            inert
+          ></iframe>
+        </div>
+        <p>
+          The layout is a CSS grid on <code>&lt;body&gt;</code>, with the header
+          in one column and <code>main</code> and the footer in the other. Apart
+          from those three, <code>&lt;body&gt;</code> should hold only the skip
+          link, the <code>.wp-toasts</code> holder, and dialogs.
+        </p>
+        <button class="wp-button wp-button-sm" type="button" id="sidebar-demo">
+          Try the sidebar layout
+        </button>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-menu-quiet</code></th>
+      <td>A smaller link in the sidebar, mainly for meta links</td>
+    </tr>
+  </table>
+</section>

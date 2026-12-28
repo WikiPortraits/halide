@@ -1,0 +1,163 @@
+<section id="filters" data-keywords="search facets">
+  <h2>Filters</h2>
+  <p>
+    A form of filters above a list, with its fields in a row. Add
+    <code>.wp-filters</code> to the form and put each field in a
+    <code>.wp-field</code>.
+  </p>
+
+  <div class="demo">
+    <form
+      class="wp-filters wp-card"
+      method="get"
+      onsubmit="return false;"
+      data-markup
+    >
+      <div class="wp-field wp-field-full">
+        <label for="fl-q">Search</label>
+        <input id="fl-q" name="q" type="search" placeholder="Event or person" />
+      </div>
+      <div class="wp-field wp-field-applied">
+        <label for="fl-city">City</label>
+        <select id="fl-city" name="city">
+          <option value="">Any</option>
+          <option selected>New York</option>
+          <option>Toronto</option>
+        </select>
+      </div>
+      <div class="wp-field-row">
+        <div class="wp-field">
+          <label for="fl-from">From</label>
+          <input id="fl-from" name="from" type="date" />
+        </div>
+        <div class="wp-field">
+          <label for="fl-to">To</label>
+          <input id="fl-to" name="to" type="date" />
+        </div>
+      </div>
+      <div class="wp-field">
+        <label for="fl-status">Status</label>
+        <select id="fl-status" name="status">
+          <option value="">Any</option>
+          <option>Confirmed</option>
+        </select>
+      </div>
+      <div class="wp-actions">
+        <button class="wp-button" type="submit">Filter</button>
+        <a class="wp-button wp-button-quiet" href="#filters">Clear</a>
+      </div>
+    </form>
+  </div>
+  <h3>Collapsed on narrow screens</h3>
+  <p>
+    To collapse the filters at 760px or less, put the form in a
+    <a href="#details"><code>.wp-details-narrow</code></a
+    >. Show the number of filters in use in its summary, and add
+    <code>open</code> if a field has an error.
+  </p>
+  <div class="demo">
+    <details class="wp-details wp-details-narrow" data-markup>
+      <summary>
+        Filters
+        <span class="wp-badge wp-badge-info"
+          >1<span class="wp-visually-hidden"> in use</span></span
+        >
+      </summary>
+      <div class="wp-details-body">
+        <form class="wp-filters" method="get" onsubmit="return false;">
+          <div class="wp-field wp-field-applied">
+            <label for="fc-city">City</label>
+            <select id="fc-city" name="city">
+              <option value="">Any</option>
+              <option selected>New York</option>
+              <option>Toronto</option>
+            </select>
+          </div>
+          <div class="wp-field">
+            <label for="fc-status">Status</label>
+            <select id="fc-status" name="status">
+              <option value="">Any</option>
+              <option>Confirmed</option>
+            </select>
+          </div>
+          <div class="wp-actions">
+            <button class="wp-button" type="submit">Filter</button>
+            <a class="wp-button wp-button-quiet" href="#filters">Clear</a>
+          </div>
+        </form>
+      </div>
+    </details>
+  </div>
+  <h3>In a band</h3>
+  <p>
+    Add <code>.wp-band</code> to the form and put it before the
+    <code>div.wp-page</code>.
+  </p>
+  <div class="demo" style="padding: 0; overflow: hidden">
+    <form
+      class="wp-filters wp-band"
+      method="get"
+      onsubmit="return false;"
+      data-markup
+    >
+      <div class="wp-field">
+        <label for="fb-q">Search</label>
+        <input id="fb-q" name="q" type="search" />
+      </div>
+      <div class="wp-field">
+        <label for="fb-status">Status</label>
+        <select id="fb-status" name="status">
+          <option value="">Any</option>
+          <option>Confirmed</option>
+        </select>
+      </div>
+      <div class="wp-actions">
+        <button class="wp-button" type="submit">Filter</button>
+      </div>
+    </form>
+    <div class="wp-page">
+      <p class="wp-subtle">The list goes here.</p>
+    </div>
+  </div>
+  <h3>Reference</h3>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>.wp-filters</code></th>
+      <td>
+        Lays out its direct children in a row, with the fields sharing the
+        width. On narrow screens, fields sit two to a row at equal widths, and
+        <code>.wp-actions</code> buttons move to their own row. To keep a
+        control with its results or status line, wrap them in a
+        <code>.wp-field</code>, since only direct children are laid out.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-card</code> <code>.wp-band</code></th>
+      <td>
+        Add <code>.wp-card</code> to the form for a panel, or
+        <code>.wp-band</code> for a full-width bar. See
+        <a href="#cards">Cards</a> and <a href="#page">Page</a>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-field-full</code></th>
+      <td>
+        Gives a field its own row. To make a field wider without its own row,
+        set its <code>flex-grow</code>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-field-row</code></th>
+      <td>
+        Related inputs, such as a date range, as one item twice as wide as a
+        field. On narrow screens it takes its own row, with its two fields side
+        by side. See
+        <a href="#forms">Form fields</a>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-field-applied</code></th>
+      <td>On a <code>.wp-field</code>, marks an active filter.</td>
+    </tr>
+  </table>
+</section>

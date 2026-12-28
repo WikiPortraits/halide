@@ -1,0 +1,251 @@
+<section id="text" data-keywords="typography headings truncate prose utilities">
+  <h2>Text and helpers</h2>
+  <p>
+    Styles for titles, long text, user-written content, and small helper
+    classes.
+  </p>
+  <h3>Titles and long text</h3>
+  <div class="demo specimens">
+    <figure class="specimen specimen-block">
+      <h3 class="wp-title-xl" data-markup="h1">A landing page title</h3>
+      <figcaption><code>.wp-title-xl</code></figcaption>
+    </figure>
+    <figure class="specimen specimen-block">
+      <h3 class="wp-title-lg" data-markup="h2">A section title</h3>
+      <figcaption><code>.wp-title-lg</code></figcaption>
+    </figure>
+    <figure class="specimen specimen-block">
+      <p class="wp-prose wp-text-lg wp-subtle" data-markup>
+        An intro paragraph under a page title, in larger gray text.
+      </p>
+      <figcaption>
+        <code>.wp-prose</code> <code>.wp-text-lg</code>
+        <code>.wp-subtle</code>
+      </figcaption>
+    </figure>
+  </div>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>.wp-title-xl</code></th>
+      <td>
+        Largest title style, mainly for a landing page's main heading. Scales
+        from 28px to 48px as the screen widens.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-title-lg</code></th>
+      <td>
+        Larger title for a section. Scales from 20px to 28px as the screen
+        widens.
+      </td>
+    </tr>
+
+    <tr>
+      <th scope="row"><code>.wp-prose</code></th>
+      <td>
+        <p>
+          For long-form text, with lines ~75 characters wide. Styles the
+          headings, lists, quotes, figures, notices, and code blocks inside it.
+        </p>
+        <p>
+          Lists without a class get the same spacing and indent in cards,
+          notices, details, and dialog bodies.
+        </p>
+        <p>
+          To show labels and values in two columns, use
+          <a href="#dl"><code>.wp-dl</code></a
+          >.
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-prose-lg</code></th>
+      <td>Add to <code>.wp-prose</code> for 16px text on long-form pages</td>
+    </tr>
+  </table>
+  <h3>User-written text</h3>
+  <div class="demo specimens">
+    <figure class="specimen specimen-block">
+      <!-- prettier-ignore -->
+      <p class="wp-user-text" data-markup>Keeps line breaks users type,&#10;like this one.</p>
+      <figcaption><code>.wp-user-text</code></figcaption>
+    </figure>
+    <figure class="specimen specimen-block">
+      <p class="wp-clamp" data-wp-clamp style="--wp-clamp-lines: 2" data-markup>
+        Dorothea Lange was an American photographer, known for her work for the
+        Farm Security Administration during the Great Depression. Her 1936
+        photograph of a migrant mother in Nipomo is considered a defining image
+        of the period, and is among the most reproduced pictures of the century.
+      </p>
+      <figcaption><code>.wp-clamp</code> <code>data-wp-clamp</code></figcaption>
+    </figure>
+  </div>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>.wp-user-text</code></th>
+      <td>
+        User-written text, such as a profile bio, with its spaces and line
+        breaks kept. Start and end the text on the same lines as the tags.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-clamp</code> <code>data-wp-clamp</code></th>
+      <td>
+        By default, truncates text after three lines. Set
+        <code>--wp-clamp-lines</code> on the element to change the limit. To add
+        a Read more button, add <code>data-wp-clamp</code> and load the script.
+        The script checks the text on page load and when a tab, a
+        <code>data-wp-dialog</code> dialog, or a
+        <code>data-wp-toggle</code> target opens. For text added or shown in
+        other ways, call <code>wpClamp(root)</code>. Without scripting, text
+        with <code>data-wp-clamp</code> shows in full.
+      </td>
+    </tr>
+  </table>
+  <h3>Helpers</h3>
+  <div class="demo specimens">
+    <figure class="specimen">
+      <span class="wp-subtle" data-markup>Gray text for notes</span>
+      <figcaption><code>.wp-subtle</code></figcaption>
+    </figure>
+    <figure class="specimen">
+      <span class="wp-caps" data-markup>Uppercase text</span>
+      <figcaption><code>.wp-caps</code></figcaption>
+    </figure>
+    <figure class="specimen">
+      <span class="wp-text-sm" data-markup>Small text</span>
+      <figcaption><code>.wp-text-sm</code></figcaption>
+    </figure>
+    <figure class="specimen">
+      <span class="wp-text-xs" data-markup>Extra-small text</span>
+      <figcaption><code>.wp-text-xs</code></figcaption>
+    </figure>
+    <figure class="specimen">
+      <span class="wp-label" data-markup>Depicted</span>
+      <figcaption><code>.wp-label</code></figcaption>
+    </figure>
+    <figure class="specimen">
+      <span class="wp-text-danger" data-markup>3 photos failed</span>
+      <figcaption><code>.wp-text-danger</code></figcaption>
+    </figure>
+    <figure class="specimen">
+      <span class="wp-text-success" data-markup>All saved</span>
+      <figcaption><code>.wp-text-success</code></figcaption>
+    </figure>
+    <figure class="specimen">
+      <span class="wp-truncate" style="max-width: 16rem" data-markup
+        >A line too long for its column ends in an ellipsis</span
+      >
+      <figcaption><code>.wp-truncate</code></figcaption>
+    </figure>
+    <figure class="specimen">
+      <a
+        class="wp-new-tab"
+        href="https://example.com/"
+        target="_blank"
+        rel="noopener"
+        data-markup
+        >View the original</a
+      >
+      <figcaption><code>.wp-new-tab</code></figcaption>
+    </figure>
+    <figure class="specimen">
+      <ul class="wp-link-list wp-text-sm" data-markup>
+        <li><a href="#text">Portfolio</a></li>
+        <li><a href="#text">Instagram</a></li>
+      </ul>
+      <figcaption><code>.wp-link-list</code></figcaption>
+    </figure>
+  </div>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>.wp-subtle</code></th>
+      <td>Gray text. Add <code>.wp-text-sm</code> for a small note.</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-caps</code></th>
+      <td>
+        Uppercase text. For a small label, use
+        <code>.wp-label</code>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-label</code></th>
+      <td>
+        A small uppercase label in gray, such as the label above a value or a
+        field.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-semibold</code></th>
+      <td>Weight 600, as in headings and labels</td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>.wp-text-danger</code> <code>.wp-text-success</code>
+      </th>
+      <td>
+        Red or green status text (such as a count of failed or saved items). For
+        an error under a field, use
+        <code>.wp-field-error</code>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>.wp-text-lg</code> <code>.wp-text-sm</code>
+        <code>.wp-text-xs</code>
+      </th>
+      <td>
+        17.6px, 13px, and 11px text. Components with their own size (such as
+        badges) keep it.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-push-start</code> <code>.wp-push-end</code></th>
+      <td>
+        Keeps an item at the start or end of a row and pushes the rest away
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-truncate</code></th>
+      <td>
+        Cuts off a line of text with an ellipsis. To set where it cuts off,
+        limit the width of the element or of its parent. A table cell needs its
+        own <code>max-width</code>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-nowrap</code></th>
+      <td>Keeps text on one line (such as a date range)</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-focus-inset</code></th>
+      <td>Draws the focus ring inside the element</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-new-tab</code></th>
+      <td>
+        An icon marking a link with <code>target="_blank"</code> as opening in a
+        new tab. Screen readers read the icon as "opens in a new tab". It goes
+        on the link itself (including a <code>.wp-button</code>, a
+        <code>.wp-tag</code>, or a menu link). A <code>.wp-photo</code> shows no
+        icon but keeps the screen-reader text.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-link-list</code></th>
+      <td>A row of links, such as in a card's foot</td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>.wp-visually-hidden</code>
+        <code>.wp-visually-hidden-focusable</code>
+      </th>
+      <td>
+        Hides text from view and keeps it for screen readers. To hide an element
+        until it or a descendant has focus, use
+        <code>.wp-visually-hidden-focusable</code>.
+      </td>
+    </tr>
+  </table>
+</section>

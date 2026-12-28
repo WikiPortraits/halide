@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1d1d1d" />
+    <title>Components - Halide UI</title>
+    <meta name="description" content="Halide UI documentation." />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="dist/img/wikiportraits-logo.svg"
+    />
+    <link rel="stylesheet" href="dist/css/tokens.css" />
+    <link rel="stylesheet" href="dist/css/base.css" />
+    <link rel="stylesheet" href="dist/css/components.css" />
+    <link rel="stylesheet" href="dist/css/header-footer.css" />
+    <script src="dist/js/ui.js" defer></script>
+    <link rel="stylesheet" href="docs.css" />
+    <link rel="stylesheet" href="catalog.css" />
+    <script src="components.js" defer></script>
+    <script src="docs.js" defer></script>
+    <script src="catalog.js" defer></script>
+  </head>
+  <body>
+    <a class="wp-skip-link" href="#main">Skip to main content</a>
+    <header class="wp-header">
+      <div class="wp-header-inner">
+        <a class="wp-brand" href="./">
+          <span class="wp-brand-logo"
+            ><img
+              src="dist/img/wikiportraits-logo.svg"
+              alt=""
+              width="40"
+              height="40"
+          /></span>
+          <span class="wp-brand-name">Halide UI</span>
+        </a>
+        <button
+          class="wp-menu-button"
+          type="button"
+          aria-expanded="false"
+          aria-controls="wp-menu"
+        >
+          <span></span><span></span><span></span>
+          <span class="wp-visually-hidden">Menu</span>
+        </button>
+        <nav class="wp-menu" id="wp-menu" aria-label="Main">
+          <div class="wp-menu-group">
+            <a
+              href="setup.html"
+              data-keywords="install npm serving express csp page head starter files"
+              >Setup</a
+            >
+            <a href="#tokens">Foundations</a>
+            <a href="#catalog" aria-current="page">Components</a>
+            <a href="#script">JavaScript</a>
+            <a href="sample.html" data-keywords="example demo">Sample</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="wp-page">
+      <div class="docs library">
+        <nav class="browse" aria-label="Documentation" hidden>
+          <input
+            type="search"
+            id="doc-search"
+            aria-label="Search components, classes, and functions"
+            placeholder="Search docs"
+            autocomplete="off"
+          />
+          <select id="doc-picker" aria-label="Browse documentation"></select>
+          <div id="doc-links"></div>
+        </nav>
+
+        <div class="reader">
+          <a class="wp-back" href="#catalog" hidden>All components</a>
+          <div class="wp-page-head">
+            <div>
+              <h1 tabindex="-1">Components</h1>
+            </div>
+            <div class="wp-button-group" role="group" aria-label="Theme">
+              <button
+                class="wp-button wp-button-sm"
+                type="button"
+                data-set-theme=""
+                aria-pressed="true"
+              >
+                System
+              </button>
+              <button
+                class="wp-button wp-button-sm"
+                type="button"
+                data-set-theme="light"
+                aria-pressed="false"
+              >
+                Light
+              </button>
+              <button
+                class="wp-button wp-button-sm"
+                type="button"
+                data-set-theme="dark"
+                aria-pressed="false"
+              >
+                Dark
+              </button>
+            </div>
+          </div>
+
+          <!-- include components/catalog.html -->
+          <!-- include components/tokens.html -->
+          <!-- include components/custom.html -->
+          <!-- include components/breakpoints.html -->
+          <!-- include components/header.html -->
+          <!-- include components/footer.html -->
+          <!-- include components/page.html -->
+          <!-- include components/cards.html -->
+          <!-- include components/empty.html -->
+          <!-- include components/text.html -->
+          <!-- include components/details.html -->
+          <!-- include components/code.html -->
+          <!-- include components/buttons.html -->
+          <!-- include components/forms.html -->
+          <!-- include components/combobox.html -->
+          <!-- include components/badges.html -->
+          <!-- include components/notices.html -->
+          <!-- include components/progress.html -->
+          <!-- include components/loading.html -->
+          <!-- include components/avatars.html -->
+          <!-- include components/thumbs.html -->
+          <!-- include components/photos.html -->
+          <!-- include components/toggles.html -->
+          <!-- include components/marquee.html -->
+          <!-- include components/tags.html -->
+          <!-- include components/dl.html -->
+          <!-- include components/media.html -->
+          <!-- include components/rows.html -->
+          <!-- include components/stats.html -->
+          <!-- include components/tables.html -->
+          <!-- include components/filters.html -->
+          <!-- include components/toolbar.html -->
+          <!-- include components/pager.html -->
+          <!-- include components/tabs.html -->
+          <!-- include components/steps.html -->
+          <!-- include components/toc.html -->
+          <!-- include components/dialogs.html -->
+          <!-- include components/toasts.html -->
+          <!-- include components/script.html -->
+        </div>
+      </div>
+    </main>
+
+    <footer class="wp-footer">
+      <div class="wp-footer-inner">
+        <ul class="wp-footer-links">
+          <li><a href="https://wikiportraits.org/">WikiPortraits</a></li>
+          <li>
+            <a href="https://photos.wikiportraits.org/">Photo collection</a>
+          </li>
+          <li>
+            <a href="https://hub.wikiportraits.org/">Event Coverage Hub</a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+
+    <dialog
+      class="wp-dialog"
+      id="demo-dialog"
+      aria-labelledby="demo-dialog-title"
+    >
+      <form method="dialog">
+        <div class="wp-dialog-head">
+          <h2 id="demo-dialog-title">Publish 12 photos</h2>
+          <button
+            class="wp-dialog-close"
+            type="button"
+            data-wp-dialog-close
+            aria-label="Close"
+          >
+            &times;
+          </button>
+        </div>
+        <div class="wp-dialog-body">
+          <p>Thank you for your contribution!</p>
+          <div class="wp-field">
+            <label for="d-note"
+              >Note <span class="wp-optional">optional</span></label
+            >
+            <input id="d-note" type="text" />
+          </div>
+        </div>
+        <div class="wp-dialog-foot">
+          <button class="wp-button" type="button" data-wp-dialog-close>
+            Cancel
+          </button>
+          <button class="wp-button wp-button-brand" type="submit">
+            Publish
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="wp-toasts" role="status"></div>
+  </body>
+</html>

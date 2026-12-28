@@ -1,0 +1,142 @@
+<section id="toggles" data-keywords="favorite star select">
+  <h2>Photo toggles</h2>
+  <p>
+    A round button with a symbol, such as ★ or ✓, in the corner of a photo tile,
+    for marking the photo. Put it after the photo link in the same
+    <code>li</code>, since links can't contain buttons.
+  </p>
+  <div class="demo">
+    <ul class="wp-photos" style="--wp-photo-min: 8rem">
+      <li>
+        <a
+          class="wp-photo"
+          href="https://example.com/photos/1"
+          data-wp-lightbox="marks"
+          data-wp-large="sample-pearl-earring.jpg"
+        >
+          <img
+            src="sample-pearl-earring.jpg"
+            alt="Girl with a Pearl Earring"
+            width="500"
+            height="592"
+          />
+          <span class="wp-photo-caption"
+            >Girl with a Pearl Earring · The Hague</span
+          >
+        </a>
+        <button
+          class="wp-photo-toggle"
+          type="button"
+          aria-pressed="true"
+          aria-label="Star Girl with a Pearl Earring"
+        >
+          ★
+        </button>
+        <button
+          class="wp-photo-toggle wp-photo-toggle-end"
+          type="button"
+          aria-pressed="false"
+          aria-label="Select Girl with a Pearl Earring"
+        >
+          ✓
+        </button>
+      </li>
+      <li>
+        <a
+          class="wp-photo"
+          href="https://example.com/photos/2"
+          data-wp-lightbox="marks"
+          data-wp-large="sample-mona-lisa.jpg"
+        >
+          <img
+            src="sample-mona-lisa.jpg"
+            alt="Mona Lisa"
+            width="500"
+            height="745"
+            style="--wp-photo-position: 50% 12%"
+          />
+          <span class="wp-photo-caption">Mona Lisa · Paris</span>
+        </a>
+        <button
+          class="wp-photo-toggle"
+          type="button"
+          aria-pressed="false"
+          aria-label="Star Mona Lisa"
+        >
+          ★
+        </button>
+      </li>
+      <li>
+        <a
+          class="wp-photo"
+          href="https://example.com/photos/3"
+          data-wp-lightbox="marks"
+          data-wp-large="sample-ermine.jpg"
+        >
+          <img
+            src="sample-ermine.jpg"
+            alt="Lady with an Ermine"
+            width="500"
+            height="672"
+          />
+          <span class="wp-photo-caption">Lady with an Ermine · Kraków</span>
+        </a>
+        <button
+          class="wp-photo-toggle"
+          type="button"
+          aria-pressed="true"
+          aria-label="Select Lady with an Ermine"
+        >
+          ✓
+        </button>
+      </li>
+    </ul>
+  </div>
+  <details class="markup">
+    <summary>Markup</summary>
+    <pre class="wp-code"><code id="photos-toggle-markup"></code></pre>
+  </details>
+  <h3>Reference</h3>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>.wp-photo-toggle</code></th>
+      <td>
+        Round button in the tile's top corner. Give it an
+        <code>aria-label</code> that names the photo.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>aria-pressed="true"</code></th>
+      <td>
+        Marks the photo and fills the button with
+        <code>--wp-photo-pressed</code>. Your click handler must update this
+        attribute and save the choice.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-photo-toggle-end</code></th>
+      <td>
+        For a second toggle on a tile, puts it in the opposite corner. The
+        lightbox shows only the tile's first toggle.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>--wp-photo-pressed</code></th>
+      <td>
+        Color of the pressed button, yellow by default. Set it on the button or
+        on <code>:root</code>. Pick a light color, since the symbol on the
+        pressed button is black.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">In the lightbox</th>
+      <td>
+        When a tile with a toggle opens in the
+        <a href="#photos">lightbox</a>, the lightbox shows a matching button
+        with the same label, pressed state, and <code>disabled</code>. Pressing
+        it clicks the tile's button, so the tile's click handler runs and both
+        stay in step.
+      </td>
+    </tr>
+  </table>
+</section>

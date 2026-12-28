@@ -1,0 +1,439 @@
+<section id="buttons" data-keywords="cta action">
+  <h2>Buttons</h2>
+  <p>
+    Use one filled button per screen, not counting the header or a short set of
+    calls to action, and pick either brand or black for the whole site. Style
+    and size classes go with
+    <code>.wp-button</code>, as in
+    <code>class="wp-button wp-button-brand"</code>.
+  </p>
+  <h3>Variants</h3>
+  <div class="demo specimens">
+    <figure class="specimen">
+      <button class="wp-button wp-button-brand" type="button" data-markup>
+        Save
+      </button>
+      <figcaption><code>.wp-button-brand</code></figcaption>
+    </figure>
+    <figure class="specimen">
+      <button class="wp-button wp-button-black" type="button" data-markup>
+        Save
+      </button>
+      <figcaption><code>.wp-button-black</code></figcaption>
+    </figure>
+    <figure class="specimen">
+      <a class="wp-button wp-button-blue" href="#buttons" data-markup>Save</a>
+      <figcaption><code>.wp-button-blue</code></figcaption>
+    </figure>
+    <figure class="specimen">
+      <a class="wp-button wp-button-green" href="#buttons" data-markup>Save</a>
+      <figcaption><code>.wp-button-green</code></figcaption>
+    </figure>
+    <figure class="specimen">
+      <button class="wp-button" type="button" data-markup>Cancel</button>
+      <figcaption><code>.wp-button</code></figcaption>
+    </figure>
+    <figure class="specimen">
+      <button class="wp-button wp-button-soft" type="button" data-markup>
+        Cancel
+      </button>
+      <figcaption><code>.wp-button-soft</code></figcaption>
+    </figure>
+    <figure class="specimen">
+      <button class="wp-button wp-button-danger" type="button" data-markup>
+        Delete
+      </button>
+      <figcaption><code>.wp-button-danger</code></figcaption>
+    </figure>
+    <figure class="specimen">
+      <button class="wp-button wp-button-quiet" type="button" data-markup>
+        Edit
+      </button>
+      <figcaption><code>.wp-button-quiet</code></figcaption>
+    </figure>
+    <figure class="specimen">
+      <a class="wp-button" href="#buttons" data-markup
+        >A link that looks like a button</a
+      >
+      <figcaption><code>a.wp-button</code></figcaption>
+    </figure>
+    <figure class="specimen">
+      <button class="wp-link-button" type="button" data-markup>Edit</button>
+      <figcaption><code>.wp-link-button</code></figcaption>
+    </figure>
+    <figure class="specimen">
+      <button
+        class="wp-link-button wp-link-button-danger"
+        type="button"
+        data-markup
+      >
+        Remove
+      </button>
+      <figcaption><code>.wp-link-button-danger</code></figcaption>
+    </figure>
+  </div>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>.wp-button</code></th>
+      <td>
+        The default button, with a border and no fill. Put it on a
+        <code>&lt;button&gt;</code> or a link.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>.wp-button-brand</code> <code>.wp-button-black</code>
+      </th>
+      <td>
+        Filled button for the main action, colored by
+        <code>--wp-brand</code> or <code>--wp-black</code>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>.wp-button-blue</code> <code>.wp-button-green</code>
+      </th>
+      <td>
+        Filled buttons in <code>--wp-brand-blue</code> and
+        <code>--wp-brand-green</code>, for calls to action beside a
+        <code>.wp-button-brand</code>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-button-soft</code></th>
+      <td>Lighter border for a less prominent button</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-button-danger</code></th>
+      <td>Red button for a destructive action</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-button-quiet</code></th>
+      <td>Button with no border or fill, for row actions and toolbars</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-button-flush-end</code></th>
+      <td>
+        Add to a <code>.wp-button-quiet</code> at the end of a row to line up
+        its text with the content's edge (such as the fields below a section
+        head).
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-link-button</code> <code>-danger</code></th>
+      <td>
+        A button that looks like a link. To make it red, add
+        <code>-danger</code>.
+      </td>
+    </tr>
+  </table>
+
+  <h3>Sizes</h3>
+  <div class="demo specimens">
+    <figure class="specimen">
+      <div class="specimen-row">
+        <button class="wp-button wp-button-sm" type="button" data-markup>
+          Cancel
+        </button>
+        <button
+          class="wp-button wp-button-brand wp-button-sm"
+          type="button"
+          data-markup
+        >
+          Save
+        </button>
+      </div>
+      <figcaption><code>.wp-button-sm</code></figcaption>
+    </figure>
+    <figure class="specimen">
+      <button class="wp-button" type="button">Cancel</button>
+      <figcaption><code>.wp-button</code></figcaption>
+    </figure>
+    <figure class="specimen">
+      <a
+        class="wp-button wp-button-brand wp-button-lg"
+        href="#buttons"
+        data-markup
+        >Create an account</a
+      >
+      <figcaption><code>.wp-button-lg</code></figcaption>
+    </figure>
+    <figure class="specimen specimen-block">
+      <button class="wp-button wp-button-full" type="button" data-markup>
+        Sign in
+      </button>
+      <figcaption><code>.wp-button-full</code></figcaption>
+    </figure>
+  </div>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>.wp-button-sm</code></th>
+      <td>A smaller button, for tight spaces such as table rows</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-button-lg</code></th>
+      <td>A larger button for a call to action</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-button-full</code></th>
+      <td>A button as wide as its container</td>
+    </tr>
+  </table>
+
+  <h3>States and behaviors</h3>
+  <div class="demo specimens">
+    <figure class="specimen">
+      <div class="specimen-row">
+        <button class="wp-button" type="button" disabled data-markup>
+          Save
+        </button>
+        <button
+          class="wp-button wp-button-brand"
+          type="button"
+          disabled
+          data-markup
+        >
+          Save
+        </button>
+      </div>
+      <figcaption><code>disabled</code></figcaption>
+    </figure>
+    <figure class="specimen">
+      <button
+        class="wp-button"
+        type="button"
+        aria-busy="true"
+        aria-disabled="true"
+        data-markup
+      >
+        Saving
+      </button>
+      <figcaption><code>aria-busy="true"</code></figcaption>
+    </figure>
+    <figure class="specimen">
+      <button class="wp-button" type="button" id="busy-demo">
+        Save slowly
+      </button>
+      <figcaption><code>wpBusy(button, task)</code></figcaption>
+    </figure>
+    <figure class="specimen">
+      <button
+        class="wp-button wp-button-danger"
+        type="button"
+        data-wp-confirm="Delete this event?"
+        data-wp-confirm-body="Its 12 photos stay in the library."
+        data-wp-confirm-label="Delete"
+        data-wp-confirm-danger
+        onclick="wpToast('Deleted.')"
+        data-markup
+      >
+        Delete
+      </button>
+      <figcaption><code>data-wp-confirm</code></figcaption>
+    </figure>
+    <figure class="specimen">
+      <button
+        class="wp-button wp-button-quiet"
+        type="button"
+        data-wp-toggle="toggle-demo"
+        aria-expanded="false"
+        data-markup
+      >
+        More options <span class="wp-chevron"></span>
+      </button>
+      <p id="toggle-demo" hidden data-markup>The options.</p>
+      <figcaption><code>data-wp-toggle="id"</code></figcaption>
+    </figure>
+    <figure class="specimen">
+      <button
+        class="wp-button"
+        type="button"
+        data-wp-copy-text="https://example.com/events/12"
+        data-markup
+      >
+        Copy link
+      </button>
+      <figcaption><code>data-wp-copy-text</code></figcaption>
+    </figure>
+    <figure class="specimen">
+      <div class="wp-button-group" role="group" aria-label="View" data-markup>
+        <button
+          class="wp-button wp-button-sm"
+          type="button"
+          aria-pressed="true"
+        >
+          List
+        </button>
+        <button
+          class="wp-button wp-button-sm"
+          type="button"
+          aria-pressed="false"
+        >
+          Map
+        </button>
+      </div>
+      <figcaption>
+        <code>.wp-button-group</code>
+        <code>aria-pressed="true"</code>
+      </figcaption>
+    </figure>
+  </div>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>disabled</code></th>
+      <td>
+        To make a button or <code>a.wp-button</code> look disabled but keep it
+        focusable, set <code>aria-disabled="true"</code>. Your click handler
+        must ignore its clicks.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>aria-busy="true"</code>
+        <code>wpBusy(button, task)</code>
+      </th>
+      <td>
+        To show a spinner in place of the label, either:
+        <ul>
+          <li>
+            Set <code>aria-busy="true"</code> and
+            <code>aria-disabled="true"</code> on the button.
+          </li>
+          <li>
+            Call <code>wpBusy</code> with a function that returns a promise.
+            Until it settles, the button shows the spinner and ignores repeat
+            calls. If it fails, a toast shows the error.
+          </li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>data-wp-confirm</code></th>
+      <td>
+        On a button or link, asks the attribute's question in a dialog and lets
+        the click go ahead only if the user confirms. Optional attributes:
+        <ul>
+          <li><code>data-wp-confirm-body</code>: supporting text</li>
+          <li>
+            <code>data-wp-confirm-label</code> and
+            <code>data-wp-confirm-cancel</code>: labels for the confirm and
+            cancel buttons
+          </li>
+          <li>
+            <code>data-wp-confirm-danger</code>: styles the confirm button as
+            <code>wp-button-danger</code>
+          </li>
+          <li>
+            <code>data-wp-confirm-class</code>: the confirm button's class,
+            <code>wp-button-brand</code> by default. Set it on
+            <code>&lt;html&gt;</code> to change the default.
+          </li>
+        </ul>
+        <p>
+          On a submit button in an invalid form, the browser shows the form's
+          errors instead of the dialog. On a link, the dialog is skipped for
+          Ctrl-, Cmd-, Shift-, and middle-clicks, so use a button for
+          destructive actions. To ask from code, call
+          <code>wpConfirm()</code>, listed under
+          <a href="#script">JavaScript</a>.
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>data-wp-toggle="id"</code> <code>.wp-chevron</code>
+      </th>
+      <td>
+        Shows or hides the element with that ID. To start closed, give the
+        button <code>aria-expanded="false"</code> and the target
+        <code>hidden</code>. A chevron directly inside the button rotates when
+        open.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>data-wp-copy-text="text"</code></th>
+      <td>
+        Copies the attribute's text and confirms with a toast. To copy text on
+        the page, see <a href="#code">Code</a>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>aria-pressed="true"</code></th>
+      <td>
+        Toggle button in its pressed state, such as the chosen view. Your click
+        handler must update this attribute. In the light theme, a pressed button
+        looks like
+        <code>.wp-button-black</code>, so don't use that class on a toggle.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-button-group</code></th>
+      <td>
+        Joins buttons that pick one option (e.g. a view toggle). Add
+        <code>role="group"</code> and an <code>aria-label</code>, and set
+        <code>aria-pressed</code> on each button.
+      </td>
+    </tr>
+  </table>
+
+  <h3>Button rows</h3>
+  <div class="demo specimens">
+    <figure class="specimen specimen-block">
+      <div class="wp-actions" data-markup>
+        <button class="wp-button wp-button-danger wp-push-start" type="button">
+          Delete
+        </button>
+        <button class="wp-button" type="button">Cancel</button>
+        <button class="wp-button wp-button-brand" type="button">Save</button>
+      </div>
+      <figcaption>
+        <code>.wp-actions</code> <code>.wp-push-start</code>
+      </figcaption>
+    </figure>
+    <figure class="specimen specimen-block">
+      <div class="wp-actions wp-actions-equal" data-markup>
+        <button class="wp-button" type="button">Cancel</button>
+        <button class="wp-button wp-button-brand" type="button">Save</button>
+      </div>
+      <figcaption><code>.wp-actions-equal</code></figcaption>
+    </figure>
+    <figure class="specimen specimen-block">
+      <div class="wp-actions wp-actions-column" data-markup>
+        <a class="wp-button wp-button-lg wp-button-brand" href="#buttons"
+          >Browse the collection</a
+        >
+        <a class="wp-button wp-button-lg" href="#buttons">Volunteer</a>
+      </div>
+      <figcaption><code>.wp-actions-column</code></figcaption>
+    </figure>
+  </div>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>.wp-actions</code> <code>.wp-push-start</code></th>
+      <td>
+        A row of buttons. To keep one button at the start and push the rest to
+        the end, add <code>.wp-push-start</code> to that button.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>.wp-actions-stacked</code>
+        <code>.wp-actions-sticky</code>
+      </th>
+      <td>
+        For full-width buttons on narrow screens, add
+        <code>-stacked</code>. To keep the row at the bottom of the window while
+        a long form scrolls, add <code>-sticky</code>. With both, the buttons
+        share one row.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-actions-equal</code></th>
+      <td>Stretches the buttons to fill the row at equal widths</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-actions-column</code></th>
+      <td>Buttons in a column (each as wide as the longest)</td>
+    </tr>
+  </table>
+</section>

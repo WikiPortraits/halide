@@ -49,3 +49,5 @@ Halide draws its icons with `data:` URLs. If your site sends a `Content-Security
 The source files are in `src`. Run `npm run build` to create `dist` (the folder published on npm).
 
 `src/css/components.css` lists the files in `src/css/components` (one per component). The build script joins them into `dist/css/components.css`.
+
+`docs/components.html` lists the files in `docs/components` (one per documentation page). The build script joins them into `components.html`.

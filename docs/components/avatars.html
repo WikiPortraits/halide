@@ -1,0 +1,49 @@
+<section id="avatars" data-keywords="profile initials user">
+  <h2>Avatars</h2>
+  <p>A person's photo, or their initials when there is none.</p>
+  <div class="demo specimens">
+    <figure class="specimen">
+      <span class="wp-avatar wp-avatar-sm" aria-hidden="true" data-markup
+        >DL</span
+      >
+      <figcaption><code>.wp-avatar-sm</code></figcaption>
+    </figure>
+    <figure class="specimen">
+      <span class="wp-avatar" aria-hidden="true" data-markup>DL</span>
+      <figcaption><code>.wp-avatar</code></figcaption>
+    </figure>
+    <figure class="specimen">
+      <span class="wp-avatar wp-avatar-lg" data-markup
+        ><img src="sample-pearl-earring.jpg" alt="Girl with a Pearl Earring"
+      /></span>
+      <figcaption><code>.wp-avatar-lg</code></figcaption>
+    </figure>
+    <figure class="specimen">
+      <span class="wp-avatar wp-avatar-lg"
+        ><img src="data:," alt="Gordon Parks" data-wp-initials="GP"
+      /></span>
+      <figcaption><code>data-wp-initials</code></figcaption>
+    </figure>
+  </div>
+  <h3>Reference</h3>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row">
+        <code>.wp-avatar</code> <code>-sm</code> <code>-lg</code>
+      </th>
+      <td>
+        A person's photo or initials in a 40px circle. For 32px or 64px, add
+        <code>-sm</code> or <code>-lg</code>. For any other size, set
+        <code>--wp-avatar-size</code>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>data-wp-initials</code></th>
+      <td>
+        To show initials when the image fails to load, set
+        <code>data-wp-initials</code> on the image to the initials and load the
+        script.
+      </td>
+    </tr>
+  </table>
+</section>

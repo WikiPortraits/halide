@@ -1,0 +1,83 @@
+<section id="toasts" data-keywords="snackbar notification flash">
+  <h2>Toasts</h2>
+  <p>
+    A short message at the bottom of the screen. Put one
+    <code>.wp-toasts</code> holder at the end of the page. Toasts go in it,
+    including the ones from <code>wpBusy</code> and <code>data-wp-copy</code>,
+    except while a <a href="#dialogs">dialog</a> is open. If the page has none,
+    the script adds one on load.
+  </p>
+  <div class="demo">
+    <div class="wp-actions">
+      <button class="wp-button" type="button" onclick="wpToast('Saved.')">
+        Show a toast
+      </button>
+      <button
+        class="wp-button"
+        type="button"
+        onclick="wpToast('Couldn\'t save.', 'error')"
+      >
+        Show an error
+      </button>
+      <button
+        class="wp-button"
+        type="button"
+        onclick="
+          wpToast('Your session expired.', 'error', {
+            link: { href: '#toasts', text: 'Log in again' },
+          })
+        "
+      >
+        Show an error with a link
+      </button>
+    </div>
+  </div>
+  <details class="markup">
+    <summary>Markup and script</summary>
+    <pre class="wp-code"><code id="toast-markup"></code></pre>
+  </details>
+  <h3>Usage</h3>
+  <p>
+    To show a toast, call <code>wpToast('Saved.')</code>. A second argument of
+    <code>'error'</code>, <code>'warning'</code>, or <code>'info'</code> makes
+    the toast red, amber, or blue. A third argument of
+    <code>{ link: { href, text } }</code> ends the message with a link. To open
+    the link in a new tab, add <code>newTab: true</code>. For a green toast with
+    a link, pass <code>null</code> as the second argument.
+  </p>
+  <p>
+    The message can also be an element, such as a
+    <code>&lt;span&gt;</code> with a link in the middle of its text.
+  </p>
+  <p>
+    A toast closes after four seconds. An error toast or a toast with a link
+    stays until the user closes it. A toast replaces an open one with the same
+    message and color.
+  </p>
+  <h3>Reference</h3>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>.wp-toasts</code></th>
+      <td>
+        Holder, fixed at the bottom of the screen. To have screen readers
+        announce new toasts, give it
+        <code>role="status"</code>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>.wp-toast</code> <code>-error</code> <code>-warning</code>
+        <code>-info</code>
+      </th>
+      <td>
+        A toast, green by default, and the classes that make it red, amber, or
+        blue. Without the script, add toasts to the holder and remove them
+        yourself.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-toast-close</code></th>
+      <td>Close button</td>
+    </tr>
+  </table>
+</section>

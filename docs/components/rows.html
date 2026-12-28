@@ -1,0 +1,124 @@
+<section id="rows" data-keywords="list">
+  <h2>Rows</h2>
+  <p>
+    Use a link to open a page, a button to select a row, or
+    <code>.wp-media</code> for a row with several actions.
+  </p>
+  <div class="demo">
+    <ul class="wp-rows" data-markup>
+      <li>
+        <a href="#rows">
+          <span>
+            <span class="wp-row-title">National Book Awards</span>
+            <span class="wp-row-meta"
+              >New York · 19 November · 3 photographers</span
+            >
+          </span>
+          <span class="wp-chevron"></span>
+        </a>
+      </li>
+      <li>
+        <a href="#rows" aria-current="true">
+          <span>
+            <span class="wp-row-title"
+              >Toronto International Film Festival</span
+            >
+            <span class="wp-row-meta">Toronto · 4–14 September</span>
+          </span>
+          <span class="wp-chevron"></span>
+        </a>
+      </li>
+      <li>
+        <a aria-disabled="true">
+          <span>
+            <span class="wp-row-title">Comic-Con</span>
+            <span class="wp-row-meta">San Diego · 24–27 July</span>
+          </span>
+          <span class="wp-badge wp-push-end">No access</span>
+        </a>
+      </li>
+      <li>
+        <div class="wp-media">
+          <span class="wp-avatar" aria-hidden="true">DL</span>
+          <div class="wp-media-body">
+            <span class="wp-row-title">Dorothea Lange</span>
+            <span class="wp-row-meta">Photographer · San Francisco</span>
+          </div>
+          <div class="wp-actions">
+            <button class="wp-button wp-button-sm" type="button">Invite</button>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <h3>Selectable rows</h3>
+  <p>Choose a venue to see who appears in its photos.</p>
+  <div class="demo">
+    <ul class="wp-rows" data-markup>
+      <li>
+        <button
+          class="wp-row-select"
+          type="button"
+          aria-pressed="true"
+          aria-controls="venue-subjects"
+        >
+          <span>
+            <span class="wp-row-title">Carnegie Hall</span>
+            <span class="wp-row-meta">Concert hall · 3 photos</span>
+          </span>
+          <span class="wp-chevron"></span>
+        </button>
+      </li>
+      <li>
+        <button
+          class="wp-row-select"
+          type="button"
+          aria-pressed="false"
+          aria-controls="venue-subjects"
+        >
+          <span>
+            <span class="wp-row-title">Minton's Playhouse</span>
+            <span class="wp-row-meta">Jazz club · 1 photo</span>
+          </span>
+          <span class="wp-chevron"></span>
+        </button>
+      </li>
+    </ul>
+    <p id="venue-subjects" role="status" data-markup>
+      Billie Holiday, Louis Armstrong, Charlie Parker
+    </p>
+  </div>
+  <h3>Reference</h3>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row">
+        <code>.wp-rows</code> <code>.wp-row-title</code>
+        <code>.wp-row-meta</code>
+      </th>
+      <td>
+        List of rows. In each row:
+        <ul>
+          <li><code>.wp-row-title</code>: the first line</li>
+          <li><code>.wp-row-meta</code>: secondary details under it</li>
+        </ul>
+        <p>
+          Put both lines in one <code>span</code>. Mark the current link with
+          <code>aria-current="true"</code>. For an unavailable row, give its
+          link <code>aria-disabled="true"</code> and no <code>href</code>.
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-row-select</code></th>
+      <td>
+        Put the button directly inside the <code>li</code>. Use
+        <code>type="button"</code> and point
+        <code>aria-controls</code>
+        to the details panel. Your script updates the panel and sets
+        <code>aria-pressed="true"</code> on the selected button and
+        <code>"false"</code> on the others. Use <code>disabled</code>
+        for an unavailable choice.
+      </td>
+    </tr>
+  </table>
+</section>

@@ -1,0 +1,109 @@
+<section id="dialogs" data-keywords="modal popup overlay confirm">
+  <h2>Dialogs</h2>
+  <p>
+    A native <code>&lt;dialog&gt;</code> element with <code>.wp-dialog</code>.
+    With the script, a button with <code>data-wp-dialog="id"</code> opens the
+    dialog with that ID, and a button inside the dialog with
+    <code>data-wp-dialog-close</code> closes it. Without the script, call
+    <code>showModal()</code> and <code>close()</code> yourself. If your own code
+    opens a dialog with <code>showModal()</code>, call
+    <code>wpClamp(dialog)</code> to add "Read more" buttons to its clamped text.
+  </p>
+  <div class="demo">
+    <button class="wp-button" type="button" data-wp-dialog="demo-dialog">
+      Open a dialog
+    </button>
+  </div>
+  <details class="markup">
+    <summary>Markup</summary>
+    <pre class="wp-code"><code id="dialog-markup"></code></pre>
+  </details>
+  <h3>Usage</h3>
+  <p>
+    An open dialog covers the page's toasts and hides them from screen readers,
+    so the script gives each dialog its own
+    <code>.wp-toasts</code> holder and empties it when the dialog closes. A
+    dialog you add after the page loads gets its holder with its first toast,
+    which screen readers may not announce. To have them announce it, put the
+    holder in that dialog's markup.
+  </p>
+  <h3>Reference</h3>
+  <table class="wp-table spec">
+    <tr>
+      <th scope="row"><code>.wp-dialog</code></th>
+      <td>
+        Dialog box, 35rem wide, or 48rem with
+        <code>.wp-dialog-wide</code>. Give it an
+        <code>aria-labelledby</code> with its title's ID. With the script, a
+        click on the backdrop closes it. Focus starts on the first control,
+        usually the close button. To start it on a field, give that field
+        <code>autofocus</code>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>.wp-dialog-head</code> <code>.wp-dialog-body</code>
+        <code>.wp-dialog-foot</code>
+      </th>
+      <td>
+        Title row, scrolling middle, and button row. Put them directly in the
+        dialog or in one <code>form</code> or <code>div</code> inside it.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-dialog-close</code></th>
+      <td>
+        Round close button in the title row. Give it
+        <code>data-wp-dialog-close</code> and an <code>aria-label</code>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>data-wp-dialog-static</code></th>
+      <td>
+        On the dialog, stops a backdrop click or Escape from closing it. Use it
+        for a long form. To stop only backdrop clicks and keep Escape, set it to
+        <code>"backdrop"</code>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>data-wp-dialog-locked</code></th>
+      <td>
+        On the dialog, stops the close button, a backdrop click, and Escape from
+        closing it. Use it while a blocking action runs, such as a save or an
+        upload. A locked dialog also stays open when your code calls
+        <code>dialog.close()</code>, so remove the attribute first.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>wp-dialog-close</code> event</th>
+      <td>
+        Fires on the dialog before it is closed by the close button, a backdrop
+        click, or Escape. To keep the dialog open (e.g. to ask about unsaved
+        changes), call
+        <code>preventDefault()</code>, then close it yourself with
+        <code>dialog.close()</code>. <code>detail.trigger</code> is
+        <code>"button"</code>, <code>"backdrop"</code>, or
+        <code>"escape"</code>. The event bubbles, so a listener on
+        <code>document</code> hears it for every dialog.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>wpConfirm()</code> <code>.wp-dialog-confirm</code>
+      </th>
+      <td>
+        Small dialog the script builds for
+        <code>wpConfirm()</code> and <code>data-wp-confirm</code>, described
+        under <a href="#buttons">Buttons</a> and
+        <a href="#script">JavaScript</a>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><code>.wp-dialog-lightbox</code></th>
+      <td>
+        Lightbox, described under
+        <a href="#photos">Photos / Lightboxes</a>
+      </td>
+    </tr>
+  </table>
+</section>
