@@ -27,6 +27,7 @@
 
 .wp-dl-stacked dt {
   max-width: none;
+  font-size: var(--wp-font-size-sm);
 }
 
 .wp-dl-stacked :is(dd + dt, div + div > dt:first-child) {
@@ -47,6 +48,7 @@
 
   .wp-dl dt {
     max-width: none;
+    font-size: var(--wp-font-size-sm);
   }
 
   .wp-dl :is(dd + dt, div + div > dt:first-child) {

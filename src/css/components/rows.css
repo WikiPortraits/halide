@@ -34,6 +34,10 @@
   cursor: pointer;
 }
 
+.wp-rows > li > .wp-media {
+  align-items: center;
+}
+
 .wp-rows > li > :is(a, .wp-row-select) > * {
   min-width: 0;
 }
@@ -89,7 +93,7 @@
   color: var(--wp-text-subtle);
   background: none;
   border-inline-start-color: transparent;
-  cursor: default;
+  cursor: not-allowed;
 }
 
 @media (forced-colors: active) {

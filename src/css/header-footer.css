@@ -9,6 +9,10 @@
     --wp-current: var(--wp-bar-current);
   }
 
+  :where(.wp-header, .wp-footer) :is(.wp-label, .wp-subtle) {
+    color: var(--wp-bar-text-subtle);
+  }
+
   /* Outline for pressed buttons */
   :where(.wp-header, .wp-footer)
     :is(
@@ -162,6 +166,7 @@
     gap: 5px;
     width: var(--wp-tap-size);
     height: var(--wp-tap-size);
+    margin-inline-end: -11px; /* Line up 22px icon with page's edge */
     padding: 11px;
     background: none;
     border: 0;
@@ -246,7 +251,9 @@
       max-width: 100%;
     }
 
+    /* Hang the mark in the gutter */
     .wp-menu-button ~ .wp-menu a:not(.wp-button)[aria-current="page"] {
+      margin-inline-start: calc(-1 * var(--wp-space-sm));
       padding-inline-start: var(--wp-space-sm);
       box-shadow: inset 3px 0 0 var(--wp-bar-current);
     }
@@ -324,6 +331,7 @@
       .wp-menu-button
       ~ .wp-menu
       a:not(.wp-button)[aria-current="page"] {
+      margin-inline-start: calc(-1 * var(--wp-space-sm));
       padding-inline-start: var(--wp-space-sm);
       box-shadow: inset 3px 0 0 var(--wp-bar-current);
     }
@@ -491,6 +499,7 @@
     }
 
     .wp-sidebar .wp-menu a:not(.wp-button)[aria-current="page"] {
+      background: var(--wp-bar-hover);
       border-start-start-radius: 0;
       border-end-start-radius: 0;
       box-shadow: inset 3px 0 0 var(--wp-bar-current);
@@ -502,6 +511,17 @@
 
     .wp-sidebar .wp-menu a.wp-menu-quiet {
       font-size: var(--wp-font-size-sm);
+    }
+  }
+
+  @media (pointer: coarse) {
+    .wp-menu a:not(.wp-button),
+    .wp-menu-link,
+    .wp-menu-text,
+    .wp-sidebar .wp-menu a:not(.wp-button),
+    .wp-sidebar .wp-menu-link,
+    .wp-sidebar .wp-menu-text {
+      min-height: var(--wp-tap-size);
     }
   }
 
@@ -535,6 +555,7 @@
   /* Footer */
 
   .wp-footer {
+    --wp-footer-link-padding: var(--wp-space-xs);
     margin-top: auto;
     padding: var(--wp-space-2xl) 0;
     font-size: var(--wp-font-size-sm);
@@ -563,14 +584,21 @@
     flex-wrap: wrap;
     gap: 0 var(--wp-space-xl);
     /* Cancel link tap padding */
-    margin: calc(-1 * var(--wp-space-xs)) 0 var(--wp-space-sm);
+    margin: calc(-1 * var(--wp-footer-link-padding)) 0 var(--wp-space-sm);
     padding: 0;
     list-style: none;
   }
 
   .wp-footer-links a:not(.wp-button) {
     display: inline-block;
-    padding: var(--wp-space-xs) 0;
+    padding: var(--wp-footer-link-padding) 0;
+  }
+
+  /* Extend taps to 44px */
+  @media (pointer: coarse) {
+    .wp-footer {
+      --wp-footer-link-padding: calc((var(--wp-tap-size) - 1.5em) / 2);
+    }
   }
 
   .wp-footer :where(p) {
@@ -579,6 +607,10 @@
 
   .wp-footer-inner > :last-child {
     margin-bottom: 0;
+  }
+
+  .wp-footer-inner > .wp-footer-links:last-child {
+    margin-bottom: calc(-1 * var(--wp-footer-link-padding));
   }
 
   .wp-footer-columns {

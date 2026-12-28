@@ -129,11 +129,20 @@
   opacity: 0.85;
 }
 
-:where(input, select, textarea)[aria-invalid="true"] {
+:where(input, select, textarea, .wp-field-button)[aria-invalid="true"] {
   border-color: var(--wp-danger);
 }
 
-:where(input, select, textarea)[aria-invalid="true"]:focus-visible,
+:where(input[type="file"])[aria-invalid="true"]::file-selector-button {
+  border-color: var(--wp-danger);
+}
+
+:where(
+    input,
+    select,
+    textarea,
+    .wp-field-button
+  )[aria-invalid="true"]:focus-visible,
 :where(
   input:is(
     [type="checkbox"],
@@ -152,7 +161,9 @@
 }
 
 @media (forced-colors: active) {
-  :where(input, select, textarea)[aria-invalid="true"]:not(:focus-visible) {
+  :where(input, select, textarea, .wp-field-button)[aria-invalid="true"]:not(
+      :focus-visible
+    ) {
     outline: 1px solid CanvasText;
   }
 }
@@ -321,7 +332,7 @@ fieldset.wp-field > legend {
 
 /* Full width while the button is hidden */
 .wp-input-wrap:not([aria-busy="true"]):has(> .wp-input-button[hidden]) > input {
-  padding-inline: var(--wp-space-sm);
+  padding-inline-end: var(--wp-space-sm);
 }
 
 .wp-input-wrap[aria-busy="true"] > .wp-input-button,
@@ -359,6 +370,12 @@ fieldset.wp-field > legend {
   color: var(--wp-text);
 }
 
+.wp-input-button:disabled {
+  color: var(--wp-text-subtle);
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 .wp-input-button:focus-visible {
   outline: 2px solid var(--wp-focus-color);
   outline-offset: -2px;
@@ -381,7 +398,7 @@ fieldset.wp-field > legend {
 
 .wp-input-wrap:has(> .wp-input-suffix) > input {
   min-width: 0;
-  padding-inline: var(--wp-space-sm);
+  padding-inline-end: var(--wp-space-sm);
   border-start-end-radius: 0;
   border-end-end-radius: 0;
 }
@@ -423,6 +440,12 @@ select.wp-input-sm:not([multiple], [size]) {
 
 textarea.wp-input-sm {
   min-height: calc(2 * var(--wp-control-height-sm));
+  padding-block: var(--wp-space-2xs);
+}
+
+.wp-input-sm + .wp-input-suffix {
+  padding-inline: var(--wp-space-xs);
+  font-size: var(--wp-font-size-sm);
 }
 
 /* Keep fields at 16px or more to stop iOS Safari zooming on focus */
@@ -460,6 +483,7 @@ textarea.wp-input-sm {
 
 .wp-check {
   min-height: var(--wp-control-height-sm);
+  padding-block: calc((var(--wp-control-height-sm) - 1.5em) / 2);
 }
 
 :is(.wp-check, .wp-choice):has(input:disabled) {
@@ -471,7 +495,9 @@ textarea.wp-input-sm {
   flex: none;
   width: 16px;
   height: 16px;
-  margin: 0.2em 0 0;
+  /* Center on the label's first line w/ its font size */
+  margin: calc((1.5em - 16px) / 2) 0 0;
+  font-size: inherit;
 }
 
 :is(.wp-check, .wp-choice) .wp-hint {
@@ -500,6 +526,9 @@ textarea.wp-input-sm {
   background: var(--wp-card-bg);
   border: 1px solid var(--wp-border-strong);
   border-radius: var(--wp-radius);
+  transition:
+    background-color var(--wp-duration),
+    border-color var(--wp-duration);
 }
 
 .wp-choice:hover {

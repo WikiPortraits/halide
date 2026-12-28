@@ -11,11 +11,11 @@
   column-gap: var(--wp-space-xs);
 }
 
-.wp-toolbar > :where(input[type="search"], select) {
-  min-width: 0;
+/* Set checkbox's label apart from the next item */
+.wp-toolbar-compact > .wp-check:not(:last-child) {
+  margin-inline-end: var(--wp-space-2xs);
 }
 
-.wp-toolbar > .wp-check,
-.wp-details-actions > .wp-check {
-  padding-block: calc((var(--wp-control-height-sm) - 1.5em) / 2);
+.wp-toolbar > :where(input[type="search"], select) {
+  min-width: 0;
 }

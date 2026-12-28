@@ -42,7 +42,6 @@
   font-size: var(--wp-font-size-sm);
   font-weight: 600;
   color: var(--wp-text-subtle);
-  border-bottom-color: var(--wp-border-strong);
 }
 
 .wp-table img {
@@ -71,6 +70,11 @@
   background: var(--wp-sunken-bg);
 }
 
+/* Keep text off the edge of the tint */
+.wp-table-flush > * > tr[data-wp-detail] > td {
+  padding-inline: var(--wp-space-sm);
+}
+
 .wp-table .wp-table-empty {
   padding: var(--wp-space-xl);
   text-align: center;
@@ -87,6 +91,19 @@
   color: inherit;
   text-align: inherit;
   text-decoration: none;
+}
+
+/* Taller click area */
+.wp-sort::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--wp-space-xs)) 0;
+}
+
+@media (pointer: coarse) {
+  .wp-sort::before {
+    inset-block: min(0px, (100% - var(--wp-tap-size)) / 2);
+  }
 }
 
 .wp-sort:hover {
@@ -178,6 +195,16 @@ th[aria-sort="descending"] .wp-sort::after {
   background-color: var(--wp-card-bg);
   border: 1px solid var(--wp-border);
   border-radius: var(--wp-radius);
+}
+
+/* Line text up with rows and details */
+.wp-table-card > .wp-table > * > tr > :first-child,
+.wp-table-card > .wp-table > caption {
+  padding-inline-start: var(--wp-space-md);
+}
+
+.wp-table-card > .wp-table > * > tr > :last-child {
+  padding-inline-end: var(--wp-space-md);
 }
 
 .wp-table-card

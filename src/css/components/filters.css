@@ -4,7 +4,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: var(--wp-space-sm) var(--wp-space-md);
+  gap: var(--wp-space-md);
 }
 
 .wp-filters > .wp-field {

@@ -55,3 +55,14 @@
   color: var(--wp-text);
   background: color-mix(in srgb, currentColor 12%, transparent);
 }
+
+.wp-field-remove:disabled,
+.wp-tag-remove:disabled,
+.wp-dialog-close:disabled,
+.wp-toast-close:disabled,
+.wp-notice-close:disabled {
+  color: var(--wp-text-subtle);
+  background: none;
+  opacity: 0.4;
+  cursor: not-allowed;
+}

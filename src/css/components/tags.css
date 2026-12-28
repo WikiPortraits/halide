@@ -27,6 +27,10 @@
 a.wp-tag,
 button.wp-tag {
   border-color: var(--wp-border-strong);
+  transition:
+    background-color var(--wp-duration),
+    border-color var(--wp-duration),
+    color var(--wp-duration);
 }
 
 /* Separate rule, so browsers without :has() keep the one above */
@@ -128,6 +132,12 @@ button.wp-tag:disabled {
   cursor: not-allowed;
 }
 
+.wp-tag-input:has(> input:disabled) .wp-tag {
+  color: var(--wp-text-subtle);
+  background: none;
+  border-color: var(--wp-border);
+}
+
 /* Small box, for an input with .wp-input-sm */
 .wp-tag-input:has(> .wp-input-sm) {
   min-height: var(--wp-control-height-sm);
@@ -150,5 +160,10 @@ button.wp-tag:disabled {
   .wp-tags,
   .wp-tag-input {
     gap: var(--wp-space-xs);
+  }
+
+  a.wp-tag,
+  button.wp-tag {
+    min-height: var(--wp-control-height-sm);
   }
 }

@@ -9,6 +9,7 @@
   overflow-wrap: anywhere;
   color: var(--wp-text-subtle);
   background: var(--wp-hover-bg);
+  background: color-mix(in srgb, currentColor 10%, transparent);
   border: 1px solid transparent;
   border-radius: var(--wp-radius);
 }
@@ -32,6 +33,7 @@
 
 a.wp-badge {
   text-decoration: none;
+  border-color: color-mix(in srgb, currentColor 40%, transparent);
 }
 
 a.wp-badge:hover {
@@ -42,7 +44,7 @@ a.wp-badge:hover {
   display: inline-block;
   width: 0.5rem;
   height: 0.5rem;
-  margin-inline-end: 0.375rem; /* 6px */
+  margin-inline-end: var(--wp-space-xs);
   vertical-align: middle;
   background: var(--wp-success);
   border: 2px solid var(--wp-success);
@@ -50,8 +52,8 @@ a.wp-badge:hover {
 }
 
 .wp-dot-info {
-  background: var(--wp-link);
-  border-color: var(--wp-link);
+  background: var(--wp-link-hover);
+  border-color: var(--wp-link-hover);
 }
 
 .wp-dot-pending {

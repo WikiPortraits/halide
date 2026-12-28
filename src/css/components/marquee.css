@@ -20,7 +20,7 @@
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: center;
-  gap: var(--wp-space-xs) var(--wp-marquee-gap);
+  gap: var(--wp-marquee-gap);
   margin: 0;
   padding: 0;
   list-style: none;

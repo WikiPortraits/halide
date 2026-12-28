@@ -49,7 +49,7 @@
   inset: calc((2rem - var(--wp-tap-size)) / 2);
 }
 
-.wp-notice > :has(+ .wp-notice-close) {
+.wp-notice > :has(+ :is(.wp-notice-close, .wp-actions)) {
   margin-bottom: 0;
 }
 

@@ -8,19 +8,19 @@
 
 /* Rail for current link marker */
 .wp-toc > :is(ol, ul) {
-  border-inline-start: 2px solid var(--wp-border);
+  border-inline-start: 1px solid var(--wp-border);
 }
 
 .wp-toc a {
   display: flex;
   gap: var(--wp-space-sm);
-  margin-inline-start: -2px;
+  margin-inline-start: -1px;
   padding: var(--wp-space-xs) var(--wp-space-md);
   line-height: 1.3;
   color: var(--wp-text-subtle);
   text-decoration: none;
   overflow-wrap: anywhere;
-  border-inline-start: 2px solid transparent;
+  border-inline-start: 3px solid transparent;
 }
 
 .wp-toc li li > a {

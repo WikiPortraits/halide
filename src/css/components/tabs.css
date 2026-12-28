@@ -19,6 +19,9 @@
   border-bottom: 2px solid transparent;
   border-radius: var(--wp-radius) var(--wp-radius) 0 0;
   cursor: pointer;
+  transition:
+    background-color var(--wp-duration),
+    color var(--wp-duration);
 }
 
 .wp-tabs [role="tab"]:not([aria-selected="true"]):hover {

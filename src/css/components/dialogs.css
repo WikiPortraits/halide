@@ -119,7 +119,7 @@
 .wp-dialog-close {
   width: var(--wp-control-height);
   height: var(--wp-control-height);
-  margin-inline-end: calc(-1 * var(--wp-space-xs));
+  margin-inline-end: calc(-1 * var(--wp-space-sm));
 }
 
 /* Extend taps to 44px */

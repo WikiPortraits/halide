@@ -18,7 +18,8 @@
   .wp-notice,
   .wp-details,
   .wp-code,
-  .wp-code-wrap
+  .wp-code-wrap,
+  .wp-prose
 ) {
   margin-block: 0 var(--wp-space-md);
 }
@@ -172,6 +173,10 @@ summary.wp-section-head::-webkit-details-marker {
   display: none;
 }
 
+details:not([open]) > summary.wp-section-head {
+  margin-bottom: 0;
+}
+
 /* Full-width sections whose content lines up with .wp-page */
 .wp-container {
   width: 100%;
@@ -192,6 +197,10 @@ summary.wp-section-head::-webkit-details-marker {
 
 /* No border under the header's own */
 main > .wp-section-alt:first-child {
+  border-block-start: 0;
+}
+
+:is(.wp-band, .wp-section-alt) + .wp-section-alt {
   border-block-start: 0;
 }
 

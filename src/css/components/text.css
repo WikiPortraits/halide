@@ -101,8 +101,12 @@
   margin: 0 0 var(--wp-space-xs);
 }
 
-.wp-prose :is(.wp-notice, .wp-code, .wp-code-wrap) {
+.wp-prose :where(.wp-notice, .wp-code, .wp-code-wrap) {
   margin-block: var(--wp-space-lg);
+}
+
+.wp-prose :is(h2, h3, h4) + * {
+  margin-top: 0;
 }
 
 .wp-prose > :first-child,

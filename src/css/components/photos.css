@@ -17,14 +17,12 @@
   --wp-photo-min: 19rem;
   --wp-photo-ratio: 5 / 4;
   --wp-photo-gap: var(--wp-space-md);
-  row-gap: var(--wp-space-xl);
 }
 
 @media (max-width: 760px) {
   .wp-photos-lg {
     --wp-photo-ratio: 1;
     --wp-photo-gap: var(--wp-space-sm);
-    row-gap: var(--wp-space-md);
   }
 }
 

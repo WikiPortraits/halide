@@ -13,9 +13,13 @@
   text-wrap: balance;
 }
 
-/* Less padding for a card inside a card */
-.wp-card .wp-card {
+/* Less padding for a card inside a card or details */
+:is(.wp-card, .wp-details-body) .wp-card {
   --wp-card-padding: var(--wp-space-md);
+}
+
+.wp-card :where(.wp-card-alt) {
+  border-color: transparent;
 }
 
 /* Same breakpoint as header-footer.css */
@@ -24,7 +28,7 @@
     --wp-card-padding: var(--wp-space-md);
   }
 
-  .wp-card .wp-card {
+  :is(.wp-card, .wp-details-body) .wp-card {
     --wp-card-padding: var(--wp-space-sm);
   }
 }
@@ -54,7 +58,9 @@ fieldset.wp-card {
   margin-inline: 0;
 }
 
+/* Line the legend's text up with the fields */
 fieldset.wp-card > legend {
+  margin-inline-start: calc(-1 * var(--wp-space-2xs));
   padding-inline: var(--wp-space-2xs);
   font-weight: 600;
 }
@@ -109,6 +115,7 @@ a.wp-card:hover {
     .wp-dialog-body,
     .wp-notice,
     .wp-band,
+    .wp-prose,
     .wp-trim
   )
   > :is(:last-child, :nth-last-child(1 of :not([hidden]))) {
@@ -121,7 +128,11 @@ a.wp-card:hover {
     .wp-dl dd,
     .wp-rows > li,
     .wp-grid > li,
-    .wp-media-body
+    .wp-grid > div,
+    .wp-split > div,
+    .wp-stack > div,
+    .wp-media-body,
+    [role="tabpanel"]
   )
   > :last-child {
   margin-bottom: 0;
@@ -173,4 +184,8 @@ a.wp-card:hover {
 .wp-card-foot {
   margin-top: auto;
   padding-top: var(--wp-space-md);
+}
+
+.wp-card > :has(+ .wp-card-foot) {
+  margin-bottom: 0;
 }

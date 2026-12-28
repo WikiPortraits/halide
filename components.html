@@ -461,9 +461,8 @@
                     <td><code>#ececec</code></td>
                     <td><code>#292929</code></td>
                     <td>
-                      Background of hovered buttons, rows, and choice tiles, and
-                      of default badges. A step darker than cards, or a step
-                      lighter in dark mode.
+                      Background of hovered buttons, rows, and choice tiles. A
+                      step darker than cards, or a step lighter in dark mode.
                     </td>
                   </tr>
                   <tr>
@@ -1504,10 +1503,8 @@
                 <td>
                   <p>
                     Makes the header a full-height sidebar on the left (right in
-                    RTL languages). The last link group sits at the bottom, and
-                    the sidebar scrolls when its links are taller than the
-                    window. At 960px or less, it becomes a top bar with a menu
-                    button.
+                    RTL languages). The last link group sits at the bottom. At
+                    960px or less, it becomes a top bar with a menu button.
                   </p>
                   <div class="demo narrow-demo">
                     <iframe
@@ -1688,9 +1685,7 @@
                     under the header. Its content lines up with
                     <code>.wp-page</code>. Put it in a <code>main</code> without
                     <code>.wp-page</code>, and put the page's content after it
-                    in a <code>div.wp-page</code>. A band with a
-                    <code>.wp-page-head</code> in it has more padding above and
-                    below.
+                    in a <code>div.wp-page</code>.
                   </p>
                   <p>
                     It also works as a class on <code>.wp-filters</code>,
@@ -1789,8 +1784,7 @@
                 <th scope="row"><code>.wp-page-head</code></th>
                 <td>
                   Wrap the <code>h1</code> and intro paragraph in a
-                  <code>div</code>. Halide centers the actions beside them and
-                  moves them below when space runs out. Use
+                  <code>div</code>. The actions go after it. Use
                   <code>.wp-title-xl</code> for a wider title area and a larger
                   intro on wide screens.
                 </td>
@@ -1831,10 +1825,7 @@
 
           <section id="cards" data-keywords="panel grid">
             <h2>Cards</h2>
-            <p>
-              A panel with a thin border, on its own or in a grid. Its headings
-              wrap into lines of similar length.
-            </p>
+            <p>A panel with a thin border, on its own or in a grid.</p>
             <div class="demo specimens">
               <figure class="specimen specimen-block">
                 <div class="wp-card" data-markup>
@@ -1955,13 +1946,12 @@
             <table class="wp-table spec">
               <tr>
                 <th scope="row"><code>a.wp-card</code></th>
-                <td>Linked card with a link-color border on hover</td>
+                <td>A card as a link</td>
               </tr>
               <tr>
                 <th scope="row"><code>.wp-card-selected</code></th>
                 <td>
-                  Link-color border and ring for a selected card. Toggle the
-                  class in your own code.
+                  Marks a selected card. Toggle the class in your own code.
                 </td>
               </tr>
               <tr>
@@ -2324,9 +2314,8 @@
                   opening in a new tab. Screen readers read the icon as "opens
                   in a new tab". It goes on the link itself (including a
                   <code>.wp-button</code>, a <code>.wp-tag</code>, or a menu
-                  link). In a <code>.wp-rows</code> link the icon moves to the
-                  row's end, and a <code>.wp-photo</code> shows no icon but
-                  keeps the screen-reader text.
+                  link). A <code>.wp-photo</code> shows no icon but keeps the
+                  screen-reader text.
                 </td>
               </tr>
               <tr>
@@ -2509,9 +2498,9 @@
                 <th scope="row"><code>.wp-details</code></th>
                 <td>
                   Bordered box. On a <code>details</code>, it opens and closes
-                  from its <code>summary</code>, which shows an arrow. To start
-                  open, add <code>open</code>. If the box needs a heading, put
-                  an <code>h2</code> to <code>h6</code> in the
+                  from its <code>summary</code>. To start open, add
+                  <code>open</code>. If the box needs a heading, put an
+                  <code>h2</code> to <code>h6</code> in the
                   <code>summary</code>.
                 </td>
               </tr>
@@ -2564,7 +2553,7 @@
           <section id="code" data-keywords="pre snippet">
             <h2>Code</h2>
             <p>
-              Inline <code>code</code> has a gray background. For a block of
+              Inline <code>code</code> needs no class. For a block of
               preformatted text, such as commands, code, or output, use
               <code>.wp-code</code>, with an optional copy button.
             </p>
@@ -2588,25 +2577,18 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
             <table class="wp-table spec">
               <tr>
                 <th scope="row"><code>code</code></th>
-                <td>
-                  Inline code, with a gray background. Long strings wrap at any
-                  character.
-                </td>
+                <td>Inline code</td>
               </tr>
               <tr>
                 <th scope="row"><code>.wp-code</code></th>
-                <td>
-                  Block of preformatted text on a sunken background, usually a
-                  <code>pre</code>. Long lines wrap.
-                </td>
+                <td>Block of preformatted text, usually a <code>pre</code></td>
               </tr>
               <tr>
                 <th scope="row"><code>.wp-code-wrap</code></th>
                 <td>
                   To add a copy button in the block's corner, put the block and
                   a <code>.wp-button</code> with a short label, such as Copy, in
-                  a <code>.wp-code-wrap</code>. The first lines of text leave
-                  room for the button. The button is hidden when printing.
+                  a <code>.wp-code-wrap</code>.
                 </td>
               </tr>
               <tr>
@@ -2763,8 +2745,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               <tr>
                 <th scope="row"><code>.wp-button-quiet</code></th>
                 <td>
-                  Button for row actions and toolbars, with a background only on
-                  hover
+                  Button with no border or fill, for row actions and toolbars
                 </td>
               </tr>
               <tr>
@@ -3098,9 +3079,9 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   <code>.wp-actions</code> <code>.wp-push-start</code>
                 </th>
                 <td>
-                  A row of buttons, with a top margin when it follows something.
-                  To keep one button at the start and push the rest to the end,
-                  add <code>.wp-push-start</code> to that button.
+                  A row of buttons. To keep one button at the start and push the
+                  rest to the end, add <code>.wp-push-start</code> to that
+                  button.
                 </td>
               </tr>
               <tr>
@@ -3447,9 +3428,8 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   A button at the end of an input, such as search or clear. Wrap
                   both in <code>.wp-input-wrap</code>, give the button an
                   <code>aria-label</code>, and handle its click in your own
-                  code. While the button is <code>hidden</code>, the input uses
-                  the full width. For a combobox, put
-                  <code>.wp-input-wrap</code> on the <code>.wp-combo</code>.
+                  code. For a combobox, put <code>.wp-input-wrap</code> on the
+                  <code>.wp-combo</code>.
                 </td>
               </tr>
               <tr>
@@ -4033,8 +4013,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               <tr>
                 <th scope="row"><code>.wp-combo-list</code></th>
                 <td>
-                  The <code>ul</code>, as wide as the <code>.wp-combo</code>. A
-                  long list scrolls.
+                  The <code>ul</code>, as wide as the <code>.wp-combo</code>.
                 </td>
               </tr>
               <tr>
@@ -4047,8 +4026,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 </th>
                 <td>
                   A row. <code>aria-selected="true"</code> highlights it.
-                  <code>.wp-combo-action</code> marks a command row and colors
-                  its label like a link.
+                  <code>.wp-combo-action</code> marks a command row.
                 </td>
               </tr>
               <tr>
@@ -4190,7 +4168,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               </tr>
               <tr>
                 <th scope="row"><code>a.wp-badge</code></th>
-                <td>A badge as a link, outlined on hover</td>
+                <td>A badge as a link</td>
               </tr>
               <tr>
                 <th scope="row">
@@ -4429,10 +4407,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               </tr>
               <tr>
                 <th scope="row"><code>.wp-spinner</code></th>
-                <td>
-                  A spinning ring the size of the text around it, in the text
-                  color. It stays still for users who prefer reduced motion.
-                </td>
+                <td>A spinning ring the size of the text around it</td>
               </tr>
               <tr>
                 <th scope="row"><code>.wp-busy-region</code></th>
@@ -4448,8 +4423,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <td>
                   Holder for a <code>.wp-loading</code> message. Put it directly
                   inside a <code>.wp-busy-region</code>. It appears only while
-                  the region is busy, and the message stays in view while the
-                  page scrolls.
+                  the region is busy.
                 </td>
               </tr>
             </table>
@@ -5128,9 +5102,8 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               <tr>
                 <th scope="row"><code>.wp-photo-toggle</code></th>
                 <td>
-                  32px button in the tile's top left corner, or top right in
-                  right-to-left text. Give it an <code>aria-label</code> that
-                  names the photo. On touch screens, its tap area grows to 44px.
+                  Round button in the tile's top corner. Give it an
+                  <code>aria-label</code> that names the photo.
                 </td>
               </tr>
               <tr>
@@ -5227,7 +5200,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
             <p>
               For linked logos, add
               <code>.wp-logos</code>. This sets the logos to one height in
-              grayscale. On hover or focus, they show at full opacity.
+              grayscale.
             </p>
             <div class="demo">
               <div
@@ -5573,8 +5546,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <th scope="row"><code>.wp-tag-input</code></th>
                 <td>
                   A field that holds tags and a text input in one box. Put the
-                  <code>.wp-tags</code> list first and the input after it. The
-                  input's placeholder shows only while the box has no tags. To
+                  <code>.wp-tags</code> list first and the input after it. To
                   add and remove tags, call <code>wpTagInput()</code> or use
                   your own code. For a combobox, add <code>.wp-combo</code> to
                   the box. For a small box that matches small fields, put
@@ -6030,8 +6002,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <td>
                   On a <code>dl</code>, a row of boxes, one for each
                   <code>div</code>, with the <code>dt</code> as a small label
-                  above a large number in the <code>dd</code>. Boxes share the
-                  width and are at least 8rem wide.
+                  above a large number in the <code>dd</code>.
                 </td>
               </tr>
               <tr>
@@ -6293,8 +6264,8 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               <tr>
                 <th scope="row"><code>caption</code></th>
                 <td>
-                  The table's title, shown in bold above the first column. To
-                  hide it from view and keep it for screen readers, add
+                  The table's title. To hide it from view and keep it for screen
+                  readers, add
                   <code>.wp-visually-hidden</code>.
                 </td>
               </tr>
@@ -6592,11 +6563,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               </tr>
               <tr>
                 <th scope="row"><code>.wp-field-applied</code></th>
-                <td>
-                  On a <code>.wp-field</code>, marks an active filter. Its label
-                  turns link color with a dot after it, and its input gets a
-                  link-color border.
-                </td>
+                <td>On a <code>.wp-field</code>, marks an active filter.</td>
               </tr>
             </table>
           </section>
@@ -6662,7 +6629,6 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <td>
                   Row of controls. Search fields and selects placed directly
                   inside can shrink to fit.
-                  <code>.wp-check</code> items line up with small buttons.
                 </td>
               </tr>
               <tr>
@@ -6756,21 +6722,17 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <td>
                   On a <code>nav</code>, a centered row of page links. Make each
                   one a link or button with <code>.wp-button</code> and
-                  <code>.wp-button-sm</code>. Inside the pager they are at least
-                  as wide as a small button is tall, and at least 44px tall on
-                  touch screens.
+                  <code>.wp-button-sm</code>.
                 </td>
               </tr>
               <tr>
                 <th scope="row"><code>aria-current="page"</code></th>
-                <td>
-                  Marks the current page and makes its button look pressed
-                </td>
+                <td>Marks the current page</td>
               </tr>
               <tr>
                 <th scope="row"><code>.wp-pager-gap</code></th>
                 <td>
-                  Ellipsis in gray for skipped pages. Give it
+                  Ellipsis for skipped pages. Give it
                   <code>aria-hidden="true"</code>.
                 </td>
               </tr>
@@ -6928,8 +6890,7 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <th scope="row"><code>aria-current="step"</code></th>
                 <td>
                   Marks the current step, on its <code>li</code> or on the link
-                  inside it. Its number is filled with the link color and its
-                  name is bold.
+                  inside it.
                 </td>
               </tr>
               <tr>
@@ -7082,11 +7043,10 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <td>
                   Dialog box, 35rem wide, or 48rem with
                   <code>.wp-dialog-wide</code>. Give it an
-                  <code>aria-labelledby</code> with its title's ID. The page
-                  behind it can't scroll while it's open. With the script, a
-                  click on the backdrop closes it. Focus starts on the first
-                  control, usually the close button. To start it on a field,
-                  give that field <code>autofocus</code>.
+                  <code>aria-labelledby</code> with its title's ID. With the
+                  script, a click on the backdrop closes it. Focus starts on the
+                  first control, usually the close button. To start it on a
+                  field, give that field <code>autofocus</code>.
                 </td>
               </tr>
               <tr>
@@ -7218,11 +7178,9 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               <code>&lt;span&gt;</code> with a link in the middle of its text.
             </p>
             <p>
-              A toast closes after four seconds. Hovering or focusing it stops
-              the timer, which restarts once the pointer and focus have both
-              left. An error toast or a toast with a link stays until the user
-              closes it. A toast replaces an open one with the same message and
-              color.
+              A toast closes after four seconds. An error toast or a toast with
+              a link stays until the user closes it. A toast replaces an open
+              one with the same message and color.
             </p>
             <h3>Reference</h3>
             <table class="wp-table spec">

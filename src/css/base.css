@@ -153,6 +153,11 @@
     font-weight: 600;
     color: var(--wp-text-subtle);
     text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  :where(p.wp-label) {
+    margin-bottom: var(--wp-space-2xs);
   }
 
   .wp-push-start {
