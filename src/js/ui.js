@@ -113,7 +113,7 @@
 
   // Dialogs
   // * data-wp-dialog="id" opens that dialog
-  // * data-wp-dialog-close or a backdrop click closes it
+  // * data-wp-dialog-close, .wp-dialog-close, or a backdrop click closes it
   // * data-wp-dialog-static on the dialog ignores backdrop clicks and Escape
   // * data-wp-dialog-static="backdrop" ignores backdrop clicks only
   // * data-wp-dialog-locked on the dialog keeps it open
@@ -148,7 +148,7 @@
       }
       return;
     }
-    const closer = e.target.closest("[data-wp-dialog-close]");
+    const closer = e.target.closest("[data-wp-dialog-close], .wp-dialog-close");
     if (closer) {
       const dialog = closer.closest("dialog");
       if (!dialog) return;

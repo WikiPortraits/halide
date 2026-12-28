@@ -81,7 +81,8 @@ wpMarkCurrentPage();</code></pre>
           </li>
           <li>
             <code>data-wp-dialog-close</code>: on a button, closes the dialog
-            it's in
+            it's in. A <code>.wp-dialog-close</code> button closes it without
+            the attribute.
           </li>
           <li>
             <code>data-wp-dialog-static</code>: on a dialog, blocks backdrop
@@ -111,8 +112,7 @@ wpMarkCurrentPage();</code></pre>
     <tr>
       <th scope="row"><code>wp-dialog-close</code> event</th>
       <td>
-        Fires on the dialog before a
-        <code>data-wp-dialog-close</code> button, a backdrop click, or Escape
+        Fires on the dialog before a close button, a backdrop click, or Escape
         closes it. <code>detail.trigger</code> is <code>"button"</code>,
         <code>"backdrop"</code>, or <code>"escape"</code>. To keep the dialog
         open, call <code>preventDefault()</code>, then close it yourself with
