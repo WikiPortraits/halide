@@ -115,11 +115,11 @@
     display: none !important;
   }
 
-  .wp-subtle {
+  .wp-text-subtle {
     color: var(--wp-text-subtle);
   }
 
-  .wp-text-danger {
+  .wp-text-error {
     color: var(--wp-danger);
   }
 

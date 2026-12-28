@@ -9,7 +9,7 @@
     --wp-current: var(--wp-bar-current);
   }
 
-  :where(.wp-header, .wp-footer) :is(.wp-label, .wp-subtle) {
+  :where(.wp-header, .wp-footer) :is(.wp-label, .wp-text-subtle) {
     color: var(--wp-bar-text-subtle);
   }
 
@@ -57,12 +57,12 @@
   .wp-brand-logo {
     display: inline-flex;
     flex: none;
-    width: var(--wp-logo-size);
-    height: var(--wp-logo-size);
-    padding: var(--wp-logo-padding);
-    color: var(--wp-logo-color);
-    background: var(--wp-logo-bg);
-    border-radius: var(--wp-logo-radius);
+    width: var(--wp-brand-logo-size);
+    height: var(--wp-brand-logo-size);
+    padding: var(--wp-brand-logo-padding);
+    color: var(--wp-brand-logo-color);
+    background: var(--wp-brand-logo-bg);
+    border-radius: var(--wp-brand-logo-radius);
   }
 
   .wp-brand-logo img,

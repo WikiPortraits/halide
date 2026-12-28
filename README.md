@@ -29,15 +29,12 @@ Serve the package's `dist` folder at a path like `/halide`.
 
 ### Page head
 
-Add the four stylesheets, your own stylesheet, and the Halide script to the page head in this order. The example serves `dist` at `/halide`.
+Add the Halide stylesheet, your own stylesheet, and the Halide script to the page head in this order. The example serves `dist` at `/halide`.
 
 <!-- prettier-ignore -->
 ```html
 <meta>
-<link rel="stylesheet" href="/halide/css/tokens.css">
-<link rel="stylesheet" href="/halide/css/base.css">
-<link rel="stylesheet" href="/halide/css/components.css">
-<link rel="stylesheet" href="/halide/css/header-footer.css">
+<link rel="stylesheet" href="/halide/css/halide.css">
 <link rel="stylesheet" href="/css/site.css">
 <script src="/halide/js/ui.js" defer></script>
 ```
@@ -48,6 +45,6 @@ Halide draws its icons with `data:` URLs. If your site sends a `Content-Security
 
 The source files are in `src`. Run `npm run build` to create `dist` (the folder published on npm).
 
-`src/css/components.css` lists the files in `src/css/components` (one per component). The build script joins them into `dist/css/components.css`.
+`src/css/components.css` lists the files in `src/css/components` (one per component). The build script joins them into `dist/css/components.css`, and joins that file with `tokens.css`, `base.css`, and `header-footer.css` into `dist/css/halide.css`.
 
 `docs/components.html` lists the files in `docs/components` (one per documentation page). The build script joins them into `components.html`.

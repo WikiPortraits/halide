@@ -36,11 +36,11 @@
     --wp-on-brand-green: #ffffff;
 
     /* Header logo */
-    --wp-logo-size: 40px;
-    --wp-logo-bg: #ffffff;
-    --wp-logo-color: #000000;
-    --wp-logo-radius: 50%;
-    --wp-logo-padding: 3px;
+    --wp-brand-logo-size: 40px;
+    --wp-brand-logo-bg: #ffffff;
+    --wp-brand-logo-color: #000000;
+    --wp-brand-logo-radius: 50%;
+    --wp-brand-logo-padding: 3px;
 
     --wp-black: var(--wp-text);
     --wp-black-hover: #000000;

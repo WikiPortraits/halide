@@ -68,10 +68,7 @@ function showNarrowHeader() {
   }
   narrowHeader.srcdoc =
     '<!doctype html><html lang="en" class="wp-js"><head><meta charset="utf-8">' +
-    '<link rel="stylesheet" href="dist/css/tokens.css">' +
-    '<link rel="stylesheet" href="dist/css/base.css">' +
-    '<link rel="stylesheet" href="dist/css/components.css">' +
-    '<link rel="stylesheet" href="dist/css/header-footer.css">' +
+    '<link rel="stylesheet" href="dist/css/halide.css">' +
     "<style>html{overflow:hidden;scrollbar-gutter:auto}" +
     "body{min-height:0;background:none}" +
     ".wp-header{border-radius:var(--wp-radius)}</style>" +

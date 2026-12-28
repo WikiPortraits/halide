@@ -500,7 +500,7 @@ wpSortable(results.querySelector("table"));</code></pre>
       </td>
     </tr>
     <tr>
-      <th scope="row"><code>td[data-wp-value]</code></th>
+      <th scope="row"><code>td[data-wp-sort-value]</code></th>
       <td>Value a cell sorts by, instead of its text</td>
     </tr>
     <tr>
@@ -523,13 +523,14 @@ wpSortable(results.querySelector("table"));</code></pre>
     </tr>
     <tr>
       <th scope="row">
-        <code>data-wp-large</code> <code>data-wp-caption</code>
+        <code>data-wp-lightbox-large</code>
+        <code>data-wp-lightbox-caption</code>
       </th>
       <td>
-        On a lightbox link, <code>data-wp-large</code> is the image to show
-        instead of the <code>href</code>, and the <code>href</code> becomes a
-        "View on" link after the caption, unless the two are the same address.
-        <code>data-wp-caption</code> overrides the text from
+        On a lightbox link, <code>data-wp-lightbox-large</code> is the image to
+        show instead of the <code>href</code>, and the <code>href</code> becomes
+        a "View on" link after the caption, unless the two are the same address.
+        <code>data-wp-lightbox-caption</code> overrides the text from
         <code>.wp-photo-caption</code> or <code>.wp-photo-label</code>. See
         <a href="#photos">Photos / Lightboxes</a>.
       </td>

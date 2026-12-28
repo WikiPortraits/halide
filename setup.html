@@ -14,10 +14,7 @@
       type="image/svg+xml"
       href="dist/img/wikiportraits-logo.svg"
     />
-    <link rel="stylesheet" href="dist/css/tokens.css" />
-    <link rel="stylesheet" href="dist/css/base.css" />
-    <link rel="stylesheet" href="dist/css/components.css" />
-    <link rel="stylesheet" href="dist/css/header-footer.css" />
+    <link rel="stylesheet" href="dist/css/halide.css" />
     <script src="dist/js/ui.js" defer></script>
     <link rel="stylesheet" href="docs.css" />
     <script src="docs.js" defer></script>
@@ -140,14 +137,11 @@ await cp('node_modules/@wikiportraits/halide/dist', 'dist/halide', { recursive: 
           <section id="head">
             <h2>Page head</h2>
             <p>
-              Link the four stylesheets in the order below, followed by your
-              site's own stylesheet.
+              Link the Halide stylesheet, followed by your site's own
+              stylesheet.
             </p>
             <pre class="wp-code"><code>&lt;meta ...&gt;
-&lt;link rel="stylesheet" href="/halide/css/tokens.css"&gt;
-&lt;link rel="stylesheet" href="/halide/css/base.css"&gt;
-&lt;link rel="stylesheet" href="/halide/css/components.css"&gt;
-&lt;link rel="stylesheet" href="/halide/css/header-footer.css"&gt;
+&lt;link rel="stylesheet" href="/halide/css/halide.css"&gt;
 &lt;link rel="stylesheet" href="/css/site.css"&gt;
 &lt;script src="/halide/js/ui.js" defer&gt;&lt;/script&gt;
 ...</code></pre>
@@ -170,10 +164,7 @@ await cp('node_modules/@wikiportraits/halide/dist', 'dist/halide', { recursive: 
     &lt;meta charset="UTF-8"&gt;
     &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
     &lt;title&gt;Events&lt;/title&gt;
-    &lt;link rel="stylesheet" href="/halide/css/tokens.css"&gt;
-    &lt;link rel="stylesheet" href="/halide/css/base.css"&gt;
-    &lt;link rel="stylesheet" href="/halide/css/components.css"&gt;
-    &lt;link rel="stylesheet" href="/halide/css/header-footer.css"&gt;
+    &lt;link rel="stylesheet" href="/halide/css/halide.css"&gt;
     &lt;link rel="stylesheet" href="/css/site.css"&gt;
     &lt;script src="/halide/js/ui.js" defer&gt;&lt;/script&gt;
   &lt;/head&gt;
@@ -226,6 +217,10 @@ await cp('node_modules/@wikiportraits/halide/dist', 'dist/halide', { recursive: 
             <p>The package's <code>dist</code> folder holds:</p>
             <ul>
               <li>
+                <code>css/halide.css</code>: the four stylesheets below in one
+                file
+              </li>
+              <li>
                 <code>css/tokens.css</code>: colors, type, spacing, and sizes
               </li>
               <li>
@@ -245,6 +240,10 @@ await cp('node_modules/@wikiportraits/halide/dist', 'dist/halide', { recursive: 
                 <code>img/wikiportraits-logo.svg</code>: WikiPortraits logo
               </li>
             </ul>
+            <p>
+              To leave a stylesheet out, link the others in the order above in
+              place of <code>halide.css</code>.
+            </p>
             <p>
               Classes start with <code>wp-</code> and custom properties with
               <code>--wp-</code>.

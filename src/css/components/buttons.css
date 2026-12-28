@@ -55,24 +55,24 @@
   border-color: var(--wp-black-hover);
 }
 
-.wp-button-blue {
+.wp-button-brand-blue {
   color: var(--wp-on-brand-blue);
   background: var(--wp-brand-blue);
   border-color: var(--wp-brand-blue);
 }
 
-.wp-button-blue:hover {
+.wp-button-brand-blue:hover {
   background: var(--wp-brand-blue-hover);
   border-color: var(--wp-brand-blue-hover);
 }
 
-.wp-button-green {
+.wp-button-brand-green {
   color: var(--wp-on-brand-green);
   background: var(--wp-brand-green);
   border-color: var(--wp-brand-green);
 }
 
-.wp-button-green:hover {
+.wp-button-brand-green:hover {
   background: var(--wp-brand-green-hover);
   border-color: var(--wp-brand-green-hover);
 }
@@ -80,8 +80,8 @@
 @media print {
   .wp-button-brand,
   .wp-button-black,
-  .wp-button-blue,
-  .wp-button-green,
+  .wp-button-brand-blue,
+  .wp-button-brand-green,
   .wp-button:is([aria-pressed="true"], [aria-current="page"]),
   .wp-tag[aria-pressed="true"] {
     print-color-adjust: exact;
@@ -200,11 +200,11 @@
   color: var(--wp-on-black);
 }
 
-.wp-button-blue[aria-busy="true"]::before {
+.wp-button-brand-blue[aria-busy="true"]::before {
   color: var(--wp-on-brand-blue);
 }
 
-.wp-button-green[aria-busy="true"]::before {
+.wp-button-brand-green[aria-busy="true"]::before {
   color: var(--wp-on-brand-green);
 }
 

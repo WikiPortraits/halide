@@ -33,6 +33,13 @@ function build() {
     "dist/css/components.css",
     "@layer wp {\n" + rules + "\n}\n",
   );
+
+  const sheets = ["tokens", "base", "components", "header-footer"].map(
+    function (name) {
+      return fs.readFileSync("dist/css/" + name + ".css", "utf8");
+    },
+  );
+  fs.writeFileSync("dist/css/halide.css", sheets.join("\n"));
 }
 
 // Builds components.html from docs/components.html and the subpages

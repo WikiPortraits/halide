@@ -15,7 +15,7 @@
           class="wp-photo"
           href="https://example.com/photos/1"
           data-wp-lightbox="demo"
-          data-wp-large="samples/pearl-earring.jpg"
+          data-wp-lightbox-large="samples/pearl-earring.jpg"
         >
           <img
             src="samples/pearl-earring.jpg"
@@ -34,7 +34,7 @@
           class="wp-photo"
           href="https://example.com/photos/2"
           data-wp-lightbox="demo"
-          data-wp-large="samples/mona-lisa.jpg"
+          data-wp-lightbox-large="samples/mona-lisa.jpg"
         >
           <img
             src="samples/mona-lisa.jpg"
@@ -53,7 +53,7 @@
           class="wp-photo"
           href="https://example.com/photos/3"
           data-wp-lightbox="demo"
-          data-wp-large="samples/ermine.jpg"
+          data-wp-lightbox-large="samples/ermine.jpg"
         >
           <img
             src="samples/ermine.jpg"
@@ -110,7 +110,7 @@
       </li>
     </ul>
   </div>
-  <p class="wp-text-sm wp-subtle">
+  <p class="wp-text-sm wp-text-subtle">
     Photos by William P. Gottlieb.
     <a href="sample.html">Browse the sample catalog</a>
   </p>
@@ -421,11 +421,12 @@
           The lightbox shows the image from the link's
           <code>href</code>, with the tile's caption under it, and gives the
           image the tile's alt text. If the link goes to a page about the photo,
-          put the image URL in <code>data-wp-large</code>. The caption then ends
-          with a "View on example.com" link to that page, which opens in a new
-          tab. The link is left out when <code>data-wp-large</code> and
-          <code>href</code> are the same address. To use a different caption,
-          set <code>data-wp-caption</code>.
+          put the image URL in <code>data-wp-lightbox-large</code>. The caption
+          then ends with a "View on example.com" link to that page, which opens
+          in a new tab. The link is left out when
+          <code>data-wp-lightbox-large</code> and <code>href</code> are the same
+          address. To use a different caption, set
+          <code>data-wp-lightbox-caption</code>.
         </p>
         <p>
           Users can move through the links in the same group with the Previous

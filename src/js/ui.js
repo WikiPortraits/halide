@@ -1177,7 +1177,7 @@
 
   // wpSortable(table) adds a sort button to each th[data-wp-sort]
   // Compares text (or numbers with data-wp-sort="number")
-  // A cell's data-wp-value stands in for its text
+  // A cell's data-wp-sort-value stands in for its text
   // A tr[data-wp-detail] stays under the row before it
   // A second call leaves the table as it is
   window.wpSortable = function (table) {
@@ -1206,8 +1206,8 @@
         });
         if (!cell) return "";
         const raw =
-          cell.dataset.wpValue !== undefined
-            ? cell.dataset.wpValue
+          cell.dataset.wpSortValue !== undefined
+            ? cell.dataset.wpSortValue
             : cell.textContent.trim();
         if (!asNumber) return raw;
         const plain = raw.replace(/,/g, "").replace("\u2212", "-");
@@ -1250,9 +1250,9 @@
   // a[data-wp-lightbox="group"] opens a dialog that steps through the group
   // Link attributes:
   // * href: fallback without the script
-  // * data-wp-large: image to show, href by default. The caption then ends
-  //   with a "View on" link to href, unless both are the same address
-  // * data-wp-caption: overrides the tile's caption or label
+  // * data-wp-lightbox-large: image to show, href by default. The caption
+  //   then ends with a "View on" link to href, unless both are the same address
+  // * data-wp-lightbox-caption: overrides the tile's caption or label
   // A tile's .wp-photo-toggle gets a copy that clicks the original
   let lightbox = null;
   let lightboxLinks = [];
@@ -1403,16 +1403,16 @@
     error.textContent = "";
     img.hidden = false;
     img.alt = thumb ? thumb.alt : "";
-    img.src = link.dataset.wpLarge || link.href;
+    img.src = link.dataset.wpLightboxLarge || link.href;
 
     const tile = link.closest(".wp-photos > li");
     const captionText =
-      link.dataset.wpCaption ||
+      link.dataset.wpLightboxCaption ||
       link.querySelector(".wp-photo-caption")?.textContent ||
       tile?.querySelector(".wp-photo-label")?.innerText.replace(/\s+/g, " ") ||
       "";
     caption.replaceChildren(captionText);
-    if (link.dataset.wpLarge && img.src !== link.href) {
+    if (link.dataset.wpLightboxLarge && img.src !== link.href) {
       if (captionText) caption.append(" · ");
       caption.append(
         make(
