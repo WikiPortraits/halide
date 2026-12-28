@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#1d1d1d" />
     <title>Setup - Halide UI</title>
     <meta
@@ -140,7 +141,12 @@ await cp('node_modules/@wikiportraits/halide/dist', 'dist/halide', { recursive: 
               Link the Halide stylesheet, followed by your site's own
               stylesheet.
             </p>
+            <p>
+              The <code>color-scheme</code> meta tag is optional. Without it,
+              the page is white in dark mode until the stylesheet loads.
+            </p>
             <pre class="wp-code"><code>&lt;meta ...&gt;
+&lt;meta name="color-scheme" content="light dark"&gt;
 &lt;link rel="stylesheet" href="/halide/css/halide.css"&gt;
 &lt;link rel="stylesheet" href="/css/site.css"&gt;
 &lt;script src="/halide/js/ui.js" defer&gt;&lt;/script&gt;
@@ -163,6 +169,7 @@ await cp('node_modules/@wikiportraits/halide/dist', 'dist/halide', { recursive: 
   &lt;head&gt;
     &lt;meta charset="UTF-8"&gt;
     &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;meta name="color-scheme" content="light dark"&gt;
     &lt;title&gt;Events&lt;/title&gt;
     &lt;link rel="stylesheet" href="/halide/css/halide.css"&gt;
     &lt;link rel="stylesheet" href="/css/site.css"&gt;

@@ -31,9 +31,12 @@ Serve the package's `dist` folder at a path like `/halide`.
 
 Add the Halide stylesheet, your own stylesheet, and the Halide script to the page head in this order. The example serves `dist` at `/halide`.
 
+The `color-scheme` meta tag should be used to indicate to the browser that the page supports both light and dark themes.
+
 <!-- prettier-ignore -->
 ```html
 <meta>
+<meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="/halide/css/halide.css">
 <link rel="stylesheet" href="/css/site.css">
 <script src="/halide/js/ui.js" defer></script>
