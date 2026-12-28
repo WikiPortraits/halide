@@ -1,34 +1,32 @@
 /* Stats */
 
 .wp-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1px;
-  overflow: hidden;
-  background: var(--wp-border);
-  border: 1px solid var(--wp-border);
-  border-radius: var(--wp-radius);
+  --wp-stats-min: 8rem;
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, var(--wp-stats-min)), 1fr)
+  );
+  gap: var(--wp-space-lg) var(--wp-space-2xl);
 }
 
 .wp-stats > div {
   position: relative;
-  flex: 1 1 8rem;
-  padding: var(--wp-space-sm) var(--wp-space-md);
   overflow-wrap: anywhere;
-  background: var(--wp-card-bg);
-  outline: 1px solid transparent;
 }
 
 .wp-stats dt {
   font-size: var(--wp-font-size-sm);
-  color: var(--wp-text-subtle);
+}
+
+.wp-stats :is(dt, .wp-stat-note) {
+  text-wrap: balance;
 }
 
 .wp-stats dd {
   margin: 0;
   font-size: var(--wp-font-size-xl);
   font-weight: 700;
-  font-variant-numeric: tabular-nums;
 }
 
 /* Line under the number, in a second dd */
@@ -38,20 +36,20 @@
   color: var(--wp-text-subtle);
 }
 
-.wp-stats dt > :is(a, button),
-.wp-stats dt > :is(a, button):hover {
+.wp-stats dt > :is(a, button) {
   color: inherit;
   text-decoration-line: none;
+}
+
+.wp-stats dt > :is(a, button):hover {
+  color: inherit;
+  text-decoration-line: underline;
 }
 
 .wp-stats dt > :is(a, button)::before {
   content: "";
   position: absolute;
   inset: 0;
-}
-
-.wp-stats > div:has(> dt > :is(a, button):hover) {
-  background: var(--wp-hover-bg);
 }
 
 .wp-stats dt > :is(a, button):focus-visible {
@@ -61,44 +59,60 @@
 
 .wp-stats dt > :is(a, button):focus-visible::before {
   outline: 2px solid var(--wp-focus-color);
-  outline-offset: -2px;
+  outline-offset: var(--wp-space-2xs);
+  border-radius: var(--wp-radius);
 }
 
-/* Inline stats (no boxes) */
+/* Boxes, which stretch to fill each row */
+
+.wp-stats-boxed {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  overflow: hidden;
+  background: var(--wp-border);
+  border: 1px solid var(--wp-border);
+  border-radius: var(--wp-radius);
+}
+
+.wp-stats-boxed > div {
+  flex: 1 1 var(--wp-stats-min);
+  padding: var(--wp-space-sm) var(--wp-space-md);
+  background: var(--wp-card-bg);
+  outline: 1px solid transparent;
+}
+
+.wp-stats-boxed > div:has(> dt > :is(a, button):hover) {
+  background: var(--wp-hover-bg);
+}
+
+.wp-stats-boxed dt > :is(a, button):hover {
+  text-decoration-line: none;
+}
+
+.wp-stats-boxed dt > :is(a, button):focus-visible::before {
+  outline-offset: -2px;
+  border-radius: 0;
+}
+
+/* Inline stats */
 
 .wp-stats-inline {
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--wp-space-xs) var(--wp-space-2xl);
-  overflow: visible;
-  background: none;
-  border: 0;
-  border-radius: 0;
 }
 
 .wp-stats-inline > div {
   display: flex;
-  flex: initial;
   flex-direction: row-reverse;
   align-items: baseline;
   gap: var(--wp-space-2xs);
-  padding: 0;
-  background: none;
 }
 
 .wp-stats-inline dt {
   font-size: inherit;
-}
-
-.wp-stats-inline > div:has(> dt > :is(a, button):hover) {
-  background: none;
-}
-
-.wp-stats-inline dt > :is(a, button):hover {
-  text-decoration-line: underline;
-}
-
-.wp-stats-inline dt > :is(a, button):focus-visible::before {
-  outline-offset: var(--wp-space-2xs);
-  border-radius: var(--wp-radius);
+  color: var(--wp-text-subtle);
 }
 
 @media (pointer: coarse) {
@@ -110,18 +124,21 @@
 /* Larger stats */
 .wp-stats-lg {
   --wp-stats-columns: 3;
-}
-
-/* Cap boxes per row with a basis just over 1/(columns + 1) */
-.wp-stats-lg > div {
-  display: flex;
-  flex-direction: column;
-  flex-basis: max(
+  /* Just over 1/(columns + 1) */
+  --wp-stats-min: max(
     min(10rem, 40%),
     100% / (var(--wp-stats-columns) + 1) + 1px
   );
-  padding: var(--wp-space-md);
+}
+
+.wp-stats-lg > div {
+  display: flex;
+  flex-direction: column;
   overflow-wrap: normal;
+}
+
+.wp-stats-lg.wp-stats-boxed > div {
+  padding: var(--wp-space-md);
 }
 
 .wp-stats-lg dt {
@@ -139,9 +156,6 @@
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
   gap: 0 var(--wp-space-md);
-  background: none;
-  border: 0;
-  border-radius: 0;
 }
 
 .wp-stats-rows > div {
@@ -151,16 +165,11 @@
   align-items: center;
   padding: var(--wp-space-sm) 0;
   overflow-wrap: normal;
-  background: none;
   border-top: 1px solid var(--wp-border);
 }
 
 .wp-stats-rows > div:last-child {
   padding-bottom: 0;
-}
-
-.wp-stats-rows dt {
-  text-wrap: balance;
 }
 
 .wp-stats-rows dd:not(.wp-stat-note) {

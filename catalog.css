@@ -265,8 +265,8 @@ th > .anchor {
 [data-doc] .wp-empty {
   padding: var(--wp-space-md);
 }
-[data-doc] .wp-stats > div {
-  flex-basis: 0;
+[data-doc] .wp-stats {
+  --wp-stats-min: 4rem;
 }
 [data-doc] .wp-actions {
   margin-top: var(--wp-space-xs);

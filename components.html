@@ -1837,6 +1837,7 @@
                 <a class="wp-card" href="#cards" data-markup>
                   <h3>Comic-Con</h3>
                   <p class="wp-subtle">San Diego · 24–27 July</p>
+                  <span class="wp-chevron"></span>
                 </a>
                 <figcaption><code>a.wp-card</code></figcaption>
               </figure>
@@ -1946,7 +1947,10 @@
             <table class="wp-table spec">
               <tr>
                 <th scope="row"><code>a.wp-card</code></th>
-                <td>A card as a link</td>
+                <td>
+                  A card as a link. To show that it's clickable, end it with a
+                  <code>.wp-chevron</code>.
+                </td>
               </tr>
               <tr>
                 <th scope="row"><code>.wp-card-selected</code></th>
@@ -5883,9 +5887,8 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
           <section id="stats" data-keywords="metrics numbers counters">
             <h2>Stats</h2>
             <p>
-              Numbers with labels in a row of boxes. Write the row as a
-              <code>dl</code> with each <code>dt</code> and <code>dd</code> pair
-              in a <code>div</code>.
+              Numbers with labels. Write them as a <code>dl</code> with each
+              <code>dt</code> and <code>dd</code> pair in a <code>div</code>.
             </p>
             <div class="demo specimens">
               <figure class="specimen specimen-block">
@@ -5908,6 +5911,27 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                   </div>
                 </dl>
                 <figcaption><code>.wp-stats</code></figcaption>
+              </figure>
+              <figure class="specimen specimen-block">
+                <dl class="wp-stats wp-stats-boxed" data-markup>
+                  <div>
+                    <dt>Photos</dt>
+                    <dd>12,480</dd>
+                  </div>
+                  <div>
+                    <dt>Photographers</dt>
+                    <dd>96</dd>
+                  </div>
+                  <div>
+                    <dt>Events</dt>
+                    <dd>31</dd>
+                  </div>
+                  <div>
+                    <dt>Downloads</dt>
+                    <dd>8,902</dd>
+                  </div>
+                </dl>
+                <figcaption><code>.wp-stats-boxed</code></figcaption>
               </figure>
               <figure class="specimen specimen-block">
                 <dl class="wp-stats" data-markup>
@@ -5935,13 +5959,21 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
                 <figcaption><code>.wp-stat-note</code></figcaption>
               </figure>
               <figure class="specimen specimen-block">
-                <dl class="wp-stats" data-markup>
+                <dl class="wp-stats wp-stats-boxed" data-markup>
                   <div>
-                    <dt><a href="#stats">Awaiting review</a></dt>
+                    <dt>
+                      <a href="#stats"
+                        >Awaiting review <span class="wp-chevron"></span
+                      ></a>
+                    </dt>
                     <dd>14</dd>
                   </div>
                   <div>
-                    <dt><a href="#stats">Failed uploads</a></dt>
+                    <dt>
+                      <a href="#stats"
+                        >Failed uploads <span class="wp-chevron"></span
+                      ></a>
+                    </dt>
                     <dd>3</dd>
                   </div>
                 </dl>
@@ -6000,9 +6032,16 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               <tr>
                 <th scope="row"><code>.wp-stats</code></th>
                 <td>
-                  On a <code>dl</code>, a row of boxes, one for each
+                  On a <code>dl</code>, a row of stats, one for each
                   <code>div</code>, with the <code>dt</code> as a small label
                   above a large number in the <code>dd</code>.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.wp-stats-boxed</code></th>
+                <td>
+                  Puts each stat in a box. Add it to the <code>.wp-stats</code>,
+                  with or without <code>.wp-stats-lg</code>.
                 </td>
               </tr>
               <tr>
@@ -6017,23 +6056,24 @@ npm install &amp;&amp; npm run build -- --out-dir dist/public --source-map --min
               <tr>
                 <th scope="row">Links and buttons</th>
                 <td>
-                  To make a whole box clickable, put a link or button in its
-                  <code>dt</code>
+                  To make a whole stat clickable, put a link or button in its
+                  <code>dt</code>. To show that it's clickable, end the link
+                  with a <code>.wp-chevron</code>.
                 </td>
               </tr>
               <tr>
                 <th scope="row"><code>.wp-stats-inline</code></th>
                 <td>
-                  A line of figures without boxes, each number followed by its
-                  label. Add it to the <code>.wp-stats</code>. A link in a
+                  A line of figures, each number followed by its label. Add it
+                  to the <code>.wp-stats</code>. A link in a
                   <code>dt</code> covers the number too.
                 </td>
               </tr>
               <tr>
                 <th scope="row"><code>.wp-stats-lg</code></th>
                 <td>
-                  Larger boxes with a number followed by its smaller label. Rows
-                  hold up to three boxes (set
+                  Larger stats, with the number above its label. Rows hold up to
+                  three (set
                   <code>--wp-stats-columns</code> to change that).
                 </td>
               </tr>
