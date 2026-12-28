@@ -38,10 +38,9 @@
       <th scope="row"><code>wpMarkCurrentPage()</code></th>
       <td>
         <p>
-          Sets <code>aria-current="page"</code> on the menu link for this page,
-          unless a menu link has it already, and scrolls that link into view in
-          the sidebar layout. Runs at load. After adding a header, call it
-          again.
+          On load, sets <code>aria-current="page"</code> on the menu link for this page,
+          unless a menu link has it already. Call it again after adding a
+          header.
         </p>
         <ul>
           <li>
@@ -104,8 +103,7 @@ wpMarkCurrentPage();</code></pre>
           Pressing Escape repeatedly doesn't close a dialog that blocks Escape,
           or one whose
           <code>wp-dialog-close</code> listener calls
-          <code>preventDefault()</code>. A dialog that stays open doesn't fire a
-          <code>close</code> event.
+          <code>preventDefault()</code>.
         </p>
       </td>
     </tr>
@@ -457,14 +455,7 @@ tabs?.select("tab-people");</code></pre>
         <ul>
           <li>
             The link to the section on screen gets
-            <code>aria-current="location"</code>: the last section whose top has
-            passed a third of the way down the window, or the last section at
-            the foot of the page.
-          </li>
-          <li>
-            The link named in the URL stays current while its section's top is
-            on screen above that line, so a short section keeps the mark after a
-            user picks it.
+            <code>aria-current="location"</code>.
           </li>
           <li>The <code>li</code> of a link is hidden while its section is.</li>
           <li>Links to IDs that aren't on the page are left alone.</li>

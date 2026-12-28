@@ -127,19 +127,12 @@
     </li>
     <li>
       To scroll any marquee the other way, add
-      <code>.wp-marquee-reverse</code> (as the logos example above does).
+      <code>.wp-marquee-reverse</code>.
     </li>
+    <li>Each marquee has its own button to pause/play the animation.</li>
     <li>
-      Each marquee has its own button to pause/play the animation, for
-      accessibility purposes.
-    </li>
-    <li>
-      Every marquee moves at the same speed whatever its length, 50 pixels per
-      second by default.
-    </li>
-    <li>
-      When the user is using reduced motion, print, or lacks the script, the
-      list wraps into rows and does not move.
+      When the user prefers reduced motion, prints the page, or has JavaScript
+      turned off, the list wraps into rows and stays still.
     </li>
   </ul>
   <h3>Reference</h3>
@@ -147,8 +140,7 @@
     <tr>
       <th scope="row"><code>.wp-marquee</code></th>
       <td>
-        A <code>div</code> around a <code>ul</code>, as wide as its container.
-        Set these on it:
+        A <code>div</code> around a <code>ul</code>. Set these on it:
         <ul>
           <li>
             <code>--wp-marquee-gap</code>: space between items, 24px by default

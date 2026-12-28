@@ -293,15 +293,17 @@
     <tr>
       <th scope="row"><code>.wp-photos</code> <code>.wp-photo</code></th>
       <td>
-        Photo grid, and a tile. Each tile crops its picture toward the top. The
-        grid always has at least two columns. Set these on the list:
+        Photo grid, and a tile. The grid always has at least two columns. Set
+        these on the list:
         <ul>
           <li>
             <code>--wp-photos-min</code>: minimum tile width (10rem by default)
           </li>
           <li>
             <code>--wp-photos-gap</code>: space between tiles. Set it instead of
-            <code>gap</code> to keep two columns on narrow screens.
+            <code>gap</code> to keep two columns on narrow screens. With
+            <code>.wp-photo-label</code> labels, it sets only the space between
+            columns.
           </li>
           <li>
             <code>--wp-photo-ratio</code>: the tile's shape, square by default.
@@ -319,8 +321,7 @@
         </ul>
         <p>
           To match the tile corners on a standalone image, use
-          <code>border-radius: var(--wp-photo-radius)</code>. Halide sets the
-          default on <code>:root</code>. If you change
+          <code>border-radius: var(--wp-photo-radius)</code>. If you change
           <code>--wp-radius</code> on a container, set
           <code>--wp-photo-radius</code> there too to adjust its photos.
         </p>
@@ -330,8 +331,7 @@
       <th scope="row"><code>.wp-photos-lg</code></th>
       <td>
         Add to <code>.wp-photos</code> for wider gaps and a minimum tile width
-        of 19rem where space allows. Tiles use a 5:4 ratio. At 760px and below,
-        they become square and the gaps shrink.
+        of 19rem. Tiles use a 5:4 ratio. At 760px and below, they become square.
       </td>
     </tr>
     <tr>
@@ -388,14 +388,13 @@
       <th scope="row"><code>.wp-photo-label</code></th>
       <td>
         Place this label after the photo link to keep the name visible below the
-        image. Use <code>.wp-photo-meta</code>
-        inside it for a credit, place, or date.
+        image.
       </td>
     </tr>
     <tr>
       <th scope="row"><code>.wp-photo-meta</code></th>
       <td>
-        A second line for a credit or date. Put it on a
+        A second line for a credit, place, or date. Put it on a
         <code>span</code> inside <code>.wp-photo-caption</code> or
         <code>.wp-photo-label</code>.
       </td>
@@ -403,7 +402,7 @@
     <tr>
       <th scope="row"><code>.wp-photo-toggle</code></th>
       <td>
-        A round button in the top corner of a tile. See
+        A button in the top corner of a tile. See
         <a href="#toggles">Photo toggles</a>.
       </td>
     </tr>
@@ -431,9 +430,8 @@
         <p>
           Users can move through the links in the same group with the Previous
           and Next buttons or the Left and Right arrow keys. If a photo fails to
-          load, the lightbox shows an error and keeps the controls available.
-          When the lightbox closes, focus returns to the link for the last photo
-          shown.
+          load, the lightbox shows an error. When the lightbox closes, focus
+          returns to the link for the last photo shown.
         </p>
         <p>
           To show more than a caption, build your own dialog with these classes
