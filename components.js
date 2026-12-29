@@ -3,7 +3,7 @@ function markup(el) {
   const html = el.outerHTML
     .replace(' onsubmit="return false;"', "")
     .replace(
-      / (checked|disabled|hidden|open|selected|data-wp-confirm-danger|data-wp-dialog-close|data-wp-marquee|data-wp-sort|data-wp-tabs|data-wp-toc)=""/g,
+      / (checked|disabled|hidden|open|required|selected|data-wp-confirm-danger|data-wp-detail|data-wp-dialog-close|data-wp-marquee|data-wp-sort|data-wp-tabs|data-wp-toc)=""/g,
       " $1",
     )
     .replace(/ onclick="[^"]*"/g, "")

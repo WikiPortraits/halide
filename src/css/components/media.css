@@ -27,6 +27,7 @@
 
 .wp-media > .wp-actions {
   flex: none;
+  max-width: 100%;
 }
 
 /* Same breakpoint as header-footer.css */

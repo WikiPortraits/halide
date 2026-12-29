@@ -40,11 +40,8 @@ dialog.wp-dialog[open]:modal {
 
 /* Optional form or div around head, body, and foot */
 .wp-dialog
-  > :is(form, div):not(
-    .wp-toasts,
-    .wp-dialog-head,
-    .wp-dialog-body,
-    .wp-dialog-foot
+  > :is(form, div):has(
+    > :is(.wp-dialog-head, .wp-dialog-body, .wp-dialog-foot)
   ) {
   display: flex;
   flex-direction: column;

@@ -149,7 +149,7 @@ a.wp-card > .wp-chevron {
     .wp-media-body,
     [role="tabpanel"]
   )
-  > :last-child {
+  > :is(:last-child, :nth-last-child(1 of :not([hidden]))) {
   margin-bottom: 0;
 }
 

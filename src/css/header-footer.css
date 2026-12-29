@@ -154,7 +154,8 @@
 
   /* Buttons with no box take the bar's text color */
   :where(.wp-header, .wp-footer) :is(.wp-button-quiet, .wp-link-button),
-  :where(.wp-header, .wp-footer) .wp-link-button:hover {
+  :where(.wp-header, .wp-footer)
+    .wp-link-button:hover:where(:not(:disabled, [aria-disabled="true"])) {
     color: var(--wp-bar-text);
   }
 
@@ -624,12 +625,13 @@
       top / 100% 3px no-repeat var(--wp-bar-bg);
   }
 
-  .wp-footer a:not(.wp-button) {
+  /* Let tags, badges, and buttons keep their colors */
+  :where(.wp-footer a) {
     color: var(--wp-bar-text);
     overflow-wrap: anywhere;
   }
 
-  .wp-footer a:not(.wp-button):hover {
+  :where(.wp-footer a:hover) {
     text-decoration-thickness: 2px;
   }
 

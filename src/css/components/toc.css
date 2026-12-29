@@ -6,6 +6,10 @@
   list-style: none;
 }
 
+.wp-toc li {
+  margin: 0;
+}
+
 /* Rail for current link marker */
 .wp-toc > :is(ol, ul) {
   border-inline-start: 1px solid var(--wp-border);

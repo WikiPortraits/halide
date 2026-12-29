@@ -66,7 +66,6 @@
     border-top-width: 1px;
     max-height: min(18rem, 50dvh - var(--wp-control-height) / 2);
     position-try-fallbacks: flip-block;
-    position-visibility: anchors-visible; /* older name */
     position-visibility: anchor-visible;
   }
 }
@@ -89,7 +88,7 @@
 
 .wp-combobox-option {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(50%, 1fr) auto;
   align-items: baseline;
   gap: 0 var(--wp-space-sm);
   padding: var(--wp-space-xs) var(--wp-combobox-padding);
@@ -113,6 +112,10 @@
 
 .wp-combobox-action .wp-combobox-label {
   color: var(--wp-link);
+}
+
+.wp-combobox-action[aria-selected="true"] .wp-combobox-label {
+  color: var(--wp-link-hover);
 }
 
 .wp-combobox-meta,

@@ -28,6 +28,7 @@
 
 .wp-marquee li {
   flex: none;
+  margin: 0;
 }
 
 /* Draw the ring inside the link */

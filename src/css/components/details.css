@@ -7,7 +7,7 @@
   background: var(--wp-surface-bg);
 }
 
-.wp-details:has(+ .wp-details:not([hidden])) {
+:where(.wp-details:has(+ .wp-details:not([hidden]))) {
   margin-bottom: var(--wp-space-xs);
 }
 

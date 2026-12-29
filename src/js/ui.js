@@ -1481,6 +1481,7 @@
         if (!a.closest("[hidden]") && !byPhoto.has(photoOf(a)))
           byPhoto.set(photoOf(a), a);
       });
+    if (!link.closest('[aria-hidden="true"]')) byPhoto.set(photoOf(link), link);
     lightboxLinks = [...byPhoto.values()];
     showLightbox(lightboxLinks.indexOf(byPhoto.get(photoOf(link))));
   });

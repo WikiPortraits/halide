@@ -7,6 +7,8 @@
   .wp-photos,
   .wp-marquee,
   .wp-grid,
+  .wp-split,
+  .wp-stack,
   .wp-table,
   .wp-table-scroll,
   .wp-dl,
@@ -22,17 +24,6 @@
   .wp-prose
 ) {
   margin-block: 0 var(--wp-space-md);
-}
-
-/* Space after a shown field, and after hidden fields below one */
-:where(
-  :is(.wp-field, .wp-field-row, .wp-field-row-fit):not([hidden]) + *,
-  :is(.wp-field, .wp-field-row, .wp-field-row-fit):not([hidden]) + [hidden] + *,
-  :is(.wp-field, .wp-field-row, .wp-field-row-fit):not([hidden])
-    ~ :is(.wp-field, .wp-field-row, .wp-field-row-fit)[hidden]
-    + *
-) {
-  margin-top: var(--wp-space-md);
 }
 
 /* Hide a list with nothing shown */
@@ -52,6 +43,17 @@
   .wp-pager
 ) {
   margin-block: 0 var(--wp-space-xl);
+}
+
+/* Space after a shown field, and after hidden fields below one */
+:where(
+  :is(.wp-field, .wp-field-row, .wp-field-row-fit):not([hidden]) + *,
+  :is(.wp-field, .wp-field-row, .wp-field-row-fit):not([hidden]) + [hidden] + *,
+  :is(.wp-field, .wp-field-row, .wp-field-row-fit):not([hidden])
+    ~ :is(.wp-field, .wp-field-row, .wp-field-row-fit)[hidden]
+    + *
+) {
+  margin-top: var(--wp-space-md);
 }
 
 :where(.wp-section-head, .wp-back) {
@@ -196,7 +198,8 @@ main > .wp-section-alt:first-child {
 
 /* Two columns */
 .wp-split {
-  --wp-split-columns: minmax(0, 1fr) minmax(0, 24rem);
+  /* 60% leaves room for the first column at large text sizes */
+  --wp-split-columns: minmax(0, 1fr) minmax(0, min(24rem, 60%));
   display: grid;
   grid-template-columns: var(--wp-split-columns);
   gap: var(--wp-space-3xl);

@@ -170,6 +170,7 @@
   flex-wrap: wrap;
   gap: var(--wp-space-2xs) var(--wp-space-md);
   padding-inline-start: 0;
+  overflow-wrap: anywhere;
   list-style: none;
 }
 

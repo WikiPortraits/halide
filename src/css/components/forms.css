@@ -259,6 +259,11 @@
   flex: initial;
 }
 
+/* Let a control shrink below its default width */
+.wp-field-row-fit > :is(input, select) {
+  min-width: 0;
+}
+
 /* A row of only fields aligns their labels */
 .wp-field-row-fit:not(:has(> :not(.wp-field))) {
   align-items: flex-start;
