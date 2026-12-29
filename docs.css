@@ -262,6 +262,11 @@
     #3b3b3b
   );
 }
+@media print {
+  .hero {
+    print-color-adjust: exact;
+  }
+}
 /* Grain */
 .hero::before {
   content: "";

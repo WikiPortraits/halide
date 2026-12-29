@@ -8,6 +8,7 @@
   background: var(--wp-border);
   border: 0;
   border-radius: var(--wp-radius);
+  print-color-adjust: exact;
 }
 
 :where(progress)::-webkit-progress-bar {

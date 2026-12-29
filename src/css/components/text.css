@@ -188,6 +188,7 @@
   background: currentColor;
   -webkit-mask: var(--wp-new-tab-icon) right center / 0.7em 0.7em no-repeat;
   mask: var(--wp-new-tab-icon) right center / 0.7em 0.7em no-repeat;
+  print-color-adjust: exact;
 }
 
 /* In flex row, row gap spaces the icon */

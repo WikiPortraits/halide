@@ -171,6 +171,14 @@ th[aria-sort="descending"] .wp-table-sort::after {
   background-attachment: local, local, scroll, scroll;
 }
 
+/* Print scrolled content */
+@media print {
+  .wp-table-scroll,
+  .wp-tabs {
+    overflow-x: visible;
+  }
+}
+
 .wp-table-scroll {
   scroll-padding-inline: var(--wp-space-sm);
 }

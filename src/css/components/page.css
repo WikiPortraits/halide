@@ -275,6 +275,7 @@ main > .wp-section-alt:first-child {
   background: currentColor;
   -webkit-mask: var(--wp-back-icon) center / contain no-repeat;
   mask: var(--wp-back-icon) center / contain no-repeat;
+  print-color-adjust: exact;
 }
 
 .wp-back:dir(rtl)::before {

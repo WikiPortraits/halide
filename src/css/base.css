@@ -78,6 +78,12 @@
     font-size: inherit;
   }
 
+  /* Read LTR on RTL pages */
+  :where(code, kbd) {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
   :where(a) {
     color: var(--wp-link);
     text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);

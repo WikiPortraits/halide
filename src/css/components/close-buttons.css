@@ -32,6 +32,7 @@
   background: currentColor;
   -webkit-mask: var(--wp-button-icon) center / contain no-repeat;
   mask: var(--wp-button-icon) center / contain no-repeat;
+  print-color-adjust: exact;
 }
 
 @media (forced-colors: active) {

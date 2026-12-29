@@ -13,6 +13,7 @@
   font-size: var(--wp-font-size-sm);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+  direction: ltr;
   background: var(--wp-sunken-bg);
   border: 1px solid var(--wp-border);
   border-radius: var(--wp-radius);
@@ -26,10 +27,11 @@
   margin: 0;
 }
 
+/* On the right in both directions */
 .wp-code-wrapper > .wp-button {
   position: absolute;
   top: var(--wp-space-xs);
-  inset-inline-end: var(--wp-space-xs);
+  right: var(--wp-space-xs);
 }
 
 /* Let the disabled button style win over this hover */
@@ -46,8 +48,7 @@
 /* Make room for the button beside the first lines */
 .wp-code-wrapper > .wp-code::before {
   content: "";
-  float: right; /* for Chrome < 118 */
-  float: inline-end;
+  float: right;
   width: 4.5rem;
   height: var(--wp-control-height);
 }
