@@ -125,19 +125,16 @@
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: var(--wp-clamp-lines);
-  line-clamp: var(--wp-clamp-lines);
   overflow: hidden;
 }
 
 .wp-clamp.wp-open {
   -webkit-line-clamp: none;
-  line-clamp: none;
 }
 
 /* Separate rule, so browsers without :has() keep the one above */
 .wp-clamp:has(:focus-visible) {
   -webkit-line-clamp: none;
-  line-clamp: none;
   overflow: visible;
 }
 
@@ -154,14 +151,12 @@
 @media (scripting: none) {
   .wp-clamp[data-wp-clamp] {
     -webkit-line-clamp: none;
-    line-clamp: none;
   }
 }
 
 @media print {
   .wp-clamp {
     -webkit-line-clamp: none;
-    line-clamp: none;
   }
 
   .wp-clamp + .wp-link-button {

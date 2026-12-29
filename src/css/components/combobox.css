@@ -66,7 +66,8 @@
     border-top-width: 1px;
     max-height: min(18rem, 50dvh - var(--wp-control-height) / 2);
     position-try-fallbacks: flip-block;
-    position-visibility: anchors-visible;
+    position-visibility: anchors-visible; /* older name */
+    position-visibility: anchor-visible;
   }
 }
 

@@ -53,8 +53,17 @@
   cursor: progress;
 }
 
-/* Drop Safari's rounded search box */
-:where(input[type="search"]) {
+/* Drop Safari's rounded search box + iOS date/time field sizing */
+:where(
+  input:is(
+    [type="search"],
+    [type="date"],
+    [type="time"],
+    [type="datetime-local"],
+    [type="month"],
+    [type="week"]
+  )
+) {
   appearance: none;
 }
 
@@ -66,6 +75,11 @@
 /* Drop the padding that makes Safari's date and time fields taller */
 :where(input)::-webkit-datetime-edit {
   padding-block: 0;
+}
+
+/* iOS centers date and time values */
+:where(input)::-webkit-date-and-time-value {
+  text-align: start;
 }
 
 :where(input[type="color"]) {
@@ -113,6 +127,14 @@
   cursor: not-allowed;
 }
 
+/* iOS dims disabled fields to 40% */
+:where(
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]),
+  textarea
+):disabled {
+  opacity: 1;
+}
+
 :where(input[type="file"]):disabled {
   background: none;
 }
@@ -158,6 +180,20 @@
 ):focus-visible {
   outline-offset: 2px;
   box-shadow: var(--wp-focus-ring);
+}
+
+/* Outlines for Safari */
+:where(select):focus-visible {
+  outline: 1px solid var(--wp-link);
+  box-shadow: none;
+}
+
+:where(
+  input:is([type="checkbox"], [type="radio"], [type="range"], [type="color"])
+):focus-visible,
+:where(select)[aria-invalid="true"]:focus-visible {
+  outline: 2px solid var(--wp-focus-color);
+  box-shadow: none;
 }
 
 @media (forced-colors: active) {
@@ -548,6 +584,7 @@ textarea.wp-input-sm {
 }
 
 .wp-choice > input:focus-visible {
+  outline-color: transparent;
   box-shadow: none;
 }
 

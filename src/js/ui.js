@@ -1826,7 +1826,7 @@
       if (emptied || !e.isTrusted) textBeforeEdit = null;
       // Stop clicks on old results while the next search waits
       close("edit");
-      if (!options.manual && !e.isComposing) searchSoon();
+      if (!options.manual) searchSoon();
     }
 
     function onKeydown(e) {
@@ -1889,7 +1889,6 @@
       close();
       input.removeEventListener("beforeinput", onBeforeInput);
       input.removeEventListener("input", onInput);
-      input.removeEventListener("compositionend", searchSoon);
       input.removeEventListener("focus", onFocus);
       input.removeEventListener("blur", onBlur);
       input.removeEventListener("keydown", onKeydown);
@@ -1910,7 +1909,6 @@
 
     if (options.restore) input.addEventListener("beforeinput", onBeforeInput);
     input.addEventListener("input", onInput);
-    if (!options.manual) input.addEventListener("compositionend", searchSoon);
     input.addEventListener("focus", onFocus);
     input.addEventListener("blur", onBlur);
     input.addEventListener("keydown", onKeydown);
