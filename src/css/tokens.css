@@ -19,8 +19,7 @@
     /* Links (Wikimedia blue) */
     --wp-link: light-dark(#3366cc, #7ba6f7); /* 5.4:1 on white */
     --wp-link-hover: light-dark(#2a4b8d, #a6c3fa);
-    /* Selected items, info notices, and info badges */
-    --wp-link-soft: light-dark(#eaf0fb, #1d2a45);
+    --wp-link-soft: light-dark(#eaf0fb, #1d2a45); /* selected items */
     --wp-on-link: light-dark(#ffffff, #121212); /* text on --wp-link */
 
     /* Brand color for filled buttons */
@@ -57,6 +56,8 @@
     --wp-current: light-dark(var(--wp-brand), var(--wp-bar-current));
 
     /* Status */
+    --wp-info: light-dark(#2a4b8d, #a6c3fa);
+    --wp-info-soft: light-dark(#eaf0fb, #1d2a45);
     --wp-danger: light-dark(#b3271e, #f28b80);
     --wp-danger-soft: light-dark(#fae9e6, #3b1e1b);
     --wp-success: light-dark(#28724a, #62d1b2); /* 5:1 on --wp-success-soft */
@@ -65,8 +66,8 @@
     --wp-warning-soft: light-dark(#faf2d9, #372b10);
 
     /* Named colors for .wp-color-* */
-    --wp-blue: var(--wp-link-hover);
-    --wp-blue-soft: var(--wp-link-soft);
+    --wp-blue: var(--wp-info);
+    --wp-blue-soft: var(--wp-info-soft);
     --wp-green: var(--wp-success);
     --wp-green-soft: var(--wp-success-soft);
     --wp-amber: var(--wp-warning);
@@ -89,7 +90,8 @@
       var(--wp-bar-text) 72%,
       transparent
     );
-    --wp-bar-hover: color-mix(in srgb, var(--wp-bar-text) 12%, transparent);
+    --wp-bar-border: color-mix(in srgb, var(--wp-bar-text) 12%, transparent);
+    --wp-bar-hover-bg: color-mix(in srgb, var(--wp-bar-text) 12%, transparent);
 
     /* Over photos: captions and lightbox buttons */
     --wp-on-photo: #ffffff;

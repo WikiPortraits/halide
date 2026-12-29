@@ -69,8 +69,7 @@
           <td><code>#ececec</code></td>
           <td><code>#292929</code></td>
           <td>
-            Background of hovered buttons, rows, choice tiles, and gray
-            badges
+            Background of hovered buttons, rows, choice tiles, and gray badges
           </td>
         </tr>
         <tr>
@@ -110,13 +109,13 @@
           <th scope="row"><code>--wp-link-hover</code></th>
           <td><code>#2a4b8d</code></td>
           <td><code>#a6c3fa</code></td>
-          <td>Hovered links and the text of info badges</td>
+          <td>Hovered links</td>
         </tr>
         <tr>
           <th scope="row"><code>--wp-link-soft</code></th>
           <td><code>#eaf0fb</code></td>
           <td><code>#1d2a45</code></td>
-          <td>Background of selected items, info notices, and info badges</td>
+          <td>Background of selected items</td>
         </tr>
         <tr>
           <th scope="row"><code>--wp-on-link</code></th>
@@ -248,6 +247,18 @@
           <td>Mark on the current tab, row, and contents link</td>
         </tr>
         <tr>
+          <th scope="row"><code>--wp-info</code></th>
+          <td><code>#2a4b8d</code></td>
+          <td><code>#a6c3fa</code></td>
+          <td>Info text</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-info-soft</code></th>
+          <td><code>#eaf0fb</code></td>
+          <td><code>#1d2a45</code></td>
+          <td>Background of info notices, badges, and toasts</td>
+        </tr>
+        <tr>
           <th scope="row"><code>--wp-danger</code></th>
           <td><code>#b3271e</code></td>
           <td><code>#f28b80</code></td>
@@ -285,13 +296,13 @@
         </tr>
         <tr>
           <th scope="row"><code>--wp-blue</code></th>
-          <td><code>var(--wp-link-hover)</code></td>
+          <td><code>var(--wp-info)</code></td>
           <td></td>
           <td>Text of <code>.wp-color-blue</code></td>
         </tr>
         <tr>
           <th scope="row"><code>--wp-blue-soft</code></th>
-          <td><code>var(--wp-link-soft)</code></td>
+          <td><code>var(--wp-info-soft)</code></td>
           <td></td>
           <td>Background of <code>.wp-color-blue</code></td>
         </tr>
@@ -402,16 +413,27 @@
           </td>
         </tr>
         <tr>
-          <th scope="row"><code>--wp-bar-hover</code></th>
+          <th scope="row"><code>--wp-bar-border</code></th>
           <td>
             <code>color-mix(in srgb, var(--wp-bar-text) 12%, transparent)</code>
           </td>
           <td></td>
           <td>
-            Hover background and divider lines in the header and footer. It's
-            computed once on <code>:root</code>, so if you set
-            <code>--wp-bar-text</code> on <code>.wp-header</code> or
-            <code>.wp-footer</code>, set this there too.
+            Divider lines in the header and footer. It's computed once on
+            <code>:root</code>, so if you set <code>--wp-bar-text</code> on
+            <code>.wp-header</code> or <code>.wp-footer</code>, set this there
+            too.
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-bar-hover-bg</code></th>
+          <td>
+            <code>color-mix(in srgb, var(--wp-bar-text) 12%, transparent)</code>
+          </td>
+          <td></td>
+          <td>
+            Hover background in the header and footer, computed once like
+            <code>--wp-bar-border</code>
           </td>
         </tr>
         <tr>

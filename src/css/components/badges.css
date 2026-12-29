@@ -15,8 +15,8 @@
 }
 
 .wp-badge-info {
-  color: var(--wp-link-hover);
-  background: var(--wp-link-soft);
+  color: var(--wp-info);
+  background: var(--wp-info-soft);
 }
 .wp-badge-success {
   color: var(--wp-success);
@@ -52,8 +52,8 @@ a.wp-badge:hover {
 }
 
 .wp-dot-info {
-  background: var(--wp-link-hover);
-  border-color: var(--wp-link-hover);
+  background: var(--wp-info);
+  border-color: var(--wp-info);
 }
 
 .wp-dot-pending {
@@ -78,7 +78,7 @@ a.wp-badge:hover {
 }
 
 .wp-status:has(.wp-dot-info) {
-  color: var(--wp-link-hover);
+  color: var(--wp-info);
 }
 .wp-status:has(.wp-dot-pending) {
   color: var(--wp-warning);

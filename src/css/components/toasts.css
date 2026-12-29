@@ -65,8 +65,8 @@
 }
 
 .wp-toast-info {
-  background: var(--wp-link-soft);
-  border-color: var(--wp-link);
+  background: var(--wp-info-soft);
+  border-color: var(--wp-info);
 }
 
 @media (max-width: 480px) {

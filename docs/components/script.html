@@ -28,7 +28,7 @@
   <h3>Menu</h3>
   <table class="wp-table spec">
     <tr>
-      <th scope="row"><code>.wp-menu-button</code></th>
+      <th scope="row"><code>.wp-menu-toggle</code></th>
       <td>
         Opens and closes the menu on narrow screens. See
         <a href="#header">Header</a>.
@@ -38,9 +38,9 @@
       <th scope="row"><code>wpMarkCurrentPage()</code></th>
       <td>
         <p>
-          On load, sets <code>aria-current="page"</code> on the menu link for this page,
-          unless a menu link has it already. Call it again after adding a
-          header.
+          On load, sets <code>aria-current="page"</code> on the menu link for
+          this page, unless a menu link has it already. Call it again after
+          adding a header.
         </p>
         <ul>
           <li>
@@ -96,19 +96,19 @@ wpMarkCurrentPage();</code></pre>
         </ul>
         <p>
           A click on the backdrop closes a <code>.wp-dialog</code>. To stop a
-          close, listen for the <code>wp-dialog-close</code> event, described
-          below.
+          close, listen for the <code>wp-dialog-before-close</code> event,
+          described below.
         </p>
         <p>
           Pressing Escape repeatedly doesn't close a dialog that blocks Escape,
           or one whose
-          <code>wp-dialog-close</code> listener calls
+          <code>wp-dialog-before-close</code> listener calls
           <code>preventDefault()</code>.
         </p>
       </td>
     </tr>
     <tr>
-      <th scope="row"><code>wp-dialog-close</code> event</th>
+      <th scope="row"><code>wp-dialog-before-close</code> event</th>
       <td>
         Fires on the dialog before a close button, a backdrop click, or Escape
         closes it. <code>detail.trigger</code> is <code>"button"</code>,
@@ -119,7 +119,7 @@ wpMarkCurrentPage();</code></pre>
         <a href="#dialogs">Dialogs</a>.
         <pre
           class="wp-code"
-        ><code>dialog.addEventListener("wp-dialog-close", async function (e) {
+        ><code>dialog.addEventListener("wp-dialog-before-close", async function (e) {
   if (!hasUnsavedChanges()) return;
   e.preventDefault();
   const leave = await wpConfirm({ title: "Discard changes?" });
@@ -129,7 +129,7 @@ wpMarkCurrentPage();</code></pre>
     </tr>
     <tr>
       <th scope="row">
-        <code>wpToast(message, kind, { link })</code>
+        <code>wpToast(message, { kind, link })</code>
       </th>
       <td>
         <p>
@@ -148,8 +148,7 @@ wpMarkCurrentPage();</code></pre>
           </li>
           <li>
             <code>kind</code>: <code>'error'</code>, <code>'warning'</code>, or
-            <code>'info'</code>. For green, leave it out, or pass
-            <code>null</code> when a <code>link</code> follows.
+            <code>'info'</code>. For green, leave it out.
           </li>
           <li>
             <code>link</code>: <code>{ href, text }</code> for a link after the
@@ -157,8 +156,8 @@ wpMarkCurrentPage();</code></pre>
           </li>
         </ul>
         <pre class="wp-code"><code>wpToast("Saved.");
-wpToast("Couldn't upload 2 photos.", "error");
-wpToast("Event created.", null, {
+wpToast("Couldn't upload 2 photos.", { kind: "error" });
+wpToast("Event created.", {
   link: { href: "/events/12", text: "View event" },
 });</code></pre>
       </td>

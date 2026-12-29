@@ -36,14 +36,12 @@
           <span class="wp-brand-name">Halide UI</span>
         </a>
         <button
-          class="wp-menu-button"
+          class="wp-menu-toggle"
           type="button"
+          aria-label="Menu"
           aria-expanded="false"
           aria-controls="wp-menu"
-        >
-          <span></span><span></span><span></span>
-          <span class="wp-visually-hidden">Menu</span>
-        </button>
+        ></button>
         <nav class="wp-menu" id="wp-menu" aria-label="Main">
           <div class="wp-menu-group">
             <a href="setup.html" aria-current="page">Setup</a>
@@ -185,10 +183,7 @@ await cp('node_modules/@wikiportraits/halide/dist', 'dist/halide', { recursive: 
           &lt;/span&gt;
           &lt;span class="wp-brand-name"&gt;Photo Library&lt;/span&gt;
         &lt;/a&gt;
-        &lt;button class="wp-menu-button" type="button" aria-expanded="false" aria-controls="wp-menu"&gt;
-          &lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;
-          &lt;span class="wp-visually-hidden"&gt;Menu&lt;/span&gt;
-        &lt;/button&gt;
+        &lt;button class="wp-menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="wp-menu"&gt;&lt;/button&gt;
         &lt;nav class="wp-menu" id="wp-menu" aria-label="Main"&gt;
           &lt;div class="wp-menu-group"&gt;
             &lt;a href="/events"&gt;Events&lt;/a&gt;

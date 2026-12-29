@@ -1,10 +1,9 @@
 <section id="photos" data-keywords="gallery grid tile image viewer">
   <h2>Photos / Lightboxes</h2>
   <p>
-    A grid of square photo tiles. Put a label below each photo or show a caption
-    over it on hover and focus. Touch screens always show the caption. Each tile
-    links to the photo's page or full-size file. To open the photo in a lightbox
-    instead, set
+    A grid of square photo tiles. Put a label below each photo or a caption over
+    it. Each tile links to the photo's page or full-size file. To open the photo
+    in a lightbox instead, set
     <code>data-wp-lightbox</code> on the link to a group name and load the
     script.
   </p>
@@ -23,7 +22,7 @@
             width="500"
             height="592"
           />
-          <span class="wp-photo-caption"
+          <span class="wp-photo-caption wp-photo-caption-hover"
             >Girl with a Pearl Earring
             <span class="wp-photo-meta">The Hague · c. 1665</span></span
           >
@@ -43,9 +42,7 @@
             height="745"
             style="--wp-photo-position: 50% 12%"
           />
-          <span class="wp-photo-caption wp-photo-caption-always"
-            >Missing since 1911</span
-          >
+          <span class="wp-photo-caption">Missing since 1911</span>
         </a>
       </li>
       <li>
@@ -133,9 +130,7 @@
             src="samples/jazz/03311.jpg"
             alt="Dizzy Gillespie playing trumpet against a patterned wall"
           />
-          <span class="wp-photo-caption wp-photo-caption-always"
-            >Dizzy Gillespie</span
-          >
+          <span class="wp-photo-caption">Dizzy Gillespie</span>
         </a>
       </li>
       <li>
@@ -148,9 +143,7 @@
             src="samples/jazz/06241.jpg"
             alt="Thelonious Monk looking over his shoulder at the piano"
           />
-          <span class="wp-photo-caption wp-photo-caption-always"
-            >Thelonious Monk</span
-          >
+          <span class="wp-photo-caption">Thelonious Monk</span>
         </a>
       </li>
       <li>
@@ -163,9 +156,7 @@
             src="samples/jazz/09241.jpg"
             alt="Mary Lou Williams smiling at the piano"
           />
-          <span class="wp-photo-caption wp-photo-caption-always"
-            >Mary Lou Williams</span
-          >
+          <span class="wp-photo-caption">Mary Lou Williams</span>
         </a>
       </li>
       <li>
@@ -178,9 +169,7 @@
             src="samples/jazz/11471.jpg"
             alt="Ella Fitzgerald singing, seen from below"
           />
-          <span class="wp-photo-caption wp-photo-caption-always"
-            >Ella Fitzgerald</span
-          >
+          <span class="wp-photo-caption">Ella Fitzgerald</span>
         </a>
       </li>
       <li>
@@ -193,9 +182,7 @@
             src="samples/jazz/02511.jpg"
             alt="Duke Ellington leaning over the piano keys"
           />
-          <span class="wp-photo-caption wp-photo-caption-always"
-            >Duke Ellington</span
-          >
+          <span class="wp-photo-caption">Duke Ellington</span>
         </a>
       </li>
       <li>
@@ -208,9 +195,7 @@
             src="samples/jazz/06901.jpg"
             alt="Charlie Parker holding his saxophone backstage"
           />
-          <span class="wp-photo-caption wp-photo-caption-always"
-            >Charlie Parker</span
-          >
+          <span class="wp-photo-caption">Charlie Parker</span>
         </a>
       </li>
       <li>
@@ -223,9 +208,7 @@
             src="samples/jazz/04301.jpg"
             alt="Lena Horne holding sheet music beside Lennie Hayton"
           />
-          <span class="wp-photo-caption wp-photo-caption-always"
-            >Lena Horne</span
-          >
+          <span class="wp-photo-caption">Lena Horne</span>
         </a>
       </li>
     </ul>
@@ -377,11 +360,10 @@
       </td>
     </tr>
     <tr>
-      <th scope="row"><code>.wp-photo-caption</code> <code>-always</code></th>
+      <th scope="row"><code>.wp-photo-caption</code> <code>-hover</code></th>
       <td>
-        Caption over the bottom of the picture. To keep a status such as
-        "Missing since 1911" visible at all times, add
-        <code>-always</code>.
+        Caption over the bottom of the picture. To show it only on hover and
+        focus, add <code>-hover</code>. Touch screens always show it.
       </td>
     </tr>
     <tr>

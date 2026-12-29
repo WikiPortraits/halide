@@ -10,7 +10,7 @@ document
   .forEach(function (link) {
     link.addEventListener("click", function (e) {
       e.preventDefault();
-      wpToast("This link is a placeholder.", "info");
+      wpToast("This link is a placeholder.", { kind: "info" });
     });
   });
 
@@ -142,7 +142,7 @@ viewButtons.forEach(function (button) {
 });
 showPhotos();
 
-const venueRows = document.querySelectorAll("#venue-list .wp-row-select");
+const venueRows = document.querySelectorAll("#venue-list button");
 const venueDetail = document.getElementById("venue-detail");
 const showVenuePhotos = document.getElementById("show-venue-photos");
 

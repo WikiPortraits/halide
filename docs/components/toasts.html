@@ -15,7 +15,7 @@
       <button
         class="wp-button"
         type="button"
-        onclick="wpToast('Couldn\'t save.', 'error')"
+        onclick="wpToast('Couldn\'t save.', { kind: 'error' })"
       >
         Show an error
       </button>
@@ -23,7 +23,8 @@
         class="wp-button"
         type="button"
         onclick="
-          wpToast('Your session expired.', 'error', {
+          wpToast('Your session expired.', {
+            kind: 'error',
             link: { href: '#toasts', text: 'Log in again' },
           })
         "
@@ -39,11 +40,10 @@
   <h3>Usage</h3>
   <p>
     To show a toast, call <code>wpToast('Saved.')</code>. A second argument of
-    <code>'error'</code>, <code>'warning'</code>, or <code>'info'</code> makes
-    the toast red, amber, or blue. A third argument of
-    <code>{ link: { href, text } }</code> ends the message with a link. To open
-    the link in a new tab, add <code>newTab: true</code>. For a green toast with
-    a link, pass <code>null</code> as the second argument.
+    <code>{ kind }</code> makes the toast red (<code>'error'</code>), amber
+    (<code>'warning'</code>), or blue (<code>'info'</code>). Add
+    <code>link: { href, text }</code> to end the message with a link. To open
+    the link in a new tab, add <code>newTab: true</code> to the link.
   </p>
   <p>
     The message can also be an element, such as a

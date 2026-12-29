@@ -18,14 +18,12 @@
           <span class="wp-brand-name">Halide UI</span>
         </a>
         <button
-          class="wp-menu-button"
+          class="wp-menu-toggle"
           type="button"
+          aria-label="Menu"
           aria-expanded="false"
           aria-controls="demo-menu"
-        >
-          <span></span><span></span><span></span>
-          <span class="wp-visually-hidden">Menu</span>
-        </button>
+        ></button>
         <nav class="wp-menu" id="demo-menu" aria-label="Example">
           <div class="wp-menu-group">
             <a href="#components" aria-current="page">Components</a>
@@ -99,11 +97,11 @@
       </td>
     </tr>
     <tr>
-      <th scope="row"><code>.wp-menu-button</code></th>
+      <th scope="row"><code>.wp-menu-toggle</code></th>
       <td>
         Button that shows and hides the links on narrow screens. It needs the
         script. Put it before <code>.wp-menu</code> in the same
-        <code>.wp-header-inner</code>.
+        <code>.wp-header-inner</code>. Should have an <code>aria-label</code>.
       </td>
     </tr>
     <tr>

@@ -260,13 +260,18 @@
     var(--wp-overlay) calc(100% - var(--wp-space-xl)),
     transparent
   );
-  opacity: 0;
-  transition: opacity var(--wp-duration);
 }
 
-.wp-photo:is(:hover, :focus-visible) .wp-photo-caption,
-.wp-photo-caption-always {
-  opacity: 1;
+/* Touch screens always show the caption */
+@media (hover: hover) {
+  .wp-photo-caption-hover {
+    opacity: 0;
+    transition: opacity var(--wp-duration);
+  }
+
+  .wp-photo:is(:hover, :focus-visible) .wp-photo-caption-hover {
+    opacity: 1;
+  }
 }
 
 .wp-photo-meta {
@@ -296,11 +301,5 @@
 @media print {
   .wp-photo-caption {
     print-color-adjust: exact;
-  }
-}
-
-@media (hover: none) {
-  .wp-photo-caption {
-    opacity: 1;
   }
 }

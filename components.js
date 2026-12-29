@@ -79,8 +79,7 @@ function showNarrowHeader() {
     document
       .getElementById("header-demo")
       .outerHTML.replace(' id="header-demo"', "")
-      .replace('aria-expanded="false"', 'aria-expanded="true"')
-      .replace('class="wp-menu"', 'class="wp-menu wp-open"') +
+      .replace('aria-expanded="false"', 'aria-expanded="true"') +
     "</body></html>";
 }
 
@@ -184,7 +183,7 @@ document
     });
   });
 
-const venueRows = document.querySelectorAll("#rows .wp-row-select");
+const venueRows = document.querySelectorAll("#rows button");
 venueRows.forEach(function (button, index) {
   button.addEventListener("click", function () {
     venueRows.forEach(function (row) {
@@ -276,7 +275,7 @@ document.querySelectorAll(".demo").forEach(function (demo) {
 
 const swatches = document.getElementById("swatches");
 const swatchGroups = {
-  Surfaces: ["bg", "card-bg", "band-bg", "sunken-bg", "hover-bg"],
+  Surfaces: ["bg", "surface-bg", "band-bg", "sunken-bg", "hover-bg"],
   "Text and borders": ["text", "text-subtle", "border", "border-strong"],
   Links: ["link", "link-hover", "link-soft", "on-link"],
   Brand: [
@@ -289,19 +288,21 @@ const swatchGroups = {
     "brand-green",
     "brand-green-hover",
     "on-brand-green",
-    "logo-bg",
-    "logo-color",
+    "brand-logo-bg",
+    "brand-logo-color",
   ],
-  "Black and accent": [
-    "black",
-    "black-hover",
-    "on-black",
+  "Contrast and accent": [
+    "contrast",
+    "contrast-hover",
+    "on-contrast",
     "accent",
     "accent-soft",
     "on-accent",
     "current",
   ],
   Status: [
+    "info",
+    "info-soft",
     "danger",
     "danger-soft",
     "success",
@@ -314,11 +315,18 @@ const swatchGroups = {
     "bar-text",
     "bar-current",
     "bar-text-subtle",
-    "bar-hover",
+    "bar-border",
+    "bar-hover-bg",
   ],
-  Media: ["on-media", "overlay", "media-bg", "photo-pressed"],
+  Photos: ["on-photo", "overlay", "lightbox-bg", "photo-pressed"],
 };
-const barColors = ["bar-text", "bar-text-subtle", "bar-hover", "bar-current"];
+const barColors = [
+  "bar-text",
+  "bar-text-subtle",
+  "bar-border",
+  "bar-hover-bg",
+  "bar-current",
+];
 Object.entries(swatchGroups).forEach(function ([group, names]) {
   const heading = document.createElement("h3");
   heading.textContent = group;

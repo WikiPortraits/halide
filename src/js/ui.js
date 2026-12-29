@@ -27,7 +27,7 @@
     return getComputedStyle(el).direction === "rtl" ? -step : step;
   }
 
-  // Menu button
+  // Menu toggle
   function menuFor(button) {
     const id = button.getAttribute("aria-controls");
     const named = id && document.getElementById(id);
@@ -35,19 +35,17 @@
   }
 
   function setMenuOpen(button, open, returnFocus) {
-    const menu = menuFor(button);
-    if (!menu) return;
-    menu.classList.toggle("wp-open", open);
+    if (!menuFor(button)) return;
     button.setAttribute("aria-expanded", String(open));
     if (!open && returnFocus) button.focus();
   }
 
   function openMenuButton() {
-    return document.querySelector('.wp-menu-button[aria-expanded="true"]');
+    return document.querySelector('.wp-menu-toggle[aria-expanded="true"]');
   }
 
   document.addEventListener("click", function (e) {
-    const button = e.target.closest(".wp-menu-button");
+    const button = e.target.closest(".wp-menu-toggle");
     if (button) {
       setMenuOpen(button, button.getAttribute("aria-expanded") !== "true");
       return;
@@ -117,15 +115,15 @@
   // * data-wp-dialog-static on the dialog ignores backdrop clicks and Escape
   // * data-wp-dialog-static="backdrop" ignores backdrop clicks only
   // * data-wp-dialog-locked on the dialog keeps it open
-  // * wp-dialog-close fires on the dialog before it closes
+  // * wp-dialog-before-close fires on the dialog before it closes
   //   preventDefault() keeps it open
   //   detail.trigger is "button", "backdrop", or "escape"
 
-  // Fire wp-dialog-close unless the dialog is locked
+  // Fire wp-dialog-before-close unless the dialog is locked
   function mayClose(dialog, trigger) {
     if (dialog.hasAttribute("data-wp-dialog-locked")) return false;
     return dialog.dispatchEvent(
-      new CustomEvent("wp-dialog-close", {
+      new CustomEvent("wp-dialog-before-close", {
         bubbles: true,
         cancelable: true,
         detail: { trigger },
@@ -233,9 +231,9 @@
   );
 
   // Toasts
-  // wpToast(message, kind, options):
+  // wpToast(message, options):
   // * message: text or a node
-  // * kind: 'error', 'warning', 'info', or omitted
+  // * options.kind: 'error', 'warning', 'info', or omitted
   // * options.link: { href, text, newTab }
   // Replaces an open toast with the same text and kind
 
@@ -291,8 +289,9 @@
     true,
   );
 
-  window.wpToast = function (message, kind, options) {
+  window.wpToast = function (message, options) {
     const holder = currentToasts();
+    const kind = options?.kind;
     const link = options?.link;
     const closeButton = make(
       "button",
@@ -524,7 +523,9 @@
     return Promise.resolve()
       .then(task)
       .catch(function (err) {
-        wpToast(err?.message || "Couldn't finish. Try again.", "error");
+        wpToast(err?.message || "Couldn't finish. Try again.", {
+          kind: "error",
+        });
       })
       .finally(function () {
         button.removeAttribute("aria-busy");
@@ -573,7 +574,7 @@
       function () {
         if (!target) {
           if (copyWithTemporaryField(text, button)) wpToast("Copied.");
-          else wpToast("Couldn't copy.", "error");
+          else wpToast("Couldn't copy.", { kind: "error" });
           return;
         }
         if (isField) {
@@ -590,10 +591,9 @@
           wpToast("Copied.");
           return;
         }
-        wpToast(
-          "Couldn't copy. The text is selected, so copy it yourself.",
-          "error",
-        );
+        wpToast("Couldn't automatically copy. Please copy it yourself.", {
+          kind: "error",
+        });
       },
     );
   });

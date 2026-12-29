@@ -114,16 +114,12 @@
 }
 
 /* Sit above the toggle */
-.wp-details-actions {
+.wp-details-head > .wp-actions {
   position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--wp-space-xs);
   pointer-events: none;
 }
 
-.wp-details-actions > * {
+.wp-details-head > .wp-actions > * {
   pointer-events: auto;
 }
 
