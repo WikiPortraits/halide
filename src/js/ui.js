@@ -27,6 +27,15 @@
     return getComputedStyle(el).direction === "rtl" ? -step : step;
   }
 
+  // Returns element from a URL hash
+  function hashTarget(hash) {
+    try {
+      return document.getElementById(decodeURIComponent(hash.slice(1)));
+    } catch {
+      return null;
+    }
+  }
+
   // Menu toggle
   function menuFor(button) {
     const id = button.getAttribute("aria-controls");
@@ -151,7 +160,9 @@
       const dialog = closer.closest("dialog");
       if (!dialog) return;
       if (mayClose(dialog, "button")) {
-        dialog.close();
+        const submits =
+          closer.type === "submit" && closer.form?.method === "dialog";
+        dialog.close(submits ? closer.value : undefined);
       } else {
         // Stop a submit button in a method="dialog" form from closing it
         e.preventDefault();
@@ -184,9 +195,10 @@
     return !ignoresEscape && mayClose(dialog, "escape");
   }
 
-  // Track dialogs closed by a repeated Escape, which pages can't cancel
-  const forcedClosed = new WeakMap();
-  let escapeClosedTop = false;
+  // Dialogs closed by a repeated Escape
+  let forcedClosed = [];
+  // Dialogs pending close event
+  const awaitingClose = new WeakSet();
 
   document.addEventListener(
     "cancel",
@@ -197,15 +209,8 @@
         if (!escapeMayClose(dialog)) e.preventDefault();
         return;
       }
-      // Mark the first dialog closed as the top one
-      forcedClosed.set(dialog, {
-        focused: document.activeElement,
-        onTop: !escapeClosedTop,
-      });
-      escapeClosedTop = true;
-      setTimeout(function () {
-        escapeClosedTop = false;
-      });
+      forcedClosed.push({ dialog, focused: document.activeElement });
+      awaitingClose.add(dialog);
     },
     true,
   );
@@ -216,16 +221,23 @@
     function (e) {
       const dialog = e.target;
       if (!(dialog instanceof HTMLDialogElement)) return;
-      const forced = forcedClosed.get(dialog);
-      forcedClosed.delete(dialog);
+      const forced = awaitingClose.delete(dialog);
       if (!forced && !dialog.hasAttribute("data-wp-dialog-locked")) return;
       // Hide close from the page
       e.stopImmediatePropagation();
-      // Reopen before asking
-      dialog.showModal();
-      if (!forced) return;
-      forced.focused.focus();
-      if (forced.onTop && escapeMayClose(dialog)) dialog.close();
+      if (!forced) {
+        dialog.showModal();
+        return;
+      }
+      const closed = forcedClosed.reverse();
+      forcedClosed = [];
+      if (!closed.length) return;
+      closed.forEach(function (entry) {
+        entry.dialog.showModal();
+        entry.focused.focus();
+      });
+      const top = closed.at(-1).dialog;
+      if (escapeMayClose(top)) top.close();
     },
     true,
   );
@@ -607,7 +619,11 @@
     else if (button.matches(".wp-details-toggle"))
       target.hidden = "until-found";
     else target.hidden = true;
-    button.setAttribute("aria-expanded", String(open));
+    document
+      .querySelectorAll('[data-wp-toggle="' + CSS.escape(target.id) + '"]')
+      .forEach(function (other) {
+        other.setAttribute("aria-expanded", String(open));
+      });
     if (open) wpClamp(target);
     target.dispatchEvent(
       new CustomEvent("wp-toggle", {
@@ -870,6 +886,16 @@
     });
   };
 
+  // Check the clamped text in a <details> when it opens
+  document.addEventListener(
+    "toggle",
+    function (e) {
+      if (e.target instanceof HTMLDetailsElement && e.target.open)
+        wpClamp(e.target);
+    },
+    true,
+  );
+
   // Avatars
   // <img data-wp-initials="ML"> in .wp-avatar falls back to initials
   function showInitials(img) {
@@ -995,13 +1021,7 @@
 
     // Open the panel that holds the hash target
     function openFromHash(focus) {
-      let id = location.hash.slice(1);
-      try {
-        id = decodeURIComponent(id);
-      } catch {
-        return false;
-      }
-      const target = document.getElementById(id);
+      const target = hashTarget(location.hash);
       if (!target) return false;
       const tab = tabs.find(function (t) {
         return panelOf(t).contains(target);
@@ -1062,7 +1082,7 @@
   window.wpToc = function (nav) {
     if (tocs.has(nav)) return;
     const targetOf = function (link) {
-      return document.getElementById(link.getAttribute("href").slice(1));
+      return hashTarget(link.hash);
     };
     const links = [...nav.querySelectorAll('a[href^="#"]')].filter(targetOf);
     if (!links.length) return;
@@ -1203,7 +1223,8 @@
             : cell.textContent.trim();
         if (!asNumber) return raw;
         const plain = raw.replace(/,/g, "").replace("\u2212", "-");
-        return parseFloat(plain.replace(/^[^\d.-]+/, "")) || 0;
+        const start = plain.search(/-?\.?\d/);
+        return start < 0 ? 0 : parseFloat(plain.slice(start));
       };
 
       button.addEventListener("click", function () {
@@ -1449,10 +1470,19 @@
       return;
     e.preventDefault();
     const group = CSS.escape(link.dataset.wpLightbox);
-    lightboxLinks = [
-      ...document.querySelectorAll('a[data-wp-lightbox="' + group + '"]'),
-    ];
-    showLightbox(lightboxLinks.indexOf(link));
+    // Step through the links on screen (one per photo)
+    const photoOf = function (a) {
+      return a.dataset.wpLightboxLarge || a.href;
+    };
+    const byPhoto = new Map();
+    document
+      .querySelectorAll('a[data-wp-lightbox="' + group + '"]')
+      .forEach(function (a) {
+        if (a.getClientRects().length && !byPhoto.has(photoOf(a)))
+          byPhoto.set(photoOf(a), a);
+      });
+    lightboxLinks = [...byPhoto.values()];
+    showLightbox(lightboxLinks.indexOf(byPhoto.get(photoOf(link))));
   });
 
   // Listen on the document in case focus falls to the body
