@@ -134,7 +134,7 @@
 .wp-stats-lg > div {
   display: flex;
   flex-direction: column;
-  overflow-wrap: normal;
+  overflow-wrap: break-word;
 }
 
 .wp-stats-lg.wp-stats-boxed > div {
@@ -164,7 +164,6 @@
   grid-column: 1 / -1;
   align-items: center;
   padding: var(--wp-space-sm) 0;
-  overflow-wrap: normal;
   border-top: 1px solid var(--wp-border);
 }
 

@@ -33,6 +33,11 @@
   flex-direction: column;
 }
 
+/* Keep centered */
+dialog.wp-dialog[open]:modal {
+  margin: auto;
+}
+
 /* Optional form or div around head, body, and foot */
 .wp-dialog
   > :is(form, div):not(

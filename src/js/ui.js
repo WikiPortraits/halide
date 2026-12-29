@@ -1470,7 +1470,7 @@
       return;
     e.preventDefault();
     const group = CSS.escape(link.dataset.wpLightbox);
-    // Step through the links on screen (one per photo)
+    // Step through the links outside hidden elements
     const photoOf = function (a) {
       return a.dataset.wpLightboxLarge || a.href;
     };
@@ -1478,7 +1478,7 @@
     document
       .querySelectorAll('a[data-wp-lightbox="' + group + '"]')
       .forEach(function (a) {
-        if (a.getClientRects().length && !byPhoto.has(photoOf(a)))
+        if (!a.closest("[hidden]") && !byPhoto.has(photoOf(a)))
           byPhoto.set(photoOf(a), a);
       });
     lightboxLinks = [...byPhoto.values()];

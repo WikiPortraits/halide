@@ -8,10 +8,13 @@
   line-height: 1.5;
   overflow-wrap: anywhere;
   color: var(--wp-text-subtle);
-  background: var(--wp-hover-bg);
   background: color-mix(in srgb, currentColor 10%, transparent);
   border: 1px solid transparent;
   border-radius: var(--wp-radius);
+}
+
+:where(.wp-header, .wp-footer) .wp-badge {
+  color: var(--wp-bar-text-subtle);
 }
 
 .wp-badge-info {

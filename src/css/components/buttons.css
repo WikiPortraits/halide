@@ -90,7 +90,7 @@
 
 .wp-button-danger {
   color: var(--wp-danger);
-  border-color: currentColor;
+  border-color: var(--wp-danger);
 }
 
 .wp-button-danger:hover {
@@ -279,9 +279,8 @@
   }
 }
 
-/* Extend taps 8px around text-sized buttons */
-.wp-tag-remove::after,
-.wp-table-sort::before {
+/* Extend taps 8px around the remove button */
+.wp-tag-remove::after {
   content: "";
   position: absolute;
   inset: calc(-1 * var(--wp-space-xs));

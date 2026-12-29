@@ -291,7 +291,7 @@
       display: inline-flex;
     }
 
-    .wp-js .wp-brand {
+    .wp-js .wp-header .wp-brand {
       max-width: calc(100% - var(--wp-tap-size) - var(--wp-space-md));
     }
 
@@ -306,7 +306,7 @@
       display: inline-flex;
     }
 
-    .wp-brand {
+    .wp-header .wp-brand {
       max-width: calc(100% - var(--wp-tap-size) - var(--wp-space-md));
     }
 
@@ -398,7 +398,7 @@
       display: inline-flex;
     }
 
-    .wp-js .wp-sidebar-layout .wp-brand {
+    .wp-js .wp-sidebar-layout .wp-header .wp-brand {
       max-width: calc(100% - var(--wp-tap-size) - var(--wp-space-md));
     }
 
@@ -415,7 +415,7 @@
       display: inline-flex;
     }
 
-    .wp-sidebar-layout .wp-brand {
+    .wp-sidebar-layout .wp-header .wp-brand {
       max-width: calc(100% - var(--wp-tap-size) - var(--wp-space-md));
     }
 
@@ -506,7 +506,7 @@
       padding: var(--wp-space-lg) var(--wp-space-sm);
     }
 
-    .wp-sidebar-layout .wp-brand {
+    .wp-sidebar-layout .wp-header .wp-brand {
       padding-inline: var(--wp-space-sm);
     }
 
@@ -573,10 +573,7 @@
   @media (pointer: coarse) {
     .wp-menu a:not(.wp-button),
     .wp-menu-link,
-    .wp-menu-text,
-    .wp-sidebar-layout .wp-menu a:not(.wp-button),
-    .wp-sidebar-layout .wp-menu-link,
-    .wp-sidebar-layout .wp-menu-text {
+    .wp-menu-text {
       min-height: var(--wp-tap-size);
     }
   }
@@ -747,6 +744,7 @@
       --wp-bar-bg: transparent;
       --wp-bar-text: #000000;
       --wp-bar-text-subtle: rgb(0 0 0 / 0.72);
+      --wp-bar-border: var(--wp-border);
     }
 
     /* Match the specificity of the rules that show them */

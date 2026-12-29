@@ -183,7 +183,7 @@ document
     });
   });
 
-const venueRows = document.querySelectorAll("#rows button");
+const venueRows = document.querySelectorAll("#rows [aria-pressed]");
 venueRows.forEach(function (button, index) {
   button.addEventListener("click", function () {
     venueRows.forEach(function (row) {
