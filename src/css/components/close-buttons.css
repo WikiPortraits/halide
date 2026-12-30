@@ -14,6 +14,9 @@
   font-size: 0;
   color: var(--wp-text-subtle);
   border-radius: var(--wp-radius-full);
+  transition:
+    background-color var(--wp-duration),
+    color var(--wp-duration);
 }
 
 /* Draw × ‹ › as masked icons to center them */
@@ -54,16 +57,17 @@
 .wp-toast-close:hover,
 .wp-notice-close:hover {
   color: var(--wp-text);
-  background: color-mix(in srgb, currentColor 12%, transparent);
+  background: var(--wp-hover-tint);
 }
 
 .wp-field-remove:disabled,
 .wp-tag-remove:disabled,
 .wp-dialog-close:disabled,
+.wp-dialog[data-wp-dialog-locked] .wp-dialog-close,
 .wp-toast-close:disabled,
 .wp-notice-close:disabled {
   color: var(--wp-text-subtle);
   background: none;
-  opacity: 0.4;
+  opacity: var(--wp-disabled-opacity);
   cursor: not-allowed;
 }

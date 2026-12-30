@@ -82,7 +82,10 @@
   .wp-button-contrast,
   .wp-button-brand-blue,
   .wp-button-brand-green,
-  .wp-button:is([aria-pressed="true"], [aria-current="page"]),
+  .wp-button:is(
+      [aria-pressed="true"],
+      [aria-current]:where(:not([aria-current="false"]))
+    ),
   .wp-tag[aria-pressed="true"] {
     print-color-adjust: exact;
   }
@@ -121,14 +124,17 @@
 }
 
 .wp-button-quiet:hover {
-  background: color-mix(in srgb, currentColor 12%, transparent);
+  background: var(--wp-hover-tint);
 }
 
 .wp-button-flush-end {
   margin-inline-end: calc(-1 * (var(--wp-space-xs) + 1px));
 }
 
-.wp-button:is([aria-pressed="true"], [aria-current="page"]),
+.wp-button:is(
+    [aria-pressed="true"],
+    [aria-current]:where(:not([aria-current="false"]))
+  ),
 .wp-tag[aria-pressed="true"] {
   color: var(--wp-on-accent);
   background: var(--wp-accent);
@@ -137,13 +143,19 @@
 
 /* Outline for forced colors */
 @media (forced-colors: active) {
-  .wp-button:is([aria-pressed="true"], [aria-current="page"]),
+  .wp-button:is(
+      [aria-pressed="true"],
+      [aria-current]:where(:not([aria-current="false"]))
+    ),
   .wp-tag[aria-pressed="true"] {
     outline: 2px solid ButtonText;
     outline-offset: -4px;
   }
 
-  .wp-button:is([aria-pressed="true"], [aria-current="page"]):focus-visible,
+  .wp-button:is(
+      [aria-pressed="true"],
+      [aria-current]:where(:not([aria-current="false"]))
+    ):focus-visible,
   .wp-tag[aria-pressed="true"]:focus-visible {
     outline-offset: 2px;
   }
@@ -214,7 +226,7 @@
 
 .wp-button:is(
     [aria-pressed="true"],
-    [aria-current="page"]
+    [aria-current]:where(:not([aria-current="false"]))
   )[aria-busy="true"]::before {
   color: var(--wp-on-accent);
 }
@@ -267,16 +279,25 @@
   text-decoration-thickness: 2px;
 }
 
-.wp-link-button:is(:disabled, [aria-disabled="true"]) {
+.wp-link-button:is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) {
   color: var(--wp-text-subtle);
   text-decoration: none;
   cursor: not-allowed;
 }
 
 @media (forced-colors: active) {
-  .wp-link-button[aria-disabled="true"] {
+  .wp-link-button[aria-disabled="true"]:not([aria-busy="true"]) {
     color: GrayText;
   }
+}
+
+.wp-link-button[aria-busy="true"] {
+  cursor: progress;
+}
+
+.wp-link-button[aria-busy="true"]::after {
+  content: "";
+  margin-inline-start: var(--wp-space-2xs);
 }
 
 /* Extend taps 8px around the remove button */
@@ -296,6 +317,10 @@
 
 :where(* + .wp-actions) {
   margin-top: var(--wp-space-lg);
+}
+
+:where(.wp-actions:has(~ :not([hidden]))) {
+  margin-bottom: var(--wp-space-md);
 }
 
 /* Buttons share the row's width */
@@ -336,7 +361,11 @@
 }
 
 /* Keep the pressed border + focus ring above the neighbors */
-.wp-button-group > .wp-button[aria-pressed="true"] {
+.wp-button-group
+  > .wp-button:is(
+    [aria-pressed="true"],
+    [aria-current]:where(:not([aria-current="false"]))
+  ) {
   z-index: 1;
 }
 
@@ -390,15 +419,22 @@
   transition: transform var(--wp-duration);
 }
 
-.wp-chevron:dir(rtl),
+.wp-chevron:where(:dir(rtl)),
 .wp-details:dir(rtl):not([open]) > summary::before,
 .wp-details-toggle:dir(rtl)::before {
   transform: rotate(135deg);
 }
 
-details[open] > summary .wp-chevron,
-[aria-expanded="true"] > .wp-chevron,
+/* A chevron that opens content points down, then up when open
+   The .wp-details marker points down when open */
+summary .wp-chevron,
+[aria-expanded] > .wp-chevron,
 .wp-details[open] > summary::before,
 .wp-details-toggle[aria-expanded="true"]::before {
   transform: translateY(-25%) rotate(45deg);
+}
+
+details[open] > summary .wp-chevron,
+[aria-expanded="true"] > .wp-chevron {
+  transform: translateY(25%) rotate(-135deg);
 }

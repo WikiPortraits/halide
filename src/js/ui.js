@@ -36,6 +36,16 @@
     }
   }
 
+  // Clicks on aria-disabled controls
+  const disabledClicks = new WeakSet();
+  document.addEventListener(
+    "click",
+    function (e) {
+      if (e.target.closest('[aria-disabled="true"]')) disabledClicks.add(e);
+    },
+    true,
+  );
+
   // Menu toggle
   function menuFor(button) {
     const id = button.getAttribute("aria-controls");
@@ -56,6 +66,7 @@
   document.addEventListener("click", function (e) {
     const button = e.target.closest(".wp-menu-toggle");
     if (button) {
+      if (disabledClicks.has(e)) return;
       setMenuOpen(button, button.getAttribute("aria-expanded") !== "true");
       return;
     }
@@ -112,7 +123,9 @@
     });
 
     document.querySelectorAll(".wp-header").forEach(function (header) {
-      const current = header.querySelector('.wp-menu [aria-current="page"]');
+      const current = header.querySelector(
+        '.wp-menu [aria-current]:not([aria-current="false"])',
+      );
       if (current && header.scrollHeight > header.clientHeight)
         header.scrollTop = current.offsetTop - header.clientHeight / 2;
     });
@@ -148,6 +161,7 @@
   document.addEventListener("click", function (e) {
     const opener = e.target.closest("[data-wp-dialog]");
     if (opener) {
+      if (disabledClicks.has(e)) return;
       const dialog = document.getElementById(opener.dataset.wpDialog);
       if (dialog instanceof HTMLDialogElement && !dialog.open) {
         dialog.showModal();
@@ -159,7 +173,7 @@
     if (closer) {
       const dialog = closer.closest("dialog");
       if (!dialog) return;
-      if (mayClose(dialog, "button")) {
+      if (!disabledClicks.has(e) && mayClose(dialog, "button")) {
         const submits =
           closer.type === "submit" && closer.form?.method === "dialog";
         dialog.close(submits ? closer.value : undefined);
@@ -467,7 +481,13 @@
     "click",
     function (e) {
       const el = e.target.closest("[data-wp-confirm]");
-      if (!el || "wpConfirmed" in el.dataset) return;
+      if (!el) return;
+      if (disabledClicks.has(e)) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
+      if ("wpConfirmed" in el.dataset) return;
       // Let modified link clicks open a new tab
       if (el.matches("a") && (e.metaKey || e.ctrlKey || e.shiftKey)) return;
       if (
@@ -501,7 +521,7 @@
   // data-wp-notice-keep on the notice hides it, to show again later
   document.addEventListener("click", function (e) {
     const button = e.target.closest(".wp-notice-close");
-    if (!button) return;
+    if (!button || disabledClicks.has(e)) return;
     const notice = button.closest(".wp-notice");
     const hadFocus = notice.contains(document.activeElement);
     const following = [
@@ -535,9 +555,9 @@
     return Promise.resolve()
       .then(task)
       .catch(function (err) {
-        wpToast(err?.message || "Couldn't finish. Try again.", {
-          kind: "error",
-        });
+        // fetch rejects with a TypeError when the network fails
+        const message = err instanceof TypeError ? "" : err?.message;
+        wpToast(message || "Couldn't finish. Try again.", { kind: "error" });
       })
       .finally(function () {
         button.removeAttribute("aria-busy");
@@ -546,7 +566,7 @@
   };
 
   // Copy button
-  // data-wp-copy="#id" copies that element's text or field value
+  // data-wp-copy="id" copies that element's text or field value
   // data-wp-copy-text="text" copies the text in the attribute
   function copyWithTemporaryField(text, button) {
     const field = make(
@@ -564,7 +584,7 @@
 
   document.addEventListener("click", function (e) {
     const button = e.target.closest("[data-wp-copy], [data-wp-copy-text]");
-    if (!button) return;
+    if (!button || disabledClicks.has(e)) return;
     let text = button.dataset.wpCopyText;
     let target = null;
     let isField = false;
@@ -603,9 +623,10 @@
           wpToast("Copied.");
           return;
         }
-        wpToast("Couldn't automatically copy. Please copy it yourself.", {
-          kind: "error",
-        });
+        wpToast(
+          "Couldn't copy. The text is selected, so you can copy it yourself.",
+          { kind: "error" },
+        );
       },
     );
   });
@@ -635,7 +656,7 @@
 
   document.addEventListener("click", function (e) {
     const button = e.target.closest("[data-wp-toggle]");
-    if (!button) return;
+    if (!button || disabledClicks.has(e)) return;
     const target = document.getElementById(button.dataset.wpToggle);
     if (!target) return;
     // Count hidden="until-found" as hidden
@@ -659,7 +680,7 @@
 
   document.addEventListener("click", function (e) {
     const button = e.target.closest("[data-wp-reveal]");
-    if (!button) return;
+    if (!button || disabledClicks.has(e)) return;
     const input = document.getElementById(button.dataset.wpReveal);
     if (input) setRevealed(button, input, input.type === "password");
   });
@@ -677,7 +698,7 @@
   // Skips clicks that the page's own handler prevented
   document.addEventListener("click", function (e) {
     const button = e.target.closest(".wp-input-clear");
-    if (!button || e.defaultPrevented) return;
+    if (!button || e.defaultPrevented || disabledClicks.has(e)) return;
     const input = button
       .closest(".wp-input-wrapper")
       .querySelector('input:not([type="hidden"])');
@@ -781,12 +802,12 @@
       if (!typed) return;
       const tag = options.clean ? options.clean(typed) : typed;
       if (!tag) return;
-      input.value = "";
       combos.get(input)?.close();
       if (tags.includes(tag)) {
         status.textContent = tag + " is already added.";
         return;
       }
+      input.value = "";
       tags.push(tag);
       list.append(tagRow(tag));
       status.textContent = tag + " added.";
@@ -808,7 +829,7 @@
 
     list.addEventListener("click", function (e) {
       const button = e.target.closest(".wp-tag-remove");
-      if (!button) return;
+      if (!button || disabledClicks.has(e)) return;
       const row = button.closest(".wp-tag");
       const index = [...list.children].indexOf(row);
       const hadFocus = document.activeElement === button;
@@ -874,7 +895,7 @@
       );
       button.addEventListener("click", function () {
         const open = el.classList.toggle("wp-open");
-        button.textContent = open ? "Show less" : "Read more";
+        button.textContent = open ? "Read less" : "Read more";
         button.setAttribute("aria-expanded", String(open));
       });
       el.after(button);
@@ -1033,7 +1054,7 @@
       return true;
     }
 
-    tabs.forEach(function (tab, i) {
+    tabs.forEach(function (tab) {
       tab.addEventListener("click", function () {
         select(tab);
         setHash(tab);
@@ -1041,10 +1062,14 @@
       tab.addEventListener("keydown", function (e) {
         if (e.altKey || e.ctrlKey || e.metaKey) return;
         const step = arrowStep(e.key, list);
+        const enabled = tabs.filter(function (t) {
+          return !t.disabled;
+        });
+        const count = enabled.length;
         let next;
-        if (step) next = tabs[(i + step + tabs.length) % tabs.length];
-        else if (e.key === "Home") next = tabs[0];
-        else if (e.key === "End") next = tabs[tabs.length - 1];
+        if (step) next = enabled[(enabled.indexOf(tab) + step + count) % count];
+        else if (e.key === "Home") next = enabled[0];
+        else if (e.key === "End") next = enabled[count - 1];
         else return;
         e.preventDefault();
         select(next, true);
@@ -1343,11 +1368,18 @@
       prev,
       next,
     );
-    const caption = make("p", { "aria-live": "polite" });
+    const count = make("p", { class: "wp-lightbox-count" });
+    const caption = make("p");
+    const body = make(
+      "div",
+      { class: "wp-dialog-body", "aria-live": "polite" },
+      count,
+      caption,
+    );
     const dialog = make(
       "dialog",
       { class: "wp-dialog wp-dialog-lightbox", "aria-label": "Photo" },
-      make("div", {}, stage, make("div", { class: "wp-dialog-body" }, caption)),
+      make("div", {}, stage, body),
       make("div", { class: "wp-toasts", role: "status" }),
     );
     document.body.append(dialog);
@@ -1391,6 +1423,8 @@
       toggleWatcher,
       prev,
       next,
+      body,
+      count,
       caption,
     };
     return lightbox;
@@ -1407,6 +1441,8 @@
       toggleWatcher,
       prev,
       next,
+      body,
+      count,
       caption,
     } = lightboxParts();
     lightboxIndex = (index + lightboxLinks.length) % lightboxLinks.length;
@@ -1440,7 +1476,14 @@
         ),
       );
     }
-    caption.parentElement.hidden = caption.textContent === "";
+    caption.hidden = caption.textContent === "";
+
+    const several = lightboxLinks.length > 1;
+    prev.hidden = !several;
+    next.hidden = !several;
+    count.hidden = !several;
+    count.textContent = lightboxIndex + 1 + " of " + lightboxLinks.length;
+    body.hidden = caption.hidden && count.hidden;
 
     tileToggle = tile?.querySelector(".wp-photo-toggle");
     toggleWatcher.disconnect();
@@ -1457,15 +1500,16 @@
       toggle.hidden = true;
     }
 
-    const several = lightboxLinks.length > 1;
-    prev.hidden = !several;
-    next.hidden = !several;
     if (!dialog.open) dialog.showModal();
   }
 
   document.addEventListener("click", function (e) {
     const link = e.target.closest("a[data-wp-lightbox]");
     if (!link) return;
+    if (disabledClicks.has(e)) {
+      e.preventDefault();
+      return;
+    }
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
       return;
     e.preventDefault();
@@ -1513,7 +1557,8 @@
   //   reason is "pick", "escape", "blur", "enter", or "edit"
   // - emptyText(text): message for no matches, "No matches" by default
   //   false shows no message
-  // - errorText(error): message when a source fails, "Couldn't search." by default
+  // - errorText(error): message when a source fails, "Couldn't search. Try again." by
+  //   default
   // - noteText(text, items): message under the results
   // - showOnFocus: search the empty field on focus
   // - showOnArrow: search the empty field on Up or Down
@@ -1708,7 +1753,7 @@
       else if (failed)
         message = options.errorText
           ? options.errorText(failure)
-          : "Couldn't search.";
+          : "Couldn't search. Try again.";
       else if (!outstanding && !found && options.emptyText !== false)
         message = options.emptyText ? options.emptyText(query) : "No matches";
       else if (!outstanding && found && options.noteText)

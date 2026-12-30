@@ -69,8 +69,27 @@
           <td><code>#ececec</code></td>
           <td><code>#292929</code></td>
           <td>
-            Background of hovered buttons, rows, choice tiles, and gray badges
+            Background of hovered buttons, rows, and choice tiles
           </td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-hover-tint</code></th>
+          <td>
+            <code>color-mix(in srgb, currentColor 12%, transparent)</code>
+          </td>
+          <td></td>
+          <td>
+            Background of hovered controls with no fill, such as quiet buttons,
+            tabs, and close buttons
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-press-tint</code></th>
+          <td>
+            <code>color-mix(in srgb, currentColor 12%, transparent)</code>
+          </td>
+          <td></td>
+          <td>Drawn over a control while it's held down</td>
         </tr>
         <tr>
           <th scope="row"><code>--wp-text</code></th>
@@ -92,8 +111,8 @@
         </tr>
         <tr>
           <th scope="row"><code>--wp-border-strong</code></th>
-          <td><code>#8a8a8a</code></td>
-          <td><code>#707070</code></td>
+          <td><code>#878787</code></td>
+          <td><code>#737373</code></td>
           <td>Borders of buttons, fields, and other controls</td>
         </tr>
         <tr>
@@ -262,7 +281,11 @@
           <th scope="row"><code>--wp-danger</code></th>
           <td><code>#b3271e</code></td>
           <td><code>#f28b80</code></td>
-          <td>Errors and delete buttons</td>
+          <td>
+            Errors and delete buttons. Status classes end in
+            <code>-error</code>, and destructive buttons in
+            <code>-danger</code>.
+          </td>
         </tr>
         <tr>
           <th scope="row"><code>--wp-danger-soft</code></th>
@@ -524,7 +547,7 @@
         </tr>
         <tr>
           <th scope="row"><code>--wp-font-size-lg</code></th>
-          <td><code>1.1rem</code> (17.6px)</td>
+          <td><code>1.125rem</code> (18px)</td>
           <td></td>
           <td><code>h3</code>, intro paragraphs, and the site name</td>
         </tr>
@@ -719,7 +742,7 @@
       <tbody>
         <tr>
           <th colspan="4" scope="rowgroup">
-            Radius, shadow, focus, and duration
+            Radius, shadow, focus, opacity, and duration
           </th>
         </tr>
         <tr>
@@ -730,7 +753,7 @@
         </tr>
         <tr>
           <th scope="row"><code>--wp-radius-lg</code></th>
-          <td><code>6px</code></td>
+          <td><code>calc(2 * var(--wp-radius))</code> (6px)</td>
           <td></td>
           <td>Dialogs</td>
         </tr>
@@ -768,6 +791,12 @@
           </td>
           <td></td>
           <td>Keyboard focus ring</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--wp-disabled-opacity</code></th>
+          <td><code>0.4</code></td>
+          <td></td>
+          <td>Disabled icon-only controls</td>
         </tr>
         <tr>
           <th scope="row"><code>--wp-duration</code></th>

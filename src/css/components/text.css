@@ -77,7 +77,7 @@
 .wp-prose :where(figure img) {
   display: block;
   border: 1px solid var(--wp-border);
-  border-radius: var(--wp-radius);
+  border-radius: var(--wp-photo-radius);
 }
 
 .wp-prose :where(figcaption) {

@@ -110,7 +110,8 @@
   }
 
   /* Ring inside the element */
-  .wp-focus-inset:focus-visible {
+  .wp-focus-inset:focus-visible,
+  .wp-skip-link:focus-visible {
     outline: 2px solid var(--wp-focus-color);
     outline-offset: -2px;
     box-shadow: none;

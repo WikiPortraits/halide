@@ -151,7 +151,7 @@
 
 .wp-marquee-toggle:hover {
   color: var(--wp-text);
-  background: var(--wp-hover-bg);
+  background: var(--wp-hover-tint);
 }
 
 .wp-marquee-toggle::before {

@@ -89,7 +89,7 @@
   }
 }
 
-.wp-rows > li > :is(a[aria-disabled="true"], button:disabled) {
+.wp-rows > li > :is(a, button):is(:disabled, [aria-disabled="true"]) {
   color: var(--wp-text-subtle);
   background: none;
   border-inline-start-color: transparent;
@@ -97,7 +97,7 @@
 }
 
 @media (forced-colors: active) {
-  .wp-rows > li > :is(a[aria-disabled="true"], button:disabled) {
+  .wp-rows > li > :is(a, button):is(:disabled, [aria-disabled="true"]) {
     color: GrayText;
   }
 }

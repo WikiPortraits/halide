@@ -72,6 +72,21 @@
   height: var(--wp-control-height);
 }
 
+/* Draw arrow where the picker button's chevron sits */
+:where(select:not([multiple], [size])) {
+  --wp-select-padding: var(--wp-space-sm);
+  padding-inline-end: calc(2 * var(--wp-select-padding) + 0.5rem);
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='gray' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right calc(var(--wp-select-padding) - 2px) center;
+  background-size: 12px 8px;
+}
+
+:where(select:not([multiple], [size]):dir(rtl)) {
+  background-position: left calc(var(--wp-select-padding) - 2px) center;
+}
+
 /* Drop the padding that makes Safari's date and time fields taller */
 :where(input)::-webkit-datetime-edit {
   padding-block: 0;
@@ -115,21 +130,22 @@
 }
 
 :where(input, select, textarea, .wp-picker-button):focus-visible {
-  border-color: var(--wp-link);
+  border-color: var(--wp-focus-color);
   outline-offset: 0;
-  box-shadow: 0 0 0 1px var(--wp-link);
+  box-shadow: 0 0 0 1px var(--wp-focus-color);
 }
 
 :where(input, select, textarea, .wp-picker-button):disabled {
   color: var(--wp-text-subtle);
-  background: var(--wp-bg);
+  background-color: var(--wp-bg);
   border-color: var(--wp-border);
   cursor: not-allowed;
 }
 
-/* iOS dims disabled fields to 40% */
+/* iOS dims disabled fields to 40%, Chrome dims selects to 70% */
 :where(
   input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]),
+  select,
   textarea
 ):disabled {
   opacity: 1;
@@ -184,7 +200,7 @@
 
 /* Outlines for Safari */
 :where(select):focus-visible {
-  outline: 1px solid var(--wp-link);
+  outline: 1px solid var(--wp-focus-color);
   box-shadow: none;
 }
 
@@ -194,6 +210,12 @@
 :where(select)[aria-invalid="true"]:focus-visible {
   outline: 2px solid var(--wp-focus-color);
   box-shadow: none;
+}
+
+:where(
+  input:is([type="checkbox"], [type="radio"])
+)[aria-invalid="true"]:not(:focus-visible) {
+  outline: 1px solid var(--wp-danger);
 }
 
 @media (forced-colors: active) {
@@ -403,7 +425,7 @@ fieldset.wp-field > legend {
 
 .wp-input-button:disabled {
   color: var(--wp-text-subtle);
-  opacity: 0.4;
+  opacity: var(--wp-disabled-opacity);
   cursor: not-allowed;
 }
 
@@ -466,7 +488,9 @@ fieldset.wp-field > legend {
 }
 
 select.wp-input-sm:not([multiple], [size]) {
+  --wp-select-padding: var(--wp-space-xs);
   height: var(--wp-control-height-sm);
+  padding-inline-end: calc(2 * var(--wp-select-padding) + 0.5rem);
 }
 
 textarea.wp-input-sm {
@@ -529,6 +553,7 @@ textarea.wp-input-sm {
   /* Center on the label's first line w/ its font size */
   margin: calc((1.5em - 16px) / 2) 0 0;
   font-size: inherit;
+  cursor: inherit;
 }
 
 :is(.wp-check, .wp-choice) .wp-field-hint {
@@ -572,6 +597,12 @@ textarea.wp-input-sm {
   box-shadow: inset 0 0 0 1px var(--wp-link);
 }
 
+/* Danger border replaces checked tile's ring */
+.wp-choice:has(input[aria-invalid="true"]) {
+  border-color: var(--wp-danger);
+  box-shadow: none;
+}
+
 .wp-choice:has(input:disabled) {
   background: var(--wp-bg);
   border-color: var(--wp-border);
@@ -582,7 +613,9 @@ textarea.wp-input-sm {
   box-shadow: var(--wp-focus-ring);
 }
 
-.wp-choice:has(input:checked):has(input:focus-visible) {
+.wp-choice:has(input:checked:not([aria-invalid="true"])):has(
+    input:focus-visible
+  ) {
   box-shadow:
     inset 0 0 0 1px var(--wp-link),
     var(--wp-focus-ring);

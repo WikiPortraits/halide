@@ -16,6 +16,10 @@
   scale: 1.09;
 }
 
+#caption-form {
+  margin: 0 var(--wp-space-md) var(--wp-space-md);
+}
+
 @media (max-width: 760px) {
   .gallery-tools {
     display: grid;

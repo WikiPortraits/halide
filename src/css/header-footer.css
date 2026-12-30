@@ -16,7 +16,10 @@
   /* Outline for pressed buttons */
   :where(.wp-header, .wp-footer)
     :is(
-      .wp-button:is([aria-pressed="true"], [aria-current="page"]),
+      .wp-button:is(
+          [aria-pressed="true"],
+          [aria-current]:where(:not([aria-current="false"]))
+        ),
       .wp-tag[aria-pressed="true"]
     ) {
     border-color: var(--wp-bar-text);
@@ -74,7 +77,7 @@
 
   .wp-brand-name {
     overflow: hidden;
-    letter-spacing: .02em;
+    letter-spacing: 0.02em;
     font-size: var(--wp-font-size-lg);
     font-weight: 600;
     text-overflow: ellipsis;
@@ -121,11 +124,11 @@
 
   .wp-menu a:not(.wp-button):hover,
   .wp-menu-link:hover,
-  .wp-menu a:not(.wp-button)[aria-current="page"] {
+  .wp-menu a[aria-current]:not(.wp-button, [aria-current="false"]) {
     color: var(--wp-bar-text);
   }
 
-  .wp-menu a:not(.wp-button)[aria-current="page"] {
+  .wp-menu a[aria-current]:not(.wp-button, [aria-current="false"]) {
     box-shadow: inset 0 -2px 0 var(--wp-bar-current);
   }
 
@@ -155,8 +158,16 @@
   /* Buttons with no box take the bar's text color */
   :where(.wp-header, .wp-footer) :is(.wp-button-quiet, .wp-link-button),
   :where(.wp-header, .wp-footer)
-    .wp-link-button:hover:where(:not(:disabled, [aria-disabled="true"])) {
+    .wp-link-button:hover:where(
+      :not(:disabled, [aria-disabled="true"]),
+      [aria-busy="true"]
+    ) {
     color: var(--wp-bar-text);
+  }
+
+  /* Disabled text and busy spinners */
+  :where(.wp-header, .wp-footer) :is(.wp-button-quiet, .wp-link-button) {
+    --wp-text-subtle: var(--wp-bar-text-subtle);
   }
 
   /* Hide except on narrow screens with scripting on or .wp-js set */
@@ -176,8 +187,11 @@
     cursor: pointer;
   }
 
-  .wp-menu-toggle:hover {
-    background: var(--wp-bar-hover-bg);
+  /* Touch screens keep :hover after a tap */
+  @media (hover: hover) {
+    .wp-menu-toggle:hover {
+      background: var(--wp-bar-hover-bg);
+    }
   }
 
   /* Top and bottom bars */
@@ -274,17 +288,23 @@
 
     .wp-menu-toggle ~ .wp-menu a:not(.wp-button):hover,
     .wp-menu-toggle ~ .wp-menu .wp-menu-link:hover,
-    .wp-menu-toggle ~ .wp-menu a:not(.wp-button)[aria-current="page"] {
+    .wp-menu-toggle
+      ~ .wp-menu
+      a[aria-current]:not(.wp-button, [aria-current="false"]) {
       background: var(--wp-bar-hover-bg);
     }
 
-    .wp-menu-toggle ~ .wp-menu a:not(.wp-button)[aria-current="page"] {
+    .wp-menu-toggle
+      ~ .wp-menu
+      a[aria-current]:not(.wp-button, [aria-current="false"]) {
       border-start-start-radius: 0;
       border-end-start-radius: 0;
       box-shadow: inset 3px 0 0 var(--wp-bar-current);
     }
 
-    .wp-menu-toggle ~ .wp-menu:dir(rtl) a:not(.wp-button)[aria-current="page"] {
+    .wp-menu-toggle
+      ~ .wp-menu:dir(rtl)
+      a[aria-current]:not(.wp-button, [aria-current="false"]) {
       box-shadow: inset -3px 0 0 var(--wp-bar-current);
     }
 
@@ -375,14 +395,14 @@
     .wp-sidebar-layout
       .wp-menu-toggle
       ~ .wp-menu
-      a:not(.wp-button)[aria-current="page"] {
+      a[aria-current]:not(.wp-button, [aria-current="false"]) {
       background: var(--wp-bar-hover-bg);
     }
 
     .wp-sidebar-layout
       .wp-menu-toggle
       ~ .wp-menu
-      a:not(.wp-button)[aria-current="page"] {
+      a[aria-current]:not(.wp-button, [aria-current="false"]) {
       border-start-start-radius: 0;
       border-end-start-radius: 0;
       box-shadow: inset 3px 0 0 var(--wp-bar-current);
@@ -391,7 +411,7 @@
     .wp-sidebar-layout
       .wp-menu-toggle
       ~ .wp-menu:dir(rtl)
-      a:not(.wp-button)[aria-current="page"] {
+      a[aria-current]:not(.wp-button, [aria-current="false"]) {
       box-shadow: inset -3px 0 0 var(--wp-bar-current);
     }
 
@@ -553,7 +573,9 @@
       background: var(--wp-bar-hover-bg);
     }
 
-    .wp-sidebar-layout .wp-menu a:not(.wp-button)[aria-current="page"] {
+    .wp-sidebar-layout
+      .wp-menu
+      a[aria-current]:not(.wp-button, [aria-current="false"]) {
       background: var(--wp-bar-hover-bg);
       border-start-start-radius: 0;
       border-end-start-radius: 0;
@@ -562,7 +584,7 @@
 
     .wp-sidebar-layout
       .wp-menu:dir(rtl)
-      a:not(.wp-button)[aria-current="page"] {
+      a[aria-current]:not(.wp-button, [aria-current="false"]) {
       box-shadow: inset -3px 0 0 var(--wp-bar-current);
     }
 
@@ -586,7 +608,7 @@
       color: CanvasText;
     }
 
-    .wp-menu a:not(.wp-button)[aria-current="page"] {
+    .wp-menu a[aria-current]:not(.wp-button, [aria-current="false"]) {
       text-decoration: underline 2px;
     }
 

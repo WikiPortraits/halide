@@ -172,7 +172,10 @@ venueRows.forEach(function (button) {
   if (button.getAttribute("aria-pressed") === "true") {
     selectVenue(button, matches);
   }
-  button.addEventListener("click", () => selectVenue(button, matches));
+  button.addEventListener("click", function () {
+    selectVenue(button, matches);
+    venueDetail.scrollIntoView({ block: "nearest" });
+  });
 });
 
 showVenuePhotos.addEventListener("click", function () {

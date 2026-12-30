@@ -55,11 +55,18 @@ button.wp-tag:where(:not([aria-pressed="true"])):hover {
   background: var(--wp-hover-bg);
 }
 
-button.wp-tag:disabled {
+:is(a, button).wp-tag:is(:disabled, [aria-disabled="true"]) {
   color: var(--wp-text-subtle);
   background: var(--wp-bg);
   border-color: var(--wp-border);
   cursor: not-allowed;
+}
+
+@media (forced-colors: active) {
+  :is(a, button).wp-tag[aria-disabled="true"] {
+    color: GrayText;
+    border-color: GrayText;
+  }
 }
 
 .wp-tag-remove {
@@ -106,8 +113,8 @@ button.wp-tag:disabled {
 
 /* Move input's focus ring to the box */
 .wp-tag-input:has(> input:focus-visible) {
-  border-color: var(--wp-link);
-  box-shadow: 0 0 0 1px var(--wp-link);
+  border-color: var(--wp-focus-color);
+  box-shadow: 0 0 0 1px var(--wp-focus-color);
 }
 
 .wp-tag-input > input:focus-visible {

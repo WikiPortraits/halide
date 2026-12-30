@@ -10,11 +10,12 @@
     --wp-band-bg: var(--wp-surface-bg);
     --wp-sunken-bg: light-dark(#ececec, #0b0b0b);
     --wp-hover-bg: light-dark(#ececec, #292929);
+    --wp-hover-tint: color-mix(in srgb, currentColor 12%, transparent);
+    --wp-press-tint: color-mix(in srgb, currentColor 12%, transparent);
     --wp-text: light-dark(#1a1a1a, #ececec);
-    --wp-text-subtle: light-dark(#595959, #ababab); /* 7:1 on white */
+    --wp-text-subtle: light-dark(#595959, #ababab);
     --wp-border: light-dark(#e0e0e0, #3a3a3a);
-    /* Control borders, 3.5:1 on white */
-    --wp-border-strong: light-dark(#8a8a8a, #707070);
+    --wp-border-strong: light-dark(#878787, #737373);
 
     /* Links (Wikimedia blue) */
     --wp-link: light-dark(#3366cc, #7ba6f7); /* 5.4:1 on white */
@@ -110,7 +111,7 @@
     --wp-font-size-xs: 0.6875rem; /* 11px */
     --wp-font-size-sm: 0.8125rem; /* 13px */
     --wp-font-size-md: 0.9375rem; /* 15px */
-    --wp-font-size-lg: 1.1rem; /* 17.6px */
+    --wp-font-size-lg: 1.125rem; /* 18px */
     --wp-font-size-xl: 1.25rem; /* 20px */
     --wp-font-size-2xl: 1.75rem; /* 28px */
     --wp-font-size-3xl: 2.25rem; /* 36px, large page titles */
@@ -140,13 +141,14 @@
     --wp-avatar-size: 2.5rem; /* 40px */
     --wp-thumb-size: 4rem; /* 64px */
     --wp-radius: 3px;
-    --wp-radius-lg: 6px; /* dialogs */
+    --wp-radius-lg: calc(2 * var(--wp-radius)); /* 6px, dialogs */
     --wp-radius-full: 999px;
     --wp-photo-radius: min(2px, var(--wp-radius));
     --wp-shadow: 0 4px 16px light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.5));
     --wp-focus-color: var(--wp-link);
     --wp-focus-ring:
       0 0 0 2px var(--wp-surface-bg), 0 0 0 4px var(--wp-focus-color);
+    --wp-disabled-opacity: 0.4; /* icon-only controls */
     --wp-duration: 0.15s;
   }
 

@@ -287,8 +287,9 @@
       <th scope="row"><code>disabled</code></th>
       <td>
         To make a button or <code>a.wp-button</code> look disabled but keep it
-        focusable, set <code>aria-disabled="true"</code>. Your click handler
-        must ignore its clicks.
+        focusable, set <code>aria-disabled="true"</code>. The
+        <code>data-wp-*</code> behaviors ignore its clicks (as should your own
+        click handlers).
       </td>
     </tr>
     <tr>
@@ -297,7 +298,8 @@
         <code>wpBusy(button, task)</code>
       </th>
       <td>
-        To show a spinner in place of the label, either:
+        To show a spinner in place of the label, or after it on a
+        <code>.wp-link-button</code>, either:
         <ul>
           <li>
             Set <code>aria-busy="true"</code> and
@@ -350,8 +352,8 @@
       <td>
         Shows or hides the element with that ID. To start closed, give the
         button <code>aria-expanded="false"</code> and the target
-        <code>hidden</code>. A chevron directly inside the button rotates when
-        open.
+        <code>hidden</code>. A chevron directly inside the button points down
+        when closed / up when open.
       </td>
     </tr>
     <tr>

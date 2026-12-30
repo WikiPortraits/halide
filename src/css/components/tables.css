@@ -88,6 +88,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--wp-space-2xs);
+  vertical-align: top;
   color: inherit;
   text-align: inherit;
   text-decoration: none;
@@ -185,6 +186,12 @@ th[aria-sort="descending"] .wp-table-sort::after {
 
 .wp-table-scroll > .wp-table {
   margin-bottom: 0;
+}
+
+/* Room for focus rings in the first column */
+.wp-table-scroll:has(> .wp-table-flush) {
+  margin-inline-start: -4px;
+  padding-inline-start: 4px;
 }
 
 .wp-table-scroll:has(

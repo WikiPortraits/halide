@@ -229,6 +229,7 @@
   --wp-brand-hover: light-dark(#145229, #23874a);
   --wp-link: light-dark(#1b6e3a, #6fcf97);
   --wp-link-hover: light-dark(#145229, #9de0b8);
+  --wp-link-soft: light-dark(#e6f2ea, #17301f);
   --wp-bar-current: #4caf6e;
   --wp-border-strong: light-dark(#6b8a74, #7a9a83);
   --wp-radius: 12px;
@@ -282,25 +283,6 @@
 }
 .hero p {
   color: #d6d6d6;
-}
-/* Hero buttons in brand colors */
-.hero-green {
-  color: var(--wp-on-brand-green);
-  background: var(--wp-brand-green);
-  border-color: var(--wp-brand-green);
-}
-.hero-green:hover {
-  background: var(--wp-brand-green-hover);
-  border-color: var(--wp-brand-green-hover);
-}
-.hero-blue {
-  color: var(--wp-on-brand-blue);
-  background: var(--wp-brand-blue);
-  border-color: var(--wp-brand-blue);
-}
-.hero-blue:hover {
-  background: var(--wp-brand-blue-hover);
-  border-color: var(--wp-brand-blue-hover);
 }
 /* Sidebar breakpoint */
 @media (max-width: 960px) {

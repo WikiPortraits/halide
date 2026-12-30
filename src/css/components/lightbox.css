@@ -51,6 +51,9 @@
   border: 1px solid transparent; /* outline for forced colors */
   border-radius: var(--wp-radius-full);
   cursor: pointer;
+  transition:
+    background-color var(--wp-duration),
+    color var(--wp-duration);
 }
 
 @supports (color: color-mix(in srgb, red, red)) {
@@ -95,7 +98,7 @@
 
 /* Fade previous or next at end of list */
 .wp-lightbox-button:disabled {
-  opacity: 0.4;
+  opacity: var(--wp-disabled-opacity);
   cursor: not-allowed;
 }
 
@@ -131,6 +134,15 @@
 
 .wp-lightbox-next {
   inset-inline-end: var(--wp-space-xs);
+}
+
+.wp-lightbox-count {
+  float: inline-end;
+  margin: 0;
+  margin-inline-start: var(--wp-space-md);
+  font-size: var(--wp-font-size-sm);
+  line-height: 1lh; /* the caption's */
+  color: var(--wp-text-subtle);
 }
 
 .wp-lightbox-prev:dir(rtl),

@@ -1,0 +1,39 @@
+/* Pressed down */
+
+:is(
+    .wp-button,
+    a.wp-tag,
+    button.wp-tag,
+    .wp-choice,
+    a.wp-card,
+    .wp-tabs [role="tab"],
+    .wp-rows > li > :is(a, button),
+    .wp-details > summary,
+    .wp-field-remove,
+    .wp-tag-remove,
+    .wp-dialog-close,
+    .wp-toast-close,
+    .wp-notice-close,
+    .wp-lightbox-button,
+    .wp-lightbox-toggle,
+    .wp-photo-toggle,
+    .wp-marquee-toggle,
+    .wp-menu-toggle
+  ):active:not(
+    :disabled,
+    [aria-disabled="true"],
+    :has(input:disabled),
+    [data-wp-dialog-locked] .wp-dialog-close
+  ),
+.wp-details-head:has(.wp-details-toggle:active) {
+  background-image: linear-gradient(var(--wp-press-tint), var(--wp-press-tint));
+}
+
+/* Darker tint for white text */
+.wp-button:is(
+    .wp-button-brand,
+    .wp-button-brand-blue,
+    .wp-button-brand-green
+  ) {
+  --wp-press-tint: rgb(0 0 0 / 0.18);
+}

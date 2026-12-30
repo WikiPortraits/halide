@@ -24,14 +24,18 @@
     color var(--wp-duration);
 }
 
-.wp-tabs [role="tab"]:not([aria-selected="true"]):hover {
+.wp-tabs [role="tab"]:not([aria-selected="true"], :disabled):hover {
   color: var(--wp-text);
-  background: var(--wp-hover-bg);
+  background: var(--wp-hover-tint);
 }
 
 .wp-tabs [role="tab"][aria-selected="true"] {
   color: var(--wp-text);
   border-bottom-color: var(--wp-current);
+}
+
+.wp-tabs [role="tab"]:disabled {
+  cursor: not-allowed;
 }
 
 @media (pointer: coarse) {
@@ -44,6 +48,7 @@
   margin-inline-start: var(--wp-space-2xs);
   font-size: var(--wp-font-size-sm);
   font-weight: 400;
+  line-height: 1;
 }
 
 @media (forced-colors: active) {

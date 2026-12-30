@@ -122,7 +122,10 @@ wpMarkCurrentPage();</code></pre>
         ><code>dialog.addEventListener("wp-dialog-before-close", async function (e) {
   if (!hasUnsavedChanges()) return;
   e.preventDefault();
-  const leave = await wpConfirm({ title: "Discard changes?" });
+  const leave = await wpConfirm({
+    title: "Discard changes?",
+    confirmLabel: "Discard",
+  });
   if (leave) dialog.close();
 });</code></pre>
       </td>
@@ -182,7 +185,8 @@ wpToast("Event created.", {
           <li><code>body</code>: optional text under it</li>
           <li>
             <code>confirmLabel</code> and <code>cancelLabel</code>: button
-            labels, OK and Cancel by default
+            labels, OK and Cancel by default. Name the action in
+            <code>confirmLabel</code>, such as Delete.
           </li>
           <li>
             <code>danger</code>: <code>true</code> makes the confirm button a
@@ -200,6 +204,7 @@ wpToast("Event created.", {
         ><code>deleteButton.addEventListener("click", async function () {
   const confirmed = await wpConfirm({
     title: "Delete this event?",
+    confirmLabel: "Delete",
     danger: true,
   });
   if (confirmed) await deleteEvent(12);
@@ -248,10 +253,15 @@ wpToast("Event created.", {
         </p>
         <ul>
           <li>
-            While the task runs, repeat calls for that button are ignored. Other
-            click handlers still run.
+            While the task runs, repeat calls for that button are ignored, and
+            so are its <code>data-wp-</code> attributes. Other click handlers
+            still run.
           </li>
-          <li>If the task fails, a toast shows the error's message.</li>
+          <li>
+            If the task fails, a toast shows the error's message, or "Couldn't
+            finish. Try again." for a <code>TypeError</code>, such as a failed
+            <code>fetch()</code>, or an error with no message.
+          </li>
           <li>
             Returns a promise that resolves to the task's value, or to
             <code>undefined</code> after an error or when the button is already

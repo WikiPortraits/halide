@@ -42,8 +42,8 @@
 .wp-combobox
   > input:focus-visible:not([aria-invalid="true"])
   + .wp-combobox-list {
-  border-color: var(--wp-link);
-  box-shadow: 0 0 0 1px var(--wp-link), var(--wp-shadow);
+  border-color: var(--wp-focus-color);
+  box-shadow: 0 0 0 1px var(--wp-focus-color), var(--wp-shadow);
 }
 
 /* Line the list up with a tag input's border */

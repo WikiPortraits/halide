@@ -703,6 +703,87 @@
                   </button>
                 </div>
               </div>
+              <form
+                class="wp-card"
+                id="caption-form"
+                data-done="Saved the photo."
+                hidden
+              >
+                <div class="wp-media">
+                  <span class="wp-thumb wp-thumb-lg"
+                    ><img src="samples/jazz/03311.jpg" alt=""
+                  /></span>
+                  <div class="wp-media-body">
+                    <h3>Dizzy Gillespie.jpg</h3>
+                    <p class="wp-text-subtle">Uploaded 17 May · 4.1 MB</p>
+                  </div>
+                </div>
+                <div class="wp-field">
+                  <label for="photo-file-name">File name</label>
+                  <div class="wp-input-wrapper">
+                    <input
+                      id="photo-file-name"
+                      type="text"
+                      value="Dizzy Gillespie"
+                      aria-describedby="photo-file-ext"
+                    />
+                    <span class="wp-input-suffix" id="photo-file-ext">.jpg</span>
+                  </div>
+                </div>
+                <div class="wp-field">
+                  <div class="wp-field-head">
+                    <label for="photo-caption">Caption</label>
+                    <button class="wp-link-button" type="button">Reset</button>
+                  </div>
+                  <input
+                    id="photo-caption"
+                    type="text"
+                    value="Dizzy Gillespie, 1947"
+                  />
+                </div>
+                <div class="wp-field">
+                  <label id="photo-event-label" for="photo-event">Event</label>
+                  <button
+                    class="wp-picker-button"
+                    id="photo-event"
+                    type="button"
+                    aria-haspopup="dialog"
+                    aria-labelledby="photo-event-label photo-event-value"
+                    data-wp-dialog="event-dialog"
+                  >
+                    <span class="wp-truncate" id="photo-event-value"
+                      >William P. Gottlieb Jazz Photo Catalog</span
+                    >
+                    <span class="wp-chevron"></span>
+                  </button>
+                </div>
+                <p class="wp-label">Tags</p>
+                <ul class="wp-tags">
+                  <li class="wp-tag">
+                    Portrait
+                    <button
+                      class="wp-tag-remove"
+                      type="button"
+                      aria-label="Remove Portrait"
+                    >
+                      &times;
+                    </button>
+                  </li>
+                  <li class="wp-tag">
+                    Jazz
+                    <button
+                      class="wp-tag-remove"
+                      type="button"
+                      aria-label="Remove Jazz"
+                    >
+                      &times;
+                    </button>
+                  </li>
+                </ul>
+                <div class="wp-actions">
+                  <button class="wp-button" type="submit">Save</button>
+                </div>
+              </form>
             </li>
             <li>
               <div class="wp-media">
@@ -754,88 +835,6 @@
               </div>
             </li>
           </ul>
-
-          <form
-            class="wp-card"
-            id="caption-form"
-            data-done="Saved the photo."
-            hidden
-          >
-            <div class="wp-media">
-              <span class="wp-thumb wp-thumb-lg"
-                ><img src="samples/jazz/03311.jpg" alt=""
-              /></span>
-              <div class="wp-media-body">
-                <h3>Dizzy Gillespie.jpg</h3>
-                <p class="wp-text-subtle">Uploaded 17 May · 4.1 MB</p>
-              </div>
-            </div>
-            <div class="wp-field">
-              <label for="photo-file-name">File name</label>
-              <div class="wp-input-wrapper">
-                <input
-                  id="photo-file-name"
-                  type="text"
-                  value="Dizzy Gillespie"
-                  aria-describedby="photo-file-ext"
-                />
-                <span class="wp-input-suffix" id="photo-file-ext">.jpg</span>
-              </div>
-            </div>
-            <div class="wp-field">
-              <div class="wp-field-head">
-                <label for="photo-caption">Caption</label>
-                <button class="wp-link-button" type="button">Reset</button>
-              </div>
-              <input
-                id="photo-caption"
-                type="text"
-                value="Dizzy Gillespie, 1947"
-              />
-            </div>
-            <div class="wp-field">
-              <label id="photo-event-label" for="photo-event">Event</label>
-              <button
-                class="wp-picker-button"
-                id="photo-event"
-                type="button"
-                aria-haspopup="dialog"
-                aria-labelledby="photo-event-label photo-event-value"
-                data-wp-dialog="event-dialog"
-              >
-                <span class="wp-truncate" id="photo-event-value"
-                  >William P. Gottlieb Jazz Photo Catalog</span
-                >
-                <span class="wp-chevron"></span>
-              </button>
-            </div>
-            <p class="wp-label">Tags</p>
-            <ul class="wp-tags">
-              <li class="wp-tag">
-                Portrait
-                <button
-                  class="wp-tag-remove"
-                  type="button"
-                  aria-label="Remove Portrait"
-                >
-                  &times;
-                </button>
-              </li>
-              <li class="wp-tag">
-                Jazz
-                <button
-                  class="wp-tag-remove"
-                  type="button"
-                  aria-label="Remove Jazz"
-                >
-                  &times;
-                </button>
-              </li>
-            </ul>
-            <div class="wp-actions">
-              <button class="wp-button" type="submit">Save</button>
-            </div>
-          </form>
 
           <div class="wp-actions wp-actions-stacked-narrow">
             <span class="wp-text-sm wp-text-subtle wp-push-start"
@@ -948,6 +947,7 @@
                 <p class="wp-text-subtle">
                   Browse William P. Gottlieb's jazz photographs.
                 </p>
+                <span class="wp-chevron"></span>
               </a>
             </div>
           </div>

@@ -13,6 +13,7 @@
 
 .wp-lightbox-toggle:disabled,
 .wp-photo-toggle:disabled {
+  opacity: var(--wp-disabled-opacity);
   cursor: not-allowed;
 }
 

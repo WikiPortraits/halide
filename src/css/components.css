@@ -54,3 +54,4 @@
 /* After the components they modify */
 @import "components/band.css" layer(wp);
 @import "components/colors.css" layer(wp);
+@import "components/press.css" layer(wp);

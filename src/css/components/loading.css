@@ -2,6 +2,7 @@
 
 .wp-spinner,
 .wp-button[aria-busy="true"]::before,
+.wp-link-button[aria-busy="true"]::after,
 .wp-lightbox-stage[aria-busy="true"]::after,
 .wp-input-wrapper[aria-busy="true"]::after,
 .wp-picker-button[aria-busy="true"]::after {
@@ -12,13 +13,14 @@
   vertical-align: middle;
   border: 2px solid currentColor;
   border-right-color: transparent;
-  border-radius: 50%;
+  border-radius: var(--wp-radius-full);
   animation: wp-spin 0.7s linear infinite;
 }
 
 @media (forced-colors: active) {
   .wp-spinner,
   .wp-button[aria-busy="true"]::before,
+  .wp-link-button[aria-busy="true"]::after,
   .wp-lightbox-stage[aria-busy="true"]::after,
   .wp-input-wrapper[aria-busy="true"]::after,
   .wp-picker-button[aria-busy="true"]::after {
@@ -83,7 +85,11 @@
   position: absolute;
   inset: 0;
   z-index: 5;
-  background: color-mix(in srgb, var(--wp-bg) 72%, transparent);
+  background: color-mix(
+    in srgb,
+    var(--wp-context-bg, var(--wp-bg)) 72%,
+    transparent
+  );
   border-radius: inherit;
 }
 

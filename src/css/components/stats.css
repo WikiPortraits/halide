@@ -17,6 +17,7 @@
 
 .wp-stats dt {
   font-size: var(--wp-font-size-sm);
+  color: var(--wp-text-subtle);
 }
 
 .wp-stats :is(dt, .wp-stat-note) {
@@ -37,12 +38,12 @@
 }
 
 .wp-stats dt > :is(a, button) {
-  color: inherit;
+  color: var(--wp-text);
   text-decoration-line: none;
 }
 
 .wp-stats dt > :is(a, button):hover {
-  color: inherit;
+  color: var(--wp-text);
   text-decoration-line: underline;
 }
 
@@ -112,7 +113,17 @@
 
 .wp-stats-inline dt {
   font-size: inherit;
-  color: var(--wp-text-subtle);
+}
+
+.wp-stats-inline dt > :is(a, button) {
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.wp-stats-inline dt > :is(a, button):hover {
+  text-decoration-color: currentColor;
 }
 
 @media (pointer: coarse) {

@@ -187,8 +187,11 @@
               </button>
             </li>
           </ul>
-          <input id="tag-demo" type="text" />
+          <input id="tag-demo" type="text" aria-describedby="tag-demo-hint" />
         </div>
+        <span class="wp-field-hint" id="tag-demo-hint"
+          >Press Enter to add a subject.</span
+        >
       </div>
       <div class="wp-actions">
         <button class="wp-button wp-button-brand" type="submit">Save</button>
@@ -204,7 +207,8 @@
       <th scope="row">Adding</th>
       <td>
         Enter adds the typed text as a tag without submitting the form. A tag
-        that's already in the list isn't added again.
+        that's already in the list isn't added again, and its text stays in the
+        input.
       </td>
     </tr>
     <tr>
