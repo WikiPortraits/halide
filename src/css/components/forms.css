@@ -135,6 +135,10 @@
   box-shadow: 0 0 0 1px var(--wp-focus-color);
 }
 
+:where(input, textarea)[readonly] {
+  background-color: var(--wp-bg);
+}
+
 :where(input, select, textarea, .wp-picker-button):disabled {
   color: var(--wp-text-subtle);
   background-color: var(--wp-bg);

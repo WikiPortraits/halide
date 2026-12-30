@@ -209,8 +209,19 @@ function checkEmail() {
   document.getElementById("event-email-error").hidden = !invalid;
 }
 eventEmail.addEventListener("input", checkEmail);
+
+const reminderText = document.getElementById("reminder-text");
+const reminderPhone = document.getElementById("reminder-phone");
+function checkReminders() {
+  reminderPhone.disabled = !reminderText.checked;
+}
+document.querySelectorAll('input[name="reminders"]').forEach(function (radio) {
+  radio.addEventListener("change", checkReminders);
+});
+
 eventEmail.form.addEventListener("reset", function () {
   setTimeout(checkEmail);
+  setTimeout(checkReminders);
 });
 
 // Dialogs

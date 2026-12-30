@@ -1116,7 +1116,10 @@
                 </div>
                 <div class="wp-field">
                   <label for="event-id">Catalog ID</label>
-                  <input id="event-id" type="text" value="event-12" disabled />
+                  <span class="wp-field-hint" id="event-catalog-id-hint"
+                    >(display only)</span
+                  >
+                  <input id="event-id" type="text" value="event-12" readonly />
                 </div>
               </fieldset>
               <fieldset
@@ -1138,13 +1141,22 @@
                     ><input type="radio" name="reminders" checked /> Email</label
                   >
                   <label class="wp-check"
-                    ><input type="radio" name="reminders" />
+                    ><input type="radio" name="reminders" id="reminder-text" />
                     <span
                       >Text message
                       <span class="wp-field-hint">Standard rates may apply.</span></span
                     ></label
                   >
                 </fieldset>
+                <div class="wp-field">
+                  <label for="reminder-phone">Phone number</label>
+                  <input
+                    id="reminder-phone"
+                    type="tel"
+                    autocomplete="tel"
+                    disabled
+                  />
+                </div>
               </fieldset>
               <fieldset class="wp-card" id="settings-uploads" tabindex="-1">
                 <legend>Who can upload</legend>
